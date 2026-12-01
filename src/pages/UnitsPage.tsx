@@ -1,11 +1,30 @@
 // src/pages/UnitsPage.tsx
-// فهرست ۲۲ واحد (نیم‌صفحه) در قالب ۱۰ فصل داستانی سوره قصص با داشبورد برنامه امروز، مأموریت‌ها، چرخه مراجعه و نقاط کور.
+// فهرست ۲۲ واحد (نیم‌صفحه) در قالب ۱۰ فصل داستانی سوره قصص با داشبورد برنامه امروز و بازشدن تدریجی.
 import { useEffect, useState } from "react";
 import confetti from "canvas-confetti";
-import { Award, Settings, Bell, Lock, Check, ChevronRight, ArrowRight, Play, Eye, GitCompare, Flame, Sparkles, Crown, Star, Zap, Layers, Mic, CheckCircle2, BookOpen, X, ShieldCheck, Wrench } from "lucide-react";
+import {
+  Lock,
+  Check,
+  ChevronRight,
+  ChevronDown,
+  Play,
+  Eye,
+  GitCompare,
+  Flame,
+  Crown,
+  Zap,
+  Layers,
+  Mic,
+  CheckCircle2,
+  BookOpen,
+  X,
+  ShieldCheck,
+  Wrench,
+  Circle,
+} from "lucide-react";
 import { ldb, DEFAULT_USER_PROFILE, type UnitProgressRow, type UserProfileRow } from "../db/learningDb";
-import { dailyReviewDebt, type StoredCard } from "../learning/cardScheduler";
-import { skillLevel, LESSONS_PER_STAGE } from "../learning/mastery";
+import { dailyReviewDebt } from "../learning/cardScheduler";
+import { LESSONS_PER_STAGE } from "../learning/mastery";
 import { TESTOUT_MIN_QUESTIONS } from "../learning/testOut";
 import { dailyReviewCapFor } from "../learning/pace";
 import { buildTodayPlan, type TodayTask } from "../learning/todayPlan";
@@ -34,19 +53,6 @@ interface UnitInfo extends UnitProgressRow {
   half?: string;
 }
 
-const CHAPTER_GRADIENTS = [
-  "from-[#0F766E] to-[#115E59]",
-  "from-[#0D9488] to-[#0F766E]",
-  "from-[#B45309] to-[#78350F]",
-  "from-[#059669] to-[#065F46]",
-  "from-[#6D28D9] to-[#4C1D95]",
-  "from-[#0369A1] to-[#0C4A6E]",
-  "from-[#047857] to-[#064E3B]",
-  "from-[#4338CA] to-[#312E81]",
-  "from-[#92400E] to-[#451A03]",
-  "from-[#1E293B] to-[#0F172A]",
-];
-
 const STAGE_SHORT_LABELS: Record<number, string> = {
   1: "واژگان",
   2: "ترجمه",
@@ -57,8 +63,6 @@ const STAGE_SHORT_LABELS: Record<number, string> = {
   7: "یادآوری",
   8: "آزمون",
 };
-
-const NODE_OFFSETS = [0, 26, 42, 26, 0, -26, -42, -26];
 
 interface Props {
   onStartStage: (unitId: string, stage: number) => void;
@@ -99,10 +103,10 @@ export default function UnitsPage({
   onOpenDevTools,
   requestedMushafUnitId,
   onConsumeRequestedMushaf,
-  onNavigateTab,
+  onNavigateTab: _onNavigateTab,
   onStartAudioQuiz: _onStartAudioQuiz,
   onOpenMutashabihat: _onOpenMutashabihat,
-  onOpenPracticeHub,
+  onOpenPracticeHub: _onOpenPracticeHub,
   onBack,
   syncVersion,
 }: Props) {
@@ -115,6 +119,9 @@ export default function UnitsPage({
   const [celebratedChapter, setCelebratedChapter] = useState<StoryChapter | null>(null);
   const [chapterMedals, setChapterMedals] = useState<string[]>([]);
   const [selectedUnitId, setSelectedUnitId] = useState<string | null>(null);
+  const [openChapters, setOpenChapters] = useState<Record<string, boolean>>({});
+  const [showTodayList, setShowTodayList] = useState<boolean>(false);
+  const [showUnitTools, setShowUnitTools] = useState<boolean>(false);
   const [debt, setDebt] = useState(0);
   const [todayTasks, setTodayTasks] = useState<TodayTask[]>([]);
   const [todayFacts, setTodayFacts] = useState<MissionFacts>({
@@ -129,7 +136,6 @@ export default function UnitsPage({
   const activeSurah = usePreferencesStore((s) => s.activeSurah);
   const devMode = usePreferencesStore((s) => s.devMode);
   const [activeSurahName, setActiveSurahName] = useState<string>("سوره قصص");
-  const [masteryCount, setMasteryCount] = useState({ total: 0, level3: 0 });
   const [profile, setProfile] = useState<UserProfileRow>(DEFAULT_USER_PROFILE);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -206,18 +212,20 @@ export default function UnitsPage({
         .sort((a, b) => (orderById.get(a.unitId) ?? Number.MAX_SAFE_INTEGER) - (orderById.get(b.unitId) ?? Number.MAX_SAFE_INTEGER))
         .map((p) => ({ ...p, unlocked: true, ...info.get(p.unitId) }));
       setUnits(sorted);
+      const firstIncompleteUnit = sorted.find((u) => Object.values(u.stagePassed || {}).filter(Boolean).length < 8) ?? sorted[0];
       setSelectedUnitId((prev) => {
         if (prev && sorted.some((u) => u.unitId === prev)) return prev;
-        const firstIncomplete = sorted.find((u) => Object.values(u.stagePassed || {}).filter(Boolean).length < 8);
-        return firstIncomplete?.unitId ?? sorted[0]?.unitId ?? null;
+        return firstIncompleteUnit?.unitId ?? null;
       });
+      if (activeSurah === 28 && firstIncompleteUnit) {
+        const activeCh = chapterOfUnit(firstIncompleteUnit.verseFrom ?? 1);
+        if (activeCh) {
+          setOpenChapters((prev) => (Object.keys(prev).length > 0 ? prev : { [activeCh.id]: true }));
+        }
+      }
 
       const currentDebt = dailyReviewDebt(cards, now);
       setDebt(currentDebt);
-      setMasteryCount({
-        total: cards.length,
-        level3: cards.filter((c: StoredCard) => skillLevel(c) >= 3).length,
-      });
 
       // L2: چرخه مراجعه
       const muraja = planMuraja(
@@ -391,78 +399,98 @@ export default function UnitsPage({
     );
   }
 
-  let lastChapterId = "";
   const chapterProgressInput = units.map((u) => ({
     verseFrom: u.verseFrom ?? 1,
     stage8Passed: !!u.stagePassed[8],
   }));
 
+  const completedUnitsCount = units.filter((u) => Object.values(u.stagePassed || {}).filter(Boolean).length === 8).length;
+  const surahProgressPct = units.length > 0 ? Math.round((completedUnitsCount / units.length) * 100) : 0;
+  const nextTask = todayTasks.find((t) => !isTaskDone(t)) ?? todayTasks[0] ?? null;
+  const doneTasksCount = todayTasks.filter((t) => isTaskDone(t)).length;
+
+  // گروه‌بندی واحدها بر اساس فصل برای باز و بسته‌شدن تمیز
+  const unitGroups: { chapter: StoryChapter | null; items: { unit: UnitInfo; globalIdx: number }[] }[] = [];
+  if (activeSurah === 28) {
+    const byChapter = new Map<string, { chapter: StoryChapter; items: { unit: UnitInfo; globalIdx: number }[] }>();
+    units.forEach((unit, globalIdx) => {
+      const ch = chapterOfUnit(unit.verseFrom ?? 1);
+      if (ch) {
+        let entry = byChapter.get(ch.id);
+        if (!entry) {
+          entry = { chapter: ch, items: [] };
+          byChapter.set(ch.id, entry);
+          unitGroups.push(entry);
+        }
+        entry.items.push({ unit, globalIdx });
+      }
+    });
+  } else {
+    unitGroups.push({
+      chapter: null,
+      items: units.map((unit, globalIdx) => ({ unit, globalIdx })),
+    });
+  }
+
   return (
     <div dir="rtl" className="min-h-screen islamic-bg bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 pb-24 select-none overflow-x-clip max-w-[100vw]">
-      {/* Top Iranian-Islamic Stats & Navigation Bar */}
-      <header className="sticky top-0 z-20 bg-termeh-bg/95 dark:bg-lapis-bg/95 rose-header-motif backdrop-blur-md border-b-2 border-brand-amber/40 dark:border-lapis-border shadow-sm">
-        <div className="max-w-2xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+      {/* هدر مینیمال و آرام */}
+      <header className="app-header rose-header-motif">
+        <div className="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             {onBack && (
               <button
+                type="button"
                 onClick={onBack}
-                className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-transform"
+                className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform"
                 title="بازگشت"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
             )}
-            {/* چله انس */}
-            <div className="flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border-2 border-amber-200 dark:border-amber-800/70">
-              <Flame className="w-4 h-4 text-amber-500 fill-amber-400" />
-              <span className="text-xs font-black text-amber-800 dark:text-amber-300">
-                {toFarsiNum(profile.chillehCurrentDays)}
-              </span>
-            </div>
-            {/* امتیاز نور */}
-            <div className="flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-200 dark:border-emerald-800/70">
-              <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              <span className="text-xs font-black text-emerald-800 dark:text-emerald-300">
-                {toFarsiNum(profile.noorXp)}
-              </span>
-            </div>
-            {/* عقیق قرمز یمن */}
-            <div className="flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-200 dark:border-rose-800/70">
-              <AqeeqIcon className="w-4 h-4" />
-              <span className="text-xs font-black text-rose-800 dark:text-rose-300">
-                {toFarsiNum(profile.aqeeqGems)}
-              </span>
-            </div>
-          </div>
-
-          {/* Action icons */}
-          <div className="flex items-center gap-1.5 min-w-0 flex-wrap justify-end">
-            {onOpenDevTools && (
-              <button
-                type="button"
-                onClick={onOpenDevTools}
-                title="حالت توسعه‌دهنده و تست سریع"
-                className={`py-1.5 px-2.5 rounded-2xl border-2 border-b-4 active:border-b-2 active:translate-y-[2px] font-extrabold text-[11px] flex items-center gap-1 transition-all ${
-                  devMode
-                    ? "bg-violet-600 border-violet-800 text-white"
-                    : "bg-white dark:bg-[#1C2541] border-[#E5DEC9] dark:border-[#3A506B] text-slate-600 dark:text-slate-300"
-                }`}
-              >
-                <Wrench className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">تست</span>
-              </button>
-            )}
-            {onOpenSurahs && (
+            {onOpenSurahs ? (
               <button
                 type="button"
                 onClick={onOpenSurahs}
                 title="تغییر سوره یا مدیریت پک‌های سوره"
-                className="py-1.5 px-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 border-2 border-b-4 border-amber-200 dark:border-amber-800 active:border-b-2 active:translate-y-[2px] text-amber-900 dark:text-amber-200 font-extrabold text-[11px] flex items-center gap-1 transition-all"
+                className="py-1.5 px-3 rounded-full bg-brand-primary/10 hover:bg-brand-primary/15 text-brand-primaryDark dark:text-brand-primary font-extrabold text-xs flex items-center gap-1.5 transition-colors"
               >
-                <BookOpen className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                <span className="max-w-[5.5rem] truncate">{activeSurahName}</span>
+                <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                <span className="max-w-[8rem] truncate">{activeSurahName}</span>
+                <ChevronDown className="w-3.5 h-3.5 opacity-70 shrink-0" />
+              </button>
+            ) : (
+              <span className="font-black text-sm text-slate-800 dark:text-slate-100 truncate">
+                {activeSurahName}
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {/* نوار فشردهٔ چله و عقیق */}
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-termeh-card dark:bg-lapis-card border border-termeh-border/80 dark:border-lapis-border/70 text-xs font-black shadow-sm">
+              <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400" title="روزهای چله انس">
+                <Flame className="w-3.5 h-3.5 fill-amber-400" />
+                <span>{toFarsiNum(profile.chillehCurrentDays)}</span>
+              </span>
+              <span className="w-px h-3.5 bg-termeh-border dark:bg-lapis-border" />
+              <span className="flex items-center gap-1 text-rose-700 dark:text-rose-300" title="عقیق">
+                <AqeeqIcon className="w-3.5 h-3.5" />
+                <span>{toFarsiNum(profile.aqeeqGems)}</span>
+              </span>
+            </div>
+
+            {devMode && onOpenDevTools && (
+              <button
+                type="button"
+                onClick={onOpenDevTools}
+                title="ابزار توسعه‌دهنده"
+                className="w-8 h-8 rounded-full bg-violet-600 text-white flex items-center justify-center shadow-sm hover:brightness-105 transition-all"
+              >
+                <Wrench className="w-3.5 h-3.5" />
               </button>
             )}
+
             {onOpenProfiles && (() => {
               const activeProf = getActiveProfile();
               return (
@@ -470,169 +498,109 @@ export default function UnitsPage({
                   type="button"
                   onClick={onOpenProfiles}
                   title={`پروفایل فعال: ${activeProf.name}`}
-                  className="w-8 h-8 rounded-2xl bg-teal-600 text-white font-black text-xs flex items-center justify-center shadow-sm hover:brightness-105 transition-all"
+                  className="w-8 h-8 rounded-full bg-brand-primary text-white font-black text-xs flex items-center justify-center shadow-sm hover:brightness-105 transition-all"
                 >
                   {profileAvatarLetter(activeProf.name)}
                 </button>
               );
             })()}
-            {onNavigateTab && (
-              <>
-                <button
-                  onClick={() => onNavigateTab("mastery")}
-                  className="py-1.5 px-2.5 rounded-2xl bg-termeh-card dark:bg-lapis-card border-2 border-b-4 border-termeh-border dark:border-lapis-border active:border-b-2 active:translate-y-[2px] text-amber-800 dark:text-amber-300 font-extrabold text-xs flex items-center gap-1 transition-all"
-                  title="جدول تسلط بر ۸۸ آیه"
-                >
-                  <Award className="w-4 h-4 text-amber-500" />
-                  <span className="hidden sm:inline">تسلط ({toFarsiNum(masteryCount.level3)})</span>
-                  <span className="sm:hidden text-[11px]">{toFarsiNum(masteryCount.level3)}</span>
-                </button>
-
-                <button
-                  onClick={() => onNavigateTab("settings")}
-                  className="p-2 rounded-2xl bg-termeh-card dark:bg-lapis-card border-2 border-b-4 border-termeh-border dark:border-lapis-border active:border-b-2 active:translate-y-[2px] text-slate-600 dark:text-slate-200 transition-all"
-                  title="تنظیمات"
-                >
-                  <Settings className="w-4 h-4" />
-                </button>
-              </>
-            )}
           </div>
         </div>
       </header>
 
       <main className="max-w-2xl mx-auto p-4 sm:p-5 space-y-5">
         {error && (
-          <div role="alert" className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border-2 border-rose-200 text-rose-800 dark:text-rose-200 text-sm">
+          <div role="alert" className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-sm">
             <p className="font-bold">خطا در بارگذاری داده‌ها: {error}</p>
-            <button type="button" onClick={() => void loadData()} className="mt-2 rounded-xl bg-rose-600 border-b-4 border-rose-800 px-4 py-2 text-white font-bold">تلاش دوباره</button>
+            <button type="button" onClick={() => void loadData()} className="mt-2 rounded-xl bg-rose-600 px-4 py-2 text-xs text-white font-bold">تلاش دوباره</button>
           </div>
         )}
 
-        {/* ورودی هاب تمرین من (مورد ۹+۱۲) */}
-        {onOpenPracticeHub && (
-          <section>
-            <button
-              type="button"
-              onClick={onOpenPracticeHub}
-              className="w-full p-4 rounded-3xl bg-gradient-to-l from-teal-600 to-emerald-600 text-white shadow-md border-b-4 border-emerald-800 active:border-b-2 active:translate-y-[2px] flex items-center justify-between transition-all"
-            >
-              <span className="flex items-center gap-2.5">
-                <Sparkles className="w-5 h-5" />
-                <span className="text-right">
-                  <span className="block text-sm font-black">تمرین من</span>
-                  <span className="block text-[11px] opacity-90">مراجعه، نقاط کور، مأموریت‌ها، واژگان، شنیداری و همهٔ تمرین‌های شخصی</span>
-                </span>
+        {/* کارت اصلی «ادامهٔ یادگیری» — یک نقطهٔ شروع واضح */}
+        <section className="app-card tazhib-frame p-4 sm:p-5 space-y-4">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="font-extrabold text-slate-600 dark:text-slate-300">
+                پیشرفت {activeSurahName} ({toFarsiNum(completedUnitsCount)} از {toFarsiNum(units.length)} نیم‌صفحه)
               </span>
-              <ArrowRight className="w-5 h-5 rotate-180" />
-            </button>
-          </section>
-        )}
-
-        {/* Non-blocking Lamps: Daily Review & Debt Warning */}
-        <section className="space-y-2.5">
-          {debt > 0 && (
-            <div className="p-4 rounded-3xl bg-gradient-to-l from-amber-50 to-orange-50 dark:from-amber-950/50 dark:to-amber-900/30 border-2 border-amber-300 dark:border-amber-800/80 shadow-sm flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-amber-500 border-b-4 border-amber-700 text-white flex items-center justify-center shrink-0">
-                  <Bell className="w-5 h-5 animate-pulse" />
-                </div>
-                <div>
-                  <h3 className="text-xs sm:text-sm font-black text-amber-950 dark:text-amber-200">
-                    {toFarsiNum(debt)} کارت آماده مرور روزانه
-                  </h3>
-                  <p className="text-[11px] text-amber-800/80 dark:text-amber-300/80">
-                    مرور به موقع مانع فراموشی می‌شود.
-                  </p>
-                </div>
-              </div>
-
-              <button
-                onClick={() => onStartStage("", 0)}
-                className="py-2.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 border-b-4 border-amber-700 active:border-b-0 active:translate-y-1 text-white font-black text-xs shrink-0 transition-all flex items-center gap-1.5"
-              >
-                <Play className="w-3.5 h-3.5 fill-white" />
-                <span>مرور روزانه</span>
-              </button>
+              <span className="font-black text-brand-primaryDark dark:text-brand-primary">
+                {toFarsiNum(surahProgressPct)}٪
+              </span>
             </div>
-          )}
+            <div className="h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
+              <div
+                className="h-full rounded-full bg-brand-primary transition-all duration-500"
+                style={{ width: `${surahProgressPct}%` }}
+              />
+            </div>
+          </div>
 
-          {debt >= 40 && (
-            <div className="p-3.5 rounded-2xl bg-rose-50/90 dark:bg-rose-950/40 border-2 border-rose-200 dark:border-rose-900/60 text-xs text-rose-900 dark:text-rose-200 flex items-start gap-2.5">
-              <Lock className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-              <div>
-                <span className="font-bold">هشدار سقف بدهی مرور: </span>
-                <span>
-                  بدهی مرور شما {toFarsiNum(debt)} کارت است (سقف مجاز: ۴۰). واحدهای بعد تا انجام مرورها بسته می‌مانند، اما می‌توانید مرور روزانه و مراحل قبلی را آزادانه تمرین کنید.
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div className="space-y-1 min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-primary/12 text-brand-primaryDark dark:text-brand-primary">
+                  پیشنهاد الان
                 </span>
-              </div>
-            </div>
-          )}
-
-          {/* G1: بنر جشن یک‌بارهٔ تکمیل فصل */}
-          {celebratedChapter && (
-            <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border-2 border-emerald-400 dark:border-emerald-700 flex items-center justify-between gap-3 shadow-sm">
-              <div className="text-sm font-black text-emerald-900 dark:text-emerald-200">
-                فصل «{celebratedChapter.titleFa}» کامل شد 📖
-              </div>
-              <button
-                type="button"
-                onClick={() => setCelebratedChapter(null)}
-                className="p-1 rounded-xl text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50"
-                aria-label="بستن اعلان"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          )}
-
-          {/* U1: کارت برنامهٔ امروز + G3: مأموریت‌های روزانه */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#1C2541] border-2 border-emerald-200 dark:border-teal-800/70 shadow-sm space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <h3 className="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">
-                  برنامهٔ امروز
-                </h3>
-              </div>
-              {todayTasks.length > 0 && (() => {
-                const nextTask = todayTasks.find((t) => !isTaskDone(t)) ?? todayTasks[0];
-                return (
+                {debt > 0 && (
                   <button
                     type="button"
-                    onClick={() => launchTodayTask(nextTask)}
-                    className="py-1.5 px-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs flex items-center gap-1 transition-colors"
+                    onClick={() => onStartStage("", 0)}
+                    className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 hover:brightness-95 transition-all"
                   >
-                    <Play className="w-3.5 h-3.5 fill-white" />
-                    <span>شروع</span>
+                    {toFarsiNum(debt)} کارت آماده مرور
                   </button>
-                );
-              })()}
+                )}
+              </div>
+              <h2 className="text-base font-black text-slate-800 dark:text-slate-100 truncate">
+                {nextTask ? nextTask.titleFa : "برنامهٔ امروز کامل شد!"}
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {nextTask ? nextTask.detailFa : "آفرین به استمرار شما؛ می‌توانید آزادانه هر نیم‌صفحه‌ای را تمرین کنید."}
+              </p>
             </div>
 
-            {todayTasks.length === 0 ? (
-              <p className="text-xs text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/40 p-3 rounded-2xl">
-                همهٔ وظایف امروز انجام شده است. آفرین به استمرار شما!
-              </p>
-            ) : (
-              <div className="space-y-1.5">
-                {todayTasks.map((task, idx) => {
-                  const done = isTaskDone(task);
-                  return (
-                    <div
-                      key={`${task.kind}-${idx}`}
-                      className={`w-full rounded-2xl border transition-colors ${
-                        done
-                          ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300"
-                          : "bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-emerald-400"
-                      }`}
-                    >
+            {nextTask && (
+              <button
+                type="button"
+                onClick={() => launchTodayTask(nextTask)}
+                className="py-3 px-5 rounded-2xl bg-brand-primary hover:brightness-105 active:scale-[0.98] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm shrink-0 transition-all"
+              >
+                <Play className="w-4 h-4 fill-white" />
+                <span>{isTaskDone(nextTask) ? "تمرین مجدد" : "شروع"}</span>
+              </button>
+            )}
+          </div>
+
+          {todayTasks.length > 0 && (
+            <div className="pt-2 border-t border-termeh-border/60 dark:border-lapis-border/50">
+              <button
+                type="button"
+                onClick={() => setShowTodayList((v) => !v)}
+                className="w-full flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-brand-primaryDark dark:hover:text-brand-primary py-1 transition-colors"
+              >
+                <span className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-brand-success" />
+                  <span>برنامهٔ امروز ({toFarsiNum(doneTasksCount)} از {toFarsiNum(todayTasks.length)})</span>
+                </span>
+                <ChevronDown className={`w-4 h-4 transition-transform ${showTodayList ? "rotate-180" : ""}`} />
+              </button>
+
+              {showTodayList && (
+                <div className="mt-2.5 space-y-1.5">
+                  {todayTasks.map((task, idx) => {
+                    const done = isTaskDone(task);
+                    return (
                       <button
+                        key={`${task.kind}-${idx}`}
                         type="button"
                         onClick={() => launchTodayTask(task)}
-                        className="w-full text-right p-2.5 flex items-center justify-between gap-2"
+                        className={`w-full text-right p-2.5 rounded-2xl border flex items-center justify-between gap-2 transition-colors ${
+                          done
+                            ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300"
+                            : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border/70 dark:border-lapis-border/60 hover:border-brand-primary/60"
+                        }`}
                       >
-                        <div className="flex items-center gap-2 min-w-0">
+                        <div className="flex items-center gap-2.5 min-w-0">
                           <span
                             className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
                               done
@@ -643,7 +611,7 @@ export default function UnitsPage({
                             {done && <Check className="w-3 h-3 stroke-[3]" />}
                           </span>
                           <div className="min-w-0">
-                            <div className={`text-xs font-extrabold truncate ${done ? "line-through opacity-75" : ""}`}>
+                            <div className={`text-xs font-bold truncate ${done ? "line-through opacity-75" : ""}`}>
                               {task.titleFa}
                             </div>
                             <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
@@ -653,308 +621,367 @@ export default function UnitsPage({
                         </div>
                         <ChevronRight className="w-4 h-4 text-slate-400 rotate-180 shrink-0" />
                       </button>
-                      {task.kind === "REVIEW" && onStartDrill && (
-                        <div className="px-2.5 pb-2.5 pt-0.5 flex items-center justify-end">
-                          <button
-                            type="button"
-                            onClick={() => onStartDrill(null)}
-                            className="py-1 px-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-[#028090] dark:text-teal-300 text-[11px] font-bold transition-colors"
-                          >
-                            اتصال و شروع از وسط
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
         </section>
 
-        {/* 22 Learning Units grouped by 10 Story Chapters (G1) */}
-        <section className="space-y-5">
-            {units.length === 0 && !error && loading && (
-            <div className="p-8 text-center bg-white dark:bg-[#1C2541] rounded-3xl border-2 border-[#E5DEC9] dark:border-[#3A506B] space-y-3 shadow-sm">
-              <div className="w-8 h-8 mx-auto border-4 border-teal-500 border-t-transparent rounded-full animate-spin" />
+        {debt >= 40 && (
+          <div className="p-3.5 rounded-2xl bg-rose-50/90 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-900 dark:text-rose-200 flex items-start gap-2.5">
+            <Lock className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <div>
+              <span className="font-bold">هشدار سقف بدهی مرور: </span>
+              <span>
+                بدهی مرور شما {toFarsiNum(debt)} کارت است (سقف مجاز: ۴۰). واحدهای بعد تا انجام مرورها بسته می‌مانند، اما می‌توانید مرور روزانه و مراحل قبلی را آزادانه تمرین کنید.
+              </span>
+            </div>
+          </div>
+        )}
+
+        {celebratedChapter && (
+          <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-700 flex items-center justify-between gap-3">
+            <div className="text-xs sm:text-sm font-black text-emerald-900 dark:text-emerald-200">
+              فصل «{celebratedChapter.titleFa}» کامل شد 📖
+            </div>
+            <button
+              type="button"
+              onClick={() => setCelebratedChapter(null)}
+              className="p-1 rounded-xl text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50"
+              aria-label="بستن اعلان"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {/* فهرست فصل‌ها و نیم‌صفحه‌ها */}
+        <section className="space-y-3">
+          {units.length === 0 && !error && loading && (
+            <div className="app-card p-8 text-center space-y-3">
+              <div className="w-8 h-8 mx-auto border-4 border-brand-primary border-t-transparent rounded-full animate-spin" />
               <p className="text-sm font-bold text-slate-700 dark:text-slate-300">در حال آماده‌سازی نقشه سفر {activeSurahName}...</p>
             </div>
           )}
           {!loading && !error && units.length === 0 && (
-            <div role="status" className="p-6 text-center text-sm text-slate-600">هیچ واحدی در محتوای محلی پیدا نشد. همگام‌سازی محتوا را دوباره اجرا کنید.</div>
+            <div role="status" className="app-card p-6 text-center text-sm text-slate-600 dark:text-slate-400">
+              هیچ واحدی در محتوای محلی پیدا نشد. همگام‌سازی محتوا را دوباره اجرا کنید.
+            </div>
           )}
-          {units.map((u, idx) => {
-            const passedCount = Object.values(u.stagePassed || {}).filter(Boolean).length;
-            const isComplete = passedCount === 8;
-            const hasUnitQuestions = (unitQuestionCounts[u.unitId] ?? 0) > 0;
-            const chapter = activeSurah === 28 ? chapterOfUnit(u.verseFrom ?? 1) : null;
-            const showChapterBanner = Boolean(chapter && chapter.id !== lastChapterId);
-            if (chapter && showChapterBanner) lastChapterId = chapter.id;
-            const chProg = chapter && showChapterBanner ? chapterProgress(chapter, chapterProgressInput) : null;
-            const chGradient = chapter ? CHAPTER_GRADIENTS[(chapter.order - 1) % CHAPTER_GRADIENTS.length] : CHAPTER_GRADIENTS[0];
-            const isExpanded = selectedUnitId === u.unitId;
 
-            // مرحله پیشنهادی بعدی در این نیم‌صفحه (همه نیم‌صفحه‌ها و مراحل برای انتخاب آزادند)
-            const activeStage = [1, 2, 3, 4, 5, 6, 7, 8].find((s) => !u.stagePassed[s]) ?? 1;
+          {unitGroups.map((group) => {
+            const chapter = group.chapter;
+            const chProg = chapter ? chapterProgress(chapter, chapterProgressInput) : null;
+            const isChapterOpen = chapter ? Boolean(openChapters[chapter.id]) : true;
 
             return (
-              <div key={u.unitId} className="space-y-4">
-                {chapter && showChapterBanner && chProg && (
-                  <div className={`p-4 sm:p-5 rounded-3xl bg-gradient-to-l ${chGradient} text-white shadow-lg border-2 border-[#d4af37]/55 border-b-4 border-b-black/30 relative overflow-hidden`}>
-                    <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
-                      <div className="space-y-1">
-                        <div className="inline-flex items-center gap-1.5 text-[11px] font-bold bg-white/15 px-2.5 py-0.5 rounded-full border border-white/20">
-                          <span>فصل {toFarsiNum(chapter.order)}</span>
-                          <span>•</span>
-                          <span>آیات {toFarsiNum(chapter.verseFrom)} تا {toFarsiNum(chapter.verseTo)}</span>
-                          <span>•</span>
-                          <span>{toFarsiNum(chProg.done)} از {toFarsiNum(chProg.total)} نیم‌صفحه</span>
+              <div key={chapter ? chapter.id : "single-group"} className="space-y-2.5">
+                {chapter && chProg && (
+                  <div className="rounded-2xl bg-termeh-card dark:bg-lapis-card border border-termeh-border/80 dark:border-lapis-border/70 overflow-hidden shadow-sm">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenChapters((prev) => ({ ...prev, [chapter.id]: !isChapterOpen }))
+                      }
+                      className="w-full p-3.5 sm:p-4 flex items-center justify-between gap-3 text-right hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="px-2.5 py-1 rounded-xl bg-brand-primary/12 text-brand-primaryDark dark:text-brand-primary text-[11px] font-black shrink-0">
+                          فصل {toFarsiNum(chapter.order)}
+                        </span>
+                        <div className="min-w-0">
+                          <h2 className="text-sm font-black text-slate-800 dark:text-slate-100 truncate flex items-center gap-1.5">
+                            <span>{chapter.titleFa}</span>
+                            {chapterMedals.includes(chapter.id) && (
+                              <span title="مدال قبولی آزمون باس فصل" aria-label="مدال فصل">🏅</span>
+                            )}
+                          </h2>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                            آیات {toFarsiNum(chapter.verseFrom)} تا {toFarsiNum(chapter.verseTo)} • {toFarsiNum(chProg.done)} از {toFarsiNum(chProg.total)} نیم‌صفحه
+                          </p>
                         </div>
-                        <h2 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-1.5">
-                          <span>{chapter.titleFa}</span>
-                          {chapterMedals.includes(chapter.id) && (
-                            <span title="مدال قبولی آزمون باس فصل" aria-label="مدال فصل">🏅</span>
+                      </div>
+                      <ChevronDown
+                        className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
+                          isChapterOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {isChapterOpen && (
+                      <div className="px-4 pb-3.5 pt-1 border-t border-termeh-border/50 dark:border-lapis-border/50 flex flex-wrap items-center justify-between gap-2 bg-termeh-bg/40 dark:bg-lapis-bg/30">
+                        <p className="text-xs text-slate-600 dark:text-slate-300">{chapter.teaserFa}</p>
+                        <div className="flex items-center gap-2 shrink-0">
+                          {onStartExam && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onStartExam({
+                                  type: "chapter",
+                                  id: chapter.id,
+                                  labelFa: `فصل ${toFarsiNum(chapter.order)}: ${chapter.titleFa}`,
+                                })
+                              }
+                              className="py-1.5 px-3 rounded-xl bg-brand-primary/12 hover:bg-brand-primary/20 text-brand-primaryDark dark:text-brand-primary font-bold text-xs flex items-center gap-1 transition-colors"
+                            >
+                              <ShieldCheck className="w-3.5 h-3.5" />
+                              <span>آزمون فصل</span>
+                            </button>
                           )}
-                        </h2>
-                        <p className="text-xs text-white/90">{chapter.teaserFa}</p>
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        {onStartExam && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onStartExam({
-                                type: "chapter",
-                                id: chapter.id,
-                                labelFa: `فصل ${toFarsiNum(chapter.order)}: ${chapter.titleFa}`,
-                              })
-                            }
-                            className="py-2 px-3 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-black text-xs flex items-center gap-1.5 border border-white/25 transition-colors"
-                          >
-                            <ShieldCheck className="w-4 h-4" />
-                            <span>باس فصل</span>
-                          </button>
-                        )}
-                        {(chProg.complete || devMode) && (
-                          <button
-                            type="button"
-                            onClick={() => setStoryGameChapter(chapter)}
-                            className="py-2 px-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-black text-xs flex items-center gap-1.5 shadow transition-colors"
-                          >
-                            <BookOpen className="w-4 h-4" />
-                            <span>بازی ترتیب وقایع</span>
-                          </button>
-                        )}
-                        <div className="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-[#d4af37]/60 shadow-inner">
-                          <Crown className="w-5 h-5 text-amber-300" />
+                          {(chProg.complete || devMode) && (
+                            <button
+                              type="button"
+                              onClick={() => setStoryGameChapter(chapter)}
+                              className="py-1.5 px-3 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 font-bold text-xs flex items-center gap-1 transition-colors"
+                            >
+                              <BookOpen className="w-3.5 h-3.5" />
+                              <span>ترتیب وقایع</span>
+                            </button>
+                          )}
                         </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 )}
 
-                <div
-                  className={`p-4 sm:p-5 rounded-3xl border-2 transition-all space-y-4 ${
-                    isExpanded
-                      ? "bg-white dark:bg-[#1C2541] border-[#00A896] dark:border-teal-500 tazhib-frame"
-                      : "bg-white/95 dark:bg-[#1C2541]/90 border-[#d4af37]/45 dark:border-[#3A506B] hover:border-[#00A896]/70 shadow-sm"
-                  }`}
-                >
-                  {/* Unit Header */}
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedUnitId(u.unitId)}
-                      className="flex items-center gap-3 text-right"
-                    >
-                      <div
-                        className={`w-10 h-10 rounded-2xl flex items-center justify-center font-black text-sm border-b-4 ${
-                          isComplete
-                            ? "bg-amber-400 border-amber-600 text-amber-950"
-                            : isExpanded
-                            ? "bg-[#00A896] border-[#028090] text-white"
-                            : "bg-gradient-to-br from-amber-500 to-[#b37e3d] border-amber-800 text-white"
-                        }`}
-                      >
-                        {isComplete ? <Crown className="w-5 h-5" /> : toFarsiNum(idx + 1)}
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-black text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                          <span>
-                            صفحه {toFarsiNum(u.page || "")} ({u.half === "a" ? "نیمه اول" : "نیمه دوم"})
-                          </span>
-                        </h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                          آیات {toFarsiNum(u.verseFrom || 1)} تا {toFarsiNum(u.verseTo || 1)} {hasUnitQuestions ? `• ${toFarsiNum(passedCount)} از ۸ مرحله` : "• مصحف و آزمون A1/A3"}
-                        </p>
-                      </div>
-                    </button>
+                {isChapterOpen && (
+                  <div className="space-y-2.5 pr-0 sm:pr-2">
+                    {group.items.map(({ unit: u, globalIdx }) => {
+                      const passedCount = Object.values(u.stagePassed || {}).filter(Boolean).length;
+                      const isComplete = passedCount === 8;
+                      const hasUnitQuestions = (unitQuestionCounts[u.unitId] ?? 0) > 0;
+                      const isExpanded = selectedUnitId === u.unitId;
+                      const activeStage = [1, 2, 3, 4, 5, 6, 7, 8].find((s) => !u.stagePassed[s]) ?? 1;
 
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {hasUnitQuestions && (!u.stagePassed[1] || devMode) && (
-                        <button
-                          type="button"
-                          onClick={() => setPrescreenUnitId(u.unitId)}
-                          title="پیش‌غربال سریع واژگان بلدشده قبل از شروع مرحله ۱"
-                          className="py-2 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/50 border-2 border-b-4 border-emerald-200 dark:border-emerald-800 active:border-b-2 active:translate-y-[2px] text-emerald-800 dark:text-emerald-300 text-xs font-extrabold flex items-center gap-1 transition-all"
+                      return (
+                        <div
+                          key={u.unitId}
+                          className={`rounded-2xl border transition-all ${
+                            isExpanded
+                              ? "bg-termeh-card dark:bg-lapis-card border-brand-primary/70 shadow-sm p-4 space-y-4"
+                              : "bg-termeh-card/90 dark:bg-lapis-card/85 border-termeh-border/80 dark:border-lapis-border/70 hover:border-brand-primary/50"
+                          }`}
                         >
-                          <Layers className="w-3.5 h-3.5" />
-                          <span>پیش‌غربال واژگان</span>
-                        </button>
-                      )}
-                      {hasUnitQuestions && (!isComplete || devMode) && onStartTestOut && (
-                        <button
-                          type="button"
-                          disabled={(unitQuestionCounts[u.unitId] ?? 0) < TESTOUT_MIN_QUESTIONS}
-                          onClick={() => setTestOutModalUnitId(u.unitId)}
-                          title={
-                            (unitQuestionCounts[u.unitId] ?? 0) < TESTOUT_MIN_QUESTIONS
-                              ? "تعداد سؤال‌های این واحد برای آزمون میانبر کافی نیست"
-                              : "آزمون میانبر ۲۸ سؤالی برای عبور یکجا از این نیم‌صفحه"
-                          }
-                          className="py-2 px-3 rounded-2xl bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/50 dark:hover:bg-violet-900/50 border-2 border-b-4 border-violet-200 dark:border-violet-800 active:border-b-2 active:translate-y-[2px] text-violet-800 dark:text-violet-300 text-xs font-extrabold flex items-center gap-1 transition-all disabled:opacity-45 disabled:cursor-not-allowed"
-                        >
-                          <Zap className="w-3.5 h-3.5" />
-                          <span>آزمون میانبر</span>
-                        </button>
-                      )}
-                      {hasUnitQuestions && !isExpanded && (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedUnitId(u.unitId)}
-                          className="py-2 px-3 rounded-2xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/50 dark:hover:bg-teal-900/50 border-2 border-b-4 border-teal-200 dark:border-teal-800 active:border-b-2 active:translate-y-[2px] text-[#028090] dark:text-teal-300 text-xs font-extrabold transition-all"
-                        >
-                          مسیر کامل
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => setTasmiUnit(u)}
-                        title="تسمیع از حفظ و خودارزیابی آیات این نیم‌صفحه"
-                        className="py-2 px-3 rounded-2xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/50 border-2 border-b-4 border-sky-200 dark:border-sky-800 active:border-b-2 active:translate-y-[2px] text-sky-800 dark:text-sky-300 text-xs font-extrabold flex items-center gap-1 transition-all"
-                      >
-                        <Mic className="w-3.5 h-3.5" />
-                        <span>تسمیع</span>
-                      </button>
-                      {onStartDrill && (
-                        <button
-                          type="button"
-                          onClick={() => onStartDrill(u.unitId)}
-                          title="دریل اتصال واحدبه‌واحد و شروع از وسط آیه"
-                          className="py-2 px-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/50 border-2 border-b-4 border-indigo-200 dark:border-indigo-800 active:border-b-2 active:translate-y-[2px] text-indigo-800 dark:text-indigo-300 text-xs font-extrabold flex items-center gap-1 transition-all"
-                        >
-                          <GitCompare className="w-3.5 h-3.5" />
-                          <span>اتصال و شروع از وسط</span>
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => setMushafUnitId(u.unitId)}
-                        className="py-2 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/40 border-2 border-b-4 border-amber-200 dark:border-amber-800 active:border-b-2 active:translate-y-[2px] text-amber-900 dark:text-amber-300 text-xs font-extrabold flex items-center gap-1.5 transition-all"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>مصحف</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Duolingo Winding Path for the selected half-page, OR direct 1-tap clickable 3D stage pills for all other half-pages */}
-                  {!hasUnitQuestions ? (
-                    <div className="p-3.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/70 border border-amber-200 dark:border-slate-700 text-xs font-bold text-amber-900 dark:text-amber-300 text-center">
-                      محتوای تمرینی این سوره هنوز منتشر نشده — مصحف، صوت، تسمیع، دریل اتصال و آزمون تخصصی A1/A3 آماده است.
-                    </div>
-                  ) : isExpanded ? (
-                    <div className="relative py-3 flex flex-col items-center gap-4">
-                      {[1, 2, 3, 4, 5, 6, 7, 8].map((s, sIdx) => {
-                        const passed = !!u.stagePassed[s];
-                        const lessonsDone = passed ? LESSONS_PER_STAGE : (u.stageLessons?.[s] ?? 0);
-                        const inProgress = !passed && lessonsDone > 0;
-                        const isActive = activeStage === s;
-                        const offsetX = NODE_OFFSETS[sIdx] ?? 0;
-
-                        return (
+                          {/* سرصفحهٔ فشردهٔ واحد */}
                           <div
-                            key={s}
-                            className="relative flex flex-col items-center"
-                            style={{ transform: `translateX(${offsetX}px)` }}
+                            className={`flex items-center justify-between gap-3 ${isExpanded ? "" : "p-3.5 cursor-pointer"}`}
+                            onClick={() => {
+                              if (!isExpanded) {
+                                setSelectedUnitId(u.unitId);
+                                setShowUnitTools(false);
+                              }
+                            }}
                           >
-                            {isActive && (
-                              <div className="mb-1.5 px-3 py-1 rounded-xl bg-white dark:bg-slate-800 border-2 border-[#00A896] text-[#028090] dark:text-teal-300 text-[11px] font-black shadow-md animate-bounce">
-                                {inProgress ? `ادامه (${toFarsiNum(lessonsDone)}/${toFarsiNum(LESSONS_PER_STAGE)})` : "شروع!"}
-                              </div>
-                            )}
                             <button
                               type="button"
-                              onClick={() => onStartStage(u.unitId, s)}
-                              className={`relative w-16 h-16 rounded-full font-black transition-all flex flex-col items-center justify-center ${
-                                passed
-                                  ? "bg-[#10B981] border-b-[6px] border-[#047857] text-white shadow-md hover:brightness-105 active:border-b-0 active:translate-y-1.5"
-                                  : isActive
-                                  ? "bg-[#00A896] border-b-[6px] border-[#028090] text-white shadow-lg ring-4 ring-teal-400/35 hover:brightness-105 active:border-b-0 active:translate-y-1.5"
-                                  : "bg-gradient-to-b from-amber-400 to-amber-500 border-b-[6px] border-amber-700 text-white shadow-md hover:brightness-105 active:border-b-0 active:translate-y-1.5"
-                              }`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedUnitId(isExpanded ? null : u.unitId);
+                                setShowUnitTools(false);
+                              }}
+                              className="flex items-center gap-3 text-right min-w-0 flex-1"
                             >
-                              {passed ? (
-                                <Check className="w-7 h-7 stroke-[3]" />
-                              ) : s === 8 ? (
-                                <Crown className="w-6 h-6" />
-                              ) : (
-                                <Star className="w-6 h-6 fill-white/90" />
-                              )}
-                              {inProgress && (
-                                <span className="absolute -bottom-1.5 px-1.5 py-0.5 rounded-full bg-amber-300 text-amber-950 text-[10px] font-black border border-white dark:border-slate-900 shadow">
-                                  {toFarsiNum(lessonsDone)}/{toFarsiNum(LESSONS_PER_STAGE)}
-                                </span>
-                              )}
+                              <div
+                                className={`w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0 ${
+                                  isComplete
+                                    ? "bg-emerald-500 text-white"
+                                    : isExpanded
+                                    ? "bg-brand-primary text-white"
+                                    : "bg-termeh-bg dark:bg-lapis-bg text-slate-700 dark:text-slate-200 border border-termeh-border dark:border-lapis-border"
+                                }`}
+                              >
+                                {isComplete ? <Crown className="w-4 h-4" /> : toFarsiNum(globalIdx + 1)}
+                              </div>
+                              <div className="min-w-0">
+                                <h3 className="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100 truncate">
+                                  صفحه {toFarsiNum(u.page || "")} • {u.half === "a" ? "نیمه اول" : "نیمه دوم"}
+                                </h3>
+                                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                                  آیات {toFarsiNum(u.verseFrom || 1)} تا {toFarsiNum(u.verseTo || 1)}
+                                  {hasUnitQuestions ? ` • ${toFarsiNum(passedCount)} از ۸ مرحله` : " • مصحف و آزمون"}
+                                </p>
+                              </div>
                             </button>
-                            <span
-                              className={`mt-1.5 text-[11px] font-extrabold ${
-                                passed
-                                  ? "text-emerald-700 dark:text-emerald-400"
-                                  : isActive
-                                  ? "text-[#028090] dark:text-teal-300"
-                                  : "text-slate-700 dark:text-slate-200"
-                              }`}
-                            >
-                              {toFarsiNum(s)}. {STAGE_SHORT_LABELS[s]}
-                            </span>
+
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setMushafUnitId(u.unitId);
+                                }}
+                                title="نمایش مصحف این نیم‌صفحه"
+                                className="p-2 rounded-xl text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/50 transition-colors"
+                              >
+                                <Eye className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedUnitId(isExpanded ? null : u.unitId);
+                                  setShowUnitTools(false);
+                                }}
+                                aria-label={isExpanded ? "بستن واحد" : "باز کردن واحد"}
+                                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                              >
+                                <ChevronDown className={`w-4 h-4 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
+                              </button>
+                            </div>
                           </div>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => {
-                        const passed = !!u.stagePassed[s];
-                        const lessonsDone = passed ? LESSONS_PER_STAGE : (u.stageLessons?.[s] ?? 0);
-                        const inProgress = !passed && lessonsDone > 0;
-                        return (
-                          <button
-                            key={s}
-                            type="button"
-                            onClick={() => onStartStage(u.unitId, s)}
-                            title={`شروع مرحله ${s}: ${STAGE_SHORT_LABELS[s]}`}
-                            className={`py-1.5 px-2.5 rounded-2xl text-xs font-extrabold border-2 border-b-4 active:border-b-2 active:translate-y-[2px] transition-all flex items-center gap-1 ${
-                              passed
-                                ? "bg-emerald-500 border-emerald-700 text-white"
-                                : inProgress
-                                ? "bg-teal-50 dark:bg-teal-950/60 border-[#00A896] text-[#028090] dark:text-teal-300"
-                                : "bg-[#FAF7F2] dark:bg-slate-800 border-[#d4af37]/55 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#00A896]"
-                            }`}
-                          >
-                            {passed ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : <span>{toFarsiNum(s)}.</span>}
-                            <span>{STAGE_SHORT_LABELS[s]}</span>
-                            {inProgress && (
-                              <span className="text-[10px] text-emerald-600 dark:text-emerald-400">
-                                ({toFarsiNum(lessonsDone)}/{toFarsiNum(LESSONS_PER_STAGE)})
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
+
+                          {/* جزئیات واحد بازشده */}
+                          {isExpanded && (
+                            <div className="space-y-3.5 pt-1">
+                              {!hasUnitQuestions ? (
+                                <div className="p-3.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/70 border border-amber-200 dark:border-slate-700 text-xs font-bold text-amber-900 dark:text-amber-300 text-center">
+                                  محتوای تمرینی این سوره هنوز منتشر نشده — مصحف، صوت، تسمیع، دریل اتصال و آزمون تخصصی A1/A3 آماده است.
+                                </div>
+                              ) : (
+                                <>
+                                  {/* دکمهٔ اصلی شروع مرحله جاری + مصحف */}
+                                  <div className="flex items-center gap-2">
+                                    <button
+                                      type="button"
+                                      onClick={() => onStartStage(u.unitId, activeStage)}
+                                      className="flex-1 py-2.5 px-4 rounded-2xl bg-brand-primary hover:brightness-105 active:scale-[0.98] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+                                    >
+                                      <Play className="w-4 h-4 fill-white" />
+                                      <span>
+                                        {isComplete
+                                          ? "مرور مرحله ۱: واژگان"
+                                          : `شروع مرحله ${toFarsiNum(activeStage)}: ${STAGE_SHORT_LABELS[activeStage]}`}
+                                      </span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => setMushafUnitId(u.unitId)}
+                                      className="py-2.5 px-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/40 border border-amber-200/80 dark:border-amber-800/70 text-amber-900 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                                    >
+                                      <Eye className="w-4 h-4" />
+                                      <span>مصحف</span>
+                                    </button>
+                                  </div>
+
+                                  {/* شبکهٔ تمیز ۸ مرحله */}
+                                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                    {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => {
+                                      const passed = !!u.stagePassed[s];
+                                      const lessonsDone = passed ? LESSONS_PER_STAGE : (u.stageLessons?.[s] ?? 0);
+                                      const inProgress = !passed && lessonsDone > 0;
+                                      const isActive = activeStage === s && !isComplete;
+
+                                      return (
+                                        <button
+                                          key={s}
+                                          type="button"
+                                          onClick={() => onStartStage(u.unitId, s)}
+                                          className={`p-2.5 rounded-2xl border text-right flex items-center gap-2 transition-all active:scale-[0.98] ${
+                                            passed
+                                              ? "bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300"
+                                              : isActive
+                                              ? "bg-brand-primary/10 border-brand-primary text-brand-primaryDark dark:text-brand-primary font-extrabold"
+                                              : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border/70 dark:border-lapis-border/60 text-slate-700 dark:text-slate-200 hover:border-brand-primary/50"
+                                          }`}
+                                        >
+                                          <span
+                                            className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 text-[11px] font-black ${
+                                              passed
+                                                ? "bg-emerald-500 text-white"
+                                                : isActive
+                                                ? "bg-brand-primary text-white"
+                                                : "bg-black/5 dark:bg-white/10 text-slate-500 dark:text-slate-400"
+                                            }`}
+                                          >
+                                            {passed ? (
+                                              <Check className="w-3.5 h-3.5 stroke-[3]" />
+                                            ) : isActive ? (
+                                              <Play className="w-3 h-3 fill-white" />
+                                            ) : (
+                                              <Circle className="w-3 h-3 opacity-60" />
+                                            )}
+                                          </span>
+                                          <div className="min-w-0">
+                                            <div className="text-xs font-bold truncate">
+                                              {toFarsiNum(s)}. {STAGE_SHORT_LABELS[s]}
+                                            </div>
+                                            {inProgress && (
+                                              <div className="text-[10px] opacity-80">
+                                                درس {toFarsiNum(lessonsDone)}/{toFarsiNum(LESSONS_PER_STAGE)}
+                                              </div>
+                                            )}
+                                          </div>
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                </>
+                              )}
+
+                              {/* ابزارهای بیشتر این واحد (کشویی) */}
+                              <div className="pt-2 border-t border-termeh-border/50 dark:border-lapis-border/50">
+                                <button
+                                  type="button"
+                                  onClick={() => setShowUnitTools((v) => !v)}
+                                  className="w-full flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 py-1 transition-colors"
+                                >
+                                  <span>ابزارهای بیشتر این واحد</span>
+                                  <ChevronDown className={`w-4 h-4 transition-transform ${showUnitTools ? "rotate-180" : ""}`} />
+                                </button>
+
+                                {showUnitTools && (
+                                  <div className="grid grid-cols-2 gap-2 pt-2">
+                                    <button
+                                      type="button"
+                                      onClick={() => setTasmiUnit(u)}
+                                      className="p-2.5 rounded-xl bg-sky-50/80 hover:bg-sky-100 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-800/60 text-sky-800 dark:text-sky-300 text-xs font-bold flex items-center gap-2 transition-colors"
+                                    >
+                                      <Mic className="w-3.5 h-3.5 shrink-0" />
+                                      <span>تسمیع از حفظ</span>
+                                    </button>
+                                    {onStartDrill && (
+                                      <button
+                                        type="button"
+                                        onClick={() => onStartDrill(u.unitId)}
+                                        className="p-2.5 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-800 dark:text-indigo-300 text-xs font-bold flex items-center gap-2 transition-colors"
+                                      >
+                                        <GitCompare className="w-3.5 h-3.5 shrink-0" />
+                                        <span>اتصال آیات</span>
+                                      </button>
+                                    )}
+                                    {hasUnitQuestions && (!u.stagePassed[1] || devMode) && (
+                                      <button
+                                        type="button"
+                                        onClick={() => setPrescreenUnitId(u.unitId)}
+                                        className="p-2.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 transition-colors"
+                                      >
+                                        <Layers className="w-3.5 h-3.5 shrink-0" />
+                                        <span>پیش‌غربال واژگان</span>
+                                      </button>
+                                    )}
+                                    {hasUnitQuestions && (!isComplete || devMode) && onStartTestOut && (
+                                      <button
+                                        type="button"
+                                        disabled={(unitQuestionCounts[u.unitId] ?? 0) < TESTOUT_MIN_QUESTIONS}
+                                        onClick={() => setTestOutModalUnitId(u.unitId)}
+                                        className="p-2.5 rounded-xl bg-violet-50/80 hover:bg-violet-100 dark:bg-violet-950/40 border border-violet-200/80 dark:border-violet-800/60 text-violet-800 dark:text-violet-300 text-xs font-bold flex items-center gap-2 transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
+                                      >
+                                        <Zap className="w-3.5 h-3.5 shrink-0" />
+                                        <span>آزمون میانبر</span>
+                                      </button>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             );
           })}

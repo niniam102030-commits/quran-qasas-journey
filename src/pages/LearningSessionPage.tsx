@@ -529,7 +529,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
   return (
     <div dir="rtl" className="min-h-screen flex flex-col islamic-bg bg-termeh-bg dark:bg-lapis-bg text-slate-800 dark:text-slate-100 select-none pb-32">
       {/* Top Navigation & Progress Bar */}
-      <header className="sticky top-0 z-20 flex items-center gap-3 px-4 py-3 bg-termeh-bg/95 dark:bg-lapis-bg/95 backdrop-blur border-b-2 border-brand-amber/40 dark:border-lapis-border">
+      <header className="app-header flex items-center gap-3 px-4 py-3">
         <button
           onClick={() => setShowExitConfirm(true)}
           className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-transform text-slate-500"

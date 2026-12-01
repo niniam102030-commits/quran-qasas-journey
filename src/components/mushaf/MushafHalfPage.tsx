@@ -1,6 +1,6 @@
 // src/components/mushaf/MushafHalfPage.tsx
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
-import { Eye, EyeOff, BookOpen, Sparkles, ChevronRight, Maximize2, Minimize2, Footprints, Flame, AlertCircle, VolumeX, Mic, Play, Pause, X, Loader2, Palette } from "lucide-react";
+import { Eye, EyeOff, BookOpen, Sparkles, ChevronRight, Maximize2, Minimize2, Footprints, Flame, AlertCircle, VolumeX, Mic, Play, Pause, X, Loader2, Palette, SlidersHorizontal } from "lucide-react";
 import { ldb, verseKey, type LexiconRow, type StoredCard } from "../../db/learningDb";
 import { newCard, review } from "../../learning/cardScheduler";
 import { skillLevel } from "../../learning/mastery";
@@ -67,6 +67,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
   const [pinNotice, setPinNotice] = useState<string | null>(null);
   const [showMutedQuiz, setShowMutedQuiz] = useState<boolean>(false);
   const [showTasmi, setShowTasmi] = useState<boolean>(false);
+  const [showTools, setShowTools] = useState<boolean>(false);
   const [surahNameFa, setSurahNameFa] = useState<string>("سوره قصص");
   const activeSurah = usePreferencesStore((s) => s.activeSurah);
   const fontSize = usePreferencesStore((s) => s.arabicFontSize);
@@ -328,29 +329,30 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
 
   return (
     <div dir="rtl" className={`flex flex-col min-h-screen ${rootThemeClass} select-none overflow-y-auto ${focusMode ? "fixed inset-0 z-50" : ""}`}>
-      {/* Header */}
-      <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-termeh-bg/95 dark:bg-lapis-card/95 backdrop-blur border-b border-termeh-border dark:border-lapis-border">
-        <div className="flex items-center gap-2">
+      {/* هدر مینیمال مصحف */}
+      <header className="app-header flex items-center justify-between gap-2 px-4 py-2.5">
+        <div className="flex items-center gap-2 min-w-0">
           {onClose && (
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-transform"
+              className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform"
               title="بازگشت"
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="w-5 h-5" />
             </button>
           )}
-          <div>
-            <h1 className="text-sm sm:text-base font-bold text-[#8a5b29] dark:text-amber-400">
+          <div className="min-w-0">
+            <h1 className="text-sm font-black text-slate-800 dark:text-slate-100 truncate">
               نیم‌صفحه مصحف
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              سوره قصص (آیات {verses[0] ? toFarsiNum(verses[0].n) : "..."} تا {verses.length ? toFarsiNum(verses[verses.length - 1].n) : "..."})
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+              {surahNameFa} (آیات {verses[0] ? toFarsiNum(verses[0].n) : "..."} تا {verses.length ? toFarsiNum(verses[verses.length - 1].n) : "..."})
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 shrink-0">
           {!loading && verseNumsList.length > 0 && (
             <button
               type="button"
@@ -362,10 +364,10 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                 }
               }}
               title={continuous.status === "idle" ? "پخش پیوستهٔ واحد" : "توقف/ادامه پخش پیوسته"}
-              className={`py-1.5 px-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1 transition-all ${
+              className={`py-1.5 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                 continuous.status !== "idle"
                   ? "bg-emerald-600 text-white shadow-sm"
-                  : "bg-amber-600 hover:bg-amber-700 text-white shadow-sm"
+                  : "bg-brand-primary text-white shadow-sm hover:brightness-105"
               }`}
             >
               {continuous.status === "loading" ? (
@@ -379,62 +381,25 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
             </button>
           )}
 
-          {/* Practice Mode Selector */}
-          <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 p-1 rounded-2xl border border-black/5 dark:border-white/5">
-            {(
-              [
-                { id: "reading", label: "روخوانی" },
-                { id: "partial", label: "شروع آیه" },
-                { id: "hidden", label: "حفظ" },
-                { id: "step", label: "کلمه‌به‌کلمه" },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => handleChangeMode(tab.id)}
-                className={`px-2 py-1 text-[11px] sm:text-xs font-semibold rounded-xl transition-all ${
-                  mode === tab.id
-                    ? "bg-white dark:bg-slate-700 text-[#8a5b29] dark:text-amber-300 shadow-sm"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
           <button
             type="button"
-            onClick={toggleTajweedColorsEnabled}
-            title={tajweedColorsEnabled ? "خاموش‌کردن رنگ‌های تجوید" : "نمایش رنگ‌های تجوید"}
-            className={`px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold flex items-center gap-1 transition-colors ${
-              tajweedColorsEnabled
-                ? "bg-teal-600 text-white shadow-sm"
-                : "bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300"
-            }`}
-          >
-            <Palette className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">رنگ‌های تجوید</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setShowHeatmap((h) => !h)}
-            title={showHeatmap ? "مخفی‌کردن نقشه حرارتی تسلط" : "نمایش نقشه حرارتی تسلط (سبز/زرد/قرمز)"}
+            onClick={() => setShowTools((t) => !t)}
+            title="ابزارها و تنظیمات مصحف"
+            aria-expanded={showTools}
             className={`p-2 rounded-xl transition-colors ${
-              showHeatmap
-                ? "bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300"
-                : "bg-black/5 dark:bg-white/5 text-slate-500"
+              showTools
+                ? "bg-brand-primary/15 text-brand-primaryDark dark:text-brand-primary"
+                : "bg-black/[0.04] dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-black/10"
             }`}
           >
-            <Flame className="w-4 h-4" />
+            <SlidersHorizontal className="w-4 h-4" />
           </button>
 
           <button
             type="button"
             onClick={() => setFocusMode((f) => !f)}
             title={focusMode ? "خروج از حالت تمرکز" : "حالت تمرکز تمام‌صفحه"}
-            className="p-2 rounded-xl bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-black/10 transition-colors"
+            className="p-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-black/10 transition-colors"
           >
             {focusMode ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
@@ -443,27 +408,70 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
 
       {/* Main Quran Mushaf Content */}
       <main className="flex-1 max-w-2xl w-full mx-auto p-4 sm:p-6 pb-28 space-y-4">
-        {!loading && verseNumsList.length > 0 && (
-          <div className="space-y-2">
-            <VerseAudioPlayer
-              verses={verseNumsList}
-              onActiveVerseChange={handleActiveVerseChange}
-              onPlaybackProgress={handlePlaybackProgress}
-            />
-            <SelfReciteRecorder
-              verses={verses}
-              onWordsRecitedCorrectly={handleWordsRecitedCorrectly}
-              onFinalPrecision={(entry) => void handleSavePrecisionLog(entry)}
-            />
+        {/* نوار انتخاب حالت خواندن (همیشه در دسترس) */}
+        <div className="segmented-track">
+          {(
+            [
+              { id: "reading", label: "روخوانی" },
+              { id: "partial", label: "شروع آیه" },
+              { id: "hidden", label: "حفظ" },
+              { id: "step", label: "کلمه‌به‌کلمه" },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => handleChangeMode(tab.id)}
+              className={`segmented-pill ${
+                mode === tab.id
+                  ? "bg-termeh-card dark:bg-lapis-card text-brand-primaryDark dark:text-brand-primary shadow-sm"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* پنل جمع‌شوندهٔ ابزارهای مصحف */}
+        {showTools && (
+          <div className="app-card p-3.5 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
+                onClick={toggleTajweedColorsEnabled}
+                className={`py-1.5 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-colors ${
+                  tajweedColorsEnabled
+                    ? "bg-brand-primary/12 border-brand-primary/50 text-brand-primaryDark dark:text-brand-primary"
+                    : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border dark:border-lapis-border text-slate-600 dark:text-slate-300"
+                }`}
+              >
+                <Palette className="w-3.5 h-3.5" />
+                <span>رنگ‌های تجوید</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowHeatmap((h) => !h)}
+                className={`py-1.5 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-colors ${
+                  showHeatmap
+                    ? "bg-amber-100/80 dark:bg-amber-950/60 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300"
+                    : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border dark:border-lapis-border text-slate-600 dark:text-slate-300"
+                }`}
+              >
+                <Flame className="w-3.5 h-3.5" />
+                <span>نقشه تسلط</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setShowTasmi(true)}
-                className="py-2 px-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-300 text-xs font-extrabold flex items-center gap-1.5 transition-all"
+                className="py-1.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-300 text-xs font-bold flex items-center gap-1.5 transition-colors"
               >
                 <Mic className="w-3.5 h-3.5" />
                 <span>تسمیع نیم‌صفحه</span>
               </button>
+
               <button
                 type="button"
                 disabled={!hasMutedTiming}
@@ -473,13 +481,29 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                     ? "پخش تلاوت با سکوت روی کلمهٔ هدف"
                     : "دادهٔ زمان‌بندی این نیم‌صفحه موجود نیست"
                 }
-                className="py-2 px-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold flex items-center gap-1.5 transition-all disabled:opacity-45 disabled:cursor-not-allowed"
+                className="py-1.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 <VolumeX className="w-3.5 h-3.5" />
                 <span>تمرین صوت ناقص</span>
               </button>
             </div>
+
+            {!loading && verseNumsList.length > 0 && (
+              <SelfReciteRecorder
+                verses={verses}
+                onWordsRecitedCorrectly={handleWordsRecitedCorrectly}
+                onFinalPrecision={(entry) => void handleSavePrecisionLog(entry)}
+              />
+            )}
           </div>
+        )}
+
+        {!loading && verseNumsList.length > 0 && (
+          <VerseAudioPlayer
+            verses={verseNumsList}
+            onActiveVerseChange={handleActiveVerseChange}
+            onPlaybackProgress={handlePlaybackProgress}
+          />
         )}
 
         {!loading && mode !== "reading" && (

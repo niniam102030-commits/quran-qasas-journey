@@ -21,75 +21,64 @@ export const BottomNav: React.FC<BottomNavProps> = ({
     onSelectTab(tab);
   };
 
-  const navItems: { id: NavTab; label: string; icon: React.ReactNode; activeClass: string; dotClass: string }[] = [
+  const navItems: { id: NavTab; label: string; icon: React.ReactNode }[] = [
     {
       id: "units",
-      label: "واحدهای قرآن",
+      label: "یادگیری",
       icon: <BookOpen className="w-5 h-5" />,
-      activeClass: "bg-brand-primary/15 text-brand-primaryDark dark:text-brand-primary border border-brand-primary/40",
-      dotClass: "bg-brand-primary",
-    },
-    {
-      id: "mastery",
-      label: "تسلط ۸۸ آیه",
-      icon: <Award className="w-5 h-5" />,
-      activeClass: "bg-gradient-to-b from-amber-500/15 to-yellow-500/20 text-amber-800 dark:text-amber-300 border border-amber-400/40",
-      dotClass: "bg-amber-500",
     },
     {
       id: "practice",
-      label: "تمرین من",
+      label: "تمرین",
       icon: <Dumbbell className="w-5 h-5" />,
-      activeClass: "bg-gradient-to-b from-teal-500/15 to-emerald-500/20 text-teal-800 dark:text-teal-300 border border-teal-400/40",
-      dotClass: "bg-teal-500",
+    },
+    {
+      id: "mastery",
+      label: "تسلط",
+      icon: <Award className="w-5 h-5" />,
     },
     {
       id: "profile",
-      label: "چله و انس",
+      label: "چله",
       icon: <Flame className="w-5 h-5" />,
-      activeClass: "bg-gradient-to-b from-rose-500/15 to-orange-500/20 text-rose-700 dark:text-rose-300 border border-rose-400/40",
-      dotClass: "bg-rose-500",
     },
     {
       id: "settings",
       label: "تنظیمات",
       icon: <Settings className="w-5 h-5" />,
-      activeClass: "bg-gradient-to-b from-indigo-500/15 to-sky-500/20 text-indigo-700 dark:text-sky-300 border border-indigo-400/40",
-      dotClass: "bg-indigo-500",
     },
   ];
 
   return (
     <nav
       aria-label="منوی ناوبری اصلی"
-      className="fixed bottom-0 left-0 right-0 z-40 bg-termeh-bg/95 dark:bg-lapis-bg/95 backdrop-blur-lg border-t-2 border-brand-amber/40 dark:border-lapis-border shadow-[0_-6px_24px_rgba(2,128,144,0.12)] py-2 px-4 transition-colors"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-termeh-card/90 dark:bg-lapis-card/90 backdrop-blur-xl border-t border-termeh-border/80 dark:border-lapis-border/70 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.25)] px-2 py-1.5 transition-colors"
     >
-      <div className="max-w-md mx-auto flex items-center justify-around gap-1.5">
+      <div className="max-w-lg mx-auto flex items-center justify-around gap-1">
         {navItems.map((item) => {
           const isActive = activeTab === item.id;
           return (
             <button
               key={item.id}
+              type="button"
               onClick={() => handleTabClick(item.id)}
-              className={`flex-1 min-w-0 py-1.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 transition-all duration-200 active:scale-95 ${
+              aria-current={isActive ? "page" : undefined}
+              className={`flex-1 min-w-0 py-1.5 px-1.5 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition-all duration-200 active:scale-95 ${
                 isActive
-                  ? `${item.activeClass} font-extrabold shadow-sm`
-                  : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/40"
+                  ? "text-brand-primaryDark dark:text-brand-primary font-extrabold"
+                  : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
               }`}
             >
               <div
-                className={`p-1 rounded-xl transition-transform ${
-                  isActive ? "scale-110" : ""
+                className={`px-3 py-1 rounded-full transition-colors ${
+                  isActive ? "bg-brand-primary/15" : "bg-transparent"
                 }`}
               >
                 {item.icon}
               </div>
-              <span className="text-[11px] leading-none tracking-tight whitespace-nowrap">
+              <span className="text-[11px] leading-tight tracking-tight whitespace-nowrap">
                 {item.label}
               </span>
-              {isActive && (
-                <div className={`w-1.5 h-1.5 rounded-full ${item.dotClass} mt-0.5 animate-pulse`} />
-              )}
             </button>
           );
         })}

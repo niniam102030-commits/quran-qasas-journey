@@ -64,6 +64,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
   const [examLog, setExamLog] = useState<ExamLogEntry[]>([]);
   const [fsrsPersonalized, setFsrsPersonalized] = useState<boolean>(false);
   const [selectedVerse, setSelectedVerse] = useState<number | null>(null);
+  const [activeTab, setActiveTab] = useState<"verses" | "stats" | "weaknesses">("verses");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -206,545 +207,615 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
     );
   }
 
-  return (
-    <div className="min-h-screen islamic-bg bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 pb-20 select-none">
-      {/* Top Header */}
-      <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-termeh-bg/95 dark:bg-lapis-bg/95 rose-header-motif backdrop-blur border-b-2 border-brand-amber/40 dark:border-lapis-border">
-        <div className="flex items-center gap-2">
-          <button
-            onClick={onBack}
-            className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-transform"
-            title="بازگشت"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-          <div>
-            <h1 className="text-base font-bold text-[#8a5b29] dark:text-amber-400">
-              تسلط بر {toFarsiNum(surahMeta.verseCount)} آیه {surahMeta.nameFa}
-            </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              آیات طلایی و تحلیل یادگیری
-            </p>
-          </div>
-        </div>
+  const surahMasteryPct = Math.round((totalGoldenVerses / Math.max(1, surahMeta.verseCount)) * 100);
 
-        <div className="flex items-center gap-1.5 bg-amber-100 dark:bg-amber-950/60 px-3 py-1.5 rounded-2xl border border-amber-300 dark:border-amber-800/60 text-amber-900 dark:text-amber-300 font-bold text-xs">
-          <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
-          <span>{toFarsiNum(totalGoldenVerses)} / {toFarsiNum(surahMeta.verseCount)} طلایی</span>
+  return (
+    <div dir="rtl" className="min-h-screen islamic-bg bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 pb-24 select-none">
+      {/* هدر یکپارچه */}
+      <header className="app-header rose-header-motif">
+        <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={onBack}
+              className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform"
+              title="بازگشت"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+            <h1 className="text-sm sm:text-base font-black text-slate-800 dark:text-slate-100 truncate">
+              تسلط بر {surahMeta.nameFa}
+            </h1>
+          </div>
+
+          <div className="flex items-center gap-1.5 bg-amber-100/80 dark:bg-amber-950/60 px-3 py-1 rounded-full border border-amber-300/70 dark:border-amber-800/60 text-amber-900 dark:text-amber-300 font-bold text-xs shrink-0">
+            <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+            <span>{toFarsiNum(totalGoldenVerses)} / {toFarsiNum(surahMeta.verseCount)}</span>
+          </div>
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto p-4 sm:p-6 space-y-6">
-        {/* Golden Verses Info Card (Iranian-Islamic Turquoise-Gold Tazhib) */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-l from-[#0F766E] via-[#028090] to-amber-600 text-white shadow-lg border-2 border-[#d4af37]/60 border-b-4 border-b-black/25 flex items-center justify-between">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-200" />
-              <h2 className="font-extrabold text-base sm:text-lg">شبکه تسلط بر آیات ({toFarsiNum(surahMeta.verseCount)} آیه)</h2>
-            </div>
-            <p className="text-xs sm:text-sm text-amber-100 max-w-md">
-              آیه‌ای طلایی است که هر ۴ مهارت (بازیابی متن، ترجمه، شماره آیه و تسلسل بعد) در سطح ۳ پایدار باشند.
-            </p>
-          </div>
-          <div className="text-center bg-white/20 backdrop-blur-md rounded-2xl p-3 min-w-[5rem]">
-            <div className="text-2xl font-black">{toFarsiNum(Math.round((totalGoldenVerses / Math.max(1, surahMeta.verseCount)) * 100))}%</div>
-            <div className="text-[10px] text-amber-100 font-medium">تسلط کل سوره</div>
-          </div>
-        </div>
-
-        {/* Verses Grid */}
-        <section className="bg-termeh-card dark:bg-lapis-card p-4 sm:p-5 rounded-3xl border border-termeh-border dark:border-lapis-border shadow-sm space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="font-bold text-sm text-slate-700 dark:text-slate-200">
-              جدول پیشرفت آیات (برای جزئیات روی آیه بزنید)
-            </h3>
-            <div className="flex items-center gap-3 text-[11px] text-slate-500">
-              <span className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span> طلایی
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> پایدار
-              </span>
-              <span className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700"></span> در حال یادگیری
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-8 sm:grid-cols-11 gap-2 pt-2">
-            {allVerses.map((vNum) => {
-              const golden = isVerseGoldenForActive(vNum);
-              const vrLvl = skillLevel(cardsMap.get(formatSurahCardKey("vr", vNum, activeSurah)));
-              const vtLvl = skillLevel(cardsMap.get(formatSurahCardKey("vt", vNum, activeSurah)));
-              const avgLvl = (vrLvl + vtLvl) / 2;
-
-              return (
-                <button
-                  key={vNum}
-                  onClick={() => setSelectedVerse(selectedVerse === vNum ? null : vNum)}
-                  className={`relative flex flex-col items-center justify-center p-2 rounded-2xl font-bold text-xs transition-all active:scale-95 ${
-                    golden
-                      ? "bg-amber-400 text-amber-950 shadow-sm ring-2 ring-amber-300"
-                      : avgLvl >= 2
-                      ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800"
-                      : avgLvl >= 1
-                      ? "bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-900"
-                      : "bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700"
-                  }`}
-                >
-                  <span>{toFarsiNum(vNum)}</span>
-                  {golden && (
-                    <Star className="w-2.5 h-2.5 fill-amber-900 text-amber-900 absolute top-1 right-1" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Selected Verse Detail Modal / Drawer */}
-          {selectedVerse && (
-            <div className="mt-4 p-4 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200 dark:border-slate-700 text-xs space-y-2 animate-in fade-in">
-              <div className="flex items-center justify-between font-bold text-amber-900 dark:text-amber-300">
-                <span>وضعیت مهارت‌های آیه {toFarsiNum(selectedVerse)}:</span>
-                <div className="flex items-center gap-2">
-                  {onOpenMutashabihat && (
-                    <button
-                      type="button"
-                      onClick={() => onOpenMutashabihat(selectedVerse)}
-                      className="px-2 py-0.5 rounded-lg bg-amber-200/70 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 flex items-center gap-1 hover:bg-amber-200"
-                    >
-                      <GitCompare className="w-3 h-3" />
-                      <span>متشابهات این آیه</span>
-                    </button>
-                  )}
-                  <button
-                    onClick={() => setSelectedVerse(null)}
-                    className="text-slate-400 hover:text-slate-600"
-                  >
-                    بستن
-                  </button>
-                </div>
+      <main className="max-w-3xl mx-auto p-4 sm:p-5 space-y-5">
+        {/* کارت خلاصه ۳ شاخص کلیدی */}
+        <section className="app-card tazhib-frame p-4 sm:p-5 space-y-3">
+          <div className="grid grid-cols-3 gap-2.5 text-center">
+            <div className="p-3 rounded-2xl bg-brand-primary/10 border border-brand-primary/20">
+              <div className="text-xl sm:text-2xl font-black text-brand-primaryDark dark:text-brand-primary">
+                {toFarsiNum(surahMasteryPct)}٪
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                {[
-                  { key: formatSurahCardKey("vr", selectedVerse, activeSurah), label: "بازیابی متن (vr)" },
-                  { key: formatSurahCardKey("vt", selectedVerse, activeSurah), label: "ترجمه (vt)" },
-                  { key: formatSurahCardKey("vn", selectedVerse, activeSurah), label: "شماره آیه (vn)" },
-                  { key: formatSurahCardKey("sq", selectedVerse, activeSurah), label: "تسلسل بعد (sq)" },
-                ].map((item) => {
-                  const card = cardsMap.get(item.key);
-                  const lvl = skillLevel(card);
-                  return (
-                    <div
-                      key={item.key}
-                      className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-100 dark:border-slate-800 text-center space-y-1"
-                    >
-                      <div className="text-[10px] text-slate-500">{item.label}</div>
-                      <div
-                        className={`font-bold ${
-                          lvl === 3
-                            ? "text-amber-600 dark:text-amber-400"
-                            : lvl >= 1
-                            ? "text-emerald-600"
-                            : "text-slate-400"
-                        }`}
-                      >
-                        سطح {toFarsiNum(lvl)}
-                      </div>
-                    </div>
-                  );
-                })}
+              <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300 mt-0.5">
+                تسلط کل سوره
               </div>
             </div>
-          )}
-        </section>
-
-        {/* Review Activity Heatmap (84 days / 12 weeks) */}
-        <section className="bg-termeh-card dark:bg-lapis-card p-4 sm:p-5 rounded-3xl border border-termeh-border dark:border-lapis-border shadow-sm space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="font-bold text-sm text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                <CalendarDays className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>نقشه حرارتی مرور روزانه (۱۲ هفته اخیر)</span>
-              </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                {toFarsiNum(heatmap.activeDays)} روز فعال • {toFarsiNum(heatmap.totalAttempts)} پاسخ ثبت‌شده • بهترین پیوستگی: {toFarsiNum(heatmap.longestStreak)} روز
-              </p>
+            <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20">
+              <div className="text-xl sm:text-2xl font-black text-amber-700 dark:text-amber-300">
+                {toFarsiNum(totalGoldenVerses)}
+              </div>
+              <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300 mt-0.5">
+                آیهٔ طلایی
+              </div>
             </div>
-            <div className="flex items-center gap-1 text-[10px] text-slate-500">
-              <span>کم</span>
-              <span className="w-3 h-3 rounded-sm bg-slate-100 dark:bg-slate-800" />
-              <span className="w-3 h-3 rounded-sm bg-emerald-200 dark:bg-emerald-900/70" />
-              <span className="w-3 h-3 rounded-sm bg-emerald-400 dark:bg-emerald-700" />
-              <span className="w-3 h-3 rounded-sm bg-emerald-500 dark:bg-emerald-500" />
-              <span className="w-3 h-3 rounded-sm bg-emerald-700 dark:bg-emerald-400" />
-              <span>زیاد</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-12 gap-1.5 pt-1" dir="ltr">
-            {heatmap.cells.map((cell) => {
-              const color =
-                cell.level === 0
-                  ? "bg-slate-100 dark:bg-slate-800/80"
-                  : cell.level === 1
-                  ? "bg-emerald-200 dark:bg-emerald-900/70"
-                  : cell.level === 2
-                  ? "bg-emerald-400 dark:bg-emerald-700"
-                  : cell.level === 3
-                  ? "bg-emerald-500 dark:bg-emerald-500"
-                  : "bg-emerald-700 dark:bg-emerald-400";
-              return (
-                <div
-                  key={cell.date}
-                  title={`${cell.date}: ${toFarsiNum(cell.count)} تمرین${cell.count > 0 ? ` (دقت ${toFarsiNum(cell.accuracy)}٪)` : ""}`}
-                  className={`aspect-square rounded-[4px] ${color} transition-transform hover:scale-110`}
-                />
-              );
-            })}
-          </div>
-        </section>
-
-        {/* شاخص دقت لفظی (L4) */}
-        <section className="bg-termeh-card dark:bg-lapis-card p-4 sm:p-5 rounded-3xl border border-termeh-border dark:border-lapis-border shadow-sm space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <h3 className="font-bold text-sm text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                <Target className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>شاخص دقت لفظی</span>
-              </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                میانگین وزن‌دار تسمیع، آزمون میانبر و بررسی تلاوت
-              </p>
-            </div>
-            <div className="px-3.5 py-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center">
-              <div className="text-xl font-black text-emerald-700 dark:text-emerald-300">
+            <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
+              <div className="text-xl sm:text-2xl font-black text-emerald-700 dark:text-emerald-300">
                 {precision.score !== null ? `${toFarsiNum(precision.score)}٪` : "—"}
               </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-2 text-center text-xs">
-            <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
-              <div className="text-[10px] text-slate-500 dark:text-slate-400">تسمیع (۵۰٪)</div>
-              <div className="font-black text-slate-800 dark:text-slate-100 mt-0.5">
-                {precision.tasmiAvg !== null ? `${toFarsiNum(precision.tasmiAvg)}٪` : "ثبت نشده"}
-              </div>
-            </div>
-            <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
-              <div className="text-[10px] text-slate-500 dark:text-slate-400">آزمون میانبر (۳۰٪)</div>
-              <div className="font-black text-slate-800 dark:text-slate-100 mt-0.5">
-                {precision.testOutAvg !== null ? `${toFarsiNum(precision.testOutAvg)}٪` : "ثبت نشده"}
-              </div>
-            </div>
-            <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
-              <div className="text-[10px] text-slate-500 dark:text-slate-400">بررسی تلاوت (۲۰٪)</div>
-              <div className="font-black text-slate-800 dark:text-slate-100 mt-0.5">
-                {precision.verifierAvg !== null ? `${toFarsiNum(precision.verifierAvg)}٪` : "ثبت نشده"}
+              <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300 mt-0.5">
+                دقت لفظی
               </div>
             </div>
           </div>
-
-          {precision.trend.length >= 2 && (
-            <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
-              <div className="text-[10px] text-slate-500 dark:text-slate-400 mb-1">روند تغییرات اخیر</div>
-              <svg viewBox="0 0 240 60" className="w-full h-14 overflow-visible" aria-label="نمودار روند دقت لفظی">
-                <polyline
-                  fill="none"
-                  stroke="#059669"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  points={precision.trend
-                    .map((val, idx) => {
-                      const x = (idx / (precision.trend.length - 1)) * 224 + 8;
-                      const y = 52 - (val / 100) * 44;
-                      return `${x.toFixed(1)},${y.toFixed(1)}`;
-                    })
-                    .join(" ")}
-                />
-                {precision.trend.map((val, idx) => {
-                  const x = (idx / (precision.trend.length - 1)) * 224 + 8;
-                  const y = 52 - (val / 100) * 44;
-                  return (
-                    <circle key={idx} cx={x} cy={y} r="3" fill="#10b981" />
-                  );
-                })}
-              </svg>
-            </div>
-          )}
-
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            این شاخص از تسمیع، آزمون میانبر و بررسی تلاوت ساخته می‌شود و برآورد آمادگی است، نه نمرهٔ رسمی آزمون حفظ.
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 text-center">
+            آیه‌ای طلایی است که هر ۴ مهارت (بازیابی متن، ترجمه، شماره آیه و تسلسل بعد) در سطح ۳ پایدار باشند.
           </p>
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs font-bold text-teal-700 dark:text-teal-300">
-            {fsrsPersonalized ? "زمان‌بندی شخصی‌سازی‌شده فعال است" : "پیش‌فرض"}
-          </div>
         </section>
 
-        {/* باغ حفظ من (G4) */}
-        {(() => {
-          const now = new Date();
-          const lexByUnit = new Map<string, string[]>();
-          for (const l of allLexicon) {
-            const arr = lexByUnit.get(l.unitId) ?? [];
-            arr.push(l.wordId);
-            lexByUnit.set(l.unitId, arr);
-          }
+        {/* کنترل تب‌بندی ۳گانه */}
+        <div className="segmented-track" role="tablist" aria-label="بخش‌های تسلط">
+          {(
+            [
+              { id: "verses" as const, label: "آیات و باغ" },
+              { id: "stats" as const, label: "آمار و روند" },
+              { id: "weaknesses" as const, label: "نقاط ضعف و واحدها" },
+            ]
+          ).map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(tab.id)}
+                className={`segmented-pill ${
+                  active
+                    ? "bg-termeh-card dark:bg-lapis-card text-brand-primaryDark dark:text-brand-primary shadow-sm"
+                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
 
-          const plantInputs = unitProgress.map((u) => {
-            const passedCount = Object.values(u.stagePassed || {}).filter(Boolean).length;
-            const unitKeys: string[] = [`pg:${u.unitId}`];
-            for (const wId of lexByUnit.get(u.unitId) ?? []) {
-              unitKeys.push(`w:${wId}`);
-            }
-            if (u.verseFrom && u.verseTo) {
-              for (let v = u.verseFrom; v <= u.verseTo; v++) {
-                unitKeys.push(`vr:${v}`, `vt:${v}`, `vn:${v}`, `sq:${v}`);
-              }
-            }
-            let totalCards = 0;
-            let dueCards = 0;
-            for (const k of unitKeys) {
-              const c = cardsMap.get(k);
-              if (c && c.state !== 0) {
-                totalCards++;
-                if (isDue(c, now)) dueCards++;
-              }
-            }
-            return {
-              unitId: u.unitId,
-              stagePassedCount: passedCount,
-              mastered: Boolean(u.mastered),
-              dueCards,
-              totalCards,
-            };
-          });
-
-          const plants = gardenState(plantInputs);
-          const masteredCount = plants.filter((p) => p.stage === 4).length;
-          const wiltedCount = plants.filter((p) => p.wilted).length;
-
-          return (
-            <section className="bg-termeh-card dark:bg-lapis-card p-4 sm:p-5 rounded-3xl border border-termeh-border dark:border-lapis-border shadow-sm space-y-3">
+        {/* تب ۱: آیات و باغ حفظ */}
+        {activeTab === "verses" && (
+          <div className="space-y-5">
+            {/* Verses Grid */}
+            <section className="app-card p-4 sm:p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-bold text-sm text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                  <TreeDeciduous className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span>باغ حفظ من</span>
+                <h3 className="font-bold text-sm text-slate-700 dark:text-slate-200">
+                  جدول پیشرفت آیات
                 </h3>
-                <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                  <span>{toFarsiNum(masteredCount)} درخت بارور از ۲۲</span>
-                  {wiltedCount > 0 && (
-                    <span className="text-amber-700 dark:text-amber-400">
-                      • {toFarsiNum(wiltedCount)} گیاه تشنهٔ مرور است
-                    </span>
-                  )}
+                <div className="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+                  <span className="flex items-center gap-1">
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> طلایی
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" /> پایدار
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-2.5 h-2.5 rounded-full bg-slate-200 dark:bg-slate-700" /> در حال یادگیری
+                  </span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-5 sm:grid-cols-6 gap-2 pt-1">
-                {plants.map((plant, idx) => {
-                  const u = unitProgress[idx];
-                  const IconComp =
-                    plant.stage === 4
-                      ? Apple
-                      : plant.stage === 3
-                      ? TreeDeciduous
-                      : plant.stage === 2
-                      ? Leaf
-                      : Sprout;
-                  const stageStyle = plant.wilted
-                    ? "opacity-60 bg-stone-100 dark:bg-stone-900/60 border-stone-300 dark:border-stone-700 text-amber-800 dark:text-stone-400"
-                    : plant.stage === 4
-                    ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-600 dark:text-emerald-400"
-                    : plant.stage === 3
-                    ? "bg-teal-50 dark:bg-teal-950/40 border-teal-300 text-teal-600 dark:text-teal-400"
-                    : plant.stage >= 1
-                    ? "bg-lime-50 dark:bg-lime-950/30 border-lime-300 text-lime-600 dark:text-lime-400"
-                    : "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400";
+              <div className="grid grid-cols-8 sm:grid-cols-11 gap-1.5 pt-1">
+                {allVerses.map((vNum) => {
+                  const golden = isVerseGoldenForActive(vNum);
+                  const vrLvl = skillLevel(cardsMap.get(formatSurahCardKey("vr", vNum, activeSurah)));
+                  const vtLvl = skillLevel(cardsMap.get(formatSurahCardKey("vt", vNum, activeSurah)));
+                  const avgLvl = (vrLvl + vtLvl) / 2;
 
                   return (
                     <button
-                      key={plant.unitId}
+                      key={vNum}
                       type="button"
-                      onClick={() => onSelectUnit?.(plant.unitId)}
-                      className={`p-2 rounded-2xl border flex flex-col items-center justify-center gap-1 transition-all hover:scale-105 ${stageStyle} ${
-                        !plant.wilted && plant.stage >= 1 ? "garden-plant-active" : ""
+                      onClick={() => setSelectedVerse(selectedVerse === vNum ? null : vNum)}
+                      className={`relative flex flex-col items-center justify-center p-2 rounded-xl font-bold text-xs transition-all active:scale-95 ${
+                        selectedVerse === vNum ? "ring-2 ring-brand-primary" : ""
+                      } ${
+                        golden
+                          ? "bg-amber-400 text-amber-950 shadow-sm"
+                          : avgLvl >= 2
+                          ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300/80 dark:border-emerald-800"
+                          : avgLvl >= 1
+                          ? "bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-900"
+                          : "bg-termeh-bg dark:bg-lapis-bg text-slate-400 border border-termeh-border/60 dark:border-lapis-border/60"
                       }`}
-                      title={`نیم‌صفحه ${toFarsiNum(idx + 1)} — مرحله رشد ${toFarsiNum(plant.stage)}${plant.wilted ? " (تشنهٔ مرور)" : ""}`}
                     >
-                      <IconComp className="w-5 h-5" />
-                      <span className="text-[10px] font-bold">
-                        {u?.page ? `${toFarsiNum(u.page)}${u.half === "a" ? "الف" : "ب"}` : toFarsiNum(idx + 1)}
-                      </span>
+                      <span>{toFarsiNum(vNum)}</span>
+                      {golden && (
+                        <Star className="w-2.5 h-2.5 fill-amber-900 text-amber-900 absolute top-1 right-1" />
+                      )}
                     </button>
+                  );
+                })}
+              </div>
+
+              {/* Selected Verse Detail Drawer */}
+              {selectedVerse && (
+                <div className="mt-3 p-4 rounded-2xl bg-amber-50/80 dark:bg-lapis-bg/80 border border-amber-200/80 dark:border-lapis-border text-xs space-y-2.5">
+                  <div className="flex items-center justify-between font-bold text-amber-900 dark:text-amber-300">
+                    <span>وضعیت مهارت‌های آیه {toFarsiNum(selectedVerse)}:</span>
+                    <div className="flex items-center gap-2">
+                      {onOpenMutashabihat && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenMutashabihat(selectedVerse)}
+                          className="px-2.5 py-1 rounded-xl bg-amber-200/70 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 flex items-center gap-1 hover:bg-amber-200 transition-colors"
+                        >
+                          <GitCompare className="w-3 h-3" />
+                          <span>متشابهات</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedVerse(null)}
+                        className="text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 px-1"
+                      >
+                        بستن
+                      </button>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {[
+                      { key: formatSurahCardKey("vr", selectedVerse, activeSurah), label: "بازیابی متن" },
+                      { key: formatSurahCardKey("vt", selectedVerse, activeSurah), label: "ترجمه" },
+                      { key: formatSurahCardKey("vn", selectedVerse, activeSurah), label: "شماره آیه" },
+                      { key: formatSurahCardKey("sq", selectedVerse, activeSurah), label: "تسلسل بعد" },
+                    ].map((item) => {
+                      const card = cardsMap.get(item.key);
+                      const lvl = skillLevel(card);
+                      return (
+                        <div
+                          key={item.key}
+                          className="p-2.5 rounded-xl bg-termeh-card dark:bg-lapis-card border border-termeh-border/60 dark:border-lapis-border/60 text-center space-y-0.5"
+                        >
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400">{item.label}</div>
+                          <div
+                            className={`font-bold ${
+                              lvl === 3
+                                ? "text-amber-600 dark:text-amber-400"
+                                : lvl >= 1
+                                ? "text-emerald-600 dark:text-emerald-400"
+                                : "text-slate-400"
+                            }`}
+                          >
+                            سطح {toFarsiNum(lvl)}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </section>
+
+            {/* باغ حفظ من (G4) */}
+            {(() => {
+              const now = new Date();
+              const lexByUnit = new Map<string, string[]>();
+              for (const l of allLexicon) {
+                const arr = lexByUnit.get(l.unitId) ?? [];
+                arr.push(l.wordId);
+                lexByUnit.set(l.unitId, arr);
+              }
+
+              const plantInputs = unitProgress.map((u) => {
+                const passedCount = Object.values(u.stagePassed || {}).filter(Boolean).length;
+                const unitKeys: string[] = [`pg:${u.unitId}`];
+                for (const wId of lexByUnit.get(u.unitId) ?? []) {
+                  unitKeys.push(`w:${wId}`);
+                }
+                if (u.verseFrom && u.verseTo) {
+                  for (let v = u.verseFrom; v <= u.verseTo; v++) {
+                    unitKeys.push(`vr:${v}`, `vt:${v}`, `vn:${v}`, `sq:${v}`);
+                  }
+                }
+                let totalCards = 0;
+                let dueCards = 0;
+                for (const k of unitKeys) {
+                  const c = cardsMap.get(k);
+                  if (c && c.state !== 0) {
+                    totalCards++;
+                    if (isDue(c, now)) dueCards++;
+                  }
+                }
+                return {
+                  unitId: u.unitId,
+                  stagePassedCount: passedCount,
+                  mastered: Boolean(u.mastered),
+                  dueCards,
+                  totalCards,
+                };
+              });
+
+              const plants = gardenState(plantInputs);
+              const masteredCount = plants.filter((p) => p.stage === 4).length;
+              const wiltedCount = plants.filter((p) => p.wilted).length;
+
+              return (
+                <section className="app-card p-4 sm:p-5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-bold text-sm text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                      <TreeDeciduous className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      <span>باغ حفظ من</span>
+                    </h3>
+                    <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                      <span>{toFarsiNum(masteredCount)} درخت بارور از {toFarsiNum(plants.length || 22)}</span>
+                      {wiltedCount > 0 && (
+                        <span className="text-amber-700 dark:text-amber-400">
+                          • {toFarsiNum(wiltedCount)} تشنهٔ مرور
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-5 sm:grid-cols-6 gap-2 pt-1">
+                    {plants.map((plant, idx) => {
+                      const u = unitProgress[idx];
+                      const IconComp =
+                        plant.stage === 4
+                          ? Apple
+                          : plant.stage === 3
+                          ? TreeDeciduous
+                          : plant.stage === 2
+                          ? Leaf
+                          : Sprout;
+                      const stageStyle = plant.wilted
+                        ? "opacity-60 bg-stone-100 dark:bg-stone-900/60 border-stone-300 dark:border-stone-700 text-amber-800 dark:text-stone-400"
+                        : plant.stage === 4
+                        ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-600 dark:text-emerald-400"
+                        : plant.stage === 3
+                        ? "bg-teal-50 dark:bg-teal-950/40 border-teal-300 text-teal-600 dark:text-teal-400"
+                        : plant.stage >= 1
+                        ? "bg-lime-50 dark:bg-lime-950/30 border-lime-300 text-lime-600 dark:text-lime-400"
+                        : "bg-termeh-bg dark:bg-lapis-bg border-termeh-border/70 dark:border-lapis-border/60 text-slate-400";
+
+                      return (
+                        <button
+                          key={plant.unitId}
+                          type="button"
+                          onClick={() => onSelectUnit?.(plant.unitId)}
+                          className={`p-2 rounded-2xl border flex flex-col items-center justify-center gap-1 transition-all hover:scale-105 ${stageStyle} ${
+                            !plant.wilted && plant.stage >= 1 ? "garden-plant-active" : ""
+                          }`}
+                          title={`نیم‌صفحه ${toFarsiNum(idx + 1)} — مرحله رشد ${toFarsiNum(plant.stage)}${plant.wilted ? " (تشنهٔ مرور)" : ""}`}
+                        >
+                          <IconComp className="w-5 h-5" />
+                          <span className="text-[10px] font-bold">
+                            {u?.page ? `${toFarsiNum(u.page)}${u.half === "a" ? "الف" : "ب"}` : toFarsiNum(idx + 1)}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })()}
+          </div>
+        )}
+
+        {/* تب ۲: آمار و روند */}
+        {activeTab === "stats" && (
+          <div className="space-y-5">
+            {/* Review Activity Heatmap (84 days / 12 weeks) */}
+            <section className="app-card p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="font-bold text-sm text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                    <CalendarDays className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <span>نقشه حرارتی مرور (۱۲ هفته اخیر)</span>
+                  </h3>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    {toFarsiNum(heatmap.activeDays)} روز فعال • {toFarsiNum(heatmap.totalAttempts)} پاسخ • بهترین پیوستگی: {toFarsiNum(heatmap.longestStreak)} روز
+                  </p>
+                </div>
+                <div className="flex items-center gap-1 text-[10px] text-slate-500">
+                  <span>کم</span>
+                  <span className="w-3 h-3 rounded-sm bg-slate-100 dark:bg-slate-800" />
+                  <span className="w-3 h-3 rounded-sm bg-emerald-200 dark:bg-emerald-900/70" />
+                  <span className="w-3 h-3 rounded-sm bg-emerald-400 dark:bg-emerald-700" />
+                  <span className="w-3 h-3 rounded-sm bg-emerald-500 dark:bg-emerald-500" />
+                  <span className="w-3 h-3 rounded-sm bg-emerald-700 dark:bg-emerald-400" />
+                  <span>زیاد</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-12 gap-1.5 pt-1" dir="ltr">
+                {heatmap.cells.map((cell) => {
+                  const color =
+                    cell.level === 0
+                      ? "bg-slate-100 dark:bg-slate-800/80"
+                      : cell.level === 1
+                      ? "bg-emerald-200 dark:bg-emerald-900/70"
+                      : cell.level === 2
+                      ? "bg-emerald-400 dark:bg-emerald-700"
+                      : cell.level === 3
+                      ? "bg-emerald-500 dark:bg-emerald-500"
+                      : "bg-emerald-700 dark:bg-emerald-400";
+                  return (
+                    <div
+                      key={cell.date}
+                      title={`${cell.date}: ${toFarsiNum(cell.count)} تمرین${cell.count > 0 ? ` (دقت ${toFarsiNum(cell.accuracy)}٪)` : ""}`}
+                      className={`aspect-square rounded-[4px] ${color} transition-transform hover:scale-110`}
+                    />
                   );
                 })}
               </div>
             </section>
-          );
-        })()}
 
-        {/* Units Progress Breakdown */}
-        <section className="bg-termeh-card dark:bg-lapis-card p-4 sm:p-5 rounded-3xl border border-termeh-border dark:border-lapis-border shadow-sm space-y-3">
-          <h3 className="font-bold text-sm text-slate-700 dark:text-slate-200">
-            پیشرفت واحدهای یادگیری ({toFarsiNum(unitProgress.length)} واحد)
-          </h3>
-          <div className="space-y-2">
-            {unitProgress.map((u, idx) => {
-              const passedCount = Object.values(u.stagePassed || {}).filter(Boolean).length;
-              return (
-                <div
-                  key={u.unitId}
-                  onClick={() => {
-                    if (u.unlocked) onSelectUnit?.(u.unitId);
-                  }}
-                  className={`flex items-center justify-between p-3 rounded-2xl border transition-all ${
-                    u.unlocked
-                      ? "bg-slate-50 dark:bg-slate-850 hover:bg-amber-50/50 cursor-pointer border-slate-200 dark:border-slate-700"
-                      : "opacity-60 bg-slate-100/50 dark:bg-slate-900/50 border-dashed border-slate-200 dark:border-slate-800 cursor-not-allowed"
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
+            {/* شاخص دقت لفظی (L4) */}
+            <section className="app-card p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="font-bold text-sm text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                    <Target className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <span>شاخص دقت لفظی</span>
+                  </h3>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    میانگین وزن‌دار تسمیع، آزمون میانبر و بررسی تلاوت
+                  </p>
+                </div>
+                <div className="px-3.5 py-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center">
+                  <div className="text-xl font-black text-emerald-700 dark:text-emerald-300">
+                    {precision.score !== null ? `${toFarsiNum(precision.score)}٪` : "—"}
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                <div className="p-2.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border/70 dark:border-lapis-border/60">
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">تسمیع (۵۰٪)</div>
+                  <div className="font-black text-slate-800 dark:text-slate-100 mt-0.5">
+                    {precision.tasmiAvg !== null ? `${toFarsiNum(precision.tasmiAvg)}٪` : "ثبت نشده"}
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border/70 dark:border-lapis-border/60">
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">آزمون میانبر (۳۰٪)</div>
+                  <div className="font-black text-slate-800 dark:text-slate-100 mt-0.5">
+                    {precision.testOutAvg !== null ? `${toFarsiNum(precision.testOutAvg)}٪` : "ثبت نشده"}
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border/70 dark:border-lapis-border/60">
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">بررسی تلاوت (۲۰٪)</div>
+                  <div className="font-black text-slate-800 dark:text-slate-100 mt-0.5">
+                    {precision.verifierAvg !== null ? `${toFarsiNum(precision.verifierAvg)}٪` : "ثبت نشده"}
+                  </div>
+                </div>
+              </div>
+
+              {precision.trend.length >= 2 && (
+                <div className="p-2.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border/60 dark:border-lapis-border/60">
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400 mb-1">روند تغییرات اخیر</div>
+                  <svg viewBox="0 0 240 60" className="w-full h-14 overflow-visible" aria-label="نمودار روند دقت لفظی">
+                    <polyline
+                      fill="none"
+                      stroke="#059669"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      points={precision.trend
+                        .map((val, idx) => {
+                          const x = (idx / (precision.trend.length - 1)) * 224 + 8;
+                          const y = 52 - (val / 100) * 44;
+                          return `${x.toFixed(1)},${y.toFixed(1)}`;
+                        })
+                        .join(" ")}
+                    />
+                    {precision.trend.map((val, idx) => {
+                      const x = (idx / (precision.trend.length - 1)) * 224 + 8;
+                      const y = 52 - (val / 100) * 44;
+                      return (
+                        <circle key={idx} cx={x} cy={y} r="3" fill="#10b981" />
+                      );
+                    })}
+                  </svg>
+                </div>
+              )}
+
+              <div className="pt-2 border-t border-termeh-border/60 dark:border-lapis-border/50 text-xs font-bold text-brand-primaryDark dark:text-brand-primary">
+                {fsrsPersonalized ? "زمان‌بندی شخصی‌سازی‌شده FSRS فعال است" : "زمان‌بندی استاندارد FSRS"}
+              </div>
+            </section>
+
+            {/* 7-Day FSRS Forecast & Near-Golden Verses */}
+            <section className="app-card p-4 sm:p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 font-bold text-sm text-slate-700 dark:text-slate-200">
+                  <CalendarDays className="w-4 h-4 text-amber-600" />
+                  <span>پیش‌بینی مرورهای ۷ روز آینده</span>
+                </div>
+                <span className="text-[11px] text-slate-500">
+                  مجموع: {toFarsiNum(forecast.reduce((a, b) => a + b.dueCount, 0))} کارت
+                </span>
+              </div>
+
+              <div className="grid grid-cols-7 gap-1.5 items-end h-28 pt-2">
+                {forecast.map((day) => {
+                  const heightPct = day.dueCount === 0 ? 6 : Math.max(18, Math.round((day.dueCount / maxForecast) * 100));
+                  return (
+                    <div key={day.dayOffset} className="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                        {toFarsiNum(day.dueCount)}
+                      </span>
+                      <div className="w-full max-w-[2.2rem] bg-black/[0.04] dark:bg-white/[0.06] rounded-t-xl h-16 flex items-end overflow-hidden">
+                        <div
+                          className={`w-full rounded-t-xl transition-all ${
+                            day.dayOffset === 0 ? "bg-amber-500" : "bg-amber-400/75 dark:bg-amber-600/75"
+                          }`}
+                          style={{ height: `${heightPct}%` }}
+                        />
+                      </div>
+                      <span className="text-[10px] text-slate-500 truncate max-w-full">{day.label}</span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {nearGolden.length > 0 && (
+                <div className="pt-3 border-t border-termeh-border/60 dark:border-lapis-border/50 space-y-2">
+                  <div className="text-xs font-bold text-amber-800 dark:text-amber-300">
+                    آیات نزدیک به طلایی‌شدن ({toFarsiNum(nearGolden.length)} آیه):
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {nearGolden.slice(0, 12).map((ng) => (
+                      <button
+                        key={ng.verse}
+                        type="button"
+                        onClick={() => {
+                          setSelectedVerse(ng.verse);
+                          setActiveTab("verses");
+                        }}
+                        className="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-[11px] font-bold text-amber-900 dark:text-amber-200 hover:bg-amber-100 transition-colors"
+                      >
+                        آیه {toFarsiNum(ng.verse)} ({toFarsiNum(ng.level3Count)}/۴)
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
+        )}
+
+        {/* تب ۳: نقاط ضعف و پیشرفت واحدها */}
+        {activeTab === "weaknesses" && (
+          <div className="space-y-5">
+            {confusions.length > 0 ? (
+              <section className="app-card p-4 sm:p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-sm">
+                    <AlertTriangle className="w-4 h-4" />
+                    <span>تله‌ها و خطاهای پرتکرار</span>
+                  </div>
+                  {onStartRemedial && (
+                    <button
+                      type="button"
+                      onClick={() => onStartRemedial(null)}
+                      className="py-1.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all"
+                    >
+                      <Wrench className="w-3.5 h-3.5" />
+                      <span>تمرین ترمیمی هوشمند</span>
+                    </button>
+                  )}
+                </div>
+                <div className="space-y-2 pt-1">
+                  {confusions.map((c) => (
                     <div
-                      className={`w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs ${
-                        passedCount === 8
-                          ? "bg-amber-400 text-amber-950"
-                          : u.unlocked
-                          ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
-                          : "bg-slate-200 text-slate-500"
+                      key={c.tag}
+                      className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/40 text-xs"
+                    >
+                      <span className="font-medium text-slate-700 dark:text-slate-300">
+                        {CONFUSION_LABELS[c.tag] || c.tag}
+                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="font-bold text-rose-600 dark:text-rose-400">
+                          {toFarsiNum(c.count)} خطا
+                        </span>
+                        {onStartRemedial && (
+                          <button
+                            type="button"
+                            onClick={() => onStartRemedial(c.tag)}
+                            className="px-2.5 py-1 rounded-xl bg-termeh-card dark:bg-lapis-card border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-bold hover:bg-rose-100/60 transition-colors"
+                          >
+                            تمرین
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ) : (
+              <section className="app-card p-5 text-center space-y-1.5">
+                <CheckCircle2 className="w-6 h-6 text-emerald-500 mx-auto" />
+                <div className="text-sm font-bold text-slate-800 dark:text-slate-100">
+                  هنوز خطای پرتکراری ثبت نشده است
+                </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  با انجام مراحل و آزمون‌ها، تله‌های معنایی و لفظی شما اینجا تحلیل می‌شوند.
+                </p>
+              </section>
+            )}
+
+            {/* Units Progress Breakdown */}
+            <section className="app-card p-4 sm:p-5 space-y-3">
+              <h3 className="font-bold text-sm text-slate-700 dark:text-slate-200">
+                پیشرفت واحدهای یادگیری ({toFarsiNum(unitProgress.length)} واحد)
+              </h3>
+              <div className="space-y-2">
+                {unitProgress.map((u, idx) => {
+                  const passedCount = Object.values(u.stagePassed || {}).filter(Boolean).length;
+                  return (
+                    <div
+                      key={u.unitId}
+                      onClick={() => {
+                        if (u.unlocked) onSelectUnit?.(u.unitId);
+                      }}
+                      className={`flex items-center justify-between p-3 rounded-2xl border transition-all ${
+                        u.unlocked
+                          ? "bg-termeh-bg/70 dark:bg-lapis-bg/60 hover:border-brand-primary/60 cursor-pointer border-termeh-border/70 dark:border-lapis-border/60"
+                          : "opacity-60 bg-slate-100/50 dark:bg-slate-900/50 border-dashed border-slate-200 dark:border-slate-800 cursor-not-allowed"
                       }`}
                     >
-                      {toFarsiNum(idx + 1)}
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                        {u.page
-                          ? `صفحه ${toFarsiNum(u.page)} (${u.half === "a" ? "نیمه اول" : "نیمه دوم"}) — آیات ${toFarsiNum(u.verseFrom ?? 1)} تا ${toFarsiNum(u.verseTo ?? 1)}`
-                          : `واحد ${toFarsiNum(idx + 1)} (${u.unitId})`}
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div
+                          className={`w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${
+                            passedCount === 8
+                              ? "bg-amber-400 text-amber-950"
+                              : u.unlocked
+                              ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                              : "bg-slate-200 text-slate-500"
+                          }`}
+                        >
+                          {toFarsiNum(idx + 1)}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
+                            {u.page
+                              ? `صفحه ${toFarsiNum(u.page)} (${u.half === "a" ? "نیمه اول" : "نیمه دوم"}) — آیات ${toFarsiNum(u.verseFrom ?? 1)} تا ${toFarsiNum(u.verseTo ?? 1)}`
+                              : `واحد ${toFarsiNum(idx + 1)} (${u.unitId})`}
+                          </div>
+                          <div className="text-[11px] text-slate-500">
+                            {u.unlocked ? `مرحله جاری: ${toFarsiNum(u.currentStage)} از ۸` : "قفل"}
+                          </div>
+                        </div>
                       </div>
-                      <div className="text-[11px] text-slate-500">
-                        {u.unlocked ? `مرحله جاری: ${toFarsiNum(u.currentStage)} از ۸` : "قفل"}
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="text-xs font-bold text-amber-700 dark:text-amber-400">
+                          {toFarsiNum(passedCount)} / ۸
+                        </span>
+                        {passedCount === 8 && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
                       </div>
                     </div>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-amber-700 dark:text-amber-400">
-                      {toFarsiNum(passedCount)} / ۸ مرحله
-                    </span>
-                    {passedCount === 8 && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* 7-Day FSRS Forecast & Near-Golden Verses */}
-        <section className="bg-termeh-card dark:bg-lapis-card p-4 sm:p-5 rounded-3xl border border-termeh-border dark:border-lapis-border shadow-sm space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-sm text-slate-700 dark:text-slate-200">
-              <CalendarDays className="w-4 h-4 text-amber-600" />
-              <span>پیش‌بینی مرورهای ۷ روز آینده</span>
-            </div>
-            <span className="text-[11px] text-slate-500">
-              مجموع: {toFarsiNum(forecast.reduce((a, b) => a + b.dueCount, 0))} کارت
-            </span>
-          </div>
-
-          <div className="grid grid-cols-7 gap-1.5 items-end h-28 pt-2">
-            {forecast.map((day) => {
-              const heightPct = day.dueCount === 0 ? 6 : Math.max(18, Math.round((day.dueCount / maxForecast) * 100));
-              return (
-                <div key={day.dayOffset} className="flex flex-col items-center gap-1.5 h-full justify-end">
-                  <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300">
-                    {toFarsiNum(day.dueCount)}
-                  </span>
-                  <div className="w-full max-w-[2.2rem] bg-slate-100 dark:bg-slate-800 rounded-t-xl h-16 flex items-end overflow-hidden">
-                    <div
-                      className={`w-full rounded-t-xl transition-all ${
-                        day.dayOffset === 0 ? "bg-amber-500" : "bg-amber-400/75 dark:bg-amber-600/75"
-                      }`}
-                      style={{ height: `${heightPct}%` }}
-                    />
-                  </div>
-                  <span className="text-[10px] text-slate-500 truncate max-w-full">{day.label}</span>
-                </div>
-              );
-            })}
-          </div>
-
-          {nearGolden.length > 0 && (
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
-              <div className="text-xs font-bold text-amber-800 dark:text-amber-300">
-                آیات نزدیک به طلایی‌شدن ({toFarsiNum(nearGolden.length)} آیه):
+                  );
+                })}
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {nearGolden.slice(0, 12).map((ng) => (
-                  <button
-                    key={ng.verse}
-                    type="button"
-                    onClick={() => setSelectedVerse(ng.verse)}
-                    className="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-[11px] font-bold text-amber-900 dark:text-amber-200 hover:bg-amber-100 transition-colors"
-                  >
-                    آیه {toFarsiNum(ng.verse)} ({toFarsiNum(ng.level3Count)}/۴)
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
-
-        {/* Most Frequent Confusions & Traps + Smart Remedial Mode */}
-        {confusions.length > 0 && (
-          <section className="bg-termeh-card dark:bg-lapis-card p-4 sm:p-5 rounded-3xl border border-termeh-border dark:border-lapis-border shadow-sm space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-sm">
-                <AlertTriangle className="w-4 h-4" />
-                <span>تحلیل تله‌ها و خطاهای پرتکرار شما</span>
-              </div>
-              {onStartRemedial && (
-                <button
-                  type="button"
-                  onClick={() => onStartRemedial(null)}
-                  className="py-1.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all"
-                >
-                  <Wrench className="w-3.5 h-3.5" />
-                  <span>تمرین ترمیمی هوشمند</span>
-                </button>
-              )}
-            </div>
-            <p className="text-xs text-slate-500">
-              سیستم بر اساس این خطاها، جلسه تمرین ترمیمی هدفمند برای رفع اشکال شما می‌سازد:
-            </p>
-            <div className="space-y-2 pt-1">
-              {confusions.map((c) => (
-                <div
-                  key={c.tag}
-                  className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/40 text-xs"
-                >
-                  <span className="font-medium text-slate-700 dark:text-slate-300">
-                    {CONFUSION_LABELS[c.tag] || c.tag}
-                  </span>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-bold text-rose-600 dark:text-rose-400">
-                      {toFarsiNum(c.count)} خطا
-                    </span>
-                    {onStartRemedial && (
-                      <button
-                        type="button"
-                        onClick={() => onStartRemedial(c.tag)}
-                        className="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-bold hover:bg-rose-100/60 transition-colors"
-                      >
-                        تمرین
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+            </section>
+          </div>
         )}
       </main>
     </div>
