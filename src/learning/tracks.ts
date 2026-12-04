@@ -129,6 +129,17 @@ export function questionAllowedByGoals(type: string, goals: GoalFlags): boolean 
   return goals[questionGoalCategory(type)];
 }
 
+export function stageAllowedByGoals(stage: number, goals: GoalFlags): boolean {
+  if (stage === 1) return goals.vocab;
+  if (stage === 2) return goals.translation;
+  if (stage === 6) return goals.verseNumber;
+  return true;
+}
+
+export function visibleStagesForGoals(goals: GoalFlags): number[] {
+  return [1, 2, 3, 4, 5, 6, 7, 8].filter((s) => stageAllowedByGoals(s, goals));
+}
+
 export function targetAllowedByGoals(target: string, goals: GoalFlags): boolean {
   const kind = target.split(":")[0];
   switch (kind) {

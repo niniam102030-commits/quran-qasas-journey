@@ -1,5 +1,7 @@
 // src/App.tsx
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Capacitor } from "@capacitor/core";
+import { App as CapApp } from "@capacitor/app";
 import { usePreferencesStore } from "./store/usePreferencesStore";
 import { BottomNav, type NavTab } from "./components/layout/BottomNav";
 import { syncContent } from "./services/contentLoader";
@@ -91,6 +93,60 @@ export default function App() {
   useEffect(() => {
     initPreferences();
   }, [initPreferences]);
+
+  // مدیریت دکمهٔ سخت‌افزاری Back گوشی (اندروید / Capacitor) هماهنگ با ناوبری داخلی
+  const unitsBackHandlerRef = useRef<(() => boolean) | null>(null);
+  const registerUnitsBackHandler = useCallback((fn: (() => boolean) | null) => {
+    unitsBackHandlerRef.current = fn;
+  }, []);
+
+  const backStateRef = useRef({ currentView, showDevModal, mutashabihatVerse });
+  useEffect(() => {
+    backStateRef.current = { currentView, showDevModal, mutashabihatVerse };
+  }, [currentView, showDevModal, mutashabihatVerse]);
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let active = true;
+    const listenerPromise = CapApp.addListener("backButton", () => {
+      if (!active) return;
+      const st = backStateRef.current;
+      if (st.showDevModal) {
+        setShowDevModal(false);
+        return;
+      }
+      if (st.mutashabihatVerse !== false) {
+        setMutashabihatVerse(false);
+        return;
+      }
+      if (st.currentView === "session") {
+        setSession(null);
+        setCurrentView("units");
+        return;
+      }
+      if (st.currentView === "exam") {
+        setExamInitialScope(null);
+        setCurrentView("units");
+        return;
+      }
+      if (st.currentView === "vocabBook" || st.currentView === "audioLesson") {
+        setCurrentView("practice");
+        return;
+      }
+      if (st.currentView !== "units") {
+        setCurrentView("units");
+        return;
+      }
+      if (unitsBackHandlerRef.current?.()) {
+        return;
+      }
+      void CapApp.exitApp();
+    });
+    return () => {
+      active = false;
+      void listenerPromise.then((h) => h.remove());
+    };
+  }, []);
 
   const handleStartStage = (unitId: string, stage: number) => {
     setSession({ unitId, stage, remedialTag: null });
@@ -253,6 +309,7 @@ export default function App() {
           onOpenDevTools={() => setShowDevModal(true)}
           requestedMushafUnitId={requestedMushafUnitId}
           onConsumeRequestedMushaf={() => setRequestedMushafUnitId(null)}
+          onRegisterBackHandler={registerUnitsBackHandler}
         />
       )}
 

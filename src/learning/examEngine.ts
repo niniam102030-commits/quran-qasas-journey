@@ -12,6 +12,7 @@ import {
   type RuntimeQuestion,
 } from "./precisionGen";
 import { rng, shuffle } from "./sessionPlanner";
+import { questionAllowedByGoals, type GoalFlags } from "./tracks";
 
 export type ExamScopeType = "unit" | "chapter" | "surah";
 
@@ -163,10 +164,13 @@ export function assembleExamQueue(input: {
   morphologyMap?: Record<string, { segments?: { text: string; type: string; pos: string }[] }>;
   seed?: number;
   surah?: number;
+  goals?: GoalFlags;
 }): ExamAssemblyResult {
   const targetTotal = EXAM_QUESTION_COUNTS[input.scope.type];
   const seed = input.seed ?? Date.now() & 0xffff;
   const surah = input.surah ?? 28;
+  const goals = input.goals;
+  const allowQ = (q: { type: string }) => !goals || questionAllowedByGoals(q.type, goals);
   const rand = rng(seed);
 
   const { scopeUnits, scopeVerses, unitIds } = resolveScopeUnitsAndVerses(input.scope, input.units, input.verses);
@@ -191,11 +195,11 @@ export function assembleExamQueue(input: {
       seed: seed + v.n * 11,
       unitId: scopeUnits[0]?.id ?? `surah_${surah}`,
     });
-    if (qc) conjPool.push(qc);
+    if (qc && allowQ(qc)) conjPool.push(qc);
     const qi = genIrabQuestion(v, { surah, seed: seed + v.n * 17, unitId: scopeUnits[0]?.id ?? `surah_${surah}` });
-    if (qi) irabPool.push(qi);
+    if (qi && allowQ(qi)) irabPool.push(qi);
     const qw = genWaqfQuestion(v, { surah, seed: seed + v.n * 23, unitId: scopeUnits[0]?.id ?? `surah_${surah}` });
-    if (qw) waqfPool.push(qw);
+    if (qw && allowQ(qw)) waqfPool.push(qw);
   }
 
   const pickedA1: RuntimeQuestion[] = [];
@@ -212,12 +216,14 @@ export function assembleExamQueue(input: {
   // ۲) تولید استخر A3 (اتصال و شروع از وسط)
   const linkAll = genUnitLinkQuestions(input.units, versesByNum, { seed, surah });
   const scopedLinks = linkAll.filter(
-    (q) => unitIds.has(String(q.stem.fromUnitId ?? "")) || unitIds.has(String(q.stem.toUnitId ?? "")),
+    (q) =>
+      allowQ(q) &&
+      (unitIds.has(String(q.stem.fromUnitId ?? "")) || unitIds.has(String(q.stem.toUnitId ?? ""))),
   );
   const midAll: RuntimeQuestion[] = [];
   for (const v of shuffle(scopeVerses, rand)) {
     const qm = genMidStartQuestion(v, { seed: seed + v.n * 29, surah, unitId: scopeUnits[0]?.id });
-    if (qm) midAll.push(qm);
+    if (qm && allowQ(qm)) midAll.push(qm);
   }
   const pickedA3: RuntimeQuestion[] = [];
   const sLinks = shuffle(scopedLinks, rand);
@@ -231,7 +237,7 @@ export function assembleExamQueue(input: {
   const remainingA3 = [...sLinks.slice(li), ...sMids.slice(mi)];
 
   // ۳) استخر بانک سؤال با اولویت مراحل ۳، ۵، ۶ و متشابهات
-  const scopedBank = input.bankQuestions.filter((q) => unitIds.has(q.unitId));
+  const scopedBank = input.bankQuestions.filter((q) => unitIds.has(q.unitId) && allowQ(q));
   const priorityBank = shuffle(
     scopedBank.filter((q) => {
       const tags = Object.values((q.distractorTags as Record<string, string> | undefined) ?? {});
@@ -287,7 +293,7 @@ export function assembleExamQueue(input: {
     const usedIds = new Set(combined.map((q) => q.id));
     for (const eq of extraRuntime) {
       if (combined.length >= targetTotal) break;
-      if (!usedIds.has(eq.id)) {
+      if (allowQ(eq) && !usedIds.has(eq.id)) {
         usedIds.add(eq.id);
         combined.push(eq as unknown as QuestionRow);
       }

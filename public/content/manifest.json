@@ -1,7 +1,7 @@
 {
  "schema": "qasas.manifest.v1",
- "contentHash": "3a6235ff60b75a88",
- "generatedAt": "2026-11-24T01:36:37.448Z",
+ "contentHash": "670d32f1d41e1ea4",
+ "generatedAt": "2026-12-04T14:11:02.096Z",
  "base": {
   "file": "base/qasas.base.json",
   "hash": "ee6d85e1872e863c"
@@ -37,8 +37,8 @@
     {
      "file": "merged/u_p385b.partC.json",
      "part": "C",
-     "hash": "f5f0deca7b2a4a81",
-     "bytes": 242127
+     "hash": "9130b03c5d126956",
+     "bytes": 204561
     }
    ]
   },
@@ -71,8 +71,8 @@
     {
      "file": "merged/u_p386a.partC.json",
      "part": "C",
-     "hash": "1882f66ea926baf9",
-     "bytes": 286853
+     "hash": "bdcc3f58f7450160",
+     "bytes": 241013
     }
    ]
   },
@@ -105,8 +105,8 @@
     {
      "file": "merged/u_p386b.partC.json",
      "part": "C",
-     "hash": "78f1f2f59c176ba0",
-     "bytes": 296300
+     "hash": "c1ca12005b36d3a5",
+     "bytes": 250099
     }
    ]
   },
@@ -139,8 +139,8 @@
     {
      "file": "merged/u_p387a.partC.json",
      "part": "C",
-     "hash": "288dc8a29666e64e",
-     "bytes": 223343
+     "hash": "acf80f7dae55f267",
+     "bytes": 186213
     }
    ]
   },
@@ -173,8 +173,8 @@
     {
      "file": "merged/u_p387b.partC.json",
      "part": "C",
-     "hash": "9439173172b6d0b3",
-     "bytes": 197392
+     "hash": "56ce68ec7073897a",
+     "bytes": 166350
     }
    ]
   },
@@ -206,8 +206,8 @@
     {
      "file": "merged/u_p388a.partC.json",
      "part": "C",
-     "hash": "3ed8df7fc36c0437",
-     "bytes": 192311
+     "hash": "f56be2b830a69782",
+     "bytes": 160868
     }
    ]
   },
@@ -240,8 +240,8 @@
     {
      "file": "merged/u_p388b.partC.json",
      "part": "C",
-     "hash": "4261ef202a80f29e",
-     "bytes": 175019
+     "hash": "422d5c5fcc4ab8f7",
+     "bytes": 142879
     }
    ]
   },
@@ -273,8 +273,8 @@
     {
      "file": "merged/u_p389a.partC.json",
      "part": "C",
-     "hash": "819aa31fa2efe9be",
-     "bytes": 150193
+     "hash": "cbb5ace7e020a8ea",
+     "bytes": 124195
     }
    ]
   },
@@ -307,8 +307,8 @@
     {
      "file": "merged/u_p389b.partC.json",
      "part": "C",
-     "hash": "57c768c4cd639560",
-     "bytes": 191046
+     "hash": "e80fb2f628fa0655",
+     "bytes": 156472
     }
    ]
   },
@@ -340,8 +340,8 @@
     {
      "file": "merged/u_p390a.partC.json",
      "part": "C",
-     "hash": "3738fa817e850654",
-     "bytes": 194957
+     "hash": "7beab6b0c128b663",
+     "bytes": 156443
     }
    ]
   },
@@ -375,8 +375,8 @@
     {
      "file": "merged/u_p390b.partC.json",
      "part": "C",
-     "hash": "afe20987545d0114",
-     "bytes": 191370
+     "hash": "f9701c0b17b82af7",
+     "bytes": 156391
     }
    ]
   },
@@ -408,8 +408,8 @@
     {
      "file": "merged/u_p391a.partC.json",
      "part": "C",
-     "hash": "fdcf381f4118f28b",
-     "bytes": 150622
+     "hash": "b4ac30c00e98f56a",
+     "bytes": 125115
     }
    ]
   },
@@ -442,8 +442,8 @@
     {
      "file": "merged/u_p391b.partC.json",
      "part": "C",
-     "hash": "281e6888b76da595",
-     "bytes": 123021
+     "hash": "a438c06428c4fb84",
+     "bytes": 100152
     }
    ]
   },
@@ -478,8 +478,8 @@
     {
      "file": "merged/u_p392a.partC.json",
      "part": "C",
-     "hash": "240efb683e4868c8",
-     "bytes": 196057
+     "hash": "0d84464ec898d33f",
+     "bytes": 159678
     }
    ]
   },
@@ -511,8 +511,8 @@
     {
      "file": "merged/u_p392b.partC.json",
      "part": "C",
-     "hash": "aa353ffffc121351",
-     "bytes": 118169
+     "hash": "74800f2e4330ff40",
+     "bytes": 98967
     }
    ]
   },
@@ -546,8 +546,8 @@
     {
      "file": "merged/u_p393a.partC.json",
      "part": "C",
-     "hash": "ddaf46279f93d4f1",
-     "bytes": 143345
+     "hash": "13a6912446d121b0",
+     "bytes": 118690
     }
    ]
   },
@@ -582,8 +582,8 @@
     {
      "file": "merged/u_p393b.partC.json",
      "part": "C",
-     "hash": "a3b9836e6e93b862",
-     "bytes": 140691
+     "hash": "8df55996b3207d2e",
+     "bytes": 114566
     }
    ]
   },
@@ -616,8 +616,8 @@
     {
      "file": "merged/u_p394a.partC.json",
      "part": "C",
-     "hash": "652a9aec8491dce5",
-     "bytes": 156263
+     "hash": "bca0be1cb3312c5a",
+     "bytes": 130151
     }
    ]
   },
@@ -649,8 +649,8 @@
     {
      "file": "merged/u_p394b.partC.json",
      "part": "C",
-     "hash": "911c1d6547198740",
-     "bytes": 118162
+     "hash": "3b448542edef80a3",
+     "bytes": 97716
     }
    ]
   },
@@ -682,8 +682,8 @@
     {
      "file": "merged/u_p395a.partC.json",
      "part": "C",
-     "hash": "8ae48d6b09b424b6",
-     "bytes": 115544
+     "hash": "bb93e137aab3d438",
+     "bytes": 97939
     }
    ]
   },
@@ -716,8 +716,8 @@
     {
      "file": "merged/u_p395b.partC.json",
      "part": "C",
-     "hash": "c81f10d8923606b0",
-     "bytes": 166572
+     "hash": "185f99ed91c93fe9",
+     "bytes": 137379
     }
    ]
   },
@@ -750,8 +750,8 @@
     {
      "file": "merged/u_p396a.partC.json",
      "part": "C",
-     "hash": "6f1cbf83544c6ac3",
-     "bytes": 164928
+     "hash": "7ca1899689de8663",
+     "bytes": 132708
     }
    ]
   }

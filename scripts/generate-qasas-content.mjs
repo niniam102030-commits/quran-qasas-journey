@@ -288,7 +288,7 @@ async function main() {
         skill: "sequence",
         verse: mainVerse.n,
         targets: [`sq:${mainVerse.n}`],
-        promptFa: `بلافاصله پس از آیه ${mainVerse.n} سوره قصص («${mainVerse.arText.slice(0, 45)}...»)، کدام آیه قرار دارد؟`,
+        promptFa: "آیهٔ بعدی کدام است؟",
         stem: { verse: mainVerse.n },
         options: [
           { id: "o1", ar: nextV.arText },

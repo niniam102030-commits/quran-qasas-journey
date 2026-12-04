@@ -227,7 +227,7 @@ async function main() {
           skill: "sequence",
           verse: vNum,
           targets: [`sq:${vNum}`, `vr:${vNum + 1}`],
-          promptFa: `پس از آیه شریفه ${toFarsiNum(vNum)} کدام آیه قرار دارد؟`,
+          promptFa: "آیهٔ بعدی کدام است؟",
           stem: {
             verse: vNum,
             ar: opening(curV),

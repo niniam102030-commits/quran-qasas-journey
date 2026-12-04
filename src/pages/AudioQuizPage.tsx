@@ -69,6 +69,7 @@ export default function AudioQuizPage({ onExit }: Props) {
 
   const arabicFontSize = usePreferencesStore((s) => s.arabicFontSize);
   const activeSurah = usePreferencesStore((s) => s.activeSurah);
+  const goals = usePreferencesStore((s) => s.goals);
   const { playSfx } = useHapticsAndSfx();
 
   const startNewQuiz = (allVerses: VerseEntry[], targetMode: QuizMode) => {
@@ -277,15 +278,17 @@ export default function AudioQuizPage({ onExit }: Props) {
           >
             آیه بعدی چیست؟
           </button>
-          <button
-            type="button"
-            onClick={() => handleModeSwitch("verse_number")}
-            className={`px-2.5 py-1 rounded-lg transition-colors ${
-              mode === "verse_number" ? "bg-white dark:bg-slate-700 text-amber-800 dark:text-amber-300 shadow-sm" : "text-slate-500"
-            }`}
-          >
-            شماره آیه
-          </button>
+          {goals.verseNumber && (
+            <button
+              type="button"
+              onClick={() => handleModeSwitch("verse_number")}
+              className={`px-2.5 py-1 rounded-lg transition-colors ${
+                mode === "verse_number" ? "bg-white dark:bg-slate-700 text-amber-800 dark:text-amber-300 shadow-sm" : "text-slate-500"
+              }`}
+            >
+              شماره آیه
+            </button>
+          )}
           </div>
         </div>
       </header>

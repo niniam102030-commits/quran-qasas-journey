@@ -56,7 +56,7 @@ async function toItem(spec: ReciteItemSpec): Promise<ReciteSessionItem | null> {
   const words = await loadVerseWords(spec.verse);
   if (words.length === 0) return null;
   const linkWords =
-    spec.mode === "link" && spec.linkFromVerse !== undefined
+    (spec.mode === "link" || spec.mode === "voice") && spec.linkFromVerse !== undefined
       ? await loadVerseWords(spec.linkFromVerse)
       : undefined;
   return { spec: { ...spec, unitId: spec.unitId }, words, ...(linkWords && linkWords.length ? { linkWords } : {}) };
@@ -187,7 +187,14 @@ export async function buildVoiceReviewItems(): Promise<ReciteSessionItem[]> {
   for (const c of dueVr) {
     const verse = Number(c.key.slice(3));
     if (!Number.isFinite(verse) || verse <= 0) continue;
-    const item = await toItem({ id: `recite_voice_${c.key}`, verse, mode: "voice", cardKey: c.key });
+    const linkFromVerse = !goals.verseNumber && verse > 1 ? verse - 1 : undefined;
+    const item = await toItem({
+      id: `recite_voice_${c.key}`,
+      verse,
+      mode: "voice",
+      cardKey: c.key,
+      ...(linkFromVerse !== undefined ? { linkFromVerse } : {}),
+    });
     if (item) items.push(item);
   }
   return items;

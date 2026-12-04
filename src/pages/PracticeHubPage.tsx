@@ -82,6 +82,7 @@ export default function PracticeHubPage({
   const setPaceMode = usePreferencesStore((s) => s.setPaceMode);
   const activeSurah = usePreferencesStore((s) => s.activeSurah);
   const devMode = usePreferencesStore((s) => s.devMode);
+  const goals = usePreferencesStore((s) => s.goals);
 
   const [deferredList, setDeferredList] = useState<DeferredAudioEntry[]>([]);
   const [forecastDays, setForecastDays] = useState<ForecastDay[]>([]);
@@ -411,21 +412,23 @@ export default function PracticeHubPage({
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={onOpenVocabBook}
-              className="app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
-            >
-              <div className="w-10 h-10 rounded-xl bg-teal-500/12 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
-                <BookOpenText className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-xs font-black text-slate-800 dark:text-slate-100">دفترچه واژگان</div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
-                  جستجو و مرور فلش‌کارت
+            {goals.vocab && (
+              <button
+                type="button"
+                onClick={onOpenVocabBook}
+                className="app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
+              >
+                <div className="w-10 h-10 rounded-xl bg-teal-500/12 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                  <BookOpenText className="w-5 h-5" />
                 </div>
-              </div>
-            </button>
+                <div className="min-w-0">
+                  <div className="text-xs font-black text-slate-800 dark:text-slate-100">دفترچه واژگان</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
+                    جستجو و مرور فلش‌کارت
+                  </div>
+                </div>
+              </button>
+            )}
 
             <button
               type="button"

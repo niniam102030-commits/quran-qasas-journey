@@ -1,6 +1,7 @@
 // src/learning/sessionPlanner.ts
 // چیدن صف سوال‌های جلسه — تابع‌های خالص و تست‌پذیر. بدون وابستگی به UI/DB.
 import { isDue, stabilityLevel, type StoredCard } from "./cardScheduler";
+import { questionAllowedByGoals, type GoalFlags } from "./tracks";
 
 export interface PlannerQuestion {
   id: string;
@@ -20,6 +21,8 @@ export interface PlanOptions {
   seed?: number;
   /** سوال‌هایی که اخیراً دیده شده‌اند و نباید دوباره بیایند */
   recentIds?: Set<string>;
+  /** فیلتر اختیاری هدف‌های یادگیری کاربر */
+  goals?: GoalFlags;
 }
 
 /** PRNG قطعی (mulberry32) تا تست‌ها پایدار باشند */
@@ -80,12 +83,18 @@ export function planStage(
   const now = opts.now ?? new Date();
   const rand = rng(opts.seed ?? 1);
   const recent = opts.recentIds ?? new Set<string>();
-  if (stageQuestions.length === 0) return [];
+  const filteredStage = opts.goals
+    ? stageQuestions.filter((q) => questionAllowedByGoals(q.type, opts.goals!))
+    : stageQuestions;
+  const filteredReview = opts.goals
+    ? reviewPool.filter((q) => questionAllowedByGoals(q.type, opts.goals!))
+    : reviewPool;
+  if (filteredStage.length === 0) return [];
 
   // Recent questions are a preference, not a hard exclusion: small stages must remain playable.
-  const fresh = stageQuestions.filter((q) => !recent.has(q.id));
-  const candidates = fresh.length > 0 ? fresh : stageQuestions;
-  const reviewN = Math.min(Math.round(size * ratio), reviewPool.length);
+  const fresh = filteredStage.filter((q) => !recent.has(q.id));
+  const candidates = fresh.length > 0 ? fresh : filteredStage;
+  const reviewN = Math.min(Math.round(size * ratio), filteredReview.length);
   const mainN = Math.min(size - reviewN, candidates.length);
 
   let main: PlannerQuestion[];
@@ -159,7 +168,7 @@ export function planStage(
     main = spreadByType(byDifficulty.slice(0, mainN));
   }
 
-  const rev = shuffle(dueQuestions(reviewPool, cards, now).length ? dueQuestions(reviewPool, cards, now) : reviewPool, rand).slice(0, Math.min(reviewN, size - main.length));
+  const rev = shuffle(dueQuestions(filteredReview, cards, now).length ? dueQuestions(filteredReview, cards, now) : filteredReview, rand).slice(0, Math.min(reviewN, size - main.length));
 
   // درج مرور در موقعیت‌های تقریباً هم‌فاصله، نه در ابتدا
   const out = main.slice();

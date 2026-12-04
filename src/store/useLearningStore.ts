@@ -209,6 +209,50 @@ async function loadBaseFaMap(qs: VerseRef[]): Promise<Map<number, string>> {
   return m;
 }
 
+/** ساخت صف واحد مرور روزانه — هم در startReview و هم در شمارندهٔ صفحهٔ اصلی استفاده می‌شود. */
+export async function buildDailyReviewQueue(reviewLimit: number, now: Date = new Date()): Promise<QuestionRow[]> {
+  const cards = await ldb.cards.toArray();
+  const goals = usePreferencesStore.getState().goals;
+  const dueKeys = cards
+    .filter((c) => isDueForDailyReview(c, now) && targetAllowedByGoals(c.key, goals))
+    .sort((a, b) => a.due.localeCompare(b.due))
+    .map((c) => c.key);
+  const picked = new Map<string, QuestionRow>();
+  // کش ترجمهٔ پایه بین تکرارهای حلقه؛ بدون آن به‌ازای هر کارت سررسید
+  // دهها خواندن تکراری از baseVerses انجام می‌شد (N+1).
+  const baseFaCache = new Map<number, string>();
+  for (const k of dueKeys) {
+    if (picked.size >= reviewLimit) break;
+    const qs = await ldb.questions.where("targets").equals(k).toArray();
+    const missing = qs.filter((q) => {
+      const v = verseOf(q);
+      return typeof v === "number" && !baseFaCache.has(v);
+    });
+    if (missing.length > 0) {
+      for (const [v, fa] of await loadBaseFaMap(missing)) baseFaCache.set(v, fa);
+    }
+    const goalQs = dropUnservableClozeFa(
+      qs.filter((q) => questionAllowedByGoals(q.type, goals)),
+      baseFaCache,
+    );
+    // سوال تک‌هدفه و در سطح پایدار کارت را ترجیح بده
+    let cand = goalQs.filter((q) => q.stage >= 5 || q.targets.length === 1).sort((a, b) => a.targets.length - b.targets.length);
+    // کارت یتیم: اگر هیچ سؤال «ترجیحی»ای ندارد (مثلاً تنها سؤالش تطبیقِ
+    // چندهدفه‌ی مراحل پایین است)، از هر سؤالِ خودِ کارت استفاده کن تا
+    // کارت برای همیشه از چرخه‌ی مرور بیرون نماند و بدهی صفرشدنی بماند.
+    if (!cand.length) cand = [...goalQs].sort((a, b) => a.targets.length - b.targets.length || a.stage - b.stage);
+    const q = cand[Math.floor(Math.random() * Math.min(3, cand.length))];
+    if (q) picked.set(q.id, q);
+  }
+  return [...picked.values()];
+}
+
+export async function countServableDailyReview(now: Date = new Date()): Promise<number> {
+  const limit = dailyReviewCapFor(usePreferencesStore.getState().paceMode);
+  const q = await buildDailyReviewQueue(limit, now);
+  return q.length;
+}
+
 /** حذف CLOZE_FAهایی که هیچ قالب جای‌خالی‌ای برایشان ساخته نمی‌شود؛ سرو
  * آن‌ها کاربر را با دکمه‌های لختِ بدون متن ترجمه روبه‌رو می‌کند. */
 function dropUnservableClozeFa<T extends VerseRef & { type: string }>(qs: T[], baseFa: Map<number, string>): T[] {
@@ -431,37 +475,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     const reviewLimit = size ?? dailyReviewCapFor(usePreferencesStore.getState().paceMode);
     set({ status: "loading", summary: null, lastResult: null, reciteSession: null });
     const now = new Date();
-    const cards = await ldb.cards.toArray();
-    const goals = usePreferencesStore.getState().goals;
-    const dueKeys = cards.filter((c) => isDueForDailyReview(c, now) && targetAllowedByGoals(c.key, goals)).sort((a, b) => a.due.localeCompare(b.due)).map((c) => c.key);
-    const picked = new Map<string, QuestionRow>();
-    // کش ترجمهٔ پایه بین تکرارهای حلقه؛ بدون آن به‌ازای هر کارت سررسید
-    // دهها خواندن تکراری از baseVerses انجام می‌شد (N+1).
-    const baseFaCache = new Map<number, string>();
-    for (const k of dueKeys) {
-      if (picked.size >= reviewLimit) break;
-      const qs = await ldb.questions.where("targets").equals(k).toArray();
-      const missing = qs.filter((q) => {
-        const v = verseOf(q);
-        return typeof v === "number" && !baseFaCache.has(v);
-      });
-      if (missing.length > 0) {
-        for (const [v, fa] of await loadBaseFaMap(missing)) baseFaCache.set(v, fa);
-      }
-      const goalQs = dropUnservableClozeFa(
-        qs.filter((q) => questionAllowedByGoals(q.type, goals)),
-        baseFaCache,
-      );
-      // سوال تک‌هدفه و در سطح پایدار کارت را ترجیح بده
-      let cand = goalQs.filter((q) => q.stage >= 5 || q.targets.length === 1).sort((a, b) => a.targets.length - b.targets.length);
-      // کارت یتیم: اگر هیچ سؤال «ترجیحی»ای ندارد (مثلاً تنها سؤالش تطبیقِ
-      // چندهدفه‌ی مراحل پایین است)، از هر سؤالِ خودِ کارت استفاده کن تا
-      // کارت برای همیشه از چرخه‌ی مرور بیرون نماند و بدهی صفرشدنی بماند.
-      if (!cand.length) cand = [...goalQs].sort((a, b) => a.targets.length - b.targets.length || a.stage - b.stage);
-      const q = cand[Math.floor(Math.random() * Math.min(3, cand.length))];
-      if (q) picked.set(q.id, q);
-    }
-    const queue = [...picked.values()];
+    const queue = await buildDailyReviewQueue(reviewLimit, now);
     // مرور صوتی: تا سقف روزانه، چند کارت «یادآوری آیه» به‌صورت تلاوت از حفظ
     // سرو می‌شوند و نمرهٔ داور مستقیم روی همان کارت‌های FSRS می‌نشیند.
     let voiceSession: ReciteSessionState | null = null;
@@ -527,7 +541,11 @@ export const useLearningStore = create<LearningState>((set, get) => ({
       }
     }
 
-    const queue = shuffle([...picked.values()], rng(Date.now() & 0xffff)).slice(0, size);
+    const goals = usePreferencesStore.getState().goals;
+    const queue = shuffle(
+      [...picked.values()].filter((q) => questionAllowedByGoals(q.type, goals)),
+      rng(Date.now() & 0xffff),
+    ).slice(0, size);
     set({
       status: queue.length ? "running" : "finished",
       sessionType: "REMEDIAL",
@@ -570,10 +588,16 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     const rawQs = pack.questionIds.length
       ? await ldb.questions.bulkGet(pack.questionIds.slice(0, size))
       : [];
-    let queue = rawQs.filter((q): q is QuestionRow => Boolean(q));
+    const goals = usePreferencesStore.getState().goals;
+    let queue = rawQs
+      .filter((q): q is QuestionRow => Boolean(q))
+      .filter((q) => questionAllowedByGoals(q.type, goals));
     if (queue.length === 0 && usePreferencesStore.getState().devMode) {
       const allQs = await ldb.questions.toArray();
-      queue = shuffle(allQs, rng(Date.now() & 0xffff)).slice(0, size);
+      queue = shuffle(
+        allQs.filter((q) => questionAllowedByGoals(q.type, goals)),
+        rng(Date.now() & 0xffff),
+      ).slice(0, size);
     }
     set({
       status: queue.length ? "running" : "finished",
@@ -648,14 +672,15 @@ export const useLearningStore = create<LearningState>((set, get) => ({
       targetUnitIds = scopedProgress.slice(0, 3).map((p) => p.unitId);
     }
 
+    const goals = usePreferencesStore.getState().goals;
     const dueSet = new Set(
-      allCards.filter((c) => isDueForDailyReview(c, now)).map((c) => c.key),
+      allCards.filter((c) => isDueForDailyReview(c, now) && targetAllowedByGoals(c.key, goals)).map((c) => c.key),
     );
     const candidates: QuestionRow[] = [];
     for (const uid of targetUnitIds) {
       const uQs = await ldb.questions.where("unitId").equals(uid).toArray();
       for (const q of uQs) {
-        if (q.stage >= 5 && q.stage <= 8) {
+        if (q.stage >= 5 && q.stage <= 8 && questionAllowedByGoals(q.type, goals)) {
           candidates.push(q);
         }
       }
@@ -850,6 +875,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
       morphologyMap,
       seed: Date.now() & 0xffff,
       surah,
+      goals: usePreferencesStore.getState().goals,
     });
 
     const startedAt = Date.now();

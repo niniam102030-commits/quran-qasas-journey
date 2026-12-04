@@ -23,11 +23,11 @@ import {
   Circle,
 } from "lucide-react";
 import { ldb, DEFAULT_USER_PROFILE, type UnitProgressRow, type UserProfileRow } from "../db/learningDb";
-import { dailyReviewDebt } from "../learning/cardScheduler";
 import { LESSONS_PER_STAGE } from "../learning/mastery";
 import { TESTOUT_MIN_QUESTIONS } from "../learning/testOut";
 import { dailyReviewCapFor } from "../learning/pace";
 import { buildTodayPlan, type TodayTask } from "../learning/todayPlan";
+import { visibleStagesForGoals } from "../learning/tracks";
 import { type MissionFacts } from "../learning/missions";
 import { planMuraja } from "../learning/muraja";
 import { buildBlindSpotPack, getLocalSaturdayWeekIso, MIN_BLINDSPOT_QUESTIONS, type BlindSpotPack } from "../learning/blindSpots";
@@ -38,7 +38,7 @@ import { getActiveProfile, profileAvatarLetter } from "../services/profileManage
 import type { SurahPackMeta } from "../services/surahPackService";
 import { getLocalDateIso } from "../services/profileService";
 import { updateHomeWidget } from "../services/widgetBridge";
-import type { CycleKind } from "../store/useLearningStore";
+import { countServableDailyReview, type CycleKind } from "../store/useLearningStore";
 import { usePreferencesStore } from "../store/usePreferencesStore";
 import MushafHalfPage from "../components/mushaf/MushafHalfPage";
 import TasmiModal from "../components/mushaf/TasmiModal";
@@ -82,6 +82,7 @@ interface Props {
   onOpenMutashabihat?: () => void;
   onOpenPracticeHub?: () => void;
   onBack?: () => void;
+  onRegisterBackHandler?: (handler: (() => boolean) | null) => void;
   syncVersion?: number;
 }
 
@@ -108,6 +109,7 @@ export default function UnitsPage({
   onOpenMutashabihat: _onOpenMutashabihat,
   onOpenPracticeHub: _onOpenPracticeHub,
   onBack,
+  onRegisterBackHandler,
   syncVersion,
 }: Props) {
   const [units, setUnits] = useState<UnitInfo[]>([]);
@@ -135,6 +137,8 @@ export default function UnitsPage({
   const paceMode = usePreferencesStore((s) => s.paceMode);
   const activeSurah = usePreferencesStore((s) => s.activeSurah);
   const devMode = usePreferencesStore((s) => s.devMode);
+  const goals = usePreferencesStore((s) => s.goals);
+  const visibleStages = visibleStagesForGoals(goals);
   const [activeSurahName, setActiveSurahName] = useState<string>("سوره قصص");
   const [profile, setProfile] = useState<UserProfileRow>(DEFAULT_USER_PROFILE);
   const [error, setError] = useState<string | null>(null);
@@ -153,7 +157,6 @@ export default function UnitsPage({
 
       const [
         prog,
-        cards,
         prof,
         allQs,
         allAttempts,
@@ -165,7 +168,6 @@ export default function UnitsPage({
         savedMedals,
       ] = await Promise.all([
         ldb.unitProgress.toArray(),
-        ldb.cards.toArray(),
         ldb.profile.get("main"),
         ldb.questions.toArray(),
         ldb.attempts.toArray(),
@@ -224,7 +226,7 @@ export default function UnitsPage({
         }
       }
 
-      const currentDebt = dailyReviewDebt(cards, now);
+      const currentDebt = await countServableDailyReview(now);
       setDebt(currentDebt);
 
       // L2: چرخه مراجعه
@@ -267,12 +269,13 @@ export default function UnitsPage({
       setTodayFacts(facts);
 
       const passedUnits = sorted.filter((u) => !!u.stagePassed[8]);
+      const activeStages = visibleStagesForGoals(usePreferencesStore.getState().goals);
       const firstIncomplete = sorted.find(
-        (u) => Object.values(u.stagePassed || {}).filter(Boolean).length < 8,
+        (u) => activeStages.filter((s) => !!u.stagePassed[s]).length < activeStages.length,
       );
       const nextStage = firstIncomplete
-        ? [1, 2, 3, 4, 5, 6, 7, 8].find((s) => !firstIncomplete.stagePassed[s]) ?? 1
-        : 1;
+        ? activeStages.find((s) => !firstIncomplete.stagePassed[s]) ?? activeStages[0] ?? 1
+        : activeStages[0] ?? 1;
 
       void savedClaimed;
 
@@ -319,7 +322,35 @@ export default function UnitsPage({
 
   useEffect(() => {
     void loadData();
-  }, [syncVersion, paceMode, activeSurah]);
+  }, [syncVersion, paceMode, activeSurah, goals]);
+
+  useEffect(() => {
+    if (!onRegisterBackHandler) return;
+    onRegisterBackHandler(() => {
+      if (testOutModalUnitId) {
+        setTestOutModalUnitId(null);
+        return true;
+      }
+      if (storyGameChapter) {
+        setStoryGameChapter(null);
+        return true;
+      }
+      if (prescreenUnitId) {
+        setPrescreenUnitId(null);
+        return true;
+      }
+      if (tasmiUnit) {
+        setTasmiUnit(null);
+        return true;
+      }
+      if (mushafUnitId) {
+        setMushafUnitId(null);
+        return true;
+      }
+      return false;
+    });
+    return () => onRegisterBackHandler(null);
+  }, [onRegisterBackHandler, testOutModalUnitId, storyGameChapter, prescreenUnitId, tasmiUnit, mushafUnitId]);
 
   useEffect(() => {
     if (!requestedMushafUnitId || units.length === 0) return;
@@ -749,11 +780,11 @@ export default function UnitsPage({
                 {isChapterOpen && (
                   <div className="space-y-2.5 pr-0 sm:pr-2">
                     {group.items.map(({ unit: u, globalIdx }) => {
-                      const passedCount = Object.values(u.stagePassed || {}).filter(Boolean).length;
-                      const isComplete = passedCount === 8;
+                      const passedCount = visibleStages.filter((s) => !!u.stagePassed[s]).length;
+                      const isComplete = visibleStages.length > 0 && passedCount === visibleStages.length;
                       const hasUnitQuestions = (unitQuestionCounts[u.unitId] ?? 0) > 0;
                       const isExpanded = selectedUnitId === u.unitId;
-                      const activeStage = [1, 2, 3, 4, 5, 6, 7, 8].find((s) => !u.stagePassed[s]) ?? 1;
+                      const activeStage = visibleStages.find((s) => !u.stagePassed[s]) ?? visibleStages[0] ?? 1;
 
                       return (
                         <div
@@ -800,7 +831,7 @@ export default function UnitsPage({
                                 </h3>
                                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
                                   آیات {toFarsiNum(u.verseFrom || 1)} تا {toFarsiNum(u.verseTo || 1)}
-                                  {hasUnitQuestions ? ` • ${toFarsiNum(passedCount)} از ۸ مرحله` : " • مصحف و آزمون"}
+                                  {hasUnitQuestions ? ` • ${toFarsiNum(passedCount)} از ${toFarsiNum(visibleStages.length)} مرحله` : " • مصحف و آزمون"}
                                 </p>
                               </div>
                             </button>
@@ -851,7 +882,7 @@ export default function UnitsPage({
                                       <Play className="w-4 h-4 fill-white" />
                                       <span>
                                         {isComplete
-                                          ? "مرور مرحله ۱: واژگان"
+                                          ? `مرور مرحله ${toFarsiNum(visibleStages[0] ?? 1)}: ${STAGE_SHORT_LABELS[visibleStages[0] ?? 1]}`
                                           : `شروع مرحله ${toFarsiNum(activeStage)}: ${STAGE_SHORT_LABELS[activeStage]}`}
                                       </span>
                                     </button>
@@ -865,9 +896,9 @@ export default function UnitsPage({
                                     </button>
                                   </div>
 
-                                  {/* شبکهٔ تمیز ۸ مرحله */}
+                                  {/* شبکهٔ تمیز مراحل فعال */}
                                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                                    {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => {
+                                    {visibleStages.map((s) => {
                                       const passed = !!u.stagePassed[s];
                                       const lessonsDone = passed ? LESSONS_PER_STAGE : (u.stageLessons?.[s] ?? 0);
                                       const inProgress = !passed && lessonsDone > 0;
@@ -951,7 +982,7 @@ export default function UnitsPage({
                                         <span>اتصال آیات</span>
                                       </button>
                                     )}
-                                    {hasUnitQuestions && (!u.stagePassed[1] || devMode) && (
+                                    {goals.vocab && hasUnitQuestions && (!u.stagePassed[1] || devMode) && (
                                       <button
                                         type="button"
                                         onClick={() => setPrescreenUnitId(u.unitId)}

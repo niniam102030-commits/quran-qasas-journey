@@ -33,6 +33,7 @@ import {
 } from "../../learning/recitationItems";
 import type { ReciteSessionItem } from "../../services/recitationSessionService";
 import { useLearningStore } from "../../store/useLearningStore";
+import { usePreferencesStore } from "../../store/usePreferencesStore";
 
 interface WordUiState extends WordAlignment {
   wordId: string;
@@ -61,6 +62,7 @@ interface Props {
 
 export default function ReciteItemView({ item, locked = false, onDone }: Props) {
   const { spec, words, linkWords } = item;
+  const verseNumberEnabled = usePreferencesStore((s) => s.goals.verseNumber);
   const segments = useMemo(() => segmentVerse(words.map((w) => ({ text: w.ar }))), [words]);
   const weakIdxs = useMemo(() => {
     // کلمات بلندتر (یک‌سوم بلندتر آیه) در قالب محو زودتر پنهان می‌شوند
@@ -369,16 +371,20 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
       <div className="flex items-center gap-2 mb-1">
         <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">تلاوت</span>
         <div className="text-sm font-black text-rose-900 dark:text-rose-100">{MODE_TITLES[spec.mode]}</div>
-        <div className="text-[11px] text-rose-700/70 dark:text-rose-300/70">آیهٔ {toFa(spec.verse)}</div>
+        {verseNumberEnabled && (
+          <div className="text-[11px] text-rose-700/70 dark:text-rose-300/70">آیهٔ {toFa(spec.verse)}</div>
+        )}
         {spec.mode === "fade" && (
           <div className="text-[11px] text-rose-700/70 dark:text-rose-300/70">نگاه: {toFa(peeks)} از {toFa(2)}</div>
         )}
       </div>
 
-      {spec.mode === "link" && linkWords && (
+      {(spec.mode === "link" || (spec.mode === "voice" && !verseNumberEnabled)) && linkWords && (
         <div className="mb-3 rounded-2xl bg-white/70 dark:bg-slate-900/50 border border-rose-200 dark:border-rose-900 p-3">
           <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
-            آیهٔ {toFa(spec.linkFromVerse ?? 0)} — از انتهای این آیه، آیهٔ بعد را از حفظ ادامه بده:
+            {verseNumberEnabled
+              ? `آیهٔ ${toFa(spec.linkFromVerse ?? 0)} — از انتهای این آیه، آیهٔ بعد را از حفظ ادامه بده:`
+              : "با توجه به این آیه، آیهٔ بعدی را از حفظ بخوان:"}
           </div>
           <div className="quran-text text-lg leading-9 text-slate-800 dark:text-slate-100">
             {linkWords.map((w) => w.ar).join(" ")}
@@ -387,7 +393,9 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
       )}
       {spec.mode === "voice" && (
         <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-2">
-          این کارت امروز سررسید است؛ آیه را کامل از حفظ بخوان تا مرورش ثبت شود.
+          {!verseNumberEnabled && !linkWords
+            ? "آیهٔ آغازین سوره را کامل از حفظ بخوان تا مرورش ثبت شود."
+            : "این کارت امروز سررسید است؛ آیه را کامل از حفظ بخوان تا مرورش ثبت شود."}
         </p>
       )}
       {spec.mode === "blind" && (

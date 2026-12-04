@@ -3,7 +3,7 @@
 import { Capacitor } from "@capacitor/core";
 import { LocalNotifications } from "@capacitor/local-notifications";
 import { ldb } from "../db/learningDb";
-import { reviewDebt } from "../learning/cardScheduler";
+import { countServableDailyReview } from "../store/useLearningStore";
 import { usePreferencesStore } from "../store/usePreferencesStore";
 
 const DAILY_REMINDER_ID = 1;
@@ -70,12 +70,11 @@ export async function syncDailyReminder(opts?: {
       if (perm.display !== "granted") return;
     }
 
-    const [attempts, cards] = await Promise.all([
+    const [attempts, debt] = await Promise.all([
       ldb.attempts.toArray(),
-      ldb.cards.toArray(),
+      countServableDailyReview(),
     ]);
     const hour = reminderHourOverride ?? bestReminderHour(attempts);
-    const debt = reviewDebt(cards);
     const body =
       debt > 0
         ? `${toFarsi(debt)} کارت مرور منتظر توست؛ چله‌ات را زنده نگه دار`

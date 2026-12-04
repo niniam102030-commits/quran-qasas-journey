@@ -94,7 +94,9 @@ function stripFramedDuplicate(prompt: string, framed: string | undefined): strin
   const norm = (s: string) => s.replace(/\s+/g, " ").trim();
   const target = norm(framed);
   if (!target) return prompt;
-  const stripped = prompt.replace(/«([^»]+)»/g, (m, inner: string) => (norm(inner) === target ? "" : m));
+  let stripped = prompt.replace(/«([^»]+)»/g, (m, inner: string) => (norm(inner) === target ? "" : m));
+  // اگر نقل‌قول داخل پرانتز بود (مثل `(«...»)`), پرانتز خالی هم حذف شود
+  stripped = stripped.replace(/\(\s*\)/g, "");
   return stripped.replace(/\s{2,}/g, " ").replace(/\s+([؟?،.:؛])/g, "$1").trim();
 }
 
@@ -150,14 +152,21 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
     [q.id, q.options, shuffleSalt],
   );
   const displayPrompt = useMemo(() => {
-    let p = stripFramedDuplicate(q.promptFa ?? "", q.stem?.ar ?? q.stem?.arText);
+    const framedAr = q.stem?.ar ?? q.stem?.arText ?? resolvedStem.arText;
+    if (framedAr) {
+      if (q.type === "NEXT_VERSE_CHOICE") return "آیهٔ بعدی کدام است؟";
+      if (q.type === "PREV_VERSE_CHOICE") return "آیهٔ قبلی کدام است؟";
+    }
+    if (q.type === "BUILD_NEXT_VERSE") return "بخش‌های آیهٔ بعدی را به ترتیب بچینید";
+    if (q.type === "BUILD_PREV_VERSE") return "بخش‌های آیهٔ قبلی را به ترتیب بچینید";
+    let p = stripFramedDuplicate(q.promptFa ?? "", framedAr);
     // ترجمه‌ی مورد سؤال در کادر ساقه هم نمایش داده می‌شود؛ نقل‌قولش در متن
     // سؤال تکرار است و حذف می‌شود (فقط وقتی کادر ساقه واقعاً هست).
     if (q.type === "TRANSLATION_TO_VERSE" && (q.stem?.fa || q.stem?.showFa)) {
       p = stripAskedTranslation(p);
     }
     return p;
-  }, [q.promptFa, q.stem?.ar, q.stem?.arText, q.stem?.fa, q.stem?.showFa, q.type]);
+  }, [q.promptFa, q.stem?.ar, q.stem?.arText, q.stem?.fa, q.stem?.showFa, q.type, resolvedStem.arText]);
   // راهنمای هوشمند بدون لو دادن پاسخ: در سوالات چهارگزینه‌ای یک گزینه نادرست حذف می‌شود
   const eliminatedChoiceId = useMemo(() => {
     if (!hint || q.shape !== "choice") return null;
