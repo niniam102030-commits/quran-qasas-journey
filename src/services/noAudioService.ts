@@ -1,8 +1,18 @@
 // src/services/noAudioService.ts
 // حالت «بدون صوت» برای امروز + صف فعالیت‌های صوتی معوق (مورد ۴)
+import { ACTIVE_PROFILE_STORAGE_KEY, MAIN_PROFILE_ID } from "../db/learningDb";
 import { getMeta, setMeta } from "./metaStore";
 
-const KEY = "no_audio_date";
+/** کلید جداگانه برای هر پروفایل؛ بدون این، حالت «بدون صوت» بین پروفایل‌ها نشت می‌کرد. */
+function storageKey(): string {
+  let pid = MAIN_PROFILE_ID;
+  try {
+    pid = localStorage.getItem(ACTIVE_PROFILE_STORAGE_KEY) || MAIN_PROFILE_ID;
+  } catch {
+    // ignore
+  }
+  return `no_audio_date:${pid}`;
+}
 
 function todayLocalIso(): string {
   const d = new Date();
@@ -14,7 +24,7 @@ function todayLocalIso(): string {
 export function isNoAudioToday(): boolean {
   if (typeof window === "undefined") return false;
   try {
-    return localStorage.getItem(KEY) === todayLocalIso();
+    return localStorage.getItem(storageKey()) === todayLocalIso();
   } catch {
     return false;
   }
@@ -23,8 +33,8 @@ export function isNoAudioToday(): boolean {
 export function setNoAudioToday(on: boolean): void {
   if (typeof window === "undefined") return;
   try {
-    if (on) localStorage.setItem(KEY, todayLocalIso());
-    else localStorage.removeItem(KEY);
+    if (on) localStorage.setItem(storageKey(), todayLocalIso());
+    else localStorage.removeItem(storageKey());
   } catch {
     // نادیده گرفتن خطای حافظه
   }

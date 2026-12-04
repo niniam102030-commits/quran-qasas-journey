@@ -75,6 +75,9 @@ jobs:
             export KEYSTORE_PATH="$PWD/app/release-keystore.jks"
             ./gradlew assembleRelease --no-daemon
             echo "APK_PATH=android/app/build/outputs/apk/release/app-release.apk" >> "$GITHUB_ENV"
+          elif [ "${GITHUB_REF}" != "${GITHUB_REF#refs/tags/}" ]; then
+            echo "::error::Refusing to publish a tagged release with an unsigned debug APK. Set KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS and KEY_PASSWORD in repository secrets."
+            exit 1
           else
             echo "::warning::KEYSTORE_BASE64/KEYSTORE_PASSWORD/KEY_ALIAS/KEY_PASSWORD secrets are not set. Falling back to ephemeral debug APK which CANNOT upgrade previous installs without uninstalling and losing user data."
             ./gradlew assembleDebug --no-daemon

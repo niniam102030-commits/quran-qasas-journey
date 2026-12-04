@@ -117,15 +117,89 @@ export async function validateContentFile(filePath, baseVersesMap) {
         }
       }
     } else if (q.shape === "cloze") {
-      if (!Array.isArray(q.bank) || typeof q.answer !== "object") {
+      if (!Array.isArray(q.bank) || typeof q.answer !== "object" || q.answer === null) {
         errors.push(`${prefix} Cloze question missing bank or answer object`);
       } else {
-        const bankIds = new Set(q.bank.map((b) => b.id));
-        for (const [gapIdx, bId] of Object.entries(q.answer)) {
-          if (!bankIds.has(bId)) {
+        const bankById = new Map(q.bank.map((b) => [b.id, b]));
+        const bankIds = new Set(bankById.keys());
+        const usedBankIds = new Set();
+        const gapEntries = Object.entries(q.answer);
+
+        for (const [gapIdx, bId] of gapEntries) {
+          const item = bankById.get(bId);
+          if (!item) {
             errors.push(`${prefix} Gap '${gapIdx}' points to non-existent bank id '${bId}'`);
+            continue;
+          }
+          // اگر آیتم چندکلمه‌ای (wordIdx با طول > ۱) باشد، تکرار bId فقط برای همان اندیس‌های wordIdx مجاز است
+          const coversMultiWord = Array.isArray(item.wordIdx) && item.wordIdx.includes(Number(gapIdx));
+          if (usedBankIds.has(bId) && !coversMultiWord) {
+            errors.push(
+              `${prefix} Bank id '${bId}' is used as the answer for more than one gap — question is unsolvable`,
+            );
+          }
+          usedBankIds.add(bId);
+        }
+
+        if (gapEntries.length === 0) {
+          errors.push(`${prefix} Cloze question has no gaps`);
+        }
+        if (bankIds.size !== q.bank.length) {
+          errors.push(`${prefix} Cloze bank contains duplicate ids`);
+        }
+        if (q.bank.length < usedBankIds.size) {
+          errors.push(
+            `${prefix} Cloze bank (${q.bank.length}) is smaller than the number of distinct answer items (${usedBankIds.size})`,
+          );
+        }
+
+        const bankTexts = new Map();
+        for (const b of q.bank) {
+          const t = String(b.ar ?? b.fa ?? "").trim();
+          if (!t) {
+            errors.push(`${prefix} Cloze bank item '${b.id}' has no renderable text (ar/fa)`);
+            continue;
+          }
+          // دو جای خالی مختلف در یک آیه می‌توانند یک واژهٔ تکراری (مثل «كَانَ» یا «مِن») باشند
+          if (!Array.isArray(b.wordIdx)) {
+            if (bankTexts.has(t)) {
+              errors.push(`${prefix} Cloze bank has duplicate text '${t}' (${bankTexts.get(t)} / ${b.id})`);
+            }
+            bankTexts.set(t, b.id);
           }
         }
+      }
+    }
+
+    // گزینه‌های سؤال‌های تک‌انتخابی: قابل رندر بودن، یکتایی متن و معتبر بودن پاسخ
+    if (Array.isArray(q.options) && q.options.length > 0) {
+      const optIds = new Set();
+      const optTexts = new Map();
+      for (const o of q.options) {
+        const text = String(
+          o.ar ??
+            o.fa ??
+            o.num ??
+            o.n ??
+            (Array.isArray(o.wordsAr) && o.wordsAr.length > 0 ? o.wordsAr.join(" ") : undefined) ??
+            (Array.isArray(o.words) && o.words.length > 0 ? o.words.join(" ") : undefined) ??
+            (o.wordRange ? `${o.wordRange.verse}:${o.wordRange.from}-${o.wordRange.to}` : undefined) ??
+            "",
+        ).trim();
+        if (!text) {
+          errors.push(`${prefix} Option '${o.id}' has no renderable content`);
+        } else if (optTexts.has(text)) {
+          errors.push(`${prefix} Duplicate option text '${text}' (${optTexts.get(text)} / ${o.id})`);
+        } else {
+          optTexts.set(text, o.id);
+        }
+        if (optIds.has(o.id)) {
+          errors.push(`${prefix} Duplicate option id '${o.id}'`);
+        }
+        optIds.add(o.id);
+      }
+      if (typeof q.answer === "string" && !optIds.has(q.answer)) {
+        errors.push(`${prefix} Answer '${q.answer}' is not one of the option ids`);
       }
     }
 
@@ -167,12 +241,13 @@ async function main() {
     return;
   }
 
+  const relDir = path.relative(ROOT_DIR, unitsDir).replace(/\\/g, "/");
   if (files.length === 0) {
-    console.log("ℹ️ No content unit files found to validate in public/content/units/.");
+    console.log(`ℹ️ No content unit files found to validate in ${relDir}/.`);
     return;
   }
 
-  console.log(`🔍 Validating ${files.length} content files in public/content/units/...`);
+  console.log(`🔍 Validating ${files.length} content files in ${relDir}/...`);
   let hasErrors = false;
 
   for (const f of files) {

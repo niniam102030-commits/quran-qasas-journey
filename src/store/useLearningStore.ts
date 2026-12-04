@@ -417,7 +417,12 @@ export const useLearningStore = create<LearningState>((set, get) => ({
       firstTargetOutcomes: {},
       sessionAnyHint: false,
       sessionAnyRequeue: false,
+      passMinAttempts: 4,
       seen: new Set(),
+      wrongQids: [],
+      practiceOnly: false,
+      recentOutcomes: [],
+      examState: null,
       summary: queue.length ? null : { total: 0, correct: 0, ratio: 0, passed: false, unlockedNext: false, debt: 0, maxCombo: 0 },
     });
   },
@@ -430,12 +435,22 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     const goals = usePreferencesStore.getState().goals;
     const dueKeys = cards.filter((c) => isDueForDailyReview(c, now) && targetAllowedByGoals(c.key, goals)).sort((a, b) => a.due.localeCompare(b.due)).map((c) => c.key);
     const picked = new Map<string, QuestionRow>();
+    // کش ترجمهٔ پایه بین تکرارهای حلقه؛ بدون آن به‌ازای هر کارت سررسید
+    // دهها خواندن تکراری از baseVerses انجام می‌شد (N+1).
+    const baseFaCache = new Map<number, string>();
     for (const k of dueKeys) {
       if (picked.size >= reviewLimit) break;
       const qs = await ldb.questions.where("targets").equals(k).toArray();
+      const missing = qs.filter((q) => {
+        const v = verseOf(q);
+        return typeof v === "number" && !baseFaCache.has(v);
+      });
+      if (missing.length > 0) {
+        for (const [v, fa] of await loadBaseFaMap(missing)) baseFaCache.set(v, fa);
+      }
       const goalQs = dropUnservableClozeFa(
         qs.filter((q) => questionAllowedByGoals(q.type, goals)),
-        await loadBaseFaMap(qs),
+        baseFaCache,
       );
       // سوال تک‌هدفه و در سطح پایدار کارت را ترجیح بده
       let cand = goalQs.filter((q) => q.stage >= 5 || q.targets.length === 1).sort((a, b) => a.targets.length - b.targets.length);
@@ -461,7 +476,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
       // مرور لمسی بدون وقفه ادامه پیدا می‌کند
     }
     const running = queue.length > 0 || voiceSession !== null;
-    set({ status: running ? "running" : "finished", sessionType: "REVIEW", unitId: null, stage: 0, remedialTag: null, cycleKind: null, combo: 0, maxCombo: 0, queue, index: 0, wrongCounts: {}, firstAttempts: [], sessionAnyHint: false, sessionAnyRequeue: false, seen: new Set(),
+    set({ status: running ? "running" : "finished", sessionType: "REVIEW", unitId: null, stage: 0, remedialTag: null, cycleKind: null, combo: 0, maxCombo: 0, queue, index: 0, wrongCounts: {}, firstAttempts: [], firstTargetOutcomes: {}, sessionAnyHint: false, sessionAnyRequeue: false, passMinAttempts: 4, seen: new Set(), wrongQids: [], practiceOnly: false, recentOutcomes: [], examState: null,
       reciteSession: voiceSession,
       summary: running ? null : { total: 0, correct: 0, ratio: 1, passed: true, unlockedNext: false, debt: 0, maxCombo: 0 } });
   },
@@ -526,9 +541,15 @@ export const useLearningStore = create<LearningState>((set, get) => ({
       index: 0,
       wrongCounts: {},
       firstAttempts: [],
+      firstTargetOutcomes: {},
       sessionAnyHint: false,
       sessionAnyRequeue: false,
+      passMinAttempts: 4,
       seen: new Set(),
+      wrongQids: [],
+      practiceOnly: false,
+      recentOutcomes: [],
+      examState: null,
       summary: queue.length ? null : { total: 0, correct: 0, ratio: 1, passed: true, unlockedNext: false, debt: 0, maxCombo: 0 },
     });
   },
@@ -567,9 +588,15 @@ export const useLearningStore = create<LearningState>((set, get) => ({
       index: 0,
       wrongCounts: {},
       firstAttempts: [],
+      firstTargetOutcomes: {},
       sessionAnyHint: false,
       sessionAnyRequeue: false,
+      passMinAttempts: 4,
       seen: new Set(),
+      wrongQids: [],
+      practiceOnly: false,
+      recentOutcomes: [],
+      examState: null,
       summary: queue.length
         ? null
         : { total: 0, correct: 0, ratio: 1, passed: true, unlockedNext: false, debt: 0, maxCombo: 0 },
@@ -588,7 +615,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     const activeSurah = getActiveSurahNumber();
     if (activeSurah === 28) {
       try {
-        const res = await fetch(`${import.meta.env.BASE_URL}content/manifest.json`);
+        const res = await fetch(`${import.meta.env.BASE_URL || "/"}content/manifest.json`);
         if (res.ok) {
           const m = (await res.json()) as { units?: { id: string; order: number }[] };
           manifestOrder = new Map((m.units ?? []).map((u) => [u.id, u.order]));
@@ -622,7 +649,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     }
 
     const dueSet = new Set(
-      allCards.filter((c) => c.state !== 0 && new Date(c.due) <= now).map((c) => c.key),
+      allCards.filter((c) => isDueForDailyReview(c, now)).map((c) => c.key),
     );
     const candidates: QuestionRow[] = [];
     for (const uid of targetUnitIds) {
@@ -656,9 +683,15 @@ export const useLearningStore = create<LearningState>((set, get) => ({
       index: 0,
       wrongCounts: {},
       firstAttempts: [],
+      firstTargetOutcomes: {},
       sessionAnyHint: false,
       sessionAnyRequeue: false,
+      passMinAttempts: 4,
       seen: new Set(),
+      wrongQids: [],
+      practiceOnly: false,
+      recentOutcomes: [],
+      examState: null,
       summary: queue.length
         ? null
         : { total: 0, correct: 0, ratio: 1, passed: true, unlockedNext: false, debt: 0, maxCombo: 0 },
@@ -708,7 +741,11 @@ export const useLearningStore = create<LearningState>((set, get) => ({
       firstTargetOutcomes: {},
       sessionAnyHint: false,
       sessionAnyRequeue: false,
+      passMinAttempts: 4,
       seen: new Set(),
+      wrongQids: [],
+      practiceOnly: false,
+      recentOutcomes: [],
       examState: null,
       summary: queue.length
         ? null
@@ -741,8 +778,10 @@ export const useLearningStore = create<LearningState>((set, get) => ({
       firstTargetOutcomes: {},
       sessionAnyHint: false,
       sessionAnyRequeue: false,
+      passMinAttempts: 4,
       seen: new Set(),
       lastResult: null,
+      examState: null,
       summary: queue.length
         ? null
         : { total: 0, correct: 0, ratio: 1, passed: true, unlockedNext: false, debt: 0, maxCombo: 0 },
