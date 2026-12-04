@@ -1,6 +1,6 @@
 // src/pages/SettingsPage.tsx
 import { useEffect, useState } from "react";
-import { Moon, Sun, Volume2, VolumeX, Vibrate, RotateCcw, Download, Upload, ChevronRight, ChevronDown, Check, AlertCircle, Bell, Mic, Trash2, Users, BookOpen, Wrench, ClipboardCopy, Share2 } from "lucide-react";
+import { Moon, Sun, Volume2, VolumeX, Vibrate, RotateCcw, Download, Upload, ChevronRight, ChevronDown, Check, AlertCircle, Bell, Mic, Trash2, Users, BookOpen, Wrench, ClipboardCopy, Share2, Loader2, Type } from "lucide-react";
 import { ldb, DEFAULT_USER_PROFILE } from "../db/learningDb";
 import { createBackupPayload, parseAndValidateBackup, restoreValidatedBackup } from "../services/backupService";
 import { bestReminderHour, syncDailyReminder } from "../services/reminderService";
@@ -25,7 +25,16 @@ import {
 import { SURAH_PACK_REGISTRY } from "../config/surahConfig";
 import { PACE_MODE_LIST } from "../learning/pace";
 import { GOAL_DEFS } from "../learning/tracks";
-import { usePreferencesStore } from "../store/usePreferencesStore";
+import {
+  MUSHAF_FONTS,
+  deleteMushafFont,
+  downloadMushafFont,
+  ensureMushafFontLoaded,
+  getDownloadedMushafFontIds,
+  getMushafFontCssStack,
+  type MushafFontId,
+} from "../services/mushafFontService";
+import { usePreferencesStore, type MushafTheme } from "../store/usePreferencesStore";
 import { Capacitor } from "@capacitor/core";
 import { App as CapApp } from "@capacitor/app";
 import { APP_VERSION } from "../appVersion";
@@ -40,10 +49,26 @@ const farsiDigits = "۰۱۲۳۴۵۶۷۸۹";
 const toFarsi = (n: number | string) =>
   String(n).replace(/[0-9]/g, (d) => farsiDigits[Number(d)]);
 
+const MUSHAF_PAPER_OPTIONS: readonly {
+  id: MushafTheme;
+  labelFa: string;
+  swatchBg: string;
+  swatchBorder: string;
+}[] = [
+  { id: "default", labelFa: "شاموا (حفظ)", swatchBg: "#FBF5E6", swatchBorder: "#C9B486" },
+  { id: "green", labelFa: "سبز سنتی", swatchBg: "#F2F7F2", swatchBorder: "#7DA88B" },
+  { id: "gold", labelFa: "طلایی", swatchBg: "#FAF0D7", swatchBorder: "#C89D3C" },
+  { id: "night", labelFa: "شب", swatchBg: "#14181F", swatchBorder: "#3A4559" },
+];
+
 export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onOpenDevTools }: Props) {
   const fontSize = usePreferencesStore((s) => s.arabicFontSize);
   const isDark = usePreferencesStore((s) => s.darkMode);
   const appTheme = usePreferencesStore((s) => s.appTheme);
+  const mushafTheme = usePreferencesStore((s) => s.mushafTheme);
+  const setMushafTheme = usePreferencesStore((s) => s.setMushafTheme);
+  const mushafFont = usePreferencesStore((s) => s.mushafFont);
+  const setMushafFont = usePreferencesStore((s) => s.setMushafFont);
   const soundEnabled = usePreferencesStore((s) => s.soundEnabled);
   const hapticsEnabled = usePreferencesStore((s) => s.hapticsEnabled);
   const paceMode = usePreferencesStore((s) => s.paceMode);
@@ -93,6 +118,57 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
   const [sherpaNotice, setSherpaNotice] = useState<string | null>(null);
   const [judgeLogCount, setJudgeLogCount] = useState<number>(0);
   const [judgeLogStatus, setJudgeLogStatus] = useState<string | null>(null);
+  const [downloadedFonts, setDownloadedFonts] = useState<Set<MushafFontId>>(() => new Set(["kfgqpc-hafs"]));
+  const [downloadingFont, setDownloadingFont] = useState<MushafFontId | null>(null);
+  const [fontLoadedReady, setFontLoadedReady] = useState<boolean>(true);
+  const [fontNotice, setFontNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void getDownloadedMushafFontIds().then((ids) => {
+      if (active) setDownloadedFonts(ids);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    void ensureMushafFontLoaded(mushafFont).then((ok) => {
+      if (active) setFontLoadedReady(ok);
+    });
+    return () => {
+      active = false;
+    };
+  }, [mushafFont]);
+
+  const handleSelectMushafFont = async (id: MushafFontId) => {
+    if (downloadedFonts.has(id)) {
+      setMushafFont(id);
+      return;
+    }
+    setDownloadingFont(id);
+    setFontNotice(null);
+    try {
+      await downloadMushafFont(id);
+      const ids = await getDownloadedMushafFontIds();
+      setDownloadedFonts(ids);
+      setMushafFont(id);
+      setFontLoadedReady(true);
+    } catch (err) {
+      setFontNotice(err instanceof Error ? err.message : "خطا در دانلود فونت");
+    } finally {
+      setDownloadingFont(null);
+    }
+  };
+
+  const handleDeleteMushafFont = async (id: MushafFontId) => {
+    await deleteMushafFont(id);
+    const ids = await getDownloadedMushafFontIds();
+    setDownloadedFonts(ids);
+    if (mushafFont === id) setMushafFont("kfgqpc-hafs");
+  };
 
   useEffect(() => {
     let active = true;
@@ -392,14 +468,137 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 <span className="text-[11px] text-slate-400">بزرگ</span>
               </div>
               <div
-                className="text-center p-3.5 rounded-2xl bg-termeh-bg/80 dark:bg-lapis-bg/80 border border-termeh-border/70 dark:border-lapis-border/60 text-slate-800 dark:text-slate-100"
+                className={`text-center p-3.5 rounded-2xl transition-colors ${
+                  mushafTheme === "green"
+                    ? "mushaf-paper-green"
+                    : mushafTheme === "gold"
+                    ? "mushaf-paper-gold"
+                    : mushafTheme === "night"
+                    ? "mushaf-paper-night"
+                    : "mushaf-paper-default"
+                }`}
                 style={{
-                  fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif",
+                  fontFamily: fontLoadedReady
+                    ? getMushafFontCssStack(mushafFont)
+                    : getMushafFontCssStack("kfgqpc-hafs"),
                   fontSize: `${fontSize}px`,
                   lineHeight: 2.1,
                 }}
               >
                 بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ۝۱
+              </div>
+            </div>
+
+            {/* رنگ کاغذ مصحف */}
+            <div className="p-4 space-y-2.5">
+              <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                رنگ کاغذ مصحف
+              </div>
+              <div className="grid grid-cols-4 gap-2">
+                {MUSHAF_PAPER_OPTIONS.map((opt) => {
+                  const active = mushafTheme === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setMushafTheme(opt.id)}
+                      className={`p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 ${
+                        active
+                          ? "border-brand-primary bg-brand-primary/10"
+                          : "border-termeh-border/80 dark:border-lapis-border/70 bg-termeh-bg/60 dark:bg-lapis-bg/60"
+                      }`}
+                    >
+                      <span
+                        className="w-5 h-5 rounded-full border-2"
+                        style={{ backgroundColor: opt.swatchBg, borderColor: opt.swatchBorder }}
+                      />
+                      <span className="text-[11px] font-bold text-slate-800 dark:text-slate-100">
+                        {opt.labelFa}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* خط مصحف (قابل دانلود) */}
+            <div className="p-4 space-y-2.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <Type className="w-4 h-4 text-brand-primary" />
+                  خط مصحف (قابل دانلود)
+                </span>
+                {fontNotice && (
+                  <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                    {fontNotice}
+                  </span>
+                )}
+              </div>
+              <div className="space-y-1.5">
+                {MUSHAF_FONTS.map((f) => {
+                  const isSelected = mushafFont === f.id;
+                  const isCached = downloadedFonts.has(f.id);
+                  const isBusy = downloadingFont === f.id;
+                  return (
+                    <div
+                      key={f.id}
+                      className={`flex items-center justify-between gap-2 p-2.5 rounded-2xl border text-xs ${
+                        isSelected
+                          ? "border-brand-primary bg-brand-primary/10"
+                          : "border-termeh-border/80 dark:border-lapis-border/70 bg-termeh-bg/60 dark:bg-lapis-bg/60"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => void handleSelectMushafFont(f.id)}
+                        disabled={isBusy}
+                        className="flex-1 text-right min-w-0"
+                      >
+                        <div className="font-bold text-slate-800 dark:text-slate-100 truncate flex items-center gap-1.5">
+                          {isSelected && <Check className="w-3.5 h-3.5 text-brand-primary shrink-0" />}
+                          <span className="truncate">{f.nameFa}</span>
+                        </div>
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                          {f.subtitleFa}
+                        </div>
+                      </button>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {isCached ? (
+                          <>
+                            <span className="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
+                              آفلاین
+                            </span>
+                            {!f.bundled && (
+                              <button
+                                type="button"
+                                onClick={() => void handleDeleteMushafFont(f.id)}
+                                title="حذف فونت دانلودشده"
+                                className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-500/10"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => void handleSelectMushafFont(f.id)}
+                            disabled={isBusy}
+                            className="px-2.5 py-1 rounded-xl bg-brand-primary text-white text-[10px] font-bold flex items-center gap-1 hover:brightness-105 disabled:opacity-50"
+                          >
+                            {isBusy ? (
+                              <Loader2 className="w-3 h-3 animate-spin" />
+                            ) : (
+                              <Download className="w-3 h-3" />
+                            )}
+                            <span>دانلود ({toFarsi(f.sizeKb)} KB)</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

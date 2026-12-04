@@ -3,9 +3,11 @@
 import { create } from "zustand";
 import { isPaceMode, type PaceMode } from "../learning/pace";
 import { isLearningTrack, goalsFromTrack, deriveTrackForGoals, type LearningTrack, type GoalFlags } from "../learning/tracks";
+import { isMushafFontId, type MushafFontId } from "../services/mushafFontService";
 
 export type AppTheme = "default" | "rose";
-export type MushafTheme = "default" | "gold" | "night";
+export type MushafTheme = "default" | "green" | "gold" | "night";
+export type MushafViewMode = "half" | "full";
 export type SoundPack = "default" | "soft";
 
 interface PreferencesState {
@@ -18,6 +20,8 @@ interface PreferencesState {
   learningTrack: LearningTrack;
   goals: GoalFlags;
   mushafTheme: MushafTheme;
+  mushafFont: MushafFontId;
+  mushafViewMode: MushafViewMode;
   soundPack: SoundPack;
   reminderEnabled: boolean;
   reminderHourOverride: number | null;
@@ -39,6 +43,8 @@ interface PreferencesState {
   setLearningTrack: (track: LearningTrack) => void;
   setGoals: (goals: GoalFlags) => void;
   setMushafTheme: (theme: MushafTheme) => void;
+  setMushafFont: (font: MushafFontId) => void;
+  setMushafViewMode: (mode: MushafViewMode) => void;
   setSoundPack: (pack: SoundPack) => void;
   setReminderEnabled: (enabled: boolean) => void;
   setReminderHourOverride: (hour: number | null) => void;
@@ -124,7 +130,19 @@ function readInitialAppTheme(): AppTheme {
 function readInitialMushafTheme(): MushafTheme {
   if (typeof window === "undefined") return "default";
   const saved = localStorage.getItem("mushaf_theme");
-  return saved === "gold" || saved === "night" ? saved : "default";
+  return saved === "green" || saved === "gold" || saved === "night" ? saved : "default";
+}
+
+function readInitialMushafFont(): MushafFontId {
+  if (typeof window === "undefined") return "kfgqpc-hafs";
+  const saved = localStorage.getItem("mushaf_font");
+  return isMushafFontId(saved) ? saved : "kfgqpc-hafs";
+}
+
+function readInitialMushafViewMode(): MushafViewMode {
+  if (typeof window === "undefined") return "half";
+  const saved = localStorage.getItem("mushaf_view_mode");
+  return saved === "full" ? "full" : "half";
 }
 
 function readInitialSoundPack(): SoundPack {
@@ -163,6 +181,8 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
   learningTrack: readInitialLearningTrack(),
   goals: readInitialGoals(),
   mushafTheme: readInitialMushafTheme(),
+  mushafFont: readInitialMushafFont(),
+  mushafViewMode: readInitialMushafViewMode(),
   soundPack: readInitialSoundPack(),
   reminderEnabled: readBool("reminder_enabled", false),
   reminderHourOverride: readInitialReminderHour(),
@@ -186,6 +206,8 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
       paceMode: readInitialPaceMode(),
       learningTrack: readInitialLearningTrack(),
       mushafTheme: readInitialMushafTheme(),
+      mushafFont: readInitialMushafFont(),
+      mushafViewMode: readInitialMushafViewMode(),
       soundPack: readInitialSoundPack(),
       reminderEnabled: readBool("reminder_enabled", false),
       reminderHourOverride: readInitialReminderHour(),
@@ -275,6 +297,20 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
       localStorage.setItem("mushaf_theme", theme);
     }
     set({ mushafTheme: theme });
+  },
+
+  setMushafFont: (font) => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem("mushaf_font", font);
+    }
+    set({ mushafFont: font });
+  },
+
+  setMushafViewMode: (mode) => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem("mushaf_view_mode", mode);
+    }
+    set({ mushafViewMode: mode });
   },
 
   setSoundPack: (pack) => {

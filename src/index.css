@@ -228,6 +228,67 @@
   .btn-3d-neutral {
     @apply btn-3d bg-white dark:bg-lapis-card border-termeh-border dark:border-lapis-border text-slate-700 dark:text-slate-100 hover:bg-slate-50;
   }
+
+  /* استایل‌های استاندارد مصحف ۱۵ سطری مدینه */
+  .mushaf-paper-default {
+    background-color: #fbf5e6;
+    color: #181818;
+    border: 2px solid #c9b486;
+    box-shadow: 0 6px 24px -8px rgba(105, 80, 35, 0.16);
+  }
+  .mushaf-paper-green {
+    background-color: #f2f7f2;
+    color: #14221a;
+    border: 2px solid #7da88b;
+    box-shadow: 0 6px 24px -8px rgba(32, 86, 52, 0.14);
+  }
+  .mushaf-paper-gold {
+    background-color: #faf0d7;
+    color: #1e170e;
+    border: 2px solid #c89d3c;
+    box-shadow: 0 6px 24px -8px rgba(145, 102, 24, 0.18);
+  }
+  .mushaf-paper-night {
+    background-color: #14181f;
+    color: #eae0c8;
+    border: 2px solid #3a4559;
+    box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.55);
+  }
+
+  .mushaf-inner-frame {
+    border: 1px solid currentColor;
+    border-color: rgba(168, 134, 72, 0.35);
+    border-radius: 1rem;
+  }
+  .mushaf-paper-green .mushaf-inner-frame {
+    border-color: rgba(74, 132, 95, 0.35);
+  }
+  .mushaf-paper-night .mushaf-inner-frame {
+    border-color: rgba(148, 163, 184, 0.25);
+  }
+
+  .mushaf-line {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    width: 100%;
+    white-space: nowrap;
+    direction: rtl;
+  }
+
+  .mushaf-surah-banner {
+    border: 1.5px solid rgba(168, 134, 72, 0.55);
+    background: linear-gradient(90deg, rgba(196, 160, 88, 0.08), rgba(196, 160, 88, 0.18), rgba(196, 160, 88, 0.08));
+    border-radius: 0.75rem;
+  }
+  .mushaf-paper-green .mushaf-surah-banner {
+    border-color: rgba(74, 132, 95, 0.5);
+    background: linear-gradient(90deg, rgba(74, 132, 95, 0.07), rgba(74, 132, 95, 0.16), rgba(74, 132, 95, 0.07));
+  }
+  .mushaf-paper-night .mushaf-surah-banner {
+    border-color: rgba(212, 175, 55, 0.4);
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.06));
+  }
 }
 
 /* جلوگیری از اسکرول و لرزش افقی در وب‌ویو اندروید */
