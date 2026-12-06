@@ -5,7 +5,8 @@ import { App as CapApp } from "@capacitor/app";
 import { usePreferencesStore } from "./store/usePreferencesStore";
 import { BottomNav, type NavTab } from "./components/layout/BottomNav";
 import { syncContent } from "./services/contentLoader";
-import { getMeta } from "./services/metaStore";
+import { getMeta, setMeta } from "./services/metaStore";
+import { ldb } from "./db/learningDb";
 import { syncDailyReminder } from "./services/reminderService";
 import { loadFsrsTuningFromMeta, runDailyFsrsTuningIfNeeded } from "./services/fsrsTuningService";
 import { initProfileRegistry } from "./services/profileManager";
@@ -25,7 +26,7 @@ import PracticeHubPage from "./pages/PracticeHubPage";
 import VocabBookPage from "./pages/VocabBookPage";
 import AudioLessonPage from "./pages/AudioLessonPage";
 import MutashabihatModal from "./components/mushaf/MutashabihatModal";
-import OnboardingFlow from "./components/onboarding/OnboardingFlow";
+import OnboardingFlow, { ONBOARDING_STORAGE_KEY } from "./components/onboarding/OnboardingFlow";
 import DevModeModal from "./components/dev/DevModeModal";
 
 export type AppView =
@@ -64,6 +65,11 @@ export default function App() {
 
   const runContentSync = () => {
     initProfileRegistry();
+    try {
+      void navigator.storage?.persist?.();
+    } catch {
+      // ignore unsupported persistent storage API
+    }
     setSyncing(true);
     setSyncError(null);
     setSyncProgress(null);
@@ -71,8 +77,40 @@ export default function App() {
       .then(async () => {
         await loadFsrsTuningFromMeta();
         void runDailyFsrsTuningIfNeeded();
-        const done = await getMeta<boolean>("onboardingDone", false);
-        setNeedsOnboarding(!done);
+        const metaDone = await getMeta<boolean>("onboardingDone", false);
+        let lsDone = false;
+        try {
+          lsDone = typeof localStorage !== "undefined" && localStorage.getItem(ONBOARDING_STORAGE_KEY) === "true";
+        } catch {
+          // ignore storage access errors
+        }
+        let hasExistingData = false;
+        if (!metaDone && !lsDone) {
+          const [attemptsCount, cardsCount, audioCount, progressRows] = await Promise.all([
+            ldb.attempts.count(),
+            ldb.cards.count(),
+            ldb.surahAudioCache.count(),
+            ldb.unitProgress.toArray(),
+          ]);
+          const hasStageProgress = progressRows.some(
+            (p) =>
+              Object.values(p.stagePassed ?? {}).some(Boolean) ||
+              Object.values(p.stageLessons ?? {}).some((n) => n > 0),
+          );
+          hasExistingData = attemptsCount > 0 || cardsCount > 0 || audioCount > 0 || hasStageProgress;
+        }
+        const onboardingComplete = metaDone || lsDone || hasExistingData;
+        if (onboardingComplete) {
+          if (!metaDone) await setMeta("onboardingDone", true);
+          try {
+            if (!lsDone && typeof localStorage !== "undefined") {
+              localStorage.setItem(ONBOARDING_STORAGE_KEY, "true");
+            }
+          } catch {
+            // ignore storage access errors
+          }
+        }
+        setNeedsOnboarding(!onboardingComplete);
         setSyncVersion((v) => v + 1);
         setSyncError(null);
         void syncDailyReminder({ requestPermission: false });
@@ -262,7 +300,7 @@ export default function App() {
       {syncing && !syncError && (
         <div role="status" aria-live="polite" dir="rtl" className="min-h-[55vh] flex flex-col items-center justify-center gap-3 p-6 text-center">
           <span className="h-8 w-8 animate-spin rounded-full border-4 border-amber-600 border-t-transparent" />
-          <p className="font-bold">در حال آماده‌سازی محتوای آموزشی…</p>
+          <p className="font-bold">در حال همگام‌سازی محتوای آموزشی… (پیشرفت و فایل‌های شما محفوظ است)</p>
           {syncProgress && syncProgress.total > 0 && (
             <div className="w-full max-w-xs space-y-1.5">
               <div className="h-2 w-full rounded-full bg-amber-100 dark:bg-slate-800 overflow-hidden">

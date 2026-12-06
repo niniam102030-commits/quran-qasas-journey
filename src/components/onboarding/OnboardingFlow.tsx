@@ -15,8 +15,17 @@ import { setMeta } from "../../services/metaStore";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
 import LearningSessionPage from "../../pages/LearningSessionPage";
 
+export const ONBOARDING_STORAGE_KEY = "qasas.onboardingDone.v1";
+
 export async function completeOnboarding(): Promise<void> {
   await setMeta("onboardingDone", true);
+  try {
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(ONBOARDING_STORAGE_KEY, "true");
+    }
+  } catch {
+    // ignore storage access errors
+  }
 }
 
 interface Props {
