@@ -141,7 +141,7 @@ describe("precisionGen helpers & deterministic generators (A1)", () => {
       const q = genWaqfQuestion(v, { seed: n });
       expect(q).not.toBeNull();
       expect(q!.kind).toBe("waqf");
-      expect(q!.promptFa).toBe("عند الوقف على آخر هذه الآية، كيف تُنطق الكلمة الأخيرة؟");
+      expect(q!.promptFa).toBe("هنگام وقف بر آخرین واژهٔ این آیه، کلمهٔ پایانی چگونه تلفظ می‌شود؟");
       expect(q!.answer).toBe(expectedStopped);
       expect(q!.options).toHaveLength(4);
       const labels = q!.options.map((o) => o.ar);

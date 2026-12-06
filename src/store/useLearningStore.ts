@@ -232,7 +232,7 @@ export async function buildDailyReviewQueue(reviewLimit: number, now: Date = new
       for (const [v, fa] of await loadBaseFaMap(missing)) baseFaCache.set(v, fa);
     }
     const goalQs = dropUnservableClozeFa(
-      qs.filter((q) => questionAllowedByGoals(q.type, goals)),
+      qs.filter((q) => questionAllowedByGoals(q, goals)),
       baseFaCache,
     );
     // سوال تک‌هدفه و در سطح پایدار کارت را ترجیح بده
@@ -295,12 +295,12 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     set({ status: "loading", summary: null, lastResult: null, reciteSession: null });
     const goals = usePreferencesStore.getState().goals;
     const rawStageQs = await ldb.questions.where("[unitId+stage]").equals([unitId, stage]).toArray();
-    let stageQs = rawStageQs.filter((q) => questionAllowedByGoals(q.type, goals));
+    let stageQs = rawStageQs.filter((q) => questionAllowedByGoals(q, goals));
     // مرور درهم: سوال‌های مرحله ۸ و ۷ واحدهای قبلی
     const prog = await ldb.unitProgress.toArray();
     const done = new Set(prog.filter((p) => p.stagePassed[8]).map((p) => p.unitId));
     let reviewQs = (await ldb.questions.where("stage").anyOf(7, 8).toArray()).filter(
-      (q) => done.has(q.unitId) && q.unitId !== unitId && questionAllowedByGoals(q.type, goals),
+      (q) => done.has(q.unitId) && q.unitId !== unitId && questionAllowedByGoals(q, goals),
     );
     // CLOZE_FAهای بدون قالبِ قابل‌ساخت در هیچ درسی سرو نمی‌شوند
     const baseFa = await loadBaseFaMap([...stageQs, ...reviewQs]);
@@ -431,7 +431,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     set({ status: "loading", summary: null, lastResult: null, reciteSession: null });
     const goals = usePreferencesStore.getState().goals;
     const rawUnitQs = await ldb.questions.where("unitId").equals(unitId).toArray();
-    const goalFilteredQs = rawUnitQs.filter((q) => questionAllowedByGoals(q.type, goals));
+    const goalFilteredQs = rawUnitQs.filter((q) => questionAllowedByGoals(q, goals));
     const unitQs = dropUnservableClozeFa(goalFilteredQs, await loadBaseFaMap(goalFilteredQs));
     const weekAgo = Date.now() - 7 * 86400_000;
     const recentAttempts = await ldb.attempts.where("unitId").equals(unitId).toArray();
@@ -543,7 +543,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
 
     const goals = usePreferencesStore.getState().goals;
     const queue = shuffle(
-      [...picked.values()].filter((q) => questionAllowedByGoals(q.type, goals)),
+      [...picked.values()].filter((q) => questionAllowedByGoals(q, goals)),
       rng(Date.now() & 0xffff),
     ).slice(0, size);
     set({
@@ -591,11 +591,11 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     const goals = usePreferencesStore.getState().goals;
     let queue = rawQs
       .filter((q): q is QuestionRow => Boolean(q))
-      .filter((q) => questionAllowedByGoals(q.type, goals));
+      .filter((q) => questionAllowedByGoals(q, goals));
     if (queue.length === 0 && usePreferencesStore.getState().devMode) {
       const allQs = await ldb.questions.toArray();
       queue = shuffle(
-        allQs.filter((q) => questionAllowedByGoals(q.type, goals)),
+        allQs.filter((q) => questionAllowedByGoals(q, goals)),
         rng(Date.now() & 0xffff),
       ).slice(0, size);
     }
@@ -680,7 +680,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     for (const uid of targetUnitIds) {
       const uQs = await ldb.questions.where("unitId").equals(uid).toArray();
       for (const q of uQs) {
-        if (q.stage >= 5 && q.stage <= 8 && questionAllowedByGoals(q.type, goals)) {
+        if (q.stage >= 5 && q.stage <= 8 && questionAllowedByGoals(q, goals)) {
           candidates.push(q);
         }
       }

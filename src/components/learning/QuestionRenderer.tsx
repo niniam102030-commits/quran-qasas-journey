@@ -27,6 +27,9 @@ export type RenderableQuestion = QuestionRow & {
   stem?: {
     ar?: string;
     arText?: string;
+    openingAr?: string;
+    arPrefix?: string;
+    hideLastWords?: number;
     fa?: string;
     faTemplate?: string;
     verse?: number;
@@ -124,6 +127,56 @@ function renderRichFa(text: string | undefined) {
   });
 }
 
+export function formatOpeningPrefix(text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed) return "";
+  if (trimmed.endsWith("…") || trimmed.endsWith("...")) return trimmed;
+  return `${trimmed} …`;
+}
+
+export function extractEndingPrefixFromWords(
+  words: { i: number; ar: string }[],
+  q: Pick<RenderableQuestion, "stem" | "options" | "answer">,
+): string | undefined {
+  if (words.length === 0) return undefined;
+  const hideLast = q.stem?.hideLastWords;
+  if (typeof hideLast === "number" && hideLast > 0) {
+    const keep = words.length - hideLast;
+    return keep > 0 ? formatOpeningPrefix(words.slice(0, keep).map((w) => w.ar).join(" ")) : undefined;
+  }
+  const correctOpt = q.options?.find((o) => o.id === q.answer);
+  let keep = 0;
+  if (correctOpt?.wordRange?.from) {
+    keep = correctOpt.wordRange.from - 1;
+  } else if (correctOpt?.words?.length && correctOpt.words.every((id) => /^w\d+_\d+_\d+$/.test(id))) {
+    const indices = correctOpt.words.map((id) => Number(/^w\d+_\d+_(\d+)$/.exec(id)![1]));
+    keep = Math.min(...indices) - 1;
+  } else if (correctOpt?.ar?.trim()) {
+    const endCount = correctOpt.ar.trim().split(/\s+/).length;
+    keep = words.length - endCount;
+  }
+  return keep > 0 && keep < words.length
+    ? formatOpeningPrefix(words.slice(0, keep).map((w) => w.ar).join(" "))
+    : undefined;
+}
+
+export function adaptPromptForNoVerseNumber(prompt: string, type: string, hasFramedAr: boolean): string {
+  if (type === "ENDING_CHOICE" && hasFramedAr) return "بخش پایانی این آیه کدام است؟";
+  if (type === "CLOZE_COMPLETE_REST") return "ابتدای این آیه داده شده است؛ ادامهٔ آن را تا پایان تکمیل کنید:";
+  if (type === "CLOZE_AR") return "جاهای خالی این آیه را از بانک کلمات تکمیل کنید:";
+  if (type === "MUTASHABIH_SPOT") return "کدام گزینه متن کاملاً صحیح و منطبق با مصحف است؟";
+  if (type === "ORDER_VERSES") return "آیات زیر را به ترتیب صحیح مصحف مرتب کنید:";
+
+  let res = prompt
+    .replace(/\(\s*آیه[ٔی]?\s*[۰-۹0-9]+\s*\)/g, "")
+    .replace(/آیات\s+[۰-۹0-9]+\s*(?:و|تا)\s*[۰-۹0-9]+(?:\s+سوره[ٔی]?\s*(?:مبارکه[ٔی]?\s*)?قصص)?/g, "این آیات")
+    .replace(
+      /آیه[ٔی]?\s*(?:شماره[ٔی]?\s*)?(?:[۰-۹0-9]+|اول|دوم|سوم|چهارم|پنجم)(?:\s+سوره[ٔی]?\s*(?:مبارکه[ٔی]?\s*)?قصص)?/g,
+      "این آیه",
+    );
+  return res.replace(/\s{2,}/g, " ").replace(/\s+([؟?،.:؛])/g, "$1").trim();
+}
+
 const isArabicItem = (o: Item, rangeLabels: Record<string, string>) =>
   Boolean(o.ar?.trim() || o.wordsAr?.length || o.wordRange || (o.words?.length && rangeLabels[o.id]));
 
@@ -145,28 +198,43 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
   const [resolvedStem, setResolvedStem] = useState<{ arText?: string; fa?: string }>({});
   const [shuffleSalt] = useState(() => Math.floor(Math.random() * 0xffff));
   const arabicFontSize = usePreferencesStore((s) => s.arabicFontSize);
+  const verseNumberEnabled = usePreferencesStore((s) => s.goals.verseNumber);
   const { playSfx } = useHapticsAndSfx();
   const arStyle = useMemo(() => makeArStyle(arabicFontSize), [arabicFontSize]);
   const shuffledOptions = useMemo(
     () => shuffleItems(q.options ?? [], `choice:${q.id}:${shuffleSalt}`),
     [q.id, q.options, shuffleSalt],
   );
+  const directOpeningAr = q.stem?.openingAr?.trim() || q.stem?.arPrefix?.trim() || undefined;
+  const framedAr =
+    q.stem?.ar ??
+    q.stem?.arText ??
+    (directOpeningAr ? formatOpeningPrefix(directOpeningAr) : undefined) ??
+    resolvedStem.arText;
+
   const displayPrompt = useMemo(() => {
-    const framedAr = q.stem?.ar ?? q.stem?.arText ?? resolvedStem.arText;
-    if (framedAr) {
-      if (q.type === "NEXT_VERSE_CHOICE") return "آیهٔ بعدی کدام است؟";
-      if (q.type === "PREV_VERSE_CHOICE") return "آیهٔ قبلی کدام است؟";
+    let p: string;
+    if (framedAr && q.type === "NEXT_VERSE_CHOICE") {
+      p = "آیهٔ بعدی کدام است؟";
+    } else if (framedAr && q.type === "PREV_VERSE_CHOICE") {
+      p = "آیهٔ قبلی کدام است؟";
+    } else if (q.type === "BUILD_NEXT_VERSE") {
+      p = "بخش‌های آیهٔ بعدی را به ترتیب بچینید";
+    } else if (q.type === "BUILD_PREV_VERSE") {
+      p = "بخش‌های آیهٔ قبلی را به ترتیب بچینید";
+    } else {
+      p = stripFramedDuplicate(q.promptFa ?? "", framedAr);
+      // ترجمه‌ی مورد سؤال در کادر ساقه هم نمایش داده می‌شود؛ نقل‌قولش در متن
+      // سؤال تکرار است و حذف می‌شود (فقط وقتی کادر ساقه واقعاً هست).
+      if (q.type === "TRANSLATION_TO_VERSE" && (q.stem?.fa || q.stem?.showFa)) {
+        p = stripAskedTranslation(p);
+      }
     }
-    if (q.type === "BUILD_NEXT_VERSE") return "بخش‌های آیهٔ بعدی را به ترتیب بچینید";
-    if (q.type === "BUILD_PREV_VERSE") return "بخش‌های آیهٔ قبلی را به ترتیب بچینید";
-    let p = stripFramedDuplicate(q.promptFa ?? "", framedAr);
-    // ترجمه‌ی مورد سؤال در کادر ساقه هم نمایش داده می‌شود؛ نقل‌قولش در متن
-    // سؤال تکرار است و حذف می‌شود (فقط وقتی کادر ساقه واقعاً هست).
-    if (q.type === "TRANSLATION_TO_VERSE" && (q.stem?.fa || q.stem?.showFa)) {
-      p = stripAskedTranslation(p);
+    if (!verseNumberEnabled) {
+      p = adaptPromptForNoVerseNumber(p, q.type, Boolean(framedAr));
     }
     return p;
-  }, [q.promptFa, q.stem?.ar, q.stem?.arText, q.stem?.fa, q.stem?.showFa, q.type, resolvedStem.arText]);
+  }, [q.promptFa, q.stem?.fa, q.stem?.showFa, q.type, framedAr, verseNumberEnabled]);
   // راهنمای هوشمند بدون لو دادن پاسخ: در سوالات چهارگزینه‌ای یک گزینه نادرست حذف می‌شود
   const eliminatedChoiceId = useMemo(() => {
     if (!hint || q.shape !== "choice") return null;
@@ -219,21 +287,27 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
     // VERSE_TO_NUMBER استثناست: ساقه‌اش فقط شماره‌ی آیه را دارد و متن آیه
     // موضوع سؤال است (گزینه‌ها شماره‌اند)، پس متن باید از داده‌ی پایه بیاید.
     const needAr = Boolean((stem?.showVerse || stem?.showAr || q.type === "VERSE_TO_NUMBER") && !stem?.ar && !stem?.arText);
-    if (!verseNum || (!needFa && !needAr)) {
+    const needEndingPrefix = Boolean(q.type === "ENDING_CHOICE" && !stem?.ar && !stem?.arText && !directOpeningAr);
+    if (!verseNum || (!needFa && !needAr && !needEndingPrefix)) {
       setResolvedStem({});
       return () => { active = false; };
     }
     ldb.baseVerses.get(verseKey(getActiveSurahNumber(), verseNum)).then((verse) => {
       if (!active) return;
+      const words = (verse?.words as { i: number; ar: string }[] | undefined) ?? [];
       setResolvedStem({
-        arText: needAr ? (verse?.arText as string | undefined) : undefined,
+        arText: needAr
+          ? (verse?.arText as string | undefined)
+          : needEndingPrefix
+          ? extractEndingPrefixFromWords(words, q)
+          : undefined,
         fa: needFa ? (verse?.fa as string | undefined) : undefined,
       });
     }).catch(() => {
       if (active) setResolvedStem({});
     });
     return () => { active = false; };
-  }, [q.id, q.stem]);
+  }, [q.id, q.stem, q.type, q.verse, directOpeningAr]);
 
   useEffect(() => {
     t0.current = Date.now();
@@ -266,9 +340,9 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
         </h2>
 
         {/* Stem Arabic or Persian Text (Iranian-Islamic Tazhib Frame) */}
-        {(q.stem?.ar || q.stem?.arText || resolvedStem.arText) && (
+        {framedAr && (
           <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-b from-[#fffdf7] to-[#f8f2e4] dark:from-[#162032] dark:to-[#1a2639] border-2 border-[#d4af37]/65 dark:border-teal-700/70 tazhib-frame text-center">
-            <p style={arStyle}>{q.stem?.ar ?? q.stem?.arText ?? resolvedStem.arText}</p>
+            <p style={arStyle}>{framedAr}</p>
           </div>
         )}
         {q.type !== "CLOZE_FA" && ((q.stem?.fa && !q.stem.ar) || resolvedStem.fa) && (
@@ -386,7 +460,7 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
               <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <span>
                 {q.shape === "choice"
-                  ? `یک گزینه نادرست حذف شد.${q.stem?.verse ? ` (مربوط به آیه ${toFarsiNum(q.stem.verse)} سوره قصص)` : ""}`
+                  ? `یک گزینه نادرست حذف شد.${verseNumberEnabled && q.stem?.verse ? ` (مربوط به آیه ${toFarsiNum(q.stem.verse)} سوره قصص)` : ""}`
                   : q.shape === "order"
                   ? "قطعه بعدی صحیح در کادر پایین با حاشیه طلایی مشخص شد."
                   : q.shape === "match"

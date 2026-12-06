@@ -10,6 +10,8 @@ export interface PlannerQuestion {
   difficulty: number; // 1..5
   type: string;
   targets: string[];
+  verse?: number;
+  stem?: Record<string, unknown>;
 }
 
 export type SessionType = "STAGE" | "REVIEW" | "REMEDIAL" | "CUMULATIVE" | "TESTOUT" | "DRILL" | "EXAM";
@@ -84,10 +86,10 @@ export function planStage(
   const rand = rng(opts.seed ?? 1);
   const recent = opts.recentIds ?? new Set<string>();
   const filteredStage = opts.goals
-    ? stageQuestions.filter((q) => questionAllowedByGoals(q.type, opts.goals!))
+    ? stageQuestions.filter((q) => questionAllowedByGoals(q, opts.goals!))
     : stageQuestions;
   const filteredReview = opts.goals
-    ? reviewPool.filter((q) => questionAllowedByGoals(q.type, opts.goals!))
+    ? reviewPool.filter((q) => questionAllowedByGoals(q, opts.goals!))
     : reviewPool;
   if (filteredStage.length === 0) return [];
 

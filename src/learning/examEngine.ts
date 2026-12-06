@@ -170,7 +170,8 @@ export function assembleExamQueue(input: {
   const seed = input.seed ?? Date.now() & 0xffff;
   const surah = input.surah ?? 28;
   const goals = input.goals;
-  const allowQ = (q: { type: string }) => !goals || questionAllowedByGoals(q.type, goals);
+  const allowQ = (q: { type: string; verse?: number; stem?: Record<string, unknown> }) =>
+    !goals || questionAllowedByGoals(q, goals);
   const rand = rng(seed);
 
   const { scopeUnits, scopeVerses, unitIds } = resolveScopeUnitsAndVerses(input.scope, input.units, input.verses);

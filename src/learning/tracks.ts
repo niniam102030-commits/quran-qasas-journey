@@ -125,8 +125,46 @@ export function questionGoalCategory(type: string): GoalId {
   return "hifz";
 }
 
-export function questionAllowedByGoals(type: string, goals: GoalFlags): boolean {
-  return goals[questionGoalCategory(type)];
+export interface GoalFilterQuestion {
+  type: string;
+  verse?: number;
+  stem?: Record<string, unknown>;
+}
+
+/**
+ * سؤال‌هایی که بدون دانستن شمارهٔ آیه اصلاً قابل پاسخ نیستند (مثل تکمیل آیهٔ ۱
+ * که فقط ۱ کلمه دارد و بدون نمایش متن آغازین، صرفاً شمارهٔ آیه را می‌پرسد).
+ */
+export function questionRequiresVerseNumber(q: GoalFilterQuestion): boolean {
+  if (NUMBER_TYPES.has(q.type)) return true;
+  if (q.type === "ENDING_CHOICE") {
+    const s = q.stem;
+    const v = typeof s?.verse === "number" ? s.verse : q.verse;
+    if (
+      v === 1 &&
+      typeof s?.hideLastWords === "number" &&
+      s.hideLastWords >= 1 &&
+      !s?.ar &&
+      !s?.arText &&
+      !s?.openingAr &&
+      !s?.arPrefix
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function questionAllowedByGoals(
+  typeOrQuestion: string | GoalFilterQuestion,
+  goals: GoalFlags,
+): boolean {
+  if (typeof typeOrQuestion === "string") {
+    return goals[questionGoalCategory(typeOrQuestion)];
+  }
+  if (!goals[questionGoalCategory(typeOrQuestion.type)]) return false;
+  if (!goals.verseNumber && questionRequiresVerseNumber(typeOrQuestion)) return false;
+  return true;
 }
 
 export function stageAllowedByGoals(stage: number, goals: GoalFlags): boolean {

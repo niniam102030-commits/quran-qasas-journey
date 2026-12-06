@@ -109,7 +109,9 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
   const toggleTajweedColorsEnabled = usePreferencesStore((s) => s.toggleTajweedColorsEnabled);
   const verseSpanRefs = useRef<Map<number, HTMLElement>>(new Map());
   const linesContainerRef = useRef<HTMLDivElement | null>(null);
+  const lastWidthRef = useRef<number>(0);
   const [fittedFontSize, setFittedFontSize] = useState<number>(fontSize);
+  const [measureTick, setMeasureTick] = useState<number>(0);
   const [downloadedFonts, setDownloadedFonts] = useState<Set<MushafFontId>>(() => new Set(["kfgqpc-hafs"]));
   const [downloadingFont, setDownloadingFont] = useState<MushafFontId | null>(null);
   const [fontLoadedReady, setFontLoadedReady] = useState<boolean>(true);
@@ -411,6 +413,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
 
   useLayoutEffect(() => {
     setFittedFontSize(fontSize);
+    setMeasureTick((t) => t + 1);
   }, [fontSize, mushafFont, fontLoadedReady, renderedLayout, mushafViewMode]);
 
   useLayoutEffect(() => {
@@ -420,14 +423,16 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
     const measureAndFit = () => {
       const clientW = container.clientWidth;
       if (clientW <= 0) return;
+      lastWidthRef.current = clientW;
       const lineEls = container.querySelectorAll<HTMLElement>(".mushaf-line");
       let maxScrollW = 0;
       lineEls.forEach((el) => {
         if (el.scrollWidth > maxScrollW) maxScrollW = el.scrollWidth;
       });
-      if (maxScrollW > clientW + 1) {
+      if (maxScrollW > clientW + 0.5) {
         setFittedFontSize((prev) => {
-          const next = Math.max(14, Math.floor((clientW / maxScrollW) * prev * 0.97));
+          const scaled = Math.floor(((clientW / maxScrollW) * prev * 0.96) * 2) / 2;
+          const next = Math.max(10, scaled < prev ? scaled : prev - 0.5);
           return next < prev ? next : prev;
         });
       }
@@ -436,16 +441,33 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
     const rafId = requestAnimationFrame(measureAndFit);
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== "undefined") {
-      ro = new ResizeObserver(() => {
-        setFittedFontSize(fontSize);
+      ro = new ResizeObserver((entries) => {
+        const w = entries[0]?.contentRect.width ?? container.clientWidth;
+        if (w > 0 && Math.abs(w - lastWidthRef.current) > 1) {
+          lastWidthRef.current = w;
+          setFittedFontSize(fontSize);
+          setMeasureTick((t) => t + 1);
+        }
       });
       ro.observe(container);
     }
+    let cancelled = false;
+    const onFontsDone = () => {
+      if (cancelled) return;
+      setFittedFontSize(fontSize);
+      setMeasureTick((t) => t + 1);
+    };
+    const fontSet = typeof document !== "undefined" ? document.fonts : undefined;
+    void fontSet?.ready?.then(onFontsDone);
+    fontSet?.addEventListener?.("loadingdone", onFontsDone);
+
     return () => {
+      cancelled = true;
       cancelAnimationFrame(rafId);
       ro?.disconnect();
+      fontSet?.removeEventListener?.("loadingdone", onFontsDone);
     };
-  }, [fontSize, fittedFontSize, renderedLayout, mushafFont, fontLoadedReady, mushafViewMode]);
+  }, [fontSize, fittedFontSize, measureTick, renderedLayout, mushafFont, fontLoadedReady, mushafViewMode]);
 
   const toggleRevealWord = (wordId: string) => {
     setRevealedWords((prev) => {
@@ -513,7 +535,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
       : "mushaf-paper-default";
 
   return (
-    <div dir="rtl" className={`flex flex-col min-h-screen ${rootThemeClass} select-none overflow-y-auto ${focusMode ? "fixed inset-0 z-50" : ""}`}>
+    <div dir="rtl" className={`flex flex-col min-h-screen max-w-full overflow-x-hidden ${rootThemeClass} select-none overflow-y-auto ${focusMode ? "fixed inset-0 z-50" : ""}`}>
       {/* هدر مینیمال مصحف (در حالت تمرکز مخفی می‌شود) */}
       {!focusMode && (
         <header className="app-header flex items-center justify-between gap-2 px-4 py-2.5">
@@ -606,7 +628,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
       )}
 
       {/* Main Quran Mushaf Content */}
-      <main className={`flex-1 max-w-2xl w-full mx-auto ${focusMode ? "p-3 sm:p-5 pb-16" : "p-4 sm:p-6 pb-28"} space-y-3.5`}>
+      <main className={`flex-1 max-w-2xl w-full min-w-0 overflow-x-hidden mx-auto ${focusMode ? "px-2 py-3 sm:p-5 pb-16" : "px-2.5 py-3.5 sm:p-6 pb-28"} space-y-3.5`}>
         {/* نوار انتخاب حالت خواندن + سوییچ نیم‌صفحه / صفحهٔ کامل (در حالت تمرکز مخفی) */}
         {!focusMode && (
           <div className="space-y-2.5">
@@ -902,8 +924,8 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
             <span className="text-sm">در حال بارگذاری نیم‌صفحه مصحف...</span>
           </div>
         ) : (
-          <div className={`rounded-3xl p-3 sm:p-5 transition-colors ${paperThemeClass}`}>
-            <div className="mushaf-inner-frame p-3.5 sm:p-6 space-y-3">
+          <div className={`rounded-3xl p-2 sm:p-5 max-w-full overflow-hidden transition-colors ${paperThemeClass}`}>
+            <div className="mushaf-inner-frame p-2.5 sm:p-6 space-y-3 max-w-full overflow-hidden min-w-0">
               {/* سربرگ استاندارد مصحف: نام سوره و شماره جزء */}
               <div className="flex items-center justify-between pb-2.5 border-b border-current/15 text-[11px] sm:text-xs font-extrabold opacity-80">
                 <span>{surahNameFa}</span>
@@ -944,7 +966,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               {renderedLayout.hasLineMetadata ? (
                 <div
                   ref={linesContainerRef}
-                  className="space-y-2.5 sm:space-y-3"
+                  className="space-y-2.5 sm:space-y-3 w-full max-w-full overflow-hidden"
                   style={{
                     fontFamily: activeFontStack,
                     fontFeatureSettings: "normal",
@@ -961,10 +983,10 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                       line.alignment === "justify"
                         ? "justify-between"
                         : line.alignment === "end"
-                        ? "justify-end gap-[0.35em]"
+                        ? "justify-end gap-[0.22em]"
                         : line.alignment === "center"
-                        ? "justify-center gap-[0.35em]"
-                        : "justify-start gap-[0.35em]";
+                        ? "justify-center gap-[0.22em]"
+                        : "justify-start gap-[0.22em]";
 
                     return (
                       <div key={line.lineNumber} className="space-y-2">
@@ -1042,7 +1064,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                 </div>
               ) : (
                 <div
-                  className="text-right leading-[2.6] sm:leading-[3.0] tracking-wide"
+                  className="text-right leading-[2.6] sm:leading-[3.0] tracking-wide max-w-full break-words"
                   style={{ fontFamily: activeFontStack, fontFeatureSettings: "normal", fontSize: `${fontSize}px` }}
                 >
                   {verses.map((v) => (

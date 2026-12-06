@@ -1,6 +1,6 @@
 // src/learning/__tests__/tracks.test.ts
 import { describe, expect, it } from "vitest";
-import { questionAllowedInTrack, trackWorkRatio } from "../tracks";
+import { ALL_GOALS, questionAllowedByGoals, questionAllowedInTrack, trackWorkRatio } from "../tracks";
 
 describe("questionAllowedInTrack", () => {
   it("مسیر کامل همه را می‌پذیرد", () => {
@@ -27,5 +27,33 @@ describe("questionAllowedInTrack", () => {
   it("نسبت کار مسیرها بین ۰ و ۱ است", () => {
     expect(trackWorkRatio("full")).toBe(1);
     expect(trackWorkRatio("hifz")).toBeLessThan(trackWorkRatio("vocab"));
+  });
+});
+
+describe("questionAllowedByGoals with verseNumber disabled", () => {
+  const noNumbers = { ...ALL_GOALS, verseNumber: false };
+
+  it("rejects 1-word Ayah 1 ENDING_CHOICE without openingAr when verseNumber is false", () => {
+    expect(
+      questionAllowedByGoals(
+        { type: "ENDING_CHOICE", verse: 1, stem: { verse: 1, hideLastWords: 1 } },
+        noNumbers,
+      ),
+    ).toBe(false);
+    expect(
+      questionAllowedByGoals(
+        { type: "ENDING_CHOICE", verse: 1, stem: { verse: 1, hideLastWords: 1 } },
+        ALL_GOALS,
+      ),
+    ).toBe(true);
+  });
+
+  it("allows normal ENDING_CHOICE with verse > 1 when verseNumber is false", () => {
+    expect(
+      questionAllowedByGoals(
+        { type: "ENDING_CHOICE", verse: 7, stem: { verse: 7, hideLastWords: 3 } },
+        noNumbers,
+      ),
+    ).toBe(true);
   });
 });

@@ -360,7 +360,7 @@ export function genIrabQuestion(
     skill: "recall",
     verse: verse.n,
     targets: [surah === 28 ? `vr:${verse.n}` : `vr:${surah}:${verse.n}`],
-    promptFa: `اعراب پایانی واژهٔ مشخص‌شده در آیه ${verse.n} هنگام وصل کدام است؟`,
+    promptFa: "اعراب پایانی واژهٔ مشخص‌شده هنگام وصل کدام است؟",
     stem: {
       ar: arTokens.join(" "),
       verse: verse.n,
@@ -465,7 +465,7 @@ export function genWaqfQuestion(
     skill: "recall",
     verse: verse.n,
     targets: [surah === 28 ? `vr:${verse.n}` : `vr:${surah}:${verse.n}`],
-    promptFa: "عند الوقف على آخر هذه الآية، كيف تُنطق الكلمة الأخيرة؟",
+    promptFa: "هنگام وقف بر آخرین واژهٔ این آیه، کلمهٔ پایانی چگونه تلفظ می‌شود؟",
     stem: {
       ar: verse.arText || verse.words.map((w) => w.ar).join(" ").replace(PAUSE_AND_SYM_RE, " ").trim(),
       verse: verse.n,
