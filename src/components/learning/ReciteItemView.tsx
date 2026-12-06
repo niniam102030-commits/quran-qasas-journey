@@ -1,8 +1,8 @@
 // src/components/learning/ReciteItemView.tsx
 // نمای یک «آیتم تلاوت» داخل فرایند یادگیری: تلاوت تکه‌به‌تکهٔ یک آیه با داوری زندهٔ sherpa،
 // در قالب‌های همراهی/محو/نابینا/اتصال/شکار خطا/مرور صوتی/همراهی بدون قضاوت.
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Mic, Square, Eye, RotateCcw, ArrowLeft, CheckCircle2, XCircle, SkipForward } from "lucide-react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Mic, Eye, RotateCcw, ArrowLeft, CheckCircle2, XCircle, SkipForward, Loader2 } from "lucide-react";
 import {
   judgeRecitationAttempt,
   segmentVerse,
@@ -35,9 +35,52 @@ import type { ReciteSessionItem } from "../../services/recitationSessionService"
 import { useLearningStore } from "../../store/useLearningStore";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
 
-interface WordUiState extends WordAlignment {
+export interface WordUiState extends WordAlignment {
   wordId: string;
   evaluated: boolean;
+}
+
+/**
+ * در آیات چندبخشی (طولانی)، آخرین کلمهٔ بخش فعال باید حتی در حالت‌های پنهان هم
+ * نمایش داده شود تا کاربر دقیقاً بداند تا کجا بخواند و رها کند.
+ */
+export function shouldRevealSegmentEndWord(
+  idx: number,
+  segments: readonly { start: number; end: number }[],
+  activeSegIdx: number,
+  attemptDone: boolean,
+): boolean {
+  if (attemptDone || segments.length <= 1) return false;
+  return segments[activeSegIdx]?.end === idx;
+}
+
+export function getReciteWordChipClass(opts: {
+  word: Pick<WordUiState, "state" | "evaluated" | "userConfirmed">;
+  mode: ReciteSessionItem["spec"]["mode"];
+  inActiveSeg: boolean;
+  isFutureSeg: boolean;
+  isHolding: boolean;
+  isStopWord: boolean;
+}): string {
+  const { word: w, mode, inActiveSeg, isFutureSeg, isHolding, isStopWord } = opts;
+  if (w.userConfirmed || (w.evaluated && w.state === "matched")) {
+    return "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-100";
+  }
+  if (w.evaluated && mode !== "witness" && (w.state === "substituted" || w.state === "missed")) {
+    return "border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-100";
+  }
+  if (w.evaluated) {
+    return "border-amber-300 bg-amber-50/70 dark:border-amber-700 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200";
+  }
+  if (inActiveSeg) {
+    const base = isHolding
+      ? "border-teal-500 bg-teal-50/90 dark:border-teal-400 dark:bg-teal-950/45 text-slate-900 dark:text-teal-100 ring-2 ring-teal-400/60"
+      : "border-amber-400 bg-amber-50/85 dark:border-amber-600 dark:bg-amber-950/30 text-slate-800 dark:text-amber-100";
+    return isStopWord ? `${base} border-2 border-dashed font-bold` : base;
+  }
+  return `border-slate-300 bg-slate-100/75 dark:border-slate-600 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300${
+    isFutureSeg ? " opacity-60" : ""
+  }`;
 }
 
 const faDigits = "۰۱۲۳۴۵۶۷۸۹";
@@ -77,7 +120,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
   const [wordStates, setWordStates] = useState<WordUiState[]>(() =>
     words.map((w) => ({ wordId: w.id, ref: w.ar, state: "uncertain" as WordAlignState, userConfirmed: false, evaluated: false })),
   );
-  const [phase, setPhase] = useState<"ready" | "listening" | "attemptDone">("ready");
+  const [phase, setPhase] = useState<"ready" | "holding" | "decoding" | "attemptDone">("ready");
   const [activeSegIdx, setActiveSegIdx] = useState(0);
   const [audioLevel, setAudioLevel] = useState(0);
   const [asrError, setAsrError] = useState<string | null>(null);
@@ -96,8 +139,8 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
   const bestRef = useRef<{ passed: boolean; summary: ReciteAttemptSummary } | null>(null);
   const attemptsRef = useRef(0);
   const peeksRef = useRef(0);
-  const chunkedCompleteRef = useRef(false);
-  const stoppedRef = useRef(false);
+  const holdingRef = useRef(false);
+  const sessionSeqRef = useRef(0);
 
   useEffect(() => {
     let active = true;
@@ -109,6 +152,8 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
     });
     return () => {
       active = false;
+      holdingRef.current = false;
+      sessionSeqRef.current += 1;
       void recognitionRef.current?.stop();
     };
   }, []);
@@ -143,9 +188,13 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
     setPhase("attemptDone");
   };
 
-  const applySegmentTranscript = (segIdx: number, transcript: string, decodeMs?: number) => {
+  const applySegmentTranscript = (
+    segIdx: number,
+    transcript: string,
+    decodeMs?: number,
+  ): "judged" | "no_speech" | "not_this_text" => {
     const seg = segments[segIdx];
-    if (!seg) return;
+    if (!seg) return "no_speech";
     const segSlice = words.slice(seg.start, seg.end + 1);
     const refTexts = segSlice.map((w) => w.ar);
     const transTokens = transcript.split(/\s+/).filter(Boolean);
@@ -172,7 +221,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
       profile: settings?.useCustom ? "custom" : settings?.profile ?? "balanced",
       bypassCalibration: locked ? true : settings?.bypassCalibration ?? false,
       engine: "sherpa",
-      chunked: true,
+      chunked: false,
       ...(decodeMs !== undefined ? { decodeMs } : {}),
       words: judged.words.map((w) => ({
         ref: w.ref,
@@ -185,12 +234,11 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
     }).catch(() => {});
 
     if (judged.outcome === "no_speech") {
-      setNotice("چیزی شنیده نشد؛ همین تکه را دوباره بخوانید.");
-      return;
+      return "no_speech";
     }
     segJudgedRef.current[segIdx] = judged.outcome === "judged";
     if (judged.outcome === "not_this_text") {
-      setNotice("این تلاوت با متن این تکه همخوانی نداشت.");
+      setNotice("این تلاوت با متن این بخش همخوانی نداشت.");
     } else {
       setNotice(null);
     }
@@ -210,22 +258,21 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
     });
     wordStatesRef.current = nextStates;
     setWordStates(nextStates);
+    return judged.outcome;
   };
 
-  const stopListening = async (complete: boolean) => {
-    stoppedRef.current = true;
+  const resetAttempt = () => {
+    holdingRef.current = false;
+    sessionSeqRef.current += 1;
     if (recognitionRef.current) {
-      await recognitionRef.current.stop();
+      const h = recognitionRef.current;
       recognitionRef.current = null;
+      void h.stop();
     }
-    setAudioLevel(0);
-    if (complete) finishAttempt();
-  };
-
-  const startAttempt = async () => {
     setAsrError(null);
     setNotice(null);
     setLastEval(null);
+    setAudioLevel(0);
     const init = words.map((w) => ({
       wordId: w.id,
       ref: w.ar,
@@ -238,55 +285,97 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
     segJudgedRef.current = segments.map(() => false);
     segIdxRef.current = 0;
     setActiveSegIdx(0);
-    chunkedCompleteRef.current = false;
-    stoppedRef.current = false;
-    setPhase("listening");
+    setPhase("ready");
+  };
 
-    const hotwords = [...new Set(words.map((w) => w.ar))];
-    const totalSegs = segments.length;
+  const beginHold = async () => {
+    if (phase !== "ready" || holdingRef.current) return;
+    holdingRef.current = true;
+    const seq = ++sessionSeqRef.current;
+    const segIdx = segIdxRef.current;
+    const seg = segments[segIdx];
+    const segWords = seg ? words.slice(seg.start, seg.end + 1) : words;
+    const hotwords = [...new Set([...segWords.map((w) => w.ar), ...words.map((w) => w.ar)])];
+
+    setAsrError(null);
+    setNotice(null);
+    setAudioLevel(0);
+    setPhase("holding");
+
     const handle = await startSherpaMicrophoneSession({
       hotwords,
       onTranscript: () => {},
+      onLevel: (rms) => {
+        if (sessionSeqRef.current === seq) setAudioLevel(rms);
+      },
       onError: (msg) => {
+        if (sessionSeqRef.current !== seq) return;
+        holdingRef.current = false;
+        recognitionRef.current = null;
         void appendEventLog("asr_error", msg);
         setAsrError(msg);
+        setAudioLevel(0);
         setPhase("ready");
+      },
+      onFinalResult: (text, decodeMs) => {
+        if (sessionSeqRef.current !== seq) return;
+        setAudioLevel(0);
+        const outcome = applySegmentTranscript(segIdx, text, decodeMs);
+        if (outcome === "no_speech") {
+          setNotice("صدایی شنیده نشد؛ دکمهٔ میکروفون را نگه دارید و همین بخش را دوباره بخوانید.");
+          setPhase("ready");
+          return;
+        }
+        if (segIdx + 1 < segments.length) {
+          segIdxRef.current = segIdx + 1;
+          setActiveSegIdx(segIdx + 1);
+          setPhase("ready");
+          setNotice(
+            `بخش ${toFa(segIdx + 1)} بررسی شد. هر وقت آماده بودید برای بخش ${toFa(segIdx + 2)} دکمهٔ میکروفون را نگه دارید.`,
+          );
+        } else {
+          finishAttempt();
+        }
       },
       onEnd: () => {
         setAudioLevel(0);
-        if (chunkedCompleteRef.current && !stoppedRef.current) finishAttempt();
-      },
-      chunked: {
-        silenceMs: 700,
-        onChunk: (text, decodeMs) => {
-          const segIdx = segIdxRef.current;
-          applySegmentTranscript(segIdx, text, decodeMs);
-          if (segIdx + 1 < totalSegs) {
-            segIdxRef.current = segIdx + 1;
-            setActiveSegIdx(segIdx + 1);
-          } else {
-            chunkedCompleteRef.current = true;
-            void stopListening(true);
-          }
-        },
-        onChunkIssue: (kind, decodeMs) => {
-          void appendEventLog(
-            kind === "empty" ? "asr_empty_decode" : "asr_decode_error",
-            `verse ${spec.verse} seg ${segIdxRef.current}${decodeMs !== undefined ? ` decodeMs ${decodeMs}` : ""}`,
-          );
-        },
-        onLevel: (rms) => setAudioLevel(rms),
       },
     });
-    if (handle) {
-      recognitionRef.current = handle;
-    } else {
+
+    if (!handle) {
+      if (sessionSeqRef.current === seq) {
+        holdingRef.current = false;
+        setAudioLevel(0);
+        setPhase("ready");
+      }
+      return;
+    }
+
+    if (!holdingRef.current || sessionSeqRef.current !== seq) {
+      sessionSeqRef.current += 1;
+      void handle.stop();
+      setAudioLevel(0);
       setPhase("ready");
+      setNotice("دکمهٔ میکروفون را تا پایان تلاوت این بخش نگه دارید.");
+      return;
+    }
+
+    recognitionRef.current = handle;
+  };
+
+  const endHold = () => {
+    if (!holdingRef.current) return;
+    holdingRef.current = false;
+    if (recognitionRef.current) {
+      setPhase("decoding");
+      const handle = recognitionRef.current;
+      recognitionRef.current = null;
+      void handle.stop();
     }
   };
 
   const handleWordTap = (idx: number) => {
-    if (locked || spec.mode === "witness" || phase === "listening") return;
+    if (locked || spec.mode === "witness" || phase === "holding" || phase === "decoding") return;
     const w = wordStatesRef.current[idx];
     if (!w || !w.evaluated) return;
     const nextConfirmed = !w.userConfirmed;
@@ -335,27 +424,31 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
   const hiddenMode = spec.mode === "blind" || spec.mode === "voice" || spec.mode === "link";
   const canPeek = spec.mode === "fade" && !peekVisible;
   const canRetry = phase === "attemptDone" && lastEval && !lastEval.passed && attemptsUsed < MAX_RECITE_ATTEMPTS;
+  const isBusy = phase === "holding" || phase === "decoding";
+  const activeSeg = segments[activeSegIdx];
+  const activeEndWord = activeSeg ? words[activeSeg.end] : undefined;
 
   const chipClass = (w: WordUiState, idx: number): string => {
     const inActiveSeg =
-      phase === "listening" &&
-      segments[activeSegIdx] &&
-      idx >= segments[activeSegIdx].start &&
-      idx <= segments[activeSegIdx].end;
-    let cls = "border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200";
-    if (w.userConfirmed) cls = "border-teal-400 bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-100";
-    else if (w.evaluated && spec.mode !== "witness") {
-      if (w.state === "matched") cls = "border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-100";
-      else if (w.state === "substituted") cls = "border-rose-400 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-100";
-      else if (w.state === "missed") cls = "border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-100";
-    } else if (w.evaluated && w.state === "matched") {
-      cls = "border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-100";
-    }
-    return `${cls} ${inActiveSeg ? "ring-2 ring-rose-300 dark:ring-rose-700" : ""}`;
+      phase !== "attemptDone" &&
+      Boolean(activeSeg && idx >= activeSeg.start && idx <= activeSeg.end);
+    const isFutureSeg = phase !== "attemptDone" && Boolean(activeSeg && idx > activeSeg.end);
+    const isStopWord = shouldRevealSegmentEndWord(idx, segments, activeSegIdx, phase === "attemptDone");
+    return getReciteWordChipClass({
+      word: w,
+      mode: spec.mode,
+      inActiveSeg,
+      isFutureSeg,
+      isHolding: phase === "holding",
+      isStopWord,
+    });
   };
 
   const displayText = (w: WordUiState, idx: number): string => {
     if (peekVisible) return w.ref;
+    if (shouldRevealSegmentEndWord(idx, segments, activeSegIdx, phase === "attemptDone")) {
+      return w.ref;
+    }
     if (hiddenMode) return w.evaluated ? w.ref : "••••";
     if (fadeDisplay) {
       const d = fadeDisplay[idx];
@@ -367,20 +460,20 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
   };
 
   return (
-    <div className="rounded-3xl border-2 border-rose-200 dark:border-rose-900 bg-rose-50/60 dark:bg-rose-950/20 p-4">
-      <div className="flex items-center gap-2 mb-1">
-        <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black">تلاوت</span>
-        <div className="text-sm font-black text-rose-900 dark:text-rose-100">{MODE_TITLES[spec.mode]}</div>
+    <div className="rounded-3xl border-2 border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-900/60 p-4 shadow-sm">
+      <div className="flex flex-wrap items-center gap-2 mb-1.5">
+        <span className="px-2.5 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-black">تلاوت</span>
+        <div className="text-sm font-black text-slate-900 dark:text-slate-100">{MODE_TITLES[spec.mode]}</div>
         {verseNumberEnabled && (
-          <div className="text-[11px] text-rose-700/70 dark:text-rose-300/70">آیهٔ {toFa(spec.verse)}</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">آیهٔ {toFa(spec.verse)}</div>
         )}
         {spec.mode === "fade" && (
-          <div className="text-[11px] text-rose-700/70 dark:text-rose-300/70">نگاه: {toFa(peeks)} از {toFa(2)}</div>
+          <div className="text-[11px] text-amber-700 dark:text-amber-300">نگاه: {toFa(peeks)} از {toFa(2)}</div>
         )}
       </div>
 
       {(spec.mode === "link" || (spec.mode === "voice" && !verseNumberEnabled)) && linkWords && (
-        <div className="mb-3 rounded-2xl bg-white/70 dark:bg-slate-900/50 border border-rose-200 dark:border-rose-900 p-3">
+        <div className="mb-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3">
           <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
             {verseNumberEnabled
               ? `آیهٔ ${toFa(spec.linkFromVerse ?? 0)} — از انتهای این آیه، آیهٔ بعد را از حفظ ادامه بده:`
@@ -404,32 +497,84 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
         </p>
       )}
 
-      <div className="flex flex-wrap gap-1.5 mb-3" dir="rtl">
-        {wordStates.map((w, idx) => (
-          <button
-            key={w.wordId + idx}
-            type="button"
-            disabled={locked || spec.mode === "witness" || phase === "listening" || !w.evaluated}
-            onClick={() => handleWordTap(idx)}
-            className={`px-2 py-1 rounded-xl border-2 text-base quran-text transition-all ${chipClass(w, idx)} ${
-              !locked && spec.mode !== "witness" && phase !== "listening" && w.evaluated ? "cursor-pointer" : "cursor-default"
-            }`}
-          >
-            {displayText(w, idx)}
-          </button>
-        ))}
+      {phase !== "attemptDone" && segments.length > 1 && activeEndWord && (
+        <div className="mb-2.5 px-3 py-2 rounded-2xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-300/80 dark:border-amber-700/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="font-bold text-amber-900 dark:text-amber-200">
+            بخش {toFa(activeSegIdx + 1)} از {toFa(segments.length)}
+          </span>
+          <span className="text-slate-700 dark:text-slate-200">
+            تا کلمهٔ{" "}
+            <span className="quran-text font-bold text-amber-950 dark:text-amber-100 px-1.5 py-0.5 rounded-lg bg-white/80 dark:bg-slate-800 border border-amber-300 dark:border-amber-700">
+              {activeEndWord.ar}
+            </span>{" "}
+            بخوانید و رها کنید
+          </span>
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-3 text-[10px] text-slate-500 dark:text-slate-400 mb-2">
+        <span className="inline-flex items-center gap-1">
+          <span className="w-2 h-2 rounded-full bg-emerald-500" /> درست
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="w-2 h-2 rounded-full bg-rose-500" /> اشتباه
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="w-2 h-2 rounded-full bg-amber-400" /> بخش فعلی
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <span className="w-2 h-2 rounded-full bg-slate-400" /> باقی آیه
+        </span>
       </div>
 
-      {phase === "listening" && (
-        <div className="mb-3">
+      <div className="flex flex-wrap items-center gap-1.5 mb-3" dir="rtl">
+        {segments.map((seg, sIdx) => {
+          const sliceIndices = Array.from({ length: seg.end - seg.start + 1 }, (_, k) => seg.start + k);
+          return (
+            <Fragment key={`${seg.start}-${seg.end}`}>
+              {sIdx > 0 && segments.length > 1 && (
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-600 px-0.5 font-bold select-none">
+                  |
+                </span>
+              )}
+              {sliceIndices.map((idx) => {
+                const w = wordStates[idx];
+                if (!w) return null;
+                const isStopWord = shouldRevealSegmentEndWord(idx, segments, activeSegIdx, phase === "attemptDone");
+                return (
+                  <button
+                    key={w.wordId + idx}
+                    type="button"
+                    disabled={locked || spec.mode === "witness" || isBusy || !w.evaluated}
+                    onClick={() => handleWordTap(idx)}
+                    className={`relative px-2 py-1 rounded-xl border-2 text-base quran-text transition-all inline-flex items-center gap-1 ${chipClass(w, idx)} ${
+                      !locked && spec.mode !== "witness" && !isBusy && w.evaluated ? "cursor-pointer" : "cursor-default"
+                    }`}
+                  >
+                    <span>{displayText(w, idx)}</span>
+                    {isStopWord && (
+                      <span className="font-sans text-[9px] font-black px-1 py-0.2 rounded bg-amber-200/90 dark:bg-amber-800/80 text-amber-950 dark:text-amber-100">
+                        توقف
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </Fragment>
+          );
+        })}
+      </div>
+
+      {phase === "holding" && (
+        <div className="mb-3 space-y-1.5">
           <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
             <div
-              className="h-full bg-rose-500 transition-all"
+              className="h-full bg-emerald-500 transition-all duration-75"
               style={{ width: `${Math.min(100, Math.round(audioLevel * 300))}%` }}
             />
           </div>
-          <div className="text-[11px] text-rose-700 dark:text-rose-300 mt-1">
-            در حال شنیدن… تکهٔ {toFa(activeSegIdx + 1)} از {toFa(segments.length)} — با مکث وقفی، تکهٔ بعد فعال می‌شود.
+          <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 text-center">
+            در حال دریافت صدا… (با رها کردن دکمه، همین بخش بررسی می‌شود)
           </div>
         </div>
       )}
@@ -468,30 +613,81 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2">
-        {phase === "ready" && (
-          <button
-            type="button"
-            onClick={() => void startAttempt()}
-            className="px-4 py-2 rounded-2xl bg-rose-600 text-white text-xs font-black flex items-center gap-2 active:translate-y-[1px]"
-          >
-            <Mic className="w-4 h-4" /> شروع تلاوت
-          </button>
-        )}
-        {phase === "listening" && (
-          <button
-            type="button"
-            onClick={() => void stopListening(true)}
-            className="px-4 py-2 rounded-2xl bg-slate-700 text-white text-xs font-black flex items-center gap-2 active:translate-y-[1px]"
-          >
-            <Square className="w-4 h-4" /> پایان تلاوت
-          </button>
-        )}
+      {phase !== "attemptDone" && (
+        <div className="flex flex-col items-center gap-2 py-2">
+          <div className="relative inline-flex items-center justify-center">
+            {phase === "holding" && (
+              <>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-emerald-400/35 animate-ping pointer-events-none"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -inset-2 rounded-full bg-emerald-400/25 transition-transform duration-75 pointer-events-none"
+                  style={{ transform: `scale(${1 + Math.min(0.45, audioLevel * 0.9)})` }}
+                />
+              </>
+            )}
+            <button
+              type="button"
+              disabled={phase === "decoding"}
+              onContextMenu={(e) => e.preventDefault()}
+              onPointerDown={(e) => {
+                if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+                e.preventDefault();
+                try {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                } catch {
+                  // ignore capture errors in synthetic test environments
+                }
+                void beginHold();
+              }}
+              onPointerUp={() => endHold()}
+              onPointerCancel={() => endHold()}
+              onLostPointerCapture={() => endHold()}
+              onKeyDown={(e) => {
+                if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+                  e.preventDefault();
+                  void beginHold();
+                }
+              }}
+              onKeyUp={(e) => {
+                if (e.key === " " || e.key === "Enter") {
+                  e.preventDefault();
+                  endHold();
+                }
+              }}
+              aria-pressed={phase === "holding"}
+              className={`relative z-10 w-16 h-16 rounded-full flex items-center justify-center text-white transition-all touch-none select-none shadow-lg ${
+                phase === "holding"
+                  ? "bg-emerald-500 ring-4 ring-emerald-300/80 shadow-[0_0_24px_rgba(16,185,129,0.55)] scale-105"
+                  : phase === "decoding"
+                  ? "bg-slate-400 cursor-wait"
+                  : "bg-teal-600 hover:bg-teal-700 active:scale-95 cursor-pointer"
+              }`}
+            >
+              {phase === "decoding" ? <Loader2 className="w-7 h-7 animate-spin" /> : <Mic className="w-7 h-7" />}
+            </button>
+          </div>
+          <span className="text-xs font-bold text-slate-700 dark:text-slate-200 text-center">
+            {phase === "holding"
+              ? "در حال دریافت صدا… رها کنید تا بررسی شود"
+              : phase === "decoding"
+              ? "در حال بررسی تلاوت…"
+              : segments.length > 1
+              ? `نگه دارید و بخش ${toFa(activeSegIdx + 1)} را بخوانید`
+              : "دکمهٔ میکروفون را نگه دارید و بخوانید"}
+          </span>
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center justify-center gap-2 mt-1">
         {canPeek && phase !== "attemptDone" && (
           <button
             type="button"
             onClick={handlePeek}
-            className="px-3 py-2 rounded-2xl bg-white dark:bg-slate-800 border-2 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-black flex items-center gap-1.5"
+            className="px-3 py-2 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-black flex items-center gap-1.5"
           >
             <Eye className="w-4 h-4" /> نمایش متن ({toFa(peeks)})
           </button>
@@ -499,8 +695,8 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
         {canRetry && (
           <button
             type="button"
-            onClick={() => void startAttempt()}
-            className="px-4 py-2 rounded-2xl bg-rose-600 text-white text-xs font-black flex items-center gap-2 active:translate-y-[1px]"
+            onClick={resetAttempt}
+            className="px-4 py-2 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-black flex items-center gap-2 active:translate-y-[1px]"
           >
             <RotateCcw className="w-4 h-4" /> تلاش دوباره ({toFa(attemptsUsed)} از {toFa(MAX_RECITE_ATTEMPTS)})
           </button>

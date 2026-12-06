@@ -216,6 +216,10 @@ export async function startSherpaMicrophoneSession(opts: {
   onTranscript: (transcript: string, isFinal: boolean) => void;
   onError: (messageFa: string) => void;
   onEnd: () => void;
+  /** سطح لحظه‌ای صدا (۰ تا ۱) برای حالت غیرتکه‌ای (فشاری) */
+  onLevel?: (rms: number) => void;
+  /** خروجی قطعی هنگام توقف (حتی اگر متن خالی باشد) به همراه زمان دیکود */
+  onFinalResult?: (text: string, decodeMs: number) => void;
   /** حالت تکه‌ای (A+B): دیکود خودکار هر تکه با مکث‌یابی، بدون نیاز به دکمهٔ توقف */
   chunked?: SherpaChunkedOptions;
 }): Promise<SherpaMicSessionHandle | null> {
@@ -300,29 +304,31 @@ export async function startSherpaMicrophoneSession(opts: {
       if (stopped) return;
       const input = ev.inputBuffer.getChannelData(0);
 
-      if (chunked) {
+      if (chunked || opts.onLevel) {
         // RMS همین بافر برای مکث‌یابی و نشانگر زنده
         let sum = 0;
         for (let k = 0; k < input.length; k++) sum += input[k] * input[k];
         const rms = Math.sqrt(sum / Math.max(1, input.length));
         const now = performance.now();
-        if (now - lastLevelAt > 100) {
+        if (now - lastLevelAt > 80) {
           lastLevelAt = now;
-          chunked.onLevel?.(Math.min(1, rms * 3));
+          (chunked?.onLevel ?? opts.onLevel)?.(Math.min(1, rms * 3));
         }
-        const speaking = rms >= speechRms;
-        if (speaking) {
-          speechSeenInChunk = true;
-          lastSpeechAt = now;
+        if (chunked) {
+          const speaking = rms >= speechRms;
+          if (speaking) {
+            speechSeenInChunk = true;
+            lastSpeechAt = now;
+          }
+          if (speaking !== speakingNow) {
+            speakingNow = speaking;
+            chunked.onSpeechChange?.(speaking);
+          }
+          if (speechSeenInChunk && !flushing && now - lastSpeechAt >= silenceMs) {
+            void flushChunk();
+          }
+          if (flushing) return; // نمونه‌های فاصلهٔ راه‌اندازی دوباره (سکوت وقف) دور ریخته می‌شوند
         }
-        if (speaking !== speakingNow) {
-          speakingNow = speaking;
-          chunked.onSpeechChange?.(speaking);
-        }
-        if (speechSeenInChunk && !flushing && now - lastSpeechAt >= silenceMs) {
-          void flushChunk();
-        }
-        if (flushing) return; // نمونه‌های فاصلهٔ راه‌اندازی دوباره (سکوت وقف) دور ریخته می‌شوند
       }
 
       const b64 = pcmFloat32ToInt16Base64(input, inputRate, 16000);
@@ -358,6 +364,7 @@ export async function startSherpaMicrophoneSession(opts: {
         const decodeStartedAt = performance.now();
         const res = await engine.stop();
         const decodeMs = Math.round(performance.now() - decodeStartedAt);
+        opts.onFinalResult?.(res?.text ?? "", decodeMs);
         if (res?.text) {
           if (chunked) {
             chunked.onChunk(res.text, decodeMs);
