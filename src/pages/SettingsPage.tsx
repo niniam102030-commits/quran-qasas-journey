@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Moon, Sun, Volume2, VolumeX, Vibrate, RotateCcw, Download, Upload, ChevronRight, ChevronDown, Check, AlertCircle, Bell, Mic, Trash2, Users, BookOpen, Wrench, ClipboardCopy, Share2, Loader2, Type } from "lucide-react";
 import { ldb, DEFAULT_USER_PROFILE } from "../db/learningDb";
 import { createBackupPayload, parseAndValidateBackup, restoreValidatedBackup } from "../services/backupService";
+import { clearAutoBackup, saveAutoBackupNow } from "../services/autoBackupService";
 import { bestReminderHour, syncDailyReminder } from "../services/reminderService";
 import { loadFsrsTuningFromMeta, resetFsrsTuning } from "../services/fsrsTuningService";
 import { getActiveProfile, profileAvatarLetter } from "../services/profileManager";
@@ -267,6 +268,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
       const text = await file.text();
       const validated = parseAndValidateBackup(text);
       await restoreValidatedBackup(validated);
+      void saveAutoBackupNow();
 
       setImportStatus("پشتیبان با موفقیت اعتبارسنجی و بازیابی شد!");
       setTimeout(() => setImportStatus(null), 3000);
@@ -314,6 +316,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
         }
         await ldb.unitProgress.bulkPut(units);
       });
+      await clearAutoBackup();
 
       setShowResetConfirm(false);
       setResetSuccess(true);

@@ -10,6 +10,7 @@ import { ldb } from "./db/learningDb";
 import { syncDailyReminder } from "./services/reminderService";
 import { loadFsrsTuningFromMeta, runDailyFsrsTuningIfNeeded } from "./services/fsrsTuningService";
 import { initProfileRegistry } from "./services/profileManager";
+import { restoreAutoBackupIfNeeded, saveAutoBackupNow } from "./services/autoBackupService";
 import type { CycleKind } from "./store/useLearningStore";
 import type { ExamScope } from "./learning/examEngine";
 import UnitsPage from "./pages/UnitsPage";
@@ -63,7 +64,7 @@ export default function App() {
   const [syncing, setSyncing] = useState(true);
   const [needsOnboarding, setNeedsOnboarding] = useState<boolean | null>(null);
 
-  const runContentSync = () => {
+  const runContentSync = async () => {
     initProfileRegistry();
     try {
       void navigator.storage?.persist?.();
@@ -73,6 +74,7 @@ export default function App() {
     setSyncing(true);
     setSyncError(null);
     setSyncProgress(null);
+    await restoreAutoBackupIfNeeded().catch(() => {});
     return syncContent((done, total) => setSyncProgress({ done, total }))
       .then(async () => {
         await loadFsrsTuningFromMeta();
@@ -114,6 +116,7 @@ export default function App() {
         setSyncVersion((v) => v + 1);
         setSyncError(null);
         void syncDailyReminder({ requestPermission: false });
+        void saveAutoBackupNow();
       })
       .catch((e) => setSyncError(e instanceof Error ? e.message : String(e)))
       .finally(() => {
@@ -131,6 +134,34 @@ export default function App() {
   useEffect(() => {
     initPreferences();
   }, [initPreferences]);
+
+  useEffect(() => {
+    const onVisChange = () => {
+      if (document.visibilityState === "hidden") {
+        void saveAutoBackupNow();
+      }
+    };
+    const onPageHide = () => {
+      void saveAutoBackupNow();
+    };
+    document.addEventListener("visibilitychange", onVisChange);
+    window.addEventListener("pagehide", onPageHide);
+
+    let appStateHandlePromise: Promise<{ remove: () => Promise<void> }> | null = null;
+    if (Capacitor.isNativePlatform()) {
+      appStateHandlePromise = CapApp.addListener("appStateChange", ({ isActive }) => {
+        if (!isActive) void saveAutoBackupNow();
+      });
+    }
+
+    return () => {
+      document.removeEventListener("visibilitychange", onVisChange);
+      window.removeEventListener("pagehide", onPageHide);
+      if (appStateHandlePromise) {
+        void appStateHandlePromise.then((h) => h.remove());
+      }
+    };
+  }, []);
 
   // مدیریت دکمهٔ سخت‌افزاری Back گوشی (اندروید / Capacitor) هماهنگ با ناوبری داخلی
   const unitsBackHandlerRef = useRef<(() => boolean) | null>(null);

@@ -1,6 +1,7 @@
 // src/services/profileService.ts
 // مدیریت یکپارچه پروفایل کاربر در QasasLearningDB: چله انس (Streak)، امتیاز نور (XP)، عقیق و سپر محافظ چله
 import { ldb, DEFAULT_USER_PROFILE, type UserProfileRow } from "../db/learningDb";
+import { scheduleAutoBackup } from "./autoBackupService";
 import { getMeta, setMeta } from "./metaStore";
 
 export const SHIELD_COST_GEMS = 30;
@@ -87,6 +88,7 @@ export async function recordLearningReward(opts: {
   }
 
   await ldb.profile.put(next);
+  scheduleAutoBackup();
   return next;
 }
 

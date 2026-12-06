@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(SherpaAsrPlugin.class);
         registerPlugin(WidgetBridgePlugin.class);
+        registerPlugin(NativeBackupPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

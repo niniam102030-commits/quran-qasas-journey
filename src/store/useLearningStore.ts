@@ -53,6 +53,7 @@ import {
   type StageAttempt,
 } from "../learning/mastery";
 import { recordLearningReward } from "../services/profileService";
+import { saveAutoBackupNow, scheduleAutoBackup } from "../services/autoBackupService";
 import type { Question, GradeResult, MatchQuestion, BaseVerse, UnitPlan } from "../types/learning";
 import type { ReciteItemResult, RecitePurpose } from "../learning/recitationItems";
 import {
@@ -1071,6 +1072,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
         await ldb.confusions.bulkAdd(keys.map((t) => ({ qid: q.id, target: t, chosenTag: wrongTag, at: now.getTime() })));
       }
     });
+    scheduleAutoBackup();
 
     const firstTime = !s.seen.has(q.id);
     const seen = new Set(s.seen).add(q.id);
@@ -1477,6 +1479,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
         }
         p.updatedAt = Date.now();
         await ldb.unitProgress.put(p);
+        void saveAutoBackupNow();
         if (stageCompleted && s.stage === 8 && canUnlockNext(true, debt)) {
           let orderedIds: string[] = [];
           const activeSurah = getActiveSurahNumber();
