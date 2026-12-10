@@ -260,7 +260,7 @@
     border-color: rgba(168, 134, 72, 0.35);
     border-radius: 1rem;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .mushaf-paper-green .mushaf-inner-frame {
     border-color: rgba(74, 132, 95, 0.35);
@@ -276,6 +276,7 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    overflow-x: clip;
     white-space: nowrap;
     direction: rtl;
   }

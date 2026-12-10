@@ -7,6 +7,7 @@ import { skillLevel } from "../../learning/mastery";
 import { planMutedSession } from "../../learning/mutedAudio";
 import {
   buildMushafPageLayout,
+  computeFittedMushafFontSize,
   type MushafLine,
   type MushafVerse,
   type MushafWord,
@@ -111,7 +112,6 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
   const linesContainerRef = useRef<HTMLDivElement | null>(null);
   const lastWidthRef = useRef<number>(0);
   const [fittedFontSize, setFittedFontSize] = useState<number>(fontSize);
-  const [measureTick, setMeasureTick] = useState<number>(0);
   const [downloadedFonts, setDownloadedFonts] = useState<Set<MushafFontId>>(() => new Set(["kfgqpc-hafs"]));
   const [downloadingFont, setDownloadingFont] = useState<MushafFontId | null>(null);
   const [fontLoadedReady, setFontLoadedReady] = useState<boolean>(true);
@@ -411,63 +411,81 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
     [fontLoadedReady, mushafFont],
   );
 
-  useLayoutEffect(() => {
-    setFittedFontSize(fontSize);
-    setMeasureTick((t) => t + 1);
-  }, [fontSize, mushafFont, fontLoadedReady, renderedLayout, mushafViewMode]);
-
-  useLayoutEffect(() => {
+  const fitLinesToContainer = useCallback(() => {
     const container = linesContainerRef.current;
     if (!container || !renderedLayout.hasLineMetadata) return;
+    const clientW = container.clientWidth;
+    if (clientW <= 0) return;
+    lastWidthRef.current = clientW;
 
-    const measureAndFit = () => {
-      const clientW = container.clientWidth;
-      if (clientW <= 0) return;
-      lastWidthRef.current = clientW;
-      const lineEls = container.querySelectorAll<HTMLElement>(".mushaf-line");
-      let maxScrollW = 0;
+    const lineEls = container.querySelectorAll<HTMLElement>(".mushaf-line");
+    if (lineEls.length === 0) return;
+
+    lineEls.forEach((el) => {
+      el.style.fontSize = "";
+    });
+    container.style.fontSize = `${fontSize}px`;
+
+    let maxScrollW = 0;
+    lineEls.forEach((el) => {
+      if (el.scrollWidth > maxScrollW) maxScrollW = el.scrollWidth;
+    });
+
+    let target = computeFittedMushafFontSize(fontSize, clientW, maxScrollW, 10);
+    container.style.fontSize = `${target}px`;
+
+    for (let pass = 0; pass < 2; pass++) {
+      let maxAfter = 0;
       lineEls.forEach((el) => {
-        if (el.scrollWidth > maxScrollW) maxScrollW = el.scrollWidth;
+        if (el.scrollWidth > maxAfter) maxAfter = el.scrollWidth;
       });
-      if (maxScrollW > clientW + 0.5) {
-        setFittedFontSize((prev) => {
-          const scaled = Math.floor(((clientW / maxScrollW) * prev * 0.96) * 2) / 2;
-          const next = Math.max(10, scaled < prev ? scaled : prev - 0.5);
-          return next < prev ? next : prev;
-        });
-      }
-    };
-
-    const rafId = requestAnimationFrame(measureAndFit);
-    let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== "undefined") {
-      ro = new ResizeObserver((entries) => {
-        const w = entries[0]?.contentRect.width ?? container.clientWidth;
-        if (w > 0 && Math.abs(w - lastWidthRef.current) > 1) {
-          lastWidthRef.current = w;
-          setFittedFontSize(fontSize);
-          setMeasureTick((t) => t + 1);
-        }
-      });
-      ro.observe(container);
+      if (maxAfter <= clientW + 0.5 || target <= 10) break;
+      const next = computeFittedMushafFontSize(target, clientW, maxAfter, 10);
+      target = next < target ? next : Math.max(10, target - 0.5);
+      container.style.fontSize = `${target}px`;
     }
+
+    lineEls.forEach((el) => {
+      if (el.scrollWidth > clientW + 0.5) {
+        const lineTarget = Math.max(8, Math.floor((clientW / el.scrollWidth) * target * 0.96 * 10) / 10);
+        el.style.fontSize = `${lineTarget}px`;
+      }
+    });
+
+    setFittedFontSize((prev) => (prev === target ? prev : target));
+  }, [fontSize, renderedLayout.hasLineMetadata]);
+
+  useLayoutEffect(() => {
+    fitLinesToContainer();
+  }, [fitLinesToContainer, renderedLayout, mushafFont, fontLoadedReady, mushafViewMode]);
+
+  useEffect(() => {
+    const container = linesContainerRef.current;
+    if (!container || !renderedLayout.hasLineMetadata || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width ?? container.clientWidth;
+      if (w > 0 && Math.abs(w - lastWidthRef.current) > 1) {
+        fitLinesToContainer();
+      }
+    });
+    ro.observe(container);
+    return () => ro.disconnect();
+  }, [fitLinesToContainer, renderedLayout.hasLineMetadata]);
+
+  useEffect(() => {
+    const fontSet = typeof document !== "undefined" ? document.fonts : undefined;
+    if (!fontSet) return;
     let cancelled = false;
     const onFontsDone = () => {
-      if (cancelled) return;
-      setFittedFontSize(fontSize);
-      setMeasureTick((t) => t + 1);
+      if (!cancelled) fitLinesToContainer();
     };
-    const fontSet = typeof document !== "undefined" ? document.fonts : undefined;
-    void fontSet?.ready?.then(onFontsDone);
-    fontSet?.addEventListener?.("loadingdone", onFontsDone);
-
+    void fontSet.ready?.then(onFontsDone);
+    fontSet.addEventListener?.("loadingdone", onFontsDone);
     return () => {
       cancelled = true;
-      cancelAnimationFrame(rafId);
-      ro?.disconnect();
-      fontSet?.removeEventListener?.("loadingdone", onFontsDone);
+      fontSet.removeEventListener?.("loadingdone", onFontsDone);
     };
-  }, [fontSize, fittedFontSize, measureTick, renderedLayout, mushafFont, fontLoadedReady, mushafViewMode]);
+  }, [fitLinesToContainer, mushafFont, fontLoadedReady]);
 
   const toggleRevealWord = (wordId: string) => {
     setRevealedWords((prev) => {
@@ -535,7 +553,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
       : "mushaf-paper-default";
 
   return (
-    <div dir="rtl" className={`flex flex-col min-h-screen max-w-full overflow-x-hidden ${rootThemeClass} select-none overflow-y-auto ${focusMode ? "fixed inset-0 z-50" : ""}`}>
+    <div dir="rtl" className={`flex flex-col min-h-screen max-w-full overflow-x-clip ${rootThemeClass} select-none overflow-y-auto ${focusMode ? "fixed inset-0 z-50" : ""}`}>
       {/* هدر مینیمال مصحف (در حالت تمرکز مخفی می‌شود) */}
       {!focusMode && (
         <header className="app-header flex items-center justify-between gap-2 px-4 py-2.5">
@@ -628,7 +646,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
       )}
 
       {/* Main Quran Mushaf Content */}
-      <main className={`flex-1 max-w-2xl w-full min-w-0 overflow-x-hidden mx-auto ${focusMode ? "px-2 py-3 sm:p-5 pb-16" : "px-2.5 py-3.5 sm:p-6 pb-28"} space-y-3.5`}>
+      <main className={`flex-1 max-w-2xl w-full min-w-0 overflow-x-clip mx-auto ${focusMode ? "px-2 py-3 sm:p-5 pb-16" : "px-2.5 py-3.5 sm:p-6 pb-28"} space-y-3.5`}>
         {/* نوار انتخاب حالت خواندن + سوییچ نیم‌صفحه / صفحهٔ کامل (در حالت تمرکز مخفی) */}
         {!focusMode && (
           <div className="space-y-2.5">
@@ -924,8 +942,8 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
             <span className="text-sm">در حال بارگذاری نیم‌صفحه مصحف...</span>
           </div>
         ) : (
-          <div className={`rounded-3xl p-2 sm:p-5 max-w-full overflow-hidden transition-colors ${paperThemeClass}`}>
-            <div className="mushaf-inner-frame p-2.5 sm:p-6 space-y-3 max-w-full overflow-hidden min-w-0">
+          <div className={`rounded-3xl p-2 sm:p-5 max-w-full overflow-x-clip transition-colors ${paperThemeClass}`}>
+            <div className="mushaf-inner-frame p-2.5 sm:p-6 space-y-3 max-w-full overflow-x-clip min-w-0">
               {/* سربرگ استاندارد مصحف: نام سوره و شماره جزء */}
               <div className="flex items-center justify-between pb-2.5 border-b border-current/15 text-[11px] sm:text-xs font-extrabold opacity-80">
                 <span>{surahNameFa}</span>
@@ -966,7 +984,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               {renderedLayout.hasLineMetadata ? (
                 <div
                   ref={linesContainerRef}
-                  className="space-y-2.5 sm:space-y-3 w-full max-w-full overflow-hidden"
+                  className="space-y-2.5 sm:space-y-3 w-full max-w-full overflow-x-clip"
                   style={{
                     fontFamily: activeFontStack,
                     fontFeatureSettings: "normal",

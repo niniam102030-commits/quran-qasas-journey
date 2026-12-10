@@ -168,3 +168,21 @@ export function buildMushafPageLayout(params: {
     showSurahHeaderAboveLine,
   };
 }
+
+/**
+ * محاسبهٔ اندازهٔ فونت متناسب با عرض واقعی کادر مصحف در یک گام قطعی (بدون حلقهٔ رندر).
+ * اگر عریض‌ترین سطر در کادر جا شود، همان اندازهٔ انتخابی کاربر برگردانده می‌شود.
+ */
+export function computeFittedMushafFontSize(
+  baseFontSize: number,
+  clientWidth: number,
+  maxLineWidth: number,
+  minFontSize = 10,
+): number {
+  if (!Number.isFinite(baseFontSize) || baseFontSize <= 0) return minFontSize;
+  if (!Number.isFinite(clientWidth) || clientWidth <= 0) return baseFontSize;
+  if (!Number.isFinite(maxLineWidth) || maxLineWidth <= clientWidth + 0.5) return baseFontSize;
+  const raw = (clientWidth / maxLineWidth) * baseFontSize * 0.96;
+  const roundedHalf = Math.floor(raw * 2) / 2;
+  return Math.max(minFontSize, Math.min(baseFontSize, roundedHalf));
+}

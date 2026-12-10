@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildMushafPageLayout,
+  computeFittedMushafFontSize,
   getJuzForPage,
   getPageSide,
   type MushafVerse,
@@ -169,5 +170,21 @@ describe("mushafLayout", () => {
     });
     expect(layout.hasLineMetadata).toBe(false);
     expect(layout.lines).toEqual([]);
+  });
+
+  it("computeFittedMushafFontSize fits lines without shrinking when they already fit", () => {
+    expect(computeFittedMushafFontSize(26, 360, 340)).toBe(26);
+    expect(computeFittedMushafFontSize(26, 360, 360.4)).toBe(26);
+  });
+
+  it("computeFittedMushafFontSize shrinks proportionally when widest line overflows and clamps to minFontSize", () => {
+    const fitted = computeFittedMushafFontSize(28, 300, 420);
+    expect(fitted).toBeLessThan(28);
+    expect(fitted).toBeGreaterThanOrEqual(10);
+    expect(fitted * 2).toBe(Math.floor(fitted * 2));
+
+    expect(computeFittedMushafFontSize(28, 100, 1000, 10)).toBe(10);
+    expect(computeFittedMushafFontSize(0, 300, 400, 10)).toBe(10);
+    expect(computeFittedMushafFontSize(24, 0, 400, 10)).toBe(24);
   });
 });
