@@ -69,6 +69,9 @@ export default function SurahsPage({ onBack }: Props) {
         if (!active) return;
         setCatalog(list);
       })
+      .catch(() => {
+        if (active) setCatalog([]);
+      })
       .finally(() => {
         if (active) setLoadingCatalog(false);
       });
@@ -169,8 +172,8 @@ export default function SurahsPage({ onBack }: Props) {
   const activeProfile = getActiveProfile();
 
   return (
-    <div dir="rtl" className="min-h-screen islamic-bg bg-[#FAF7F2] dark:bg-[#0B132B] text-slate-900 dark:text-slate-100 pb-24">
-      <header className="sticky top-0 z-20 flex items-center justify-between gap-2 px-4 py-3 bg-[#FAF7F2]/95 dark:bg-[#0B132B]/95 backdrop-blur border-b-2 border-[#d4af37]/50 dark:border-teal-800/60">
+    <div dir="rtl" className="min-h-screen islamic-bg bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 pb-24">
+      <header className="app-header flex items-center justify-between gap-2 px-4 py-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -207,7 +210,7 @@ export default function SurahsPage({ onBack }: Props) {
 
         {/* سوره‌های نصب‌شده روی این پروفایل */}
         <section className="space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-black text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
               <BookOpen className="w-4 h-4 text-[#028090]" />
               <span>سوره‌های نصب‌شده</span>
@@ -232,10 +235,10 @@ export default function SurahsPage({ onBack }: Props) {
                 return (
                   <div
                     key={s.surahNumber}
-                    className={`p-4 rounded-3xl bg-white dark:bg-[#1a2332] border-2 space-y-2.5 shadow-sm ${
+                    className={`p-4 rounded-3xl bg-termeh-card dark:bg-lapis-card border-2 space-y-2.5 shadow-sm ${
                       isActive
-                        ? "border-[#00A896] dark:border-teal-500"
-                        : "border-[#e6dbc5] dark:border-slate-800"
+                        ? "border-brand-primary"
+                        : "border-termeh-border dark:border-lapis-border"
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -294,7 +297,7 @@ export default function SurahsPage({ onBack }: Props) {
                       >
                         {s.hasMergedContent
                           ? "دارای مراحل ۸گانه و بانک تمرین کامل"
-                          : "مصحف + صوت + تسمیع + دریل A3 + آزمون تخصصی A1/A3 (بدون مراحل ۱ تا ۸)"}
+                          : "مصحف، صوت، تسمیع، اتصال آیات و آزمون تخصصی (بدون مراحل ۱ تا ۸)"}
                       </span>
                       {s.contentHash && (
                         <span className="inline-flex items-center gap-1 text-slate-400 font-mono text-[10px]">
@@ -344,19 +347,19 @@ export default function SurahsPage({ onBack }: Props) {
           </div>
 
           {loadingCatalog ? (
-            <div className="p-5 rounded-3xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-800 text-xs text-slate-500 flex items-center justify-center gap-2">
+            <div className="p-5 app-card text-xs text-slate-500 flex items-center justify-center gap-2">
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>در حال بررسی کاتالوگ آنلاین...</span>
             </div>
           ) : catalog.length === 0 ? (
-            <div className="p-4 rounded-3xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2.5">
+            <div className="p-4 app-card text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2.5">
               <WifiOff className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
               <div>
                 فهرست آنلاین پک‌های سوره در حال حاضر در دسترس نیست (حالت آفلاین یا نبود انتشار فعال). می‌توانید فقط از سوره‌های نصب‌شده استفاده کنید یا فایل `.pack.json` را از بخش بالا به‌صورت محلی بارگذاری نمایید.
               </div>
             </div>
           ) : downloadableCatalog.length === 0 ? (
-            <div className="p-4 rounded-3xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-800 text-xs text-emerald-700 dark:text-emerald-300 font-bold">
+            <div className="p-4 app-card text-xs text-emerald-700 dark:text-emerald-300 font-bold">
               تمام پک‌های موجود در کاتالوگ آنلاین هم‌اکنون نصب شده‌اند.
             </div>
           ) : (
@@ -370,7 +373,7 @@ export default function SurahsPage({ onBack }: Props) {
                 return (
                   <div
                     key={entry.surah}
-                    className="p-4 rounded-3xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-800 space-y-2 shadow-sm"
+                    className="p-4 app-card space-y-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
@@ -388,7 +391,7 @@ export default function SurahsPage({ onBack }: Props) {
                         className="py-2 px-3.5 rounded-2xl bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-xs font-black flex items-center gap-1.5"
                       >
                         <Download className="w-4 h-4" />
-                        <span>{isBusy ? (downloadState.stage === "verifying" ? "بررسی امضا..." : `${toFarsi(pct)}%`) : "دانلود و نصب"}</span>
+                        <span>{isBusy ? (downloadState.stage === "verifying" ? "بررسی امضا..." : `${toFarsi(pct)}٪`) : "دانلود و نصب"}</span>
                       </button>
                     </div>
                     {isBusy && (

@@ -52,7 +52,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
   return (
     <nav
       aria-label="منوی ناوبری اصلی"
-      className="fixed bottom-0 left-0 right-0 z-40 bg-termeh-card/90 dark:bg-lapis-card/90 backdrop-blur-xl border-t border-termeh-border/80 dark:border-lapis-border/70 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.25)] px-2 py-1.5 transition-colors"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-termeh-card/90 dark:bg-lapis-card/90 backdrop-blur-xl border-t border-termeh-border/80 dark:border-lapis-border/70 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.25)] px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] transition-colors"
     >
       <div className="max-w-lg mx-auto flex items-center justify-around gap-1">
         {navItems.map((item) => {

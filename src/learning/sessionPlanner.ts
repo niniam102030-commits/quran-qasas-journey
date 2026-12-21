@@ -165,17 +165,19 @@ export function planStage(
     }
     main = spreadByType(scheduled.filter(Boolean) as PlannerQuestion[]);
   } else {
-    // نردبان: ابتدا ساده‌ترها (کمترین فاصله از سطح)، داخل هر سطح مرتب‌سازی تصادفی
-    const byDifficulty = shuffle(candidates, rand).sort((a, b) => a.difficulty - b.difficulty);
+    // نردبان: ابتدا ساده‌ترها و متناسب‌ترها با سطح کارت، داخل هر سطح مرتب‌سازی تصادفی
+    const byDifficulty = shuffle(candidates, rand).sort((a, b) => ladderScore(a, cards) - ladderScore(b, cards));
     main = spreadByType(byDifficulty.slice(0, mainN));
   }
 
   const rev = shuffle(dueQuestions(filteredReview, cards, now).length ? dueQuestions(filteredReview, cards, now) : filteredReview, rand).slice(0, Math.min(reviewN, size - main.length));
 
-  // درج مرور در موقعیت‌های تقریباً هم‌فاصله، نه در ابتدا
+  // درج مرور در موقعیت‌های هم‌فاصله، نه در ابتدا
+  const baseLen = main.length;
   const out = main.slice();
   rev.forEach((q, i) => {
-    const pos = Math.min(out.length, Math.floor(((i + 1) * (out.length + 1)) / (rev.length + 1)) + i);
+    const targetSlot = Math.max(1, Math.floor(((i + 1) * baseLen) / (rev.length + 1)));
+    const pos = Math.min(out.length, targetSlot + i);
     out.splice(pos, 0, q);
   });
   return out;
@@ -186,7 +188,17 @@ export function spreadByType(list: PlannerQuestion[]): PlannerQuestion[] {
   const a = list.slice();
   for (let i = 1; i < a.length; i++) {
     if (a[i].type === a[i - 1].type) {
-      const j = a.findIndex((q, k) => k > i && q.type !== a[i - 1].type && (k + 1 >= a.length || q.type !== a[k + 1]?.type || true));
+      let j = a.findIndex(
+        (q, k) =>
+          k > i &&
+          q.type !== a[i - 1].type &&
+          (i + 1 >= a.length || q.type !== a[i + 1].type) &&
+          (k + 1 >= a.length || a[i].type !== a[k + 1].type) &&
+          a[i].type !== a[k - 1].type,
+      );
+      if (j < 0) {
+        j = a.findIndex((q, k) => k > i && q.type !== a[i - 1].type);
+      }
       if (j > 0) [a[i], a[j]] = [a[j], a[i]];
     }
   }

@@ -11,7 +11,7 @@ import { syncDailyReminder } from "./services/reminderService";
 import { loadFsrsTuningFromMeta, runDailyFsrsTuningIfNeeded } from "./services/fsrsTuningService";
 import { initProfileRegistry } from "./services/profileManager";
 import { restoreAutoBackupIfNeeded, saveAutoBackupNow } from "./services/autoBackupService";
-import type { CycleKind } from "./store/useLearningStore";
+import { useLearningStore, type CycleKind } from "./store/useLearningStore";
 import type { ExamScope } from "./learning/examEngine";
 import UnitsPage from "./pages/UnitsPage";
 import LearningSessionPage from "./pages/LearningSessionPage";
@@ -47,6 +47,20 @@ export type AppView =
 
 export default function App() {
   const [currentView, setCurrentView] = useState<AppView>("units");
+  const returnViewRef = useRef<NavTab>("units");
+  const navigateToSubView = (view: AppView, fallbackReturn: NavTab = "units") => {
+    const cur = currentView;
+    returnViewRef.current =
+      cur === "units" || cur === "mastery" || cur === "practice" || cur === "profile" || cur === "settings"
+        ? cur
+        : fallbackReturn;
+    setCurrentView(view);
+  };
+  const goBackFromSubView = (defaultTarget: NavTab = "units") => {
+    const target = returnViewRef.current || defaultTarget;
+    returnViewRef.current = "units";
+    setCurrentView(target);
+  };
   const [examInitialScope, setExamInitialScope] = useState<ExamScope | null>(null);
   const [session, setSession] = useState<{
     unitId: string;
@@ -195,7 +209,12 @@ export default function App() {
       }
       if (st.currentView === "exam") {
         setExamInitialScope(null);
-        setCurrentView("units");
+        useLearningStore.setState({ status: "idle", examState: null, lastResult: null });
+        goBackFromSubView("units");
+        return;
+      }
+      if (st.currentView === "audioQuiz" || st.currentView === "tajweed" || st.currentView === "profiles" || st.currentView === "surahs") {
+        goBackFromSubView("units");
         return;
       }
       if (st.currentView === "vocabBook" || st.currentView === "audioLesson") {
@@ -287,19 +306,19 @@ export default function App() {
   }
 
   if (currentView === "audioQuiz") {
-    return <AudioQuizPage onExit={() => setCurrentView("units")} />;
+    return <AudioQuizPage onExit={() => goBackFromSubView("units")} />;
   }
 
   if (currentView === "tajweed") {
-    return <TajweedLessonsPage onBack={() => setCurrentView("units")} />;
+    return <TajweedLessonsPage onBack={() => goBackFromSubView("units")} />;
   }
 
   if (currentView === "profiles") {
-    return <ProfilesPage onBack={() => setCurrentView("units")} />;
+    return <ProfilesPage onBack={() => goBackFromSubView("units")} />;
   }
 
   if (currentView === "surahs") {
-    return <SurahsPage onBack={() => setCurrentView("units")} />;
+    return <SurahsPage onBack={() => goBackFromSubView("units")} />;
   }
 
   if (currentView === "exam") {
@@ -363,7 +382,7 @@ export default function App() {
           key={syncVersion}
           syncVersion={syncVersion}
           onNavigateTab={(tab) => setCurrentView(tab)}
-          onStartAudioQuiz={() => setCurrentView("audioQuiz")}
+          onStartAudioQuiz={() => navigateToSubView("audioQuiz", "units")}
           onOpenMutashabihat={() => setMutashabihatVerse(null)}
           onOpenPracticeHub={() => setCurrentView("practice")}
           onStartStage={handleStartStage}
@@ -372,9 +391,9 @@ export default function App() {
           onStartCycleReview={handleStartCycleReview}
           onStartDrill={handleStartDrill}
           onStartExam={handleStartExam}
-          onOpenTajweedLessons={() => setCurrentView("tajweed")}
-          onOpenProfiles={() => setCurrentView("profiles")}
-          onOpenSurahs={() => setCurrentView("surahs")}
+          onOpenTajweedLessons={() => navigateToSubView("tajweed", "units")}
+          onOpenProfiles={() => navigateToSubView("profiles", "units")}
+          onOpenSurahs={() => navigateToSubView("surahs", "units")}
           onOpenDevTools={() => setShowDevModal(true)}
           requestedMushafUnitId={requestedMushafUnitId}
           onConsumeRequestedMushaf={() => setRequestedMushafUnitId(null)}
@@ -399,8 +418,8 @@ export default function App() {
           onStartDrill={handleStartDrill}
           onStartReciteDrill={handleStartReciteDrill}
           onStartExam={handleStartExam}
-          onStartAudioQuiz={() => setCurrentView("audioQuiz")}
-          onOpenTajweedLessons={() => setCurrentView("tajweed")}
+          onStartAudioQuiz={() => navigateToSubView("audioQuiz", "practice")}
+          onOpenTajweedLessons={() => navigateToSubView("tajweed", "practice")}
           onOpenMutashabihat={() => setMutashabihatVerse(null)}
           onOpenVocabBook={() => setCurrentView("vocabBook")}
           onOpenAudioLesson={() => setCurrentView("audioLesson")}
@@ -427,16 +446,14 @@ export default function App() {
       )}
 
       {!syncing && !syncError && currentView === "profile" && (
-        <div className="pb-16">
-          <ChillehProfilePage />
-        </div>
+        <ChillehProfilePage />
       )}
 
       {!syncing && !syncError && currentView === "settings" && (
         <SettingsPage
           onBack={() => setCurrentView("units")}
-          onOpenProfiles={() => setCurrentView("profiles")}
-          onOpenSurahs={() => setCurrentView("surahs")}
+          onOpenProfiles={() => navigateToSubView("profiles", "settings")}
+          onOpenSurahs={() => navigateToSubView("surahs", "settings")}
           onOpenDevTools={() => setShowDevModal(true)}
         />
       )}

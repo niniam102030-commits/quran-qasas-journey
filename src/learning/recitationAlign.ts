@@ -378,7 +378,17 @@ export function judgeRecitationAttempt(
   opts?: AlignOptions & { profile?: JudgeProfileName },
 ): RecitationJudgeResult {
   const params = resolveJudgeParams(opts?.profile, opts?.judge);
-  const tokens = transcriptWords.filter((t) => String(t ?? "").trim().length > 0);
+  const tokens: string[] = [];
+  const filteredConfidences: number[] | undefined = opts?.tokenConfidences ? [] : undefined;
+  for (let i = 0; i < transcriptWords.length; i++) {
+    const raw = String(transcriptWords[i] ?? "").trim();
+    if (raw.length > 0) {
+      tokens.push(raw);
+      if (filteredConfidences && opts?.tokenConfidences) {
+        filteredConfidences.push(opts.tokenConfidences[i] ?? 1);
+      }
+    }
+  }
 
   if (referenceWords.length === 0) {
     return {
@@ -407,7 +417,7 @@ export function judgeRecitationAttempt(
   }
 
   const aligned = alignTranscriptToVerse(referenceWords, tokens, {
-    tokenConfidences: opts?.tokenConfidences,
+    tokenConfidences: filteredConfidences,
     calibration: opts?.calibration,
     bypassCalibration: opts?.bypassCalibration,
     judge: { matchSim: params.matchSim },
@@ -424,10 +434,10 @@ export function judgeRecitationAttempt(
       outcome: "not_this_text",
       words,
       coverage: aligned.coverage,
-      confirmedErrors: aligned.confirmedErrors,
+      confirmedErrors: 0,
       extraWords: aligned.extraWords,
       missedCount: words.length,
-      heardRatio: aligned.coverage,
+      heardRatio: 0,
       params,
     };
   }

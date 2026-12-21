@@ -7,8 +7,6 @@ import { clearAutoBackup, saveAutoBackupNow } from "../services/autoBackupServic
 import { bestReminderHour, syncDailyReminder } from "../services/reminderService";
 import { loadFsrsTuningFromMeta, resetFsrsTuning } from "../services/fsrsTuningService";
 import { getActiveProfile, profileAvatarLetter } from "../services/profileManager";
-import { getMeta } from "../services/metaStore";
-import type { SurahPackMeta } from "../services/surahPackService";
 import {
   deleteSherpaModel,
   downloadSherpaModel,
@@ -25,7 +23,7 @@ import {
 } from "../services/recitationJudgeService";
 import { SURAH_PACK_REGISTRY } from "../config/surahConfig";
 import { PACE_MODE_LIST } from "../learning/pace";
-import { GOAL_DEFS } from "../learning/tracks";
+import { GOAL_DEFS, hasAnyCoreGoal } from "../learning/tracks";
 import {
   MUSHAF_FONTS,
   deleteMushafFont,
@@ -268,10 +266,12 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
       const text = await file.text();
       const validated = parseAndValidateBackup(text);
       await restoreValidatedBackup(validated);
-      void saveAutoBackupNow();
+      await saveAutoBackupNow();
 
-      setImportStatus("پشتیبان با موفقیت اعتبارسنجی و بازیابی شد!");
-      setTimeout(() => setImportStatus(null), 3000);
+      setImportStatus("پشتیبان با موفقیت اعتبارسنجی و بازیابی شد! در حال به‌روزرسانی برنامه...");
+      setTimeout(() => {
+        if (typeof window !== "undefined") window.location.reload();
+      }, 900);
     } catch (err) {
       alert("خطا در بارگذاری پشتیبان: " + (err instanceof Error ? err.message : String(err)));
     } finally {
@@ -282,30 +282,12 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
   // Full progress reset with double confirmation
   const handleResetProgress = async () => {
     try {
-      let firstUnitId: string | null = null;
-      if (activeSurah === 28) {
-        try {
-          const res = await fetch(`${import.meta.env.BASE_URL || "/"}content/manifest.json`);
-          if (res.ok) {
-            const manifest = (await res.json()) as { units: { id: string; order: number }[] };
-            firstUnitId = manifest.units.slice().sort((a, b) => a.order - b.order)[0]?.id ?? null;
-          }
-        } catch {
-          // fallback below
-        }
-      } else {
-        const packMeta = await getMeta<SurahPackMeta | null>(`surahPackMeta:${activeSurah}`, null);
-        firstUnitId = packMeta?.units?.[0]?.id ?? null;
-      }
-
-      await ldb.transaction("rw", [ldb.cards, ldb.attempts, ldb.confusions, ldb.unitProgress, ldb.profile], async () => {
+      await ldb.transaction("rw", [ldb.cards, ldb.attempts, ldb.confusions, ldb.unitProgress, ldb.profile, ldb.meta], async () => {
         await ldb.cards.clear();
         await ldb.attempts.clear();
         await ldb.confusions.clear();
         await ldb.profile.put({ ...DEFAULT_USER_PROFILE, updatedAt: Date.now() });
-        // Reset all units, keep all 22 half-pages unlocked for free choice
         const units = (await ldb.unitProgress.toArray()).sort((a, b) => a.unitId.localeCompare(b.unitId));
-        void firstUnitId;
         for (const u of units) {
           u.unlocked = true;
           u.currentStage = 1;
@@ -315,6 +297,31 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
           u.updatedAt = Date.now();
         }
         await ldb.unitProgress.bulkPut(units);
+        // پاک‌کردن متادیتای پیشرفت کاربر (کارنامه‌ها، تسمیع، مدال‌ها، ماموریت‌ها و تیونینگ) بدون حذف پک‌های سوره و همگام‌سازی محتوا
+        const allMeta = await ldb.meta.toArray();
+        const resetKeys = allMeta
+          .map((m) => m.key)
+          .filter(
+            (k) =>
+              k === "examLog" ||
+              k === "tasmiiLog" ||
+              k === "precisionLog" ||
+              k === "blindSpotPack" ||
+              k === "chapterMedals" ||
+              k === "chapterCelebrated" ||
+              k === "storyRewarded" ||
+              k === "ownedItems" ||
+              k === "gemLedger" ||
+              k === "debtFreezeLastAt" ||
+              k === "fsrsTuning" ||
+              k === "recitationFadeStreaks" ||
+              k === "voiceReviewDay" ||
+              k.startsWith("missionClaimed:") ||
+              k.startsWith("chapterBossRewarded:"),
+          );
+        if (resetKeys.length > 0) {
+          await ldb.meta.bulkDelete(resetKeys);
+        }
       });
       await clearAutoBackup();
 
@@ -595,7 +602,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                             ) : (
                               <Download className="w-3 h-3" />
                             )}
-                            <span>دانلود ({toFarsi(f.sizeKb)} KB)</span>
+                            <span>دانلود ({toFarsi(f.sizeKb)} کیلوبایت)</span>
                           </button>
                         )}
                       </div>
@@ -656,7 +663,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                       onClick={() => {
                         const next = { ...goals };
                         next[g.id] = !active;
-                        if (Object.values(next).some(Boolean)) setGoals(next);
+                        if (hasAnyCoreGoal(next)) setGoals(next);
                       }}
                       className={`w-full p-2.5 rounded-2xl border transition-all flex items-center gap-3 ${
                         active
@@ -760,7 +767,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                     className="rounded-lg border border-termeh-border dark:border-lapis-border bg-termeh-card dark:bg-lapis-card px-2.5 py-1 font-bold text-xs"
                   >
                     <option value="auto">خودکار ({toFarsi(autoReminderHour)}:۰۰)</option>
-                    {Array.from({ length: 19 }, (_, i) => i + 5).map((h) => (
+                    {Array.from({ length: 24 }, (_, h) => h).map((h) => (
                       <option key={h} value={h}>
                         ساعت {toFarsi(String(h).padStart(2, "0"))}:۰۰
                       </option>

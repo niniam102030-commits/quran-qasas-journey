@@ -133,8 +133,12 @@ export default function AudioLessonPage({ onExit }: Props) {
           .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
         setHalfUnits(sorted);
         if (sorted.length) {
-          setFromHalfId((prev) => prev || sorted[0].id);
-          setToHalfId((prev) => prev || sorted[0].id);
+          setFromHalfId((prev) => (sorted.some((u) => u.id === prev) ? prev : sorted[0].id));
+          setToHalfId((prev) => (sorted.some((u) => u.id === prev) ? prev : sorted[0].id));
+        } else {
+          setFromHalfId("");
+          setToHalfId("");
+          setMode("verses");
         }
       } catch {
         // نبود فهرست نیم‌صفحه‌ها فقط حالت نیم‌صفحه را غیرفعال می‌کند
@@ -201,23 +205,37 @@ export default function AudioLessonPage({ onExit }: Props) {
           }
         }, 1000);
       };
-      audio.onerror = () => {
-        if (controller.signal.aborted) return;
+      let handledFailure = false;
+      const scheduleRetryOrSkip = (msgRetry: string, msgSkip: string) => {
+        if (handledFailure || controller.signal.aborted) return;
+        handledFailure = true;
+        if (pauseTimerRef.current !== null) {
+          window.clearTimeout(pauseTimerRef.current);
+          pauseTimerRef.current = null;
+        }
         if (attempt < 1) {
-          setStatusMsg(`خطا در پخش آیه ${toFarsi(verse)} — تلاش دوباره...`);
+          setStatusMsg(msgRetry);
           pauseTimerRef.current = window.setTimeout(() => void playAt(idx, queue, attempt + 1), 700);
         } else {
-          setStatusMsg(`خطا در پخش آیه ${toFarsi(verse)} — رفتن به آیهٔ بعد`);
+          setStatusMsg(msgSkip);
           pauseTimerRef.current = window.setTimeout(() => void playAt(idx + 1, queue), 1500);
         }
       };
+
+      audio.onerror = () => {
+        scheduleRetryOrSkip(
+          `خطا در پخش آیه ${toFarsi(verse)} — تلاش دوباره...`,
+          `خطا در پخش آیه ${toFarsi(verse)} — رفتن به آیهٔ بعد`,
+        );
+      };
       // src بعد از نصب هندلرها ست می‌شود تا خطای سریعِ بارگذاری از دست نرود
       audio.src = url;
+      if (pausedRef.current) return;
       await audio.play();
-    } catch (err) {
+    } catch {
       if (controller.signal.aborted) return;
+      if (pauseTimerRef.current !== null) return;
       // یک بار تلاشِ دوباره پیش از رد کردن آیه؛ بیشتر خطاها گذرا هستند
-      // (قطع لحظه‌ای شبکه یا رد شدنِ play روی وب‌ویو).
       if (attempt < 1) {
         setStatusMsg(`دریافت صدای آیه ${toFarsi(verse)} ممکن نشد — تلاش دوباره...`);
         pauseTimerRef.current = window.setTimeout(() => void playAt(idx, queue, attempt + 1), 700);
@@ -313,8 +331,9 @@ export default function AudioLessonPage({ onExit }: Props) {
               </button>
               <button
                 type="button"
+                disabled={halfUnits.length === 0}
                 onClick={() => setMode("halves")}
-                className={`py-2 rounded-xl border-2 text-xs font-black transition-all ${
+                className={`py-2 rounded-xl border-2 text-xs font-black transition-all disabled:opacity-45 disabled:cursor-not-allowed ${
                   mode === "halves"
                     ? "bg-brand-primary border-brand-primaryDark text-white"
                     : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border dark:border-lapis-border"

@@ -88,9 +88,9 @@ export const sherpaAsr: SherpaAsr = {
     if (!nativePlugin) return { text: "" };
     return nativePlugin.stop();
   },
-  addListener(event: "partial", cb: (e: { text: string }) => void): void {
-    if (!nativePlugin) return;
-    void nativePlugin.addListener(event, (ev) => {
+  addListener(event: "partial", cb: (e: { text: string }) => void): Promise<{ remove: () => Promise<void> }> | null {
+    if (!nativePlugin) return null;
+    return nativePlugin.addListener(event, (ev) => {
       cb({ text: String(ev?.text ?? "") });
     });
   },
@@ -247,53 +247,68 @@ export async function startSherpaMicrophoneSession(opts: {
   let speechSeenInChunk = false;
   let lastSpeechAt = 0;
   let flushing = false;
+  let flushPromise: Promise<void> | null = null;
   let speakingNow = false;
   let lastLevelAt = 0;
+  let engineStarted = false;
+  let partialListenerPromise: Promise<{ remove: () => Promise<void> }> | null = null;
+  const detachPartialListener = () => {
+    const p = partialListenerPromise;
+    partialListenerPromise = null;
+    if (p) return p.then((h) => h.remove()).catch(() => {});
+    return Promise.resolve();
+  };
 
   const flushChunk = async () => {
     if (!chunked || flushing || stopped) return;
     flushing = true;
-    const hadSpeech = speechSeenInChunk;
-    const decodeStartedAt = performance.now();
-    try {
-      const res = await engine.stop();
-      const decodeMs = Math.round(performance.now() - decodeStartedAt);
-      if (!stopped && res?.text) {
-        chunked.onChunk(res.text, decodeMs);
-      } else if (!stopped && hadSpeech) {
-        chunked.onChunkIssue?.("empty", decodeMs);
-      }
-    } catch {
-      // خطای دیکود یک تکه نباید کل جلسه را ببندد
-      if (hadSpeech) {
-        chunked.onChunkIssue?.("error", Math.round(performance.now() - decodeStartedAt));
-      }
-    }
-    speechSeenInChunk = false;
-    if (!stopped) {
+    const run = (async () => {
+      const hadSpeech = speechSeenInChunk;
+      const decodeStartedAt = performance.now();
       try {
-        await engine.start({
-          sampleRate: 16000,
-          ...(opts.hotwords && opts.hotwords.length > 0 ? { hotwords: opts.hotwords } : {}),
-        });
+        const res = await engine.stop();
+        const decodeMs = Math.round(performance.now() - decodeStartedAt);
+        if (!stopped && res?.text) {
+          chunked.onChunk(res.text, decodeMs);
+        } else if (!stopped && hadSpeech) {
+          chunked.onChunkIssue?.("empty", decodeMs);
+        }
       } catch {
-        // اگر راه‌اندازی دوبارهٔ موتور ناموفق بود، توقف نهایی خطا را گزارش می‌کند
+        // خطای دیکود یک تکه نباید کل جلسه را ببندد
+        if (hadSpeech) {
+          chunked.onChunkIssue?.("error", Math.round(performance.now() - decodeStartedAt));
+        }
       }
-    }
-    flushing = false;
+      speechSeenInChunk = false;
+      if (!stopped) {
+        try {
+          await engine.start({
+            sampleRate: 16000,
+            ...(opts.hotwords && opts.hotwords.length > 0 ? { hotwords: opts.hotwords } : {}),
+          });
+        } catch {
+          // اگر راه‌اندازی دوبارهٔ موتور ناموفق بود، توقف نهایی خطا را گزارش می‌کند
+        }
+      }
+      flushing = false;
+      flushPromise = null;
+    })();
+    flushPromise = run;
+    await run;
   };
 
   try {
-    engine.addListener("partial", (ev) => {
+    partialListenerPromise = engine.addListener("partial", (ev) => {
       if (!stopped && ev.text) {
         opts.onTranscript(ev.text, false);
       }
-    });
+    }) ?? null;
 
     await engine.start({
       sampleRate: 16000,
       ...(opts.hotwords && opts.hotwords.length > 0 ? { hotwords: opts.hotwords } : {}),
     });
+    engineStarted = true;
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     audioCtx = new AudioContext();
     const source = audioCtx.createMediaStreamSource(stream);
@@ -343,6 +358,11 @@ export async function startSherpaMicrophoneSession(opts: {
     if (processor) processor.disconnect();
     if (audioCtx) void audioCtx.close();
     stream?.getTracks().forEach((t) => t.stop());
+    void detachPartialListener();
+    if (engineStarted) {
+      void engine.stop().catch(() => {});
+      engineStarted = false;
+    }
     opts.onError("آغاز میکروفون برای تشخیص آفلاین با خطا روبه‌رو شد.");
     return null;
   }
@@ -359,6 +379,10 @@ export async function startSherpaMicrophoneSession(opts: {
         stream?.getTracks().forEach((t) => t.stop());
       } catch {
         // ignore cleanup errors
+      }
+      await detachPartialListener();
+      if (flushPromise) {
+        await flushPromise.catch(() => {});
       }
       try {
         const decodeStartedAt = performance.now();

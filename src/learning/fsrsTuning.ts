@@ -427,6 +427,7 @@ export function fitWeights(
 
   let iterationsUsed = 0;
   let stepScale = 1.0;
+  let improvedSweep = false;
 
   for (let iter = 0; iter < maxIterations; iter++) {
     iterationsUsed = iter + 1;
@@ -435,7 +436,6 @@ export function fitWeights(
     const delta = initialSteps[paramIdx] * stepScale;
     const orig = w[paramIdx];
 
-    let improvedIter = false;
     for (const dir of [1, -1]) {
       const cand = clamp(orig + dir * delta, minB, maxB);
       if (Math.abs(cand - orig) < 1e-7) continue;
@@ -443,14 +443,15 @@ export function fitWeights(
       const ev = evaluateFsrs6LogLoss(sorted, w, 0, splitIdx);
       if (ev.loss < bestTrainLoss - 1e-7) {
         bestTrainLoss = ev.loss;
-        improvedIter = true;
+        improvedSweep = true;
         break;
       }
       w[paramIdx] = orig;
     }
 
     if ((iter + 1) % coordOrder.length === 0) {
-      stepScale *= improvedIter ? 0.92 : 0.72;
+      stepScale *= improvedSweep ? 0.92 : 0.72;
+      improvedSweep = false;
       if (stepScale < 0.005) break;
     }
   }

@@ -199,8 +199,17 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
     }
   }, [verses, targetVerseNum]);
 
+  const mountedRef = useRef<boolean>(true);
+  const audioUrlRef = useRef<string | null>(null);
+  const asrSeqRef = useRef<number>(0);
+
+  useEffect(() => {
+    audioUrlRef.current = audioUrl;
+  }, [audioUrl]);
+
   // بازنشانی وضعیت تکه‌ها هنگام تغییر آیه هدف
   useEffect(() => {
+    void stopActiveListening();
     if (!selectedVerse) return;
     const init = createInitialWordStates(selectedVerse.words);
     wordStatesRef.current = init;
@@ -211,6 +220,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
     setSpokenText("");
     setCheckResult(null);
     reportedSessionRef.current = false;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedVerse]);
 
   useEffect(() => {
@@ -224,11 +234,14 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
   }, [offlineAsrEnabled]);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
+      asrSeqRef.current += 1;
       cleanupRecording();
       cleanupPlayback();
       void recognitionRef.current?.stop();
-      if (audioUrl) URL.revokeObjectURL(audioUrl);
+      if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -266,11 +279,13 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
   };
 
   const stopActiveListening = async () => {
+    asrSeqRef.current += 1;
     if (recognitionRef.current) {
-      await recognitionRef.current.stop();
+      const handle = recognitionRef.current;
       recognitionRef.current = null;
+      await handle.stop();
     }
-    setListeningAsr(false);
+    if (mountedRef.current) setListeningAsr(false);
   };
 
   const applySegmentTranscript = (
@@ -278,10 +293,10 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
     transcript: string,
     tokenConfidences?: number[],
     decodeMs?: number,
-  ) => {
-    if (!selectedVerse) return;
+  ): "judged" | "no_speech" | "not_this_text" => {
+    if (!selectedVerse) return "no_speech";
     const seg = segments[segIdx];
-    if (!seg) return;
+    if (!seg) return "no_speech";
 
     setSpokenText(transcript);
     const segSlice = selectedVerse.words.slice(seg.start, seg.end + 1);
@@ -328,7 +343,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
     if (judged.outcome === "no_speech") {
       // سکوت یا صدای نامفهوم: هیچ کلمه‌ای ارزیابی نمی‌شود و خطا هم ثبت نمی‌شود
       setAttemptNotice("چیزی شنیده نشد؛ این تکه را دوباره بخوانید. (این تلاش خطا حساب نشد)");
-      return;
+      return "no_speech";
     }
     if (judged.outcome === "not_this_text") {
       setAttemptNotice("این تلاوت با متن این تکه همخوانی نداشت؛ کلمات این تکه خطا ثبت شدند. اگر درست خوانده بودید، از دکمهٔ «تکرار همین تکه» استفاده کنید.");
@@ -363,6 +378,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
     setWordStates(nextStates);
     setExtraWordsBySeg((prev) => ({ ...prev, [segIdx]: judged.extraWords }));
     syncWithDownstreamVerifier(nextStates);
+    return judged.outcome;
   };
 
   const startListeningForSegment = async (segIdx: number) => {
@@ -399,27 +415,36 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
     };
 
     if (sherpaReady) {
+      const mySeq = ++asrSeqRef.current;
       sessionMetaRef.current = { engine: "sherpa", chunked: false };
       const handle = await startSherpaMicrophoneSession({
         hotwords,
-        onTranscript: (text, isFinal) => onTranscript(text, isFinal),
+        onTranscript: (text, isFinal) => {
+          if (asrSeqRef.current !== mySeq || !mountedRef.current) return;
+          onTranscript(text, isFinal);
+        },
         onError: (msg) => {
           void appendEventLog("asr_error", msg);
+          if (!mountedRef.current) return;
           setAsrError(msg);
           setListeningAsr(false);
         },
         onEnd: () => {
+          if (!mountedRef.current) return;
           setListeningAsr(false);
-          if (segIdx === segments.length - 1) {
+          if (asrSeqRef.current === mySeq && segIdx === segments.length - 1) {
             setSessionCompleted(true);
             reportFinalPrecisionNow(verseNumAtStart, wordStatesRef.current);
           }
         },
       });
-      if (handle) {
-        recognitionRef.current = handle;
-        setListeningAsr(true);
+      if (!handle) return;
+      if (!mountedRef.current || asrSeqRef.current !== mySeq) {
+        void handle.stop();
+        return;
       }
+      recognitionRef.current = handle;
+      setListeningAsr(true);
       return;
     }
 
@@ -461,6 +486,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
     segIdxRef.current = fromSeg;
     setActiveSegIdx(fromSeg);
 
+    const mySeq = ++asrSeqRef.current;
     const verseNumAtStart = selectedVerse.n;
     const hotwords = [...new Set(selectedVerse.words.map((w) => w.ar))];
     const totalSegs = segments.length;
@@ -473,10 +499,12 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
       },
       onError: (msg) => {
         void appendEventLog("asr_error", msg);
+        if (!mountedRef.current) return;
         setAsrError(msg);
         setListeningAsr(false);
       },
       onEnd: () => {
+        if (!mountedRef.current) return;
         setListeningAsr(false);
         setAudioLevel(0);
         setSpeakingNow(false);
@@ -488,8 +516,13 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
       chunked: {
         silenceMs: 700,
         onChunk: (text, decodeMs) => {
+          if (!mountedRef.current || asrSeqRef.current !== mySeq) return;
           const segIdx = segIdxRef.current;
-          applySegmentTranscript(segIdx, text, undefined, decodeMs);
+          const outcome = applySegmentTranscript(segIdx, text, undefined, decodeMs);
+          if (outcome === "no_speech") {
+            // اگر صدایی تشخیص داده نشد، روی همین تکه بمان تا کاربر دوباره بخواند
+            return;
+          }
           if (segIdx + 1 < totalSegs) {
             segIdxRef.current = segIdx + 1;
             setActiveSegIdx(segIdx + 1);
@@ -504,15 +537,18 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
             `verse ${verseNumAtStart} seg ${segIdxRef.current}${decodeMs !== undefined ? ` decodeMs ${decodeMs}` : ""}`,
           );
         },
-        onLevel: (rms) => setAudioLevel(rms),
-        onSpeechChange: (speaking) => setSpeakingNow(speaking),
+        onLevel: (rms) => { if (mountedRef.current) setAudioLevel(rms); },
+        onSpeechChange: (speaking) => { if (mountedRef.current) setSpeakingNow(speaking); },
       },
     });
 
-    if (handle) {
-      recognitionRef.current = handle;
-      setListeningAsr(true);
+    if (!handle) return;
+    if (!mountedRef.current || asrSeqRef.current !== mySeq) {
+      void handle.stop();
+      return;
     }
+    recognitionRef.current = handle;
+    setListeningAsr(true);
   };
 
   const handleToggleAsr = async () => {
@@ -636,6 +672,10 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!mountedRef.current) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
       streamRef.current = stream;
       chunksRef.current = [];
 
@@ -648,9 +688,11 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
 
       recorder.onstop = () => {
         const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
-        if (audioUrl) URL.revokeObjectURL(audioUrl);
-        const url = URL.createObjectURL(blob);
-        setAudioUrl(url);
+        if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+        if (mountedRef.current) {
+          const url = URL.createObjectURL(blob);
+          setAudioUrl(url);
+        }
         cleanupRecording();
       };
 
@@ -798,7 +840,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
                   void stopActiveListening();
                   setTargetVerseNum(Number(e.target.value));
                 }}
-                className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1 text-xs font-bold"
+                className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-2 py-1 text-xs font-bold"
               >
                 {verses?.map((v) => (
                   <option key={v.n} value={v.n}>
@@ -868,14 +910,20 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
                 }`}
               />
               <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
-                {speakingNow ? "در حال شنیدن…" : "منتظر تلاوت شما (با مکث وقفی، تکه خودکار ثبت می‌شود)"}
+                {sherpaReady
+                  ? speakingNow
+                    ? "در حال شنیدن…"
+                    : "منتظر تلاوت شما (با مکث وقفی، تکه خودکار ثبت می‌شود)"
+                  : "در حال شنیدن تلاوت شما (پس از پایان، روی «توقف تکه» بزنید)"}
               </span>
-              <div className="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                <div
-                  className="h-full bg-teal-500 transition-all duration-100"
-                  style={{ width: `${Math.round(Math.min(1, audioLevel) * 100)}%` }}
-                />
-              </div>
+              {sherpaReady && (
+                <div className="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div
+                    className="h-full bg-teal-500 transition-all duration-100"
+                    style={{ width: `${Math.round(Math.min(1, audioLevel) * 100)}%` }}
+                  />
+                </div>
+              )}
             </div>
           )}
 

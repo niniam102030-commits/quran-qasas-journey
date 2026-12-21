@@ -64,7 +64,10 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
   const s = useLearningStore();
   const activeSurah = (usePreferencesStore() as unknown as { activeSurah?: number }).activeSurah ?? 28;
 
-  const [scopeType, setScopeType] = useState<ExamScopeType>(initialScope?.type ?? "unit");
+  const [scopeType, setScopeType] = useState<ExamScopeType>(
+    initialScope?.type === "chapter" && activeSurah !== 28 ? "unit" : (initialScope?.type ?? "unit"),
+  );
+  const [emptyNotice, setEmptyNotice] = useState<string | null>(null);
   const [selectedUnitId, setSelectedUnitId] = useState<string>(
     initialScope?.type === "unit" ? initialScope.id : "",
   );
@@ -170,13 +173,19 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
         labelFa: activeSurah === 28 ? "کل سوره قصص" : `کل سوره ${toFarsi(activeSurah)}`,
       };
     }
+    setEmptyNotice(null);
     await s.startExam(scope);
+    const after = useLearningStore.getState();
+    if (after.sessionType === "EXAM" && after.status === "finished" && after.queue.length === 0) {
+      setEmptyNotice("برای این دامنه با هدف‌های یادگیری فعلی سؤالی تولید نشد؛ دامنه یا هدف‌های یادگیری را بررسی کنید.");
+      useLearningStore.setState({ status: "idle", examState: null });
+    }
   };
 
   // ۱) صفحه اجرای آزمون فعال (بدون راهنما، بدون requeue، بدون نمایش پاسخ تا پایان)
   if (s.sessionType === "EXAM" && s.status === "loading") {
     return (
-      <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center p-6 bg-[#FAF7F2] dark:bg-[#0B132B]">
+      <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center p-6 bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100">
         <BookOpen className="w-10 h-10 animate-bounce text-amber-600 mb-3" />
         <p className="font-bold text-sm">در حال آماده‌سازی سؤالات آزمون رسمی...</p>
       </div>
@@ -189,8 +198,8 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
     const progressPct = Math.min(100, Math.round(((s.index + 1) / Math.max(1, s.queue.length)) * 100));
 
     return (
-      <div dir="rtl" className="min-h-screen flex flex-col islamic-bg bg-[#FAF7F2] dark:bg-[#0B132B] text-slate-900 dark:text-slate-100 select-none pb-16">
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 px-4 py-3 bg-[#FAF7F2]/95 dark:bg-[#0B132B]/95 backdrop-blur border-b-2 border-[#d4af37]/50 dark:border-teal-800/60">
+      <div dir="rtl" className="min-h-screen flex flex-col islamic-bg bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 select-none pb-16">
+        <header className="app-header flex items-center justify-between gap-3 px-4 py-3">
           <button
             type="button"
             onClick={() => {
@@ -258,9 +267,9 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
         : "bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-700";
 
     return (
-      <div dir="rtl" className="min-h-screen bg-[#FAF7F2] dark:bg-[#0B132B] text-slate-900 dark:text-slate-100 p-4 sm:p-6 pb-24">
+      <div dir="rtl" className="min-h-screen bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 p-4 sm:p-6 pb-24">
         <div className="max-w-2xl mx-auto space-y-5">
-          <div className="bg-white dark:bg-[#1C2541] rounded-3xl border-2 border-[#d4af37]/60 p-6 shadow-lg text-center space-y-4">
+          <div className="app-card border-2 border-[#d4af37]/60 p-6 shadow-lg text-center space-y-4">
             <div className="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center shadow-md">
               <Award className="w-8 h-8" />
             </div>
@@ -424,8 +433,8 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
 
   // ۳) صفحه تنظیم آزمون + فهرست کارنامه‌ها
   return (
-    <div dir="rtl" className="min-h-screen bg-[#FAF7F2] dark:bg-[#0B132B] text-slate-900 dark:text-slate-100 pb-24">
-      <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-[#FAF7F2]/95 dark:bg-[#0B132B]/95 backdrop-blur border-b-2 border-[#d4af37]/50 dark:border-teal-800/60">
+    <div dir="rtl" className="min-h-screen bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 pb-24">
+      <header className="app-header flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -445,14 +454,19 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
       </header>
 
       <main className="max-w-2xl mx-auto p-4 sm:p-5 space-y-5">
+        {emptyNotice && (
+          <div role="alert" className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs font-bold">
+            {emptyNotice}
+          </div>
+        )}
         {/* انتخاب دامنه و شروع */}
-        <section className="bg-white dark:bg-[#1C2541] rounded-3xl border-2 border-[#E5DEC9] dark:border-[#3A506B] p-5 shadow-sm space-y-4">
+        <section className="app-card p-5 space-y-4">
           <div className="flex items-center gap-2 text-sm font-black">
             <ShieldCheck className="w-5 h-5 text-emerald-600" />
             <span>پیکربندی آزمون جدید</span>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 text-xs">
+          <div className={`grid gap-2 text-xs ${activeSurah === 28 ? "grid-cols-3" : "grid-cols-2"}`}>
             {(
               [
                 { id: "unit" as const, label: `یک واحد (${toFarsi(EXAM_QUESTION_COUNTS.unit)} سؤال)` },

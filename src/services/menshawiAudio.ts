@@ -125,13 +125,14 @@ export async function prefetchVersesAudio(
   verses: number[],
   onProgress?: (done: number, total: number, currentVerse: number) => void,
   signal?: AbortSignal,
-  maxVerse: number = ACTIVE_SURAH.verseCount,
+  maxVerse?: number,
   surahNumber: number = getActiveSurahNumber(),
 ): Promise<{ downloaded: number; failed: number }> {
+  const effectiveMaxVerse = maxVerse ?? (surahNumber === 28 ? ACTIVE_SURAH.verseCount : 286);
   let downloaded = 0;
   let failed = 0;
   let doneCount = 0;
-  const unique = [...new Set(verses)].filter((v) => v >= 1 && v <= maxVerse).sort((a, b) => a - b);
+  const unique = [...new Set(verses)].filter((v) => v >= 1 && v <= effectiveMaxVerse).sort((a, b) => a - b);
   let cursor = 0;
 
   const worker = async () => {
@@ -146,6 +147,7 @@ export async function prefetchVersesAudio(
           if (signal?.aborted) return;
         }
       }
+      if (signal?.aborted) return;
       if (ok) downloaded++;
       else failed++;
       doneCount++;

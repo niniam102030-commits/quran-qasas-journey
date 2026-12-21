@@ -64,11 +64,13 @@ function gradeMatch(q: MatchQuestion, userPairs: [string, string][] = []): Grade
   }
 
   const expectedMap = new Map<string, string>(q.pairs);
+  const matchedLefts = new Set<string>();
   let correctCount = 0;
   const wrongOptionIds: string[] = [];
 
   for (const [leftId, rightId] of userPairs) {
-    if (expectedMap.get(leftId) === rightId) {
+    if (expectedMap.get(leftId) === rightId && !matchedLefts.has(leftId)) {
+      matchedLefts.add(leftId);
       correctCount++;
     } else {
       wrongOptionIds.push(`${leftId}>${rightId}`);
@@ -76,7 +78,7 @@ function gradeMatch(q: MatchQuestion, userPairs: [string, string][] = []): Grade
   }
 
   const score = correctCount / q.pairs.length;
-  const isCorrect = score === 1;
+  const isCorrect = correctCount === q.pairs.length && wrongOptionIds.length === 0;
 
   return {
     correct: isCorrect,

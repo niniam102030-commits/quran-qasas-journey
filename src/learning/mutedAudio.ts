@@ -1,6 +1,7 @@
 // src/learning/mutedAudio.ts
 // منطق خالص «صوت ناقص» (تلاوت با سکوت راهنما — L1) + ثبت ایمن تلاش بدون دست‌زدن به کارت‌های دارای سابقه واقعی
 import { ldb } from "../db/learningDb";
+import { formatSurahCardKey, getActiveSurahNumber } from "../config/surahConfig";
 import type { WordAudioSegment } from "../services/qulReferenceService";
 import { hasRealFsrsHistory, newCard, ratingFor, review } from "./cardScheduler";
 import { rng, shuffle } from "./sessionPlanner";
@@ -138,9 +139,11 @@ export async function recordMutedTargetOutcome(opts: {
   correct: boolean;
   responseMs: number;
   now?: Date;
+  surah?: number;
 }): Promise<void> {
   const now = opts.now ?? new Date();
-  const vrKey = `vr:${opts.verse}`;
+  const surah = opts.surah ?? getActiveSurahNumber();
+  const vrKey = formatSurahCardKey("vr", opts.verse, surah);
 
   await ldb.transaction("rw", ldb.cards, ldb.attempts, async () => {
     await ldb.attempts.add({

@@ -2,7 +2,8 @@
 // ساخت «آیتم‌های تلاوت» برای فرایند یادگیری از داده‌های موجود (آیات واحد، لاگ داور، کارت‌های مرور).
 // هیچ محتوای تازه‌ای تولید نمی‌شود؛ آیتم‌ها زمان اجرا از همان ۸۸ آیه ساخته می‌شوند.
 import { ldb, verseKey } from "../db/learningDb";
-import { getActiveSurahNumber } from "../config/surahConfig";
+import { getActiveSurahNumber, parseSurahCardKey } from "../config/surahConfig";
+import { scheduleAutoBackup } from "./autoBackupService";
 import { getMeta, setMeta } from "./metaStore";
 import { getSherpaModelStatus, sherpaAsr } from "./sherpaAsr";
 import { isNoAudioToday } from "./noAudioService";
@@ -64,19 +65,37 @@ async function toItem(spec: ReciteItemSpec): Promise<ReciteSessionItem | null> {
 
 const FADE_META_KEY = "recitationFadeStreaks";
 
+function fadeKeyFor(surah: number, verse: number): string {
+  return surah === 28 ? String(verse) : `${surah}:${verse}`;
+}
+
+function isUnitInActiveSurah(unitId: string, surah: number): boolean {
+  if (surah === 28) return !/^s\d+_/.test(unitId);
+  return unitId.startsWith(`s${surah}_`);
+}
+
 async function loadFadeLevels(): Promise<Map<number, number>> {
+  const surah = getActiveSurahNumber();
   const raw = await getMeta<Record<string, number>>(FADE_META_KEY, {});
   const m = new Map<number, number>();
-  for (const [k, v] of Object.entries(raw)) m.set(Number(k), fadeLevelForCleanStreak(v));
+  for (const [k, v] of Object.entries(raw)) {
+    if (surah === 28) {
+      if (!k.includes(":")) m.set(Number(k), fadeLevelForCleanStreak(v));
+    } else if (k.startsWith(`${surah}:`)) {
+      m.set(Number(k.slice(`${surah}:`.length)), fadeLevelForCleanStreak(v));
+    }
+  }
   return m;
 }
 
 /** پس از هر آیتم تلاوت، رگهٔ تلاوت تمیز آن آیه به‌روز می‌شود تا سطح محو جلو برود یا برگردد. */
 export async function recordReciteFadeOutcome(result: ReciteItemResult): Promise<void> {
   if (result.status === "skipped") return;
+  const surah = getActiveSurahNumber();
   const raw = await getMeta<Record<string, number>>(FADE_META_KEY, {});
+  const key = fadeKeyFor(surah, result.verse);
   const clean = result.status === "passed" && result.confirmedErrors === 0;
-  raw[String(result.verse)] = clean ? (raw[String(result.verse)] ?? 0) + 1 : 0;
+  raw[key] = clean ? (raw[key] ?? 0) + 1 : 0;
   await setMeta(FADE_META_KEY, raw);
 }
 
@@ -112,7 +131,8 @@ export async function buildHuntItems(limit = 5): Promise<ReciteSessionItem[]> {
 
 /** آزمون تلاوت: سه آیه از واحدهای پاس‌شده — همراهی، اتصال، نابینا */
 export async function buildExamItems(): Promise<ReciteSessionItem[]> {
-  const prog = await ldb.unitProgress.toArray();
+  const surah = getActiveSurahNumber();
+  const prog = (await ldb.unitProgress.toArray()).filter((p) => isUnitInActiveSurah(p.unitId, surah));
   const passedUnits = prog.filter((p) => p.stagePassed[8]).map((p) => p.unitId);
   const anyUnits = prog.filter((p) => (p.currentStage ?? 1) > 1 || p.stagePassed[1]).map((p) => p.unitId);
   const unitPool = passedUnits.length > 0 ? passedUnits : anyUnits;
@@ -148,7 +168,8 @@ export async function buildExamItems(): Promise<ReciteSessionItem[]> {
 
 /** همراهی بدون قضاوت: چند آیه از نخستین واحدِ در حال مطالعه، بدون ثبت خطا */
 export async function buildWitnessItems(): Promise<ReciteSessionItem[]> {
-  const prog = await ldb.unitProgress.toArray();
+  const surah = getActiveSurahNumber();
+  const prog = (await ldb.unitProgress.toArray()).filter((p) => isUnitInActiveSurah(p.unitId, surah));
   const started = prog
     .filter((p) => p.unlocked)
     .sort((a, b) => a.unitId.localeCompare(b.unitId))[0];
@@ -177,15 +198,25 @@ export async function buildVoiceReviewItems(): Promise<ReciteSessionItem[]> {
   const remaining = VOICE_REVIEW_DAILY_CAP - usedToday;
   if (remaining <= 0) return [];
   const goals = usePreferencesStore.getState().goals;
+  const activeSurah = getActiveSurahNumber();
   const now = new Date();
   const cards = await ldb.cards.toArray();
   const dueVr = cards
-    .filter((c) => c.key.startsWith("vr:") && isDueForDailyReview(c, now) && targetAllowedByGoals(c.key, goals))
+    .filter((c) => {
+      const parsed = parseSurahCardKey(c.key);
+      return (
+        parsed?.kind === "vr" &&
+        parsed.surahNumber === activeSurah &&
+        isDueForDailyReview(c, now) &&
+        targetAllowedByGoals(c.key, goals)
+      );
+    })
     .sort((a, b) => a.due.localeCompare(b.due))
     .slice(0, remaining);
   const items: ReciteSessionItem[] = [];
   for (const c of dueVr) {
-    const verse = Number(c.key.slice(3));
+    const parsed = parseSurahCardKey(c.key);
+    const verse = Number(parsed?.targetId);
     if (!Number.isFinite(verse) || verse <= 0) continue;
     const linkFromVerse = !goals.verseNumber && verse > 1 ? verse - 1 : undefined;
     const item = await toItem({
@@ -214,4 +245,5 @@ export async function applyVoiceReviewResults(results: ReciteItemResult[]): Prom
   const day = await getMeta<{ date: string; count: number }>(VOICE_DAY_KEY, { date: todayKey(), count: 0 });
   const usedToday = day.date === todayKey() ? day.count : 0;
   await setMeta(VOICE_DAY_KEY, { date: todayKey(), count: usedToday + voice.length });
+  scheduleAutoBackup();
 }

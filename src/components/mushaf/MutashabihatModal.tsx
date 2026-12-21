@@ -5,6 +5,8 @@ import { X, GitCompare, Sparkles, Search } from "lucide-react";
 import { ldb } from "../../db/learningDb";
 import { getActiveSurahNumber } from "../../config/surahConfig";
 import { diffVersePair, findMutashabihatPairs, type SimpleVerse } from "../../learning/mutashabihat";
+import { getMeta } from "../../services/metaStore";
+import { getMushafFontCssStack } from "../../services/mushafFontService";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
 import VerseAudioPlayer from "../audio/VerseAudioPlayer";
 
@@ -15,46 +17,62 @@ interface Props {
 
 const farsiDigits = "۰۱۲۳۴۵۶۷۸۹";
 const toFarsi = (n: number | string) => String(n).replace(/[0-9]/g, (d) => farsiDigits[Number(d)]);
+const toLatinDigits = (s: string) =>
+  s.replace(/[۰-۹]/g, (d) => String(farsiDigits.indexOf(d))).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
 
 export default function MutashabihatModal({ onClose, initialVerse = null }: Props) {
   const [verses, setVerses] = useState<SimpleVerse[]>([]);
+  const [surahNameFa, setSurahNameFa] = useState<string>("سوره قصص");
   const [filterVerse, setFilterVerse] = useState<string>(initialVerse ? String(initialVerse) : "");
   const [loading, setLoading] = useState(true);
   const arabicFontSize = usePreferencesStore((s) => s.arabicFontSize);
+  const mushafFont = usePreferencesStore((s) => s.mushafFont);
+  const fontStack = getMushafFontCssStack(mushafFont);
 
   useEffect(() => {
     let active = true;
     const surah = getActiveSurahNumber();
-    ldb.baseVerses.where("surah").equals(surah).sortBy("n").then((rows) => {
-      if (!active) return;
-      setVerses(rows as unknown as SimpleVerse[]);
-      setLoading(false);
-    }).catch(() => {
-      if (active) setLoading(false);
-    });
+    Promise.all([
+      ldb.baseVerses.where("surah").equals(surah).sortBy("n"),
+      surah === 28
+        ? Promise.resolve("سوره قصص")
+        : getMeta<{ nameFa?: string } | null>(`surahPackMeta:${surah}`, null).then(
+            (m) => m?.nameFa || `سوره ${toFarsi(surah)}`,
+          ),
+    ])
+      .then(([rows, name]) => {
+        if (!active) return;
+        setVerses(rows as unknown as SimpleVerse[]);
+        setSurahNameFa(name);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (active) setLoading(false);
+      });
     return () => { active = false; };
   }, []);
 
+  const maxVerse = verses.length > 0 ? verses[verses.length - 1].n : 286;
   const byNum = useMemo(() => new Map(verses.map((v) => [v.n, v])), [verses]);
   const allPairs = useMemo(() => findMutashabihatPairs(verses, 0.22, 35), [verses]);
 
   const filteredPairs = useMemo(() => {
-    const q = Number(filterVerse.trim());
+    const q = Number(toLatinDigits(filterVerse.trim()));
     if (!q || !Number.isFinite(q)) return allPairs;
     return allPairs.filter((p) => p.verseA === q || p.verseB === q);
   }, [allPairs, filterVerse]);
 
   return (
-    <div dir="rtl" className="fixed inset-0 z-50 bg-[#fcfaf5] dark:bg-[#121824] flex flex-col overflow-hidden">
+    <div dir="rtl" className="fixed inset-0 z-50 bg-termeh-bg dark:bg-lapis-bg flex flex-col overflow-hidden">
       {/* Header */}
-      <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-[#f7f2e4]/95 dark:bg-[#1a2332]/95 backdrop-blur border-b border-[#e6dbc5] dark:border-slate-800">
+      <header className="app-header flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
           <div className="w-9 h-9 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center">
             <GitCompare className="w-5 h-5" />
           </div>
           <div>
             <h2 className="text-sm sm:text-base font-extrabold text-[#8a5b29] dark:text-amber-400">
-              مقایسه‌گر متشابهات سوره قصص
+              مقایسه‌گر متشابهات {surahNameFa}
             </h2>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
               کلمات مشترک (طلایی) در برابر تفاوت‌های کلیدی (قرمز/آبی)
@@ -72,21 +90,20 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
       </header>
 
       {/* Filter Bar */}
-      <div className="px-4 py-3 bg-white dark:bg-[#1a2332] border-b border-[#e6dbc5] dark:border-slate-800">
+      <div className="px-4 py-3 bg-termeh-card dark:bg-lapis-card border-b border-termeh-border dark:border-lapis-border">
         <div className="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="relative flex-1 min-w-[12rem]">
             <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" />
             <input
-              type="number"
-              min={1}
-              max={88}
+              type="text"
+              inputMode="numeric"
               value={filterVerse}
               onChange={(e) => setFilterVerse(e.target.value)}
-              placeholder="فیلتر بر اساس شماره آیه (۱ تا ۸۸)..."
-              className="w-full pr-9 pl-3 py-2 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs"
+              placeholder={`فیلتر بر اساس شماره آیه (۱ تا ${toFarsi(maxVerse)})...`}
+              className="w-full pr-9 pl-3 py-2 rounded-2xl bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 border border-termeh-border dark:border-lapis-border text-xs"
             />
           </div>
-          <div className="text-xs font-bold text-slate-500">
+          <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
             {toFarsi(filteredPairs.length)} جفت متشابه یافت شد
           </div>
         </div>
@@ -98,7 +115,7 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
           {loading ? (
             <div className="py-16 text-center text-slate-500 text-sm flex flex-col items-center gap-2">
               <Sparkles className="w-6 h-6 animate-pulse text-amber-500" />
-              <span>در حال تحلیل متشابهات ۸۸ آیه سوره قصص...</span>
+              <span>در حال تحلیل متشابهات {surahNameFa}...</span>
             </div>
           ) : filteredPairs.length === 0 ? (
             <div className="py-12 text-center text-slate-500 text-sm">
@@ -114,7 +131,7 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
               return (
                 <div
                   key={`${pair.verseA}-${pair.verseB}`}
-                  className="bg-white dark:bg-[#1a2332] rounded-3xl border border-[#e6dbc5] dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4"
+                  className="app-card p-4 sm:p-5 space-y-4"
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-extrabold text-amber-800 dark:text-amber-300">
@@ -133,7 +150,7 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
                       </div>
                       <p
                         style={{
-                          fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif",
+                          fontFamily: fontStack,
                           fontSize: `${Math.min(30, arabicFontSize)}px`,
                           lineHeight: 2.3,
                         }}
@@ -163,7 +180,7 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
                       </div>
                       <p
                         style={{
-                          fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif",
+                          fontFamily: fontStack,
                           fontSize: `${Math.min(30, arabicFontSize)}px`,
                           lineHeight: 2.3,
                         }}

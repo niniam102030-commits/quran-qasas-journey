@@ -232,41 +232,64 @@
   /* استایل‌های استاندارد مصحف ۱۵ سطری مدینه */
   .mushaf-paper-default {
     background-color: #fbf5e6;
-    color: #181818;
-    border: 2px solid #c9b486;
-    box-shadow: 0 6px 24px -8px rgba(105, 80, 35, 0.16);
+    background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45), transparent 70%);
+    color: #171512;
+    border: 2px solid #b89b66;
+    box-shadow:
+      inset 0 0 0 3px #fbf5e6,
+      inset 0 0 0 4.5px rgba(168, 134, 72, 0.48),
+      0 8px 26px -10px rgba(105, 80, 35, 0.2);
   }
   .mushaf-paper-green {
-    background-color: #f2f7f2;
-    color: #14221a;
-    border: 2px solid #7da88b;
-    box-shadow: 0 6px 24px -8px rgba(32, 86, 52, 0.14);
+    background-color: #f1f7f1;
+    background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45), transparent 70%);
+    color: #132219;
+    border: 2px solid #6b9a7b;
+    box-shadow:
+      inset 0 0 0 3px #f1f7f1,
+      inset 0 0 0 4.5px rgba(74, 132, 95, 0.48),
+      0 8px 26px -10px rgba(32, 86, 52, 0.18);
   }
   .mushaf-paper-gold {
     background-color: #faf0d7;
-    color: #1e170e;
-    border: 2px solid #c89d3c;
-    box-shadow: 0 6px 24px -8px rgba(145, 102, 24, 0.18);
+    background-image: radial-gradient(circle at 50% 0%, rgba(255, 250, 232, 0.55), transparent 70%);
+    color: #1e160c;
+    border: 2px solid #bd8f2c;
+    box-shadow:
+      inset 0 0 0 3px #faf0d7,
+      inset 0 0 0 4.5px rgba(189, 143, 44, 0.52),
+      0 8px 26px -10px rgba(145, 102, 24, 0.22);
   }
   .mushaf-paper-night {
     background-color: #14181f;
-    color: #eae0c8;
-    border: 2px solid #3a4559;
-    box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.55);
+    color: #ebe1c9;
+    border: 2px solid #3c4960;
+    box-shadow:
+      inset 0 0 0 3px #14181f,
+      inset 0 0 0 4.5px rgba(148, 163, 184, 0.25),
+      0 10px 30px -10px rgba(0, 0, 0, 0.6);
   }
 
   .mushaf-inner-frame {
-    border: 1px solid currentColor;
-    border-color: rgba(168, 134, 72, 0.35);
-    border-radius: 1rem;
+    position: relative;
+    border: 1.5px solid rgba(168, 134, 72, 0.55);
+    outline: 1px solid rgba(168, 134, 72, 0.22);
+    outline-offset: -4px;
+    border-radius: 0.75rem;
     max-width: 100%;
     overflow-x: clip;
   }
   .mushaf-paper-green .mushaf-inner-frame {
-    border-color: rgba(74, 132, 95, 0.35);
+    border-color: rgba(74, 132, 95, 0.52);
+    outline-color: rgba(74, 132, 95, 0.22);
+  }
+  .mushaf-paper-gold .mushaf-inner-frame {
+    border-color: rgba(189, 143, 44, 0.6);
+    outline-color: rgba(189, 143, 44, 0.24);
   }
   .mushaf-paper-night .mushaf-inner-frame {
-    border-color: rgba(148, 163, 184, 0.25);
+    border-color: rgba(148, 163, 184, 0.32);
+    outline-color: rgba(148, 163, 184, 0.14);
   }
 
   .mushaf-line {
@@ -276,23 +299,31 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    overflow-x: clip;
+    box-sizing: border-box;
+    padding-inline: 4px;
+    column-gap: 0.18em;
     white-space: nowrap;
     direction: rtl;
   }
+  .mushaf-line > * {
+    flex-shrink: 0;
+  }
 
   .mushaf-surah-banner {
-    border: 1.5px solid rgba(168, 134, 72, 0.55);
-    background: linear-gradient(90deg, rgba(196, 160, 88, 0.08), rgba(196, 160, 88, 0.18), rgba(196, 160, 88, 0.08));
-    border-radius: 0.75rem;
+    border: 1.5px solid rgba(168, 134, 72, 0.65);
+    box-shadow: inset 0 0 0 2px rgba(251, 245, 230, 0.6), inset 0 0 0 3px rgba(168, 134, 72, 0.3);
+    background: linear-gradient(90deg, rgba(196, 160, 88, 0.08), rgba(196, 160, 88, 0.22), rgba(196, 160, 88, 0.08));
+    border-radius: 0.65rem;
   }
   .mushaf-paper-green .mushaf-surah-banner {
-    border-color: rgba(74, 132, 95, 0.5);
-    background: linear-gradient(90deg, rgba(74, 132, 95, 0.07), rgba(74, 132, 95, 0.16), rgba(74, 132, 95, 0.07));
+    border-color: rgba(74, 132, 95, 0.58);
+    box-shadow: inset 0 0 0 2px rgba(241, 247, 241, 0.65), inset 0 0 0 3px rgba(74, 132, 95, 0.28);
+    background: linear-gradient(90deg, rgba(74, 132, 95, 0.07), rgba(74, 132, 95, 0.18), rgba(74, 132, 95, 0.07));
   }
   .mushaf-paper-night .mushaf-surah-banner {
-    border-color: rgba(212, 175, 55, 0.4);
-    background: linear-gradient(90deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.06));
+    border-color: rgba(212, 175, 55, 0.45);
+    box-shadow: inset 0 0 0 2px rgba(20, 24, 31, 0.7), inset 0 0 0 3px rgba(212, 175, 55, 0.22);
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.06));
   }
 }
 

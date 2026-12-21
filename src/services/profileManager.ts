@@ -1,7 +1,7 @@
 // src/services/profileManager.ts
 // مدیریت چند پروفایل روی یک دستگاه (C2): هر پروفایل دیتابیس Dexie جداگانه دارد، پروفایل اصلی بدون کپی‌کردن روی QasasLearningDB می‌ماند.
 import Dexie from "dexie";
-import { clearAutoBackup } from "./autoBackupService";
+import { cancelScheduledAutoBackup, clearAutoBackup } from "./autoBackupService";
 import {
   ACTIVE_PROFILE_STORAGE_KEY,
   dbNameForProfile,
@@ -115,6 +115,7 @@ export function switchProfile(profileId: string, opts?: { reload?: boolean }): A
   if (!target) {
     throw new Error("پروفایل انتخاب‌شده پیدا نشد.");
   }
+  cancelScheduledAutoBackup();
   getStorage().setItem(ACTIVE_PROFILE_STORAGE_KEY, target.id);
   setActiveProfileDb(target.id);
   if (opts?.reload !== false && typeof window !== "undefined" && typeof window.location?.reload === "function") {

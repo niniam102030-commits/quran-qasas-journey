@@ -6,6 +6,8 @@ import { ldb, verseKey } from "../../db/learningDb";
 import { formatSurahCardKey, getActiveSurahNumber } from "../../config/surahConfig";
 import { planTasmiCards } from "../../learning/tasmi";
 import { getMeta, setMeta } from "../../services/metaStore";
+import { scheduleAutoBackup } from "../../services/autoBackupService";
+import { getMushafFontCssStack } from "../../services/mushafFontService";
 import { getLocalDateIso } from "../../services/profileService";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
 import SelfReciteRecorder from "../audio/SelfReciteRecorder";
@@ -38,8 +40,11 @@ export default function TasmiModal({
   onStartReview,
 }: Props) {
   const arabicFontSize = usePreferencesStore((s) => s.arabicFontSize);
+  const mushafFont = usePreferencesStore((s) => s.mushafFont);
+  const fontStack = getMushafFontCssStack(mushafFont);
   const [verses, setVerses] = useState<VerseEntry[]>([]);
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [step, setStep] = useState<"recite" | "evaluate" | "done">("recite");
   const [slipped, setSlipped] = useState<Set<number>>(new Set());
   const [savedCounts, setSavedCounts] = useState<{ clean: number; slipped: number } | null>(null);
@@ -48,25 +53,30 @@ export default function TasmiModal({
     let active = true;
     const load = async () => {
       setLoading(true);
-      const chunks = await ldb.chunks.where("unitId").equals(unitId).toArray();
-      let nums = [...new Set(chunks.map((c) => c.verse))].sort((a, b) => a - b);
-      if (nums.length === 0 && verseFrom && verseTo) {
-        nums = Array.from({ length: verseTo - verseFrom + 1 }, (_, i) => verseFrom + i);
-      }
-      const surah = getActiveSurahNumber();
-      const rows = await Promise.all(nums.map((n) => ldb.baseVerses.get(verseKey(surah, n))));
-      const loaded: VerseEntry[] = rows
-        .filter((r): r is NonNullable<typeof r> => !!r)
-        .map((r) => {
-          const words = (r.words as { ar: string }[] | undefined) ?? [];
-          const textAr =
-            String(r.ar ?? r.textAr ?? "").trim() || words.map((w) => w.ar).join(" ").trim();
-          return { n: r.n, textAr };
-        })
-        .filter((v) => v.textAr.length > 0);
-      if (active) {
-        setVerses(loaded);
-        setLoading(false);
+      try {
+        const chunks = await ldb.chunks.where("unitId").equals(unitId).toArray();
+        let nums = [...new Set(chunks.map((c) => c.verse))].sort((a, b) => a - b);
+        if (nums.length === 0 && verseFrom && verseTo) {
+          nums = Array.from({ length: verseTo - verseFrom + 1 }, (_, i) => verseFrom + i);
+        }
+        const surah = getActiveSurahNumber();
+        const rows = await Promise.all(nums.map((n) => ldb.baseVerses.get(verseKey(surah, n))));
+        const loaded: VerseEntry[] = rows
+          .filter((r): r is NonNullable<typeof r> => !!r)
+          .map((r) => {
+            const words = (r.words as { ar: string }[] | undefined) ?? [];
+            const textAr =
+              String(r.ar ?? r.textAr ?? "").trim() || words.map((w) => w.ar).join(" ").trim();
+            return { n: r.n, textAr };
+          })
+          .filter((v) => v.textAr.length > 0);
+        if (active) {
+          setVerses(loaded);
+        }
+      } catch {
+        if (active) setVerses([]);
+      } finally {
+        if (active) setLoading(false);
       }
     };
     void load();
@@ -85,65 +95,75 @@ export default function TasmiModal({
   };
 
   const handleSave = async () => {
-    const surah = getActiveSurahNumber();
-    const verseNums = verses.map((v) => v.n);
-    const allKeys = [
-      ...verseNums.flatMap((v) => [
-        formatSurahCardKey("vr", v, surah),
-        formatSurahCardKey("sq", v, surah),
-        formatSurahCardKey("vt", v, surah),
-        formatSurahCardKey("vn", v, surah),
-      ]),
-      formatSurahCardKey("pg", unitId, surah),
-    ];
-    const existingRows = await ldb.cards.bulkGet(allKeys);
-    const existingCards = new Map(
-      existingRows.filter((c): c is NonNullable<typeof c> => !!c).map((c) => [c.key, c]),
-    );
-    const now = new Date();
-    const toSave = planTasmiCards({
-      verses: verseNums,
-      slippedVerses: slipped,
-      existingCards,
-      unitId,
-      surahNumber: surah,
-      now,
-    });
-    if (toSave.length > 0) {
-      await ldb.cards.bulkPut(toSave);
-    }
-    // ثبت در tasmiiLog برای برنامه امروز (U1)، مأموریت روزانه (G3) و شاخص دقت لفظی (L4)
-    const prevLog = await getMeta<
-      { at: number; dateIso: string; unitId: string; total: number; slipped: number }[]
-    >("tasmiiLog", []);
-    const nextLog = [
-      ...prevLog,
-      {
-        at: now.getTime(),
-        dateIso: getLocalDateIso(now),
+    if (saving || verses.length === 0) return;
+    setSaving(true);
+    try {
+      const surah = getActiveSurahNumber();
+      const verseNums = verses.map((v) => v.n);
+      const allKeys = [
+        ...verseNums.flatMap((v) => [
+          formatSurahCardKey("vr", v, surah),
+          formatSurahCardKey("sq", v, surah),
+          formatSurahCardKey("vt", v, surah),
+          formatSurahCardKey("vn", v, surah),
+        ]),
+        formatSurahCardKey("pg", unitId, surah),
+      ];
+      const existingRows = await ldb.cards.bulkGet(allKeys);
+      const existingCards = new Map(
+        existingRows.filter((c): c is NonNullable<typeof c> => !!c).map((c) => [c.key, c]),
+      );
+      const now = new Date();
+      const toSave = planTasmiCards({
+        verses: verseNums,
+        slippedVerses: slipped,
+        existingCards,
         unitId,
-        total: verseNums.length,
-        slipped: slipped.size,
-      },
-    ].slice(-200);
-    await setMeta("tasmiiLog", nextLog);
+        surahNumber: surah,
+        now,
+      });
+      if (toSave.length > 0) {
+        await ldb.cards.bulkPut(toSave);
+      }
+      // ثبت در tasmiiLog برای برنامه امروز (U1)، مأموریت روزانه (G3) و شاخص دقت لفظی (L4)
+      const prevLog = await getMeta<
+        { at: number; dateIso: string; unitId: string; total: number; slipped: number }[]
+      >("tasmiiLog", []);
+      const nextLog = [
+        ...prevLog,
+        {
+          at: now.getTime(),
+          dateIso: getLocalDateIso(now),
+          unitId,
+          total: verseNums.length,
+          slipped: slipped.size,
+        },
+      ].slice(-200);
+      await setMeta("tasmiiLog", nextLog);
+      scheduleAutoBackup();
 
-    setSavedCounts({ clean: verseNums.length - slipped.size, slipped: slipped.size });
-    setStep("done");
+      setSavedCounts({ clean: verseNums.length - slipped.size, slipped: slipped.size });
+      setStep("done");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
-    <div dir="rtl" className="fixed inset-0 z-50 bg-[#FAF7F2] dark:bg-[#0B132B] overflow-y-auto">
+    <div dir="rtl" className="fixed inset-0 z-50 bg-termeh-bg dark:bg-lapis-bg overflow-y-auto">
       <div className="max-w-2xl mx-auto p-4 sm:p-5 space-y-4 pb-16">
         {/* Header */}
-        <header className="flex items-center justify-between gap-2 pb-2 border-b border-[#d4af37]/40 dark:border-slate-800">
+        <header className="flex items-center justify-between gap-2 pb-2 border-b border-termeh-border dark:border-lapis-border">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-teal-600 text-white flex items-center justify-center shadow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-brand-primary text-white flex items-center justify-center shadow-sm">
               <Mic className="w-5 h-5" />
             </div>
             <div>
               <h2 className="font-black text-base text-slate-900 dark:text-white">
-                تسمیع نیم‌صفحه {page ? `— صفحه ${toFarsi(page)} (${half === "a" ? "نیمه اول" : "نیمه دوم"})` : ""}
+                تسمیع نیم‌صفحه{" "}
+                {page
+                  ? `— صفحه ${toFarsi(page)}${half === "a" ? " (نیمه اول)" : half === "b" ? " (نیمه دوم)" : ""}`
+                  : ""}
               </h2>
               {verses.length > 0 && (
                 <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -155,7 +175,7 @@ export default function TasmiModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-2xl bg-white dark:bg-[#1C2541] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+            className="p-2 rounded-2xl bg-termeh-card dark:bg-lapis-card border border-termeh-border dark:border-lapis-border text-slate-600 dark:text-slate-300"
             title="بستن"
           >
             <X className="w-5 h-5" />
@@ -172,9 +192,22 @@ export default function TasmiModal({
 
         {loading ? (
           <div className="py-16 text-center text-sm font-bold text-slate-500">در حال بارگذاری آیات...</div>
+        ) : verses.length === 0 ? (
+          <div className="p-6 rounded-3xl bg-termeh-card dark:bg-lapis-card border border-termeh-border dark:border-lapis-border text-center space-y-3">
+            <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+              آیه‌ای برای این نیم‌صفحه پیدا نشد.
+            </p>
+            <button
+              type="button"
+              onClick={onClose}
+              className="py-2.5 px-5 rounded-2xl bg-brand-primary text-white font-bold text-xs"
+            >
+              بازگشت
+            </button>
+          </div>
         ) : step === "recite" ? (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl bg-white dark:bg-[#1C2541] border-2 border-dashed border-[#d4af37]/70 dark:border-teal-700 text-center space-y-2.5">
+            <div className="p-6 rounded-3xl bg-termeh-card dark:bg-lapis-card border-2 border-dashed border-[#d4af37]/70 dark:border-lapis-border text-center space-y-2.5">
               <EyeOff className="w-8 h-8 mx-auto text-amber-600 dark:text-amber-400" />
               <h3 className="font-black text-sm sm:text-base text-slate-800 dark:text-slate-100">
                 متن نیم‌صفحه پنهان است
@@ -212,7 +245,7 @@ export default function TasmiModal({
                     className={`w-full p-4 rounded-2xl border-2 text-right transition-all space-y-2 ${
                       isSlipped
                         ? "bg-rose-50 dark:bg-rose-950/40 border-rose-400 dark:border-rose-700"
-                        : "bg-white dark:bg-[#1C2541] border-emerald-300/80 dark:border-emerald-800/70 hover:border-amber-400"
+                        : "bg-termeh-card dark:bg-lapis-card border-emerald-300/80 dark:border-emerald-800/70 hover:border-amber-400"
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs font-extrabold">
@@ -232,7 +265,7 @@ export default function TasmiModal({
                     <p
                       className="text-slate-900 dark:text-slate-100 leading-loose"
                       style={{
-                        fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif",
+                        fontFamily: fontStack,
                         fontSize: `${arabicFontSize}px`,
                       }}
                     >
@@ -246,10 +279,11 @@ export default function TasmiModal({
             <div className="flex gap-2.5 pt-2">
               <button
                 type="button"
+                disabled={saving}
                 onClick={() => void handleSave()}
-                className="flex-1 py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 border-b-4 border-emerald-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-sm transition-all"
+                className="flex-1 py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 border-b-4 border-emerald-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-sm transition-all"
               >
-                ثبت نتیجه تسمیع ({toFarsi(slipped.size)} آیه لغزیده)
+                {saving ? "در حال ثبت..." : `ثبت نتیجه تسمیع (${toFarsi(slipped.size)} آیه لغزیده)`}
               </button>
               <button
                 type="button"
@@ -261,7 +295,7 @@ export default function TasmiModal({
             </div>
           </div>
         ) : (
-          <div className="p-6 rounded-3xl bg-white dark:bg-[#1C2541] border-2 border-emerald-300 dark:border-emerald-800 text-center space-y-4 shadow-lg">
+          <div className="p-6 rounded-3xl bg-termeh-card dark:bg-lapis-card border-2 border-emerald-300 dark:border-emerald-800 text-center space-y-4 shadow-lg">
             <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
             </div>

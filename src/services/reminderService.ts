@@ -70,8 +70,9 @@ export async function syncDailyReminder(opts?: {
       if (perm.display !== "granted") return;
     }
 
+    const cutoff = Date.now() - 30 * 86400_000;
     const [attempts, debt] = await Promise.all([
-      ldb.attempts.toArray(),
+      ldb.attempts.where("at").aboveOrEqual(cutoff).toArray(),
       countServableDailyReview(),
     ]);
     const hour = reminderHourOverride ?? bestReminderHour(attempts);
@@ -85,7 +86,7 @@ export async function syncDailyReminder(opts?: {
       notifications: [
         {
           id: DAILY_REMINDER_ID,
-          title: "یادآور سفر سوره قصص",
+          title: "یادآور سفر قرآنی",
           body,
           schedule: {
             on: { hour, minute: 0 },

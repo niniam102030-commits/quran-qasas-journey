@@ -167,11 +167,15 @@ export function questionAllowedByGoals(
   return true;
 }
 
+export function hasAnyCoreGoal(goals: GoalFlags): boolean {
+  return goals.hifz || goals.vocab || goals.translation || goals.verseNumber;
+}
+
 export function stageAllowedByGoals(stage: number, goals: GoalFlags): boolean {
   if (stage === 1) return goals.vocab;
   if (stage === 2) return goals.translation;
   if (stage === 6) return goals.verseNumber;
-  return true;
+  return goals.hifz;
 }
 
 export function visibleStagesForGoals(goals: GoalFlags): number[] {

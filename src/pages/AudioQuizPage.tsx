@@ -1,6 +1,6 @@
 // src/pages/AudioQuizPage.tsx
 // آزمون صوتی حفظ (آفلاین با تلاوت منشاوی): «آیه بعدی چیست؟» و «شماره این آیه چیست؟»
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import confetti from "canvas-confetti";
 import { ArrowRight, Headphones, CheckCircle2, XCircle, Eye, Award, RotateCcw } from "lucide-react";
 import { ldb } from "../db/learningDb";
@@ -8,6 +8,7 @@ import { formatSurahCardKey, getActiveSurahNumber } from "../config/surahConfig"
 import { getMeta } from "../services/metaStore";
 import { newCard, review } from "../learning/cardScheduler";
 import { recordLearningReward } from "../services/profileService";
+import { getMushafFontCssStack } from "../services/mushafFontService";
 import { usePreferencesStore } from "../store/usePreferencesStore";
 import { useHapticsAndSfx } from "../hooks/useHapticsAndSfx";
 import { isNoAudioToday, setNoAudioToday, addDeferredAudio } from "../services/noAudioService";
@@ -68,11 +69,15 @@ export default function AudioQuizPage({ onExit }: Props) {
   const [surahNameFa, setSurahNameFa] = useState("سوره قصص");
 
   const arabicFontSize = usePreferencesStore((s) => s.arabicFontSize);
+  const mushafFont = usePreferencesStore((s) => s.mushafFont);
+  const fontStack = getMushafFontCssStack(mushafFont);
   const activeSurah = usePreferencesStore((s) => s.activeSurah);
   const goals = usePreferencesStore((s) => s.goals);
   const { playSfx } = useHapticsAndSfx();
+  const finishingRef = useRef(false);
 
   const startNewQuiz = (allVerses: VerseEntry[], targetMode: QuizMode) => {
+    finishingRef.current = false;
     setQuestions(buildQuestions(allVerses, targetMode));
     setIndex(0);
     setSelected(null);
@@ -89,7 +94,7 @@ export default function AudioQuizPage({ onExit }: Props) {
       surah !== 28 ? getMeta<{ nameFa?: string } | null>(`surahPackMeta:${surah}`, null) : Promise.resolve(null),
     ]).then(([rows, packMeta]) => {
       if (!active) return;
-      if (packMeta?.nameFa) setSurahNameFa(packMeta.nameFa);
+      setSurahNameFa(surah === 28 ? "سوره قصص" : packMeta?.nameFa || `سوره ${toFarsi(surah)}`);
       const list = rows as unknown as VerseEntry[];
       setVerses(list);
       startNewQuiz(list, "next_ayah");
@@ -127,6 +132,8 @@ export default function AudioQuizPage({ onExit }: Props) {
       setShowText(false);
       return;
     }
+    if (finishingRef.current || finished) return;
+    finishingRef.current = true;
     setFinished(true);
     const passed = correctCount / Math.max(1, questions.length) >= 0.7;
     if (passed) {
@@ -159,7 +166,7 @@ export default function AudioQuizPage({ onExit }: Props) {
 
   if (noAudio) {
     return (
-      <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center p-6 bg-[#fcf9f2] dark:bg-[#121824] text-slate-800 dark:text-slate-100">
+      <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center p-6 bg-termeh-bg dark:bg-lapis-bg text-slate-800 dark:text-slate-100">
         <div className="w-full max-w-md bg-termeh-card dark:bg-lapis-card p-6 rounded-3xl border border-termeh-border dark:border-lapis-border shadow-xl text-center space-y-4">
           <Headphones className="w-10 h-10 mx-auto text-amber-600" />
           <h2 className="font-black text-lg">حالت «بدون صوت» فعال است</h2>
@@ -192,7 +199,7 @@ export default function AudioQuizPage({ onExit }: Props) {
 
   if (loading) {
     return (
-      <div dir="rtl" className="min-h-screen flex items-center justify-center bg-[#fcf9f2] dark:bg-[#121824] text-slate-500">
+      <div dir="rtl" className="min-h-screen flex items-center justify-center bg-termeh-bg dark:bg-lapis-bg text-slate-500">
         در حال آماده‌سازی آزمون صوتی...
       </div>
     );
@@ -201,8 +208,8 @@ export default function AudioQuizPage({ onExit }: Props) {
   if (finished) {
     const pct = Math.round((correctCount / Math.max(1, questions.length)) * 100);
     return (
-      <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center p-6 bg-[#fcf9f2] dark:bg-[#121824] text-slate-800 dark:text-slate-100">
-        <div className="w-full max-w-md bg-white dark:bg-[#1a2332] p-6 sm:p-8 rounded-3xl border border-[#e6dbc5] dark:border-slate-800 shadow-xl text-center space-y-5">
+      <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center p-6 bg-termeh-bg dark:bg-lapis-bg text-slate-800 dark:text-slate-100">
+        <div className="w-full max-w-md app-card p-6 sm:p-8 shadow-xl text-center space-y-5">
           <div className="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-amber-600 text-white flex items-center justify-center shadow-lg">
             <Award className="w-8 h-8" />
           </div>
@@ -234,29 +241,48 @@ export default function AudioQuizPage({ onExit }: Props) {
     );
   }
 
-  if (!current) return null;
+  if (!current) {
+    return (
+      <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center p-6 bg-termeh-bg dark:bg-lapis-bg text-slate-800 dark:text-slate-100">
+        <div className="w-full max-w-md app-card p-6 text-center space-y-4">
+          <Headphones className="w-10 h-10 mx-auto text-amber-600" />
+          <h2 className="font-black text-base">آیات کافی برای آزمون صوتی وجود ندارد</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            برای اجرای آزمون صوتی دست‌کم دو آیه در سورهٔ فعال نیاز است.
+          </p>
+          <button
+            type="button"
+            onClick={onExit}
+            className="w-full py-3 rounded-2xl bg-brand-primary text-white font-bold text-sm"
+          >
+            بازگشت
+          </button>
+        </div>
+      </div>
+    );
+  }
   const locked = selected !== null;
   const isCorrect = selected === current.answerVerse.n;
 
   return (
-    <div dir="rtl" className="min-h-screen flex flex-col bg-[#fcf9f2] dark:bg-[#121824] text-slate-800 dark:text-slate-100 pb-28">
-      <header className="sticky top-0 z-20 flex items-center justify-between gap-2 px-4 py-3 bg-[#f7f2e4]/95 dark:bg-[#1a2332]/95 backdrop-blur border-b border-[#e6dbc5] dark:border-slate-800">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onExit}
-            className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300"
-            title="بازگشت"
-          >
-            <ArrowRight className="w-5 h-5" />
-          </button>
-          <div className="flex items-center gap-1.5 font-extrabold text-sm text-[#8a5b29] dark:text-amber-400">
-            <Headphones className="w-4 h-4" />
-            <span>آزمون صوتی حفظ</span>
+    <div dir="rtl" className="min-h-screen flex flex-col bg-termeh-bg dark:bg-lapis-bg text-slate-800 dark:text-slate-100 pb-28">
+      <header className="app-header px-4 py-2.5 space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={onExit}
+              className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 shrink-0"
+              title="بازگشت"
+            >
+              <ArrowRight className="w-5 h-5" />
+            </button>
+            <div className="flex items-center gap-1.5 font-extrabold text-sm text-[#8a5b29] dark:text-amber-400 truncate">
+              <Headphones className="w-4 h-4 shrink-0" />
+              <span className="truncate">آزمون صوتی حفظ</span>
+            </div>
           </div>
-        </div>
 
-        <div className="flex items-center gap-1.5 flex-wrap justify-end">
           <button
             type="button"
             onClick={() => {
@@ -264,16 +290,18 @@ export default function AudioQuizPage({ onExit }: Props) {
               void addDeferredAudio("audioQuiz");
               onExit();
             }}
-            className="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-[11px] font-bold"
+            className="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-[11px] font-bold shrink-0"
           >
-            الان نمی‌توانم گوش بدهم
+            بدون صوت
           </button>
-          <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 p-1 rounded-xl text-[11px] font-bold">
+        </div>
+
+        <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 p-1 rounded-xl text-[11px] font-bold">
           <button
             type="button"
             onClick={() => handleModeSwitch("next_ayah")}
-            className={`px-2.5 py-1 rounded-lg transition-colors ${
-              mode === "next_ayah" ? "bg-white dark:bg-slate-700 text-amber-800 dark:text-amber-300 shadow-sm" : "text-slate-500"
+            className={`flex-1 px-2.5 py-1.5 rounded-lg transition-colors ${
+              mode === "next_ayah" ? "bg-termeh-card dark:bg-lapis-card text-amber-800 dark:text-amber-300 shadow-sm" : "text-slate-500"
             }`}
           >
             آیه بعدی چیست؟
@@ -282,14 +310,13 @@ export default function AudioQuizPage({ onExit }: Props) {
             <button
               type="button"
               onClick={() => handleModeSwitch("verse_number")}
-              className={`px-2.5 py-1 rounded-lg transition-colors ${
-                mode === "verse_number" ? "bg-white dark:bg-slate-700 text-amber-800 dark:text-amber-300 shadow-sm" : "text-slate-500"
+              className={`flex-1 px-2.5 py-1.5 rounded-lg transition-colors ${
+                mode === "verse_number" ? "bg-termeh-card dark:bg-lapis-card text-amber-800 dark:text-amber-300 shadow-sm" : "text-slate-500"
               }`}
             >
               شماره آیه
             </button>
           )}
-          </div>
         </div>
       </header>
 
@@ -299,7 +326,7 @@ export default function AudioQuizPage({ onExit }: Props) {
           <span>امتیاز فعلی: {toFarsi(correctCount)}</span>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-800 shadow-sm space-y-4">
+        <div className="p-5 app-card space-y-4">
           <h2 className="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100">
             {mode === "next_ayah"
               ? "به تلاوت استاد منشاوی گوش دهید؛ کدام آیه دقیقاً بعد از این آیه می‌آید؟"
@@ -320,11 +347,11 @@ export default function AudioQuizPage({ onExit }: Props) {
           ) : (
             <div
               style={{
-                fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif",
+                fontFamily: fontStack,
                 fontSize: `${Math.min(28, arabicFontSize)}px`,
                 lineHeight: 2.3,
               }}
-              className="p-3.5 rounded-2xl bg-[#fcf9f2] dark:bg-slate-900 border border-[#e8dfcd] dark:border-slate-800 text-center"
+              className="p-3.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border dark:border-lapis-border text-center"
             >
               {current.verse.arText}
             </div>
@@ -346,13 +373,13 @@ export default function AudioQuizPage({ onExit }: Props) {
                     ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500"
                     : locked && isChosen && !isRight
                     ? "bg-rose-50 dark:bg-rose-950/50 border-rose-500"
-                    : "bg-white dark:bg-[#1e2738] border-slate-200 dark:border-slate-700 hover:border-amber-400"
+                    : "bg-termeh-card dark:bg-lapis-card border-termeh-border dark:border-lapis-border hover:border-amber-400"
                 }`}
               >
                 {mode === "next_ayah" ? (
                   <span
                     style={{
-                      fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif",
+                      fontFamily: fontStack,
                       fontSize: `${Math.min(26, arabicFontSize)}px`,
                       lineHeight: 2.2,
                     }}
@@ -360,7 +387,7 @@ export default function AudioQuizPage({ onExit }: Props) {
                     {opt.arText}
                   </span>
                 ) : (
-                  <span className="font-extrabold text-sm">آیه {toFarsi(opt.n)} سوره قصص</span>
+                  <span className="font-extrabold text-sm">آیه {toFarsi(opt.n)} {surahNameFa}</span>
                 )}
               </button>
             );

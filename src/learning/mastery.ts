@@ -1,6 +1,7 @@
 // src/learning/mastery.ts
 // قواعد تسلط — تابع‌های خالص.
 import type { StoredCard } from "./cardScheduler";
+import { formatSurahCardKey } from "../config/surahConfig";
 
 export interface StageAttempt {
   stage: number;
@@ -54,8 +55,10 @@ export function skillLevel(card: StoredCard | undefined): 0 | 1 | 2 | 3 {
 }
 
 /** آیه‌ی طلایی: چهار مهارت vr, vt, vn, sq همه سطح ۳ */
-export function isGoldenVerse(verse: number, cards: Map<string, StoredCard>): boolean {
-  return ["vr", "vt", "vn", "sq"].every((k) => skillLevel(cards.get(`${k}:${verse}`)) >= 3);
+export function isGoldenVerse(verse: number, cards: Map<string, StoredCard>, surahNumber = 28): boolean {
+  return (["vr", "vt", "vn", "sq"] as const).every(
+    (k) => skillLevel(cards.get(formatSurahCardKey(k, verse, surahNumber))) >= 3,
+  );
 }
 
 /** گشایش واحد بعدی: بدهی مرور < ۴۰ و مرحله ۸ واحد فعلی پاس شده */
@@ -64,6 +67,10 @@ export function canUnlockNext(stage8Passed: boolean, debt: number): boolean {
 }
 
 /** واحد «مسلط» است اگر همه‌ی آیه‌هایش طلایی باشند و pg سطح ۳ */
-export function unitMastered(verses: number[], unitId: string, cards: Map<string, StoredCard>): boolean {
-  return verses.every((v) => isGoldenVerse(v, cards)) && skillLevel(cards.get(`pg:${unitId}`)) >= 3;
+export function unitMastered(verses: number[], unitId: string, cards: Map<string, StoredCard>, surahNumber = 28): boolean {
+  if (verses.length === 0) return false;
+  return (
+    verses.every((v) => isGoldenVerse(v, cards, surahNumber)) &&
+    skillLevel(cards.get(formatSurahCardKey("pg", unitId, surahNumber))) >= 3
+  );
 }

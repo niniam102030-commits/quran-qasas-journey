@@ -2,7 +2,6 @@
 // مدیریت یکپارچه پروفایل کاربر در QasasLearningDB: چله انس (Streak)، امتیاز نور (XP)، عقیق و سپر محافظ چله
 import { ldb, DEFAULT_USER_PROFILE, type UserProfileRow } from "../db/learningDb";
 import { scheduleAutoBackup } from "./autoBackupService";
-import { getMeta, setMeta } from "./metaStore";
 
 export const SHIELD_COST_GEMS = 30;
 const MAX_GEM_LEDGER = 100;
@@ -37,10 +36,17 @@ function stageForStreak(days: number): 7 | 14 | 40 {
 export async function getUserProfile(): Promise<UserProfileRow> {
   const existing = await ldb.profile.get("main");
   if (existing) return existing;
+  let legacyShield = false;
+  try {
+    if (typeof window !== "undefined" && ldb.name === "QasasLearningDB") {
+      legacyShield = localStorage.getItem("quran_journey_chilleh_shield_v1") === "true";
+    }
+  } catch {
+    // ignore storage access errors
+  }
   const fresh: UserProfileRow = {
     ...DEFAULT_USER_PROFILE,
-    chillehShieldActive:
-      typeof window !== "undefined" && localStorage.getItem("quran_journey_chilleh_shield_v1") === "true",
+    chillehShieldActive: legacyShield,
     updatedAt: Date.now(),
   };
   await ldb.profile.put(fresh);
@@ -66,11 +72,15 @@ export async function recordLearningReward(opts: {
   };
 
   if (opts.markDailyActivity !== false) {
+    let clockMovedBack = false;
     if (profile.lastActivityDate === null) {
       next.chillehCurrentDays = 1;
     } else {
       const diff = dayDiff(profile.lastActivityDate, today);
-      if (diff === 0) {
+      if (diff < 0) {
+        // ساعت دستگاه به عقب رفته: روزشمار و آخرین تاریخ فعالیت دست‌نخورده می‌ماند
+        clockMovedBack = true;
+      } else if (diff === 0) {
         // امروز قبلاً ثبت شده
       } else if (diff === 1) {
         next.chillehCurrentDays = profile.chillehCurrentDays + 1;
@@ -82,7 +92,9 @@ export async function recordLearningReward(opts: {
         next.chillehCurrentDays = 1;
       }
     }
-    next.lastActivityDate = today;
+    if (!clockMovedBack) {
+      next.lastActivityDate = today;
+    }
     next.chillehBestDays = Math.max(profile.chillehBestDays, next.chillehCurrentDays);
     next.chillehStage = stageForStreak(next.chillehCurrentDays);
   }
@@ -96,69 +108,88 @@ export async function spendGems(
   amount: number,
   reason: string,
 ): Promise<{ ok: boolean; message: string; profile: UserProfileRow }> {
-  const profile = await getUserProfile();
+  await getUserProfile();
   if (!Number.isFinite(amount) || amount <= 0) {
+    const profile = await getUserProfile();
     return {
       ok: false,
       message: "مقدار عقیق باید عددی بزرگ‌تر از صفر باشد.",
       profile,
     };
   }
-  if (profile.aqeeqGems < amount) {
-    return {
-      ok: false,
-      message: `موجودی عقیق کافی نیست (نیاز: ${amount}، موجودی فعلی: ${profile.aqeeqGems} عقیق).`,
-      profile,
+
+  const res = await ldb.transaction("rw", [ldb.profile, ldb.meta], async () => {
+    const profile = (await ldb.profile.get("main")) ?? { ...DEFAULT_USER_PROFILE, updatedAt: Date.now() };
+    if (profile.aqeeqGems < amount) {
+      return {
+        ok: false,
+        message: `موجودی عقیق کافی نیست (نیاز: ${amount}، موجودی فعلی: ${profile.aqeeqGems} عقیق).`,
+        profile,
+      };
+    }
+    const now = Date.now();
+    const updated: UserProfileRow = {
+      ...profile,
+      aqeeqGems: profile.aqeeqGems - amount,
+      updatedAt: now,
     };
-  }
-  const now = Date.now();
-  const updated: UserProfileRow = {
-    ...profile,
-    aqeeqGems: profile.aqeeqGems - amount,
-    updatedAt: now,
-  };
-  await ldb.profile.put(updated);
+    await ldb.profile.put(updated);
 
-  const ledger = await getMeta<GemLedgerEntry[]>("gemLedger", []);
-  const nextLedger = [...ledger, { at: now, amount: -amount, reason }].slice(-MAX_GEM_LEDGER);
-  await setMeta("gemLedger", nextLedger);
+    const ledgerRow = await ldb.meta.get("gemLedger");
+    const ledger = Array.isArray(ledgerRow?.value) ? (ledgerRow.value as GemLedgerEntry[]) : [];
+    const nextLedger = [...ledger, { at: now, amount: -amount, reason }].slice(-MAX_GEM_LEDGER);
+    await ldb.meta.put({ key: "gemLedger", value: nextLedger });
 
-  return {
-    ok: true,
-    message: `${amount} عقیق با موفقیت کسر شد.`,
-    profile: updated,
-  };
+    return {
+      ok: true,
+      message: `${amount} عقیق با موفقیت کسر شد.`,
+      profile: updated,
+    };
+  });
+
+  if (res.ok) scheduleAutoBackup();
+  return res;
 }
 
 export async function buyChillehShield(): Promise<{ ok: boolean; message: string; profile: UserProfileRow }> {
-  const profile = await getUserProfile();
-  if (profile.chillehShieldActive) {
-    return {
-      ok: false,
-      message: "سپر محافظ چله شما هم‌اکنون فعال است و از روزشمار شما محافظت می‌کند.",
-      profile,
+  await getUserProfile();
+  const res = await ldb.transaction("rw", [ldb.profile, ldb.meta], async () => {
+    const profile = (await ldb.profile.get("main")) ?? { ...DEFAULT_USER_PROFILE, updatedAt: Date.now() };
+    if (profile.chillehShieldActive) {
+      return {
+        ok: false,
+        message: "سپر محافظ چله شما هم‌اکنون فعال است و از روزشمار شما محافظت می‌کند.",
+        profile,
+      };
+    }
+    if (profile.aqeeqGems < SHIELD_COST_GEMS) {
+      return {
+        ok: false,
+        message: `برای فعال‌سازی محافظ چله به ${SHIELD_COST_GEMS} عقیق نیاز دارید (موجودی فعلی: ${profile.aqeeqGems} عقیق).`,
+        profile,
+      };
+    }
+    const now = Date.now();
+    const updated: UserProfileRow = {
+      ...profile,
+      aqeeqGems: profile.aqeeqGems - SHIELD_COST_GEMS,
+      chillehShieldActive: true,
+      updatedAt: now,
     };
-  }
-  if (profile.aqeeqGems < SHIELD_COST_GEMS) {
+    await ldb.profile.put(updated);
+
+    const ledgerRow = await ldb.meta.get("gemLedger");
+    const ledger = Array.isArray(ledgerRow?.value) ? (ledgerRow.value as GemLedgerEntry[]) : [];
+    const nextLedger = [...ledger, { at: now, amount: -SHIELD_COST_GEMS, reason: "shield" }].slice(-MAX_GEM_LEDGER);
+    await ldb.meta.put({ key: "gemLedger", value: nextLedger });
+
     return {
-      ok: false,
-      message: `برای فعال‌سازی محافظ چله به ${SHIELD_COST_GEMS} عقیق نیاز دارید (موجودی فعلی: ${profile.aqeeqGems} عقیق).`,
-      profile,
+      ok: true,
+      message: "🛡️ محافظ چله با موفقیت فعال شد! در صورت یک روز غیبت، چله شما نخواهد شکست.",
+      profile: updated,
     };
-  }
-  const spent = await spendGems(SHIELD_COST_GEMS, "shield");
-  if (!spent.ok) {
-    return spent;
-  }
-  const updated: UserProfileRow = {
-    ...spent.profile,
-    chillehShieldActive: true,
-    updatedAt: Date.now(),
-  };
-  await ldb.profile.put(updated);
-  return {
-    ok: true,
-    message: "🛡️ محافظ چله با موفقیت فعال شد! در صورت یک روز غیبت، چله شما نخواهد شکست.",
-    profile: updated,
-  };
+  });
+
+  if (res.ok) scheduleAutoBackup();
+  return res;
 }

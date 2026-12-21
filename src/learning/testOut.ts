@@ -202,8 +202,13 @@ export function buildTestOutPlan(
 
     for (const prod of unusedProductive) {
       if (productiveCount >= minProductive) break;
+      const stageCounts = new Map<number, number>();
+      for (const s of selected) {
+        stageCounts.set(s.stage, (stageCounts.get(s.stage) ?? 0) + 1);
+      }
+      // هرگز آخرین سؤال باقی‌ماندهٔ یک مرحله را جایگزین نکن تا قبولی آزمون ناممکن نشود
       const replaceIdx = selected.findIndex(
-        (q) => q.shape === "choice" && !SPECIAL_TYPES.has(q.type),
+        (q) => q.shape === "choice" && !SPECIAL_TYPES.has(q.type) && (stageCounts.get(q.stage) ?? 0) > 1,
       );
       if (replaceIdx === -1) break;
       pickedIds.delete(selected[replaceIdx].id);
@@ -274,7 +279,8 @@ export function testOutResult(
 
   const missingStages = requiredStages.filter((st) => !perStage[st] || perStage[st].total === 0);
   const ratio = totalCorrect / attempts.length;
-  const recallOk = recallTotal > 0 && recallCorrect / recallTotal >= TESTOUT_RECALL_FLOOR;
+  const requiresRecall = requiredStages.includes(4) || requiredStages.includes(7);
+  const recallOk = !requiresRecall || (recallTotal > 0 && recallCorrect / recallTotal >= TESTOUT_RECALL_FLOOR);
   const passed =
     !anyHint &&
     missingStages.length === 0 &&

@@ -6,7 +6,7 @@ import { getActiveSurahNumber } from "../config/surahConfig";
 import { gradeQuestion } from "../services/grading";
 import { hasRealFsrsHistory, newCard, seedKnownCard, review, ratingFor, reviewDebt, isDueForDailyReview, dailyReviewDebt, type StoredCard } from "../learning/cardScheduler";
 import { planStage, requeue, shuffle, rng, adaptRemainingQueue, type PlannerQuestion, type SessionType } from "../learning/sessionPlanner";
-import { questionAllowedByGoals, targetAllowedByGoals } from "../learning/tracks";
+import { questionAllowedByGoals, targetAllowedByGoals, visibleStagesForGoals } from "../learning/tracks";
 import {
   buildTestOutPlan,
   testOutResult,
@@ -264,6 +264,9 @@ function dropUnservableClozeFa<T extends VerseRef & { type: string }>(qs: T[], b
   });
 }
 
+let activeSessionToken = 0;
+let reciteSubmitInFlight = false;
+
 export const useLearningStore = create<LearningState>((set, get) => ({
   status: "idle",
   sessionType: "STAGE",
@@ -293,6 +296,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
   current: () => get().queue[get().index] ?? null,
 
   startStage: async (unitId, stage, size = LESSON_SIZE) => {
+    const myToken = ++activeSessionToken;
     set({ status: "loading", summary: null, lastResult: null, reciteSession: null });
     const goals = usePreferencesStore.getState().goals;
     const rawStageQs = await ldb.questions.where("[unitId+stage]").equals([unitId, stage]).toArray();
@@ -408,8 +412,10 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     if (finalQueue.length > 0) {
       try {
         if (await recitationAvailable()) {
+          if (myToken !== activeSessionToken) return;
           const items = await buildStageReciteItems(unitId, stage);
-          if (items.length > 0) {
+          if (myToken !== activeSessionToken) return;
+          if (items.length > 0 && get().status === "running" && get().unitId === unitId && get().stage === stage) {
             set({
               reciteSession: {
                 items,
@@ -960,31 +966,36 @@ export const useLearningStore = create<LearningState>((set, get) => ({
   },
 
   submitReciteResult: async (result) => {
+    if (reciteSubmitInFlight) return;
     const s = get();
     const rs = s.reciteSession;
     if (!rs || rs.done) return;
-    void recordReciteFadeOutcome(result).catch(() => {});
-    const results = [...rs.results, result];
-    const nextIdx = rs.idx + 1;
-    if (nextIdx < rs.items.length) {
-      set({ reciteSession: { ...rs, results, idx: nextIdx } });
-      return;
-    }
-    const finishedRs: ReciteSessionState = { ...rs, results, idx: nextIdx, active: false, done: true };
-    if (rs.purpose === "review") {
-      // مرور صوتی اول جلسه اجرا شده؛ نمره‌ها روی کارت‌ها می‌نشینند و بعد
-      // صف لمسی مرور از سؤال اول ادامه پیدا می‌کند.
-      try {
-        await applyVoiceReviewResults(results);
-      } catch {
-        // ignore
+    reciteSubmitInFlight = true;
+    try {
+      void recordReciteFadeOutcome(result).catch(() => {});
+      const results = [...rs.results, result];
+      const nextIdx = rs.idx + 1;
+      if (nextIdx < rs.items.length) {
+        set({ reciteSession: { ...rs, results, idx: nextIdx } });
+        return;
       }
+      const finishedRs: ReciteSessionState = { ...rs, results, idx: nextIdx, active: false, done: true };
       set({ reciteSession: finishedRs });
-      if (s.queue.length === 0) await get().next();
-      return;
+      if (rs.purpose === "review") {
+        // مرور صوتی اول جلسه اجرا شده؛ نمره‌ها روی کارت‌ها می‌نشینند و بعد
+        // صف لمسی مرور از سؤال اول ادامه پیدا می‌کند.
+        try {
+          await applyVoiceReviewResults(results);
+        } catch {
+          // ignore
+        }
+        if (get().queue.length === 0) await get().next();
+        return;
+      }
+      await get().next();
+    } finally {
+      reciteSubmitInFlight = false;
     }
-    set({ reciteSession: finishedRs });
-    await get().next();
   },
 
   submit: async (response, meta) => {
@@ -1327,7 +1338,8 @@ export const useLearningStore = create<LearningState>((set, get) => ({
 
     // مسیر ویژه پایان آزمون میانبر (Test-Out)
     if (s.sessionType === "TESTOUT") {
-      const evalRes = testOutResult(attempts);
+      const activeRequiredStages = visibleStagesForGoals(usePreferencesStore.getState().goals);
+      const evalRes = testOutResult(attempts, activeRequiredStages);
       const passed = evalRes.passed;
       const now = new Date();
 

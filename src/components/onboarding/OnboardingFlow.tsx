@@ -1,9 +1,9 @@
 // src/components/onboarding/OnboardingFlow.tsx
 // جریان آنبوردینگ تعیین سطح (U2) — فقط اجرای اول (وقتی meta.onboardingDone وجود ندارد)
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookOpen, CheckCircle2, Sparkles, XCircle, Zap, Gauge } from "lucide-react";
 import { ldb, verseKey } from "../../db/learningDb";
-import { getActiveSurahNumber } from "../../config/surahConfig";
+import { formatSurahCardKey, getActiveSurahNumber } from "../../config/surahConfig";
 import {
   applyPrescreenOutcomes,
   selectPrescreenWords,
@@ -81,7 +81,7 @@ export default function OnboardingFlow({ onFinished }: Props) {
         ldb.cards.toArray(),
       ]);
       const parsedMeta = lexRows.map((l) => {
-        const m = /^w\d+_(\d+)_(\d+)$/.exec(l.wordId);
+        const m = /(?:^|_)w\d+_(\d+)_(\d+)$/.exec(l.wordId);
         return {
           row: l,
           verse: m ? Number(m[1]) : 1,
@@ -115,7 +115,7 @@ export default function OnboardingFlow({ onFinished }: Props) {
         .filter((w) => w.ar.trim().length > 0 && w.meaningFa.trim().length > 0);
 
       const cardsMap = new Map(allCards.map((c) => [c.key, c]));
-      const selected = selectPrescreenWords(cands, cardsMap);
+      const selected = selectPrescreenWords(cands, cardsMap, 24, surah);
       setWords(selected);
       setWordIdx(0);
       setOutcomes([]);
@@ -137,7 +137,10 @@ export default function OnboardingFlow({ onFinished }: Props) {
     onFinished();
   };
 
+  const prescreenSavingRef = useRef(false);
+
   const handleRecordPrescreen = async (confirmedKnown: boolean) => {
+    if (prescreenSavingRef.current) return;
     const cur = words[wordIdx];
     if (!cur) {
       setStep(3);
@@ -148,16 +151,22 @@ export default function OnboardingFlow({ onFinished }: Props) {
     setCardPhase("prompt");
 
     if (wordIdx + 1 >= words.length) {
-      const keys = nextOutcomes.map((o) => `w:${o.wordId}`);
-      const existingRows = await ldb.cards.bulkGet(keys);
-      const existingMap = new Map(
-        existingRows.filter((c): c is NonNullable<typeof c> => !!c).map((c) => [c.key, c]),
-      );
-      const toSave = applyPrescreenOutcomes(nextOutcomes, existingMap, new Date());
-      if (toSave.length > 0) {
-        await ldb.cards.bulkPut(toSave);
+      prescreenSavingRef.current = true;
+      try {
+        const surah = getActiveSurahNumber();
+        const keys = nextOutcomes.map((o) => formatSurahCardKey("w", o.wordId, surah));
+        const existingRows = await ldb.cards.bulkGet(keys);
+        const existingMap = new Map(
+          existingRows.filter((c): c is NonNullable<typeof c> => !!c).map((c) => [c.key, c]),
+        );
+        const toSave = applyPrescreenOutcomes(nextOutcomes, existingMap, new Date(), surah);
+        if (toSave.length > 0) {
+          await ldb.cards.bulkPut(toSave);
+        }
+        setStep(3);
+      } finally {
+        prescreenSavingRef.current = false;
       }
-      setStep(3);
     } else {
       setWordIdx(wordIdx + 1);
     }
@@ -177,8 +186,8 @@ export default function OnboardingFlow({ onFinished }: Props) {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#FAF7F2] dark:bg-[#0B132B] text-slate-900 dark:text-slate-100 flex items-center justify-center p-4 select-none">
-      <div className="w-full max-w-md bg-white dark:bg-[#1a2332] rounded-3xl border-2 border-[#d4af37]/60 dark:border-teal-800 shadow-xl p-6 space-y-5">
+    <div dir="rtl" className="min-h-screen bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 flex items-center justify-center p-4 select-none">
+      <div className="w-full max-w-md bg-termeh-card dark:bg-lapis-card rounded-3xl border-2 border-[#d4af37]/60 dark:border-lapis-border shadow-xl p-6 space-y-5">
         {/* نوار گام‌ها + دکمه رد کردن */}
         <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span className="font-bold">گام {toFarsi(step)} از ۵</span>

@@ -51,7 +51,11 @@ export default function VerseAudioPlayer({
   const objectUrlRef = useRef<string | null>(null);
   const pauseTimerRef = useRef<number | null>(null);
   const countdownIntervalRef = useRef<number | null>(null);
-  const cancelledRef = useRef(false);
+  const progressTimerRef = useRef<number | null>(null);
+  const pauseResolveRef = useRef<(() => void) | null>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const runIdRef = useRef<number>(0);
+  const mountedRef = useRef<boolean>(true);
 
   const repeatRangeRef = useRef(repeatRange);
   const speedRef = useRef<number>(SPEEDS[1]);
@@ -81,27 +85,54 @@ export default function VerseAudioPlayer({
       window.clearInterval(countdownIntervalRef.current);
       countdownIntervalRef.current = null;
     }
-    setPauseCountdown(null);
+    if (progressTimerRef.current !== null) {
+      window.clearInterval(progressTimerRef.current);
+      progressTimerRef.current = null;
+    }
+    if (pauseResolveRef.current) {
+      const resolve = pauseResolveRef.current;
+      pauseResolveRef.current = null;
+      resolve();
+    }
+    if (mountedRef.current) setPauseCountdown(null);
   };
 
   const stopPlayback = () => {
-    cancelledRef.current = true;
+    runIdRef.current += 1;
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
     clearTimers();
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.onended = null;
+      audioRef.current.onerror = null;
+      audioRef.current.ontimeupdate = null;
+      audioRef.current.onplay = null;
       audioRef.current = null;
     }
     if (objectUrlRef.current) {
       URL.revokeObjectURL(objectUrlRef.current);
       objectUrlRef.current = null;
     }
-    setPlaying(false);
-    setLoading(false);
-    setRepStep(null);
-    setLinkingPhase(false);
+    if (mountedRef.current) {
+      setPlaying(false);
+      setLoading(false);
+      setRepStep(null);
+      setLinkingPhase(false);
+    }
     onActiveVerseChange?.(null);
   };
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      stopPlayback();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -120,19 +151,20 @@ export default function VerseAudioPlayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [versesKey]);
 
-  const waitPauseGap = (durationSec: number): Promise<void> => {
+  const waitPauseGap = (durationSec: number, myRunId: number): Promise<void> => {
     return new Promise((resolve) => {
       const mode = pauseModeRef.current;
       let ms = 0;
       if (mode === "3s") ms = 3000;
       else if (mode === "5s") ms = 5000;
       else if (mode === "auto") ms = Math.min(15000, Math.max(2500, Math.round(durationSec * 1000)));
-      if (ms <= 0 || cancelledRef.current) {
+      if (ms <= 0 || runIdRef.current !== myRunId) {
         resolve();
         return;
       }
 
       const endAt = Date.now() + ms;
+      pauseResolveRef.current = resolve;
       setPauseCountdown(Math.ceil(ms / 1000));
       countdownIntervalRef.current = window.setInterval(() => {
         const rem = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
@@ -141,16 +173,21 @@ export default function VerseAudioPlayer({
 
       pauseTimerRef.current = window.setTimeout(() => {
         clearTimers();
-        resolve();
       }, ms);
     });
   };
 
-  const playSingleVerseOnce = async (verse: number): Promise<number> => {
+  const playSingleVerseOnce = async (verse: number, myRunId: number): Promise<number> => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     let playUrl: string;
     try {
-      const blob = await fetchAndCacheVerseAudio(verse);
-      if (cancelledRef.current) return 0;
+      const blob = await fetchAndCacheVerseAudio(verse, controller.signal);
+      if (runIdRef.current !== myRunId || controller.signal.aborted) return 0;
 
       if (objectUrlRef.current) {
         URL.revokeObjectURL(objectUrlRef.current);
@@ -158,28 +195,31 @@ export default function VerseAudioPlayer({
       }
       playUrl = URL.createObjectURL(blob);
       objectUrlRef.current = playUrl;
-      setCached(true);
+      if (mountedRef.current) setCached(true);
     } catch {
       // Fallback پخش مستقیم در صورت خطای کش/CORS روی شبکه محدود
-      if (cancelledRef.current) return 0;
+      if (runIdRef.current !== myRunId || controller.signal.aborted) return 0;
       playUrl = getMenshawiUrls(verse)[0];
     }
 
     return new Promise<number>((resolve, reject) => {
+      if (runIdRef.current !== myRunId) {
+        resolve(0);
+        return;
+      }
       const audio = new Audio(playUrl);
       audio.playbackRate = speedRef.current;
       audioRef.current = audio;
 
-      let progressTimer: number | null = null;
       const stopProgress = () => {
-        if (progressTimer !== null) {
-          window.clearInterval(progressTimer);
-          progressTimer = null;
+        if (progressTimerRef.current !== null) {
+          window.clearInterval(progressTimerRef.current);
+          progressTimerRef.current = null;
         }
       };
 
       const emitProgress = () => {
-        if (!cancelledRef.current && onPlaybackProgress && Number.isFinite(audio.currentTime)) {
+        if (runIdRef.current === myRunId && onPlaybackProgress && Number.isFinite(audio.currentTime)) {
           onPlaybackProgress(verse, audio.currentTime * 1000);
         }
       };
@@ -187,8 +227,8 @@ export default function VerseAudioPlayer({
       audio.ontimeupdate = emitProgress;
       audio.onplay = () => {
         stopProgress();
-        if (onPlaybackProgress) {
-          progressTimer = window.setInterval(emitProgress, 65);
+        if (runIdRef.current === myRunId && onPlaybackProgress) {
+          progressTimerRef.current = window.setInterval(emitProgress, 65);
         }
       };
 
@@ -210,13 +250,14 @@ export default function VerseAudioPlayer({
   };
 
   const runPlaybackSequence = async () => {
-    const activeSlice = compact
-      ? verses
-      : verses.filter((v) => v >= Math.min(rangeFrom, rangeTo) && v <= Math.max(rangeFrom, rangeTo));
+    const minV = Math.min(rangeFrom, rangeTo);
+    const maxV = Math.max(rangeFrom, rangeTo);
+    const activeSlice = compact ? verses : verses.filter((v) => v >= minV && v <= maxV);
     const list = activeSlice.length > 0 ? activeSlice : verses;
     if (list.length === 0) return;
 
-    cancelledRef.current = false;
+    stopPlayback();
+    const myRunId = ++runIdRef.current;
     setPlaying(true);
     setError(null);
 
@@ -225,42 +266,43 @@ export default function VerseAudioPlayer({
         // فاز ۱: پخش هر آیه با تعداد تکرار و وقفه تکرار انتخاب‌شده
         setLinkingPhase(false);
         for (const verse of list) {
-          if (cancelledRef.current) return;
+          if (runIdRef.current !== myRunId) return;
           const totalReps = compact ? 1 : perVerseRepeatRef.current;
           for (let r = 1; r <= totalReps; r++) {
-            if (cancelledRef.current) return;
+            if (runIdRef.current !== myRunId) return;
             setActiveVerse(verse);
             onActiveVerseChange?.(verse);
             setRepStep(totalReps > 1 ? { current: r, total: totalReps } : null);
             setLoading(true);
-            const durationSec = await playSingleVerseOnce(verse);
+            const durationSec = await playSingleVerseOnce(verse, myRunId);
+            if (runIdRef.current !== myRunId) return;
             setLoading(false);
-            if (cancelledRef.current) return;
             if (!compact && pauseModeRef.current !== "none") {
-              await waitPauseGap(durationSec);
+              await waitPauseGap(durationSec, myRunId);
             }
           }
         }
 
         // فاز ۲ (ربط آیات): پخش پیوسته کل بازه بدون مکث برای تثبیت اتصال آیات
-        if (!compact && linkRangeAfterRef.current && list.length > 1 && !cancelledRef.current) {
+        if (!compact && linkRangeAfterRef.current && list.length > 1 && runIdRef.current === myRunId) {
           setLinkingPhase(true);
           setRepStep(null);
           for (const verse of list) {
-            if (cancelledRef.current) return;
+            if (runIdRef.current !== myRunId) return;
             setActiveVerse(verse);
             onActiveVerseChange?.(verse);
             setLoading(true);
-            await playSingleVerseOnce(verse);
+            await playSingleVerseOnce(verse, myRunId);
+            if (runIdRef.current !== myRunId) return;
             setLoading(false);
           }
           setLinkingPhase(false);
         }
-      } while (repeatRangeRef.current && !cancelledRef.current);
+      } while (repeatRangeRef.current && runIdRef.current === myRunId);
 
-      if (!cancelledRef.current) stopPlayback();
+      if (runIdRef.current === myRunId) stopPlayback();
     } catch (err) {
-      if (!cancelledRef.current) {
+      if (runIdRef.current === myRunId && mountedRef.current) {
         setError(err instanceof Error ? err.message : "خطا در پخش تلاوت");
         stopPlayback();
       }
@@ -315,7 +357,7 @@ export default function VerseAudioPlayer({
                   ? linkingPhase
                     ? `ربط آیات • آیه ${toFarsi(activeVerse)}`
                     : `آیه ${toFarsi(activeVerse)}${repStep ? ` (تکرار ${toFarsi(repStep.current)} از ${toFarsi(repStep.total)})` : ""}`
-                  : `تلاوت منشاوی (آیات ${toFarsi(rangeFrom)} تا ${toFarsi(rangeTo)})`}
+                  : `تلاوت منشاوی (آیات ${toFarsi(Math.min(rangeFrom, rangeTo))} تا ${toFarsi(Math.max(rangeFrom, rangeTo))})`}
               </span>
             </div>
             {!compact && (
@@ -338,6 +380,7 @@ export default function VerseAudioPlayer({
             type="button"
             onClick={cycleSpeed}
             title="سرعت پخش"
+            aria-label={`سرعت پخش ${SPEEDS[speedIdx]} برابر`}
             className="px-2 py-1 rounded-xl text-[11px] font-bold bg-white dark:bg-slate-900 border border-amber-200 dark:border-slate-700 text-amber-900 dark:text-amber-300 hover:bg-amber-100/50 transition-colors"
           >
             {SPEEDS[speedIdx]}x
@@ -347,6 +390,8 @@ export default function VerseAudioPlayer({
             type="button"
             onClick={() => setRepeatRange((r) => !r)}
             title={repeatRange ? "تکرار حلقه فعال" : "تکرار حلقه غیرفعال"}
+            aria-label="تکرار حلقه"
+            aria-pressed={repeatRange}
             className={`p-1.5 rounded-xl border transition-colors ${
               repeatRange
                 ? "bg-amber-600 text-white border-amber-600"
@@ -361,6 +406,8 @@ export default function VerseAudioPlayer({
               type="button"
               onClick={() => setShowHifzSettings((s) => !s)}
               title="تنظیمات حلقه حفظ و وقفه تکرار"
+              aria-label="تنظیمات حلقه حفظ"
+              aria-expanded={showHifzSettings}
               className={`p-1.5 rounded-xl border transition-colors ${
                 showHifzSettings || perVerseRepeat > 1 || pauseMode !== "none"
                   ? "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-400"
@@ -398,7 +445,7 @@ export default function VerseAudioPlayer({
                 <select
                   value={rangeFrom}
                   onChange={(e) => setRangeFrom(Number(e.target.value))}
-                  className="w-full p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold"
+                  className="w-full p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-bold"
                 >
                   {verses.map((v) => (
                     <option key={v} value={v}>آیه {toFarsi(v)}</option>
@@ -410,7 +457,7 @@ export default function VerseAudioPlayer({
                 <select
                   value={rangeTo}
                   onChange={(e) => setRangeTo(Number(e.target.value))}
-                  className="w-full p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold"
+                  className="w-full p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-bold"
                 >
                   {verses.map((v) => (
                     <option key={v} value={v}>آیه {toFarsi(v)}</option>

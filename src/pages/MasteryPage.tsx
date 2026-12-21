@@ -200,7 +200,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-termeh-bg dark:bg-lapis-bg flex flex-col items-center justify-center gap-3 text-brand-amber">
+      <div dir="rtl" className="min-h-screen bg-termeh-bg dark:bg-lapis-bg flex flex-col items-center justify-center gap-3 text-brand-amber">
         <Sparkles className="w-8 h-8 animate-pulse" />
         <span className="text-sm font-medium">در حال تحلیل وضعیت تسلط...</span>
       </div>
@@ -320,7 +320,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                 </div>
               </div>
 
-              <div className="grid grid-cols-8 sm:grid-cols-11 gap-1.5 pt-1">
+              <div className="grid grid-cols-7 sm:grid-cols-11 gap-1.5 pt-1">
                 {allVerses.map((vNum) => {
                   const golden = isVerseGoldenForActive(vNum);
                   const vrLvl = skillLevel(cardsMap.get(formatSurahCardKey("vr", vNum, activeSurah)));
@@ -332,7 +332,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                       key={vNum}
                       type="button"
                       onClick={() => setSelectedVerse(selectedVerse === vNum ? null : vNum)}
-                      className={`relative flex flex-col items-center justify-center p-2 rounded-xl font-bold text-xs transition-all active:scale-95 ${
+                      className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-xl font-bold text-xs transition-all active:scale-95 ${
                         selectedVerse === vNum ? "ring-2 ring-brand-primary" : ""
                       } ${
                         golden
@@ -346,7 +346,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                     >
                       <span>{toFarsiNum(vNum)}</span>
                       {golden && (
-                        <Star className="w-2.5 h-2.5 fill-amber-900 text-amber-900 absolute top-1 right-1" />
+                        <Star className="w-2.5 h-2.5 fill-amber-900 text-amber-900 absolute top-0.5 right-0.5" />
                       )}
                     </button>
                   );
@@ -424,13 +424,18 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
 
               const plantInputs = unitProgress.map((u) => {
                 const passedCount = Object.values(u.stagePassed || {}).filter(Boolean).length;
-                const unitKeys: string[] = [`pg:${u.unitId}`];
+                const unitKeys: string[] = [formatSurahCardKey("pg", u.unitId, activeSurah)];
                 for (const wId of lexByUnit.get(u.unitId) ?? []) {
-                  unitKeys.push(`w:${wId}`);
+                  unitKeys.push(formatSurahCardKey("w", wId, activeSurah));
                 }
                 if (u.verseFrom && u.verseTo) {
                   for (let v = u.verseFrom; v <= u.verseTo; v++) {
-                    unitKeys.push(`vr:${v}`, `vt:${v}`, `vn:${v}`, `sq:${v}`);
+                    unitKeys.push(
+                      formatSurahCardKey("vr", v, activeSurah),
+                      formatSurahCardKey("vt", v, activeSurah),
+                      formatSurahCardKey("vn", v, activeSurah),
+                      formatSurahCardKey("sq", v, activeSurah),
+                    );
                   }
                 }
                 let totalCards = 0;
@@ -543,7 +548,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                 </div>
               </div>
 
-              <div className="grid grid-cols-12 gap-1.5 pt-1" dir="ltr">
+              <div className="grid grid-rows-7 grid-flow-col gap-1.5 pt-1" dir="ltr">
                 {heatmap.cells.map((cell) => {
                   const color =
                     cell.level === 0
@@ -558,7 +563,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                   return (
                     <div
                       key={cell.date}
-                      title={`${cell.date}: ${toFarsiNum(cell.count)} تمرین${cell.count > 0 ? ` (دقت ${toFarsiNum(cell.accuracy)}٪)` : ""}`}
+                      title={`${toFarsiNum(cell.date)}: ${toFarsiNum(cell.count)} تمرین${cell.count > 0 ? ` (دقت ${toFarsiNum(cell.accuracy)}٪)` : ""}`}
                       className={`aspect-square rounded-[4px] ${color} transition-transform hover:scale-110`}
                     />
                   );
@@ -575,7 +580,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                     <span>شاخص دقت لفظی</span>
                   </h3>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    میانگین وزن‌دار تسمیع، آزمون میانبر و بررسی تلاوت
+                    میانگین وزن‌دار تسمیع، آزمون میانبر، بررسی تلاوت و آزمون رسمی
                   </p>
                 </div>
                 <div className="px-3.5 py-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center">
@@ -585,23 +590,29 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 text-center text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
                 <div className="p-2.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border/70 dark:border-lapis-border/60">
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400">تسمیع (۵۰٪)</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">تسمیع</div>
                   <div className="font-black text-slate-800 dark:text-slate-100 mt-0.5">
                     {precision.tasmiAvg !== null ? `${toFarsiNum(precision.tasmiAvg)}٪` : "ثبت نشده"}
                   </div>
                 </div>
                 <div className="p-2.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border/70 dark:border-lapis-border/60">
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400">آزمون میانبر (۳۰٪)</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">آزمون میانبر</div>
                   <div className="font-black text-slate-800 dark:text-slate-100 mt-0.5">
                     {precision.testOutAvg !== null ? `${toFarsiNum(precision.testOutAvg)}٪` : "ثبت نشده"}
                   </div>
                 </div>
                 <div className="p-2.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border/70 dark:border-lapis-border/60">
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400">بررسی تلاوت (۲۰٪)</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">بررسی تلاوت</div>
                   <div className="font-black text-slate-800 dark:text-slate-100 mt-0.5">
                     {precision.verifierAvg !== null ? `${toFarsiNum(precision.verifierAvg)}٪` : "ثبت نشده"}
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border/70 dark:border-lapis-border/60">
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">آزمون رسمی</div>
+                  <div className="font-black text-slate-800 dark:text-slate-100 mt-0.5">
+                    {precision.examAvg != null ? `${toFarsiNum(precision.examAvg)}٪` : "ثبت نشده"}
                   </div>
                 </div>
               </div>
@@ -787,7 +798,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                               ? "bg-amber-400 text-amber-950"
                               : u.unlocked
                               ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
-                              : "bg-slate-200 text-slate-500"
+                              : "bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
                           }`}
                         >
                           {toFarsiNum(idx + 1)}

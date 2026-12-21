@@ -199,9 +199,10 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
     const refTexts = segSlice.map((w) => w.ar);
     const transTokens = transcript.split(/\s+/).filter(Boolean);
     const settings = judgeSettingsRef.current;
+    const effectiveLocked = locked || spec.mode === "blind";
     const judged = judgeRecitationAttempt(refTexts, transTokens, {
-      calibration: locked ? new Map() : calibrationRef.current,
-      bypassCalibration: locked ? true : settings?.bypassCalibration ?? false,
+      calibration: effectiveLocked ? new Map() : calibrationRef.current,
+      bypassCalibration: effectiveLocked ? true : settings?.bypassCalibration ?? false,
       judge: settings ? effectiveJudgeParams(settings) : undefined,
     });
 
@@ -374,13 +375,31 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
     }
   };
 
+  const effectiveLocked = locked || spec.mode === "blind";
+  const peekTimerRef = useRef<number | null>(null);
+  const [submittingDone, setSubmittingDone] = useState(false);
+
+  useEffect(() => {
+    setSubmittingDone(false);
+    return () => {
+      if (peekTimerRef.current !== null) {
+        window.clearTimeout(peekTimerRef.current);
+        peekTimerRef.current = null;
+      }
+    };
+  }, [spec.id]);
+
   const handleWordTap = (idx: number) => {
-    if (locked || spec.mode === "witness" || phase === "holding" || phase === "decoding") return;
+    if (effectiveLocked || spec.mode === "witness" || phase === "holding" || phase === "decoding") return;
     const w = wordStatesRef.current[idx];
-    if (!w || !w.evaluated) return;
+    if (!w || !w.evaluated || (w.state === "matched" && !w.userConfirmed)) return;
     const nextConfirmed = !w.userConfirmed;
     if (nextConfirmed) {
-      void recordUserConfirmedRecitationWord(w.ref).catch(() => {});
+      void recordUserConfirmedRecitationWord(w.ref)
+        .then((res) => {
+          if (res?.map) calibrationRef.current = res.map;
+        })
+        .catch(() => {});
       void appendEventLog("tap_correct", `verse ${spec.verse} word ${w.ref}`);
     }
     const nextStates = wordStatesRef.current.map((prev, i) =>
@@ -391,16 +410,27 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
     if (phase === "attemptDone") {
       const summary = computeSummary(nextStates);
       const ev = evaluateReciteItem(spec.mode, summary, peeksRef.current);
-      bestRef.current = { passed: ev.passed, summary };
+      if (
+        !bestRef.current ||
+        (ev.passed && !bestRef.current.passed) ||
+        summary.matched >= bestRef.current.summary.matched
+      ) {
+        bestRef.current = { passed: ev.passed, summary };
+      }
       setLastEval({ passed: ev.passed, summary });
     }
   };
 
   const handlePeek = () => {
+    if (peeksRef.current >= 2 || peekVisible) return;
     peeksRef.current += 1;
     setPeeks(peeksRef.current);
     setPeekVisible(true);
-    window.setTimeout(() => setPeekVisible(false), 2500);
+    if (peekTimerRef.current !== null) window.clearTimeout(peekTimerRef.current);
+    peekTimerRef.current = window.setTimeout(() => {
+      setPeekVisible(false);
+      peekTimerRef.current = null;
+    }, 2500);
   };
 
   const buildResult = (status: "passed" | "failed" | "skipped"): ReciteItemResult => {
@@ -422,7 +452,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
   };
 
   const hiddenMode = spec.mode === "blind" || spec.mode === "voice" || spec.mode === "link";
-  const canPeek = spec.mode === "fade" && !peekVisible;
+  const canPeek = spec.mode === "fade" && !peekVisible && peeks < 2;
   const canRetry = phase === "attemptDone" && lastEval && !lastEval.passed && attemptsUsed < MAX_RECITE_ATTEMPTS;
   const isBusy = phase === "holding" || phase === "decoding";
   const activeSeg = segments[activeSegIdx];
@@ -704,8 +734,13 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
         {phase === "attemptDone" && (
           <button
             type="button"
-            onClick={() => onDone(buildResult(lastEval?.passed ? "passed" : "failed"))}
-            className="px-4 py-2 rounded-2xl bg-emerald-600 text-white text-xs font-black flex items-center gap-2 active:translate-y-[1px]"
+            disabled={submittingDone}
+            onClick={() => {
+              if (submittingDone) return;
+              setSubmittingDone(true);
+              onDone(buildResult(lastEval?.passed ? "passed" : "failed"));
+            }}
+            className="px-4 py-2 rounded-2xl bg-emerald-600 disabled:opacity-60 text-white text-xs font-black flex items-center gap-2 active:translate-y-[1px]"
           >
             <ArrowLeft className="w-4 h-4" /> ادامه
           </button>
@@ -713,8 +748,13 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
         {spec.optional && phase !== "attemptDone" && (
           <button
             type="button"
-            onClick={() => onDone(buildResult("skipped"))}
-            className="px-3 py-2 rounded-2xl text-slate-500 dark:text-slate-400 text-xs font-bold flex items-center gap-1.5"
+            disabled={submittingDone}
+            onClick={() => {
+              if (submittingDone) return;
+              setSubmittingDone(true);
+              onDone(buildResult("skipped"));
+            }}
+            className="px-3 py-2 rounded-2xl text-slate-500 dark:text-slate-400 disabled:opacity-50 text-xs font-bold flex items-center gap-1.5"
           >
             <SkipForward className="w-4 h-4" /> رد کردن
           </button>

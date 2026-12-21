@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   buildMushafPageLayout,
   computeFittedMushafFontSize,
+  computeLineNaturalWidth,
   getJuzForPage,
+  getJuzNameAr,
   getPageSide,
+  toArabicIndicDigits,
   type MushafVerse,
 } from "../mushafLayout";
 
@@ -186,5 +189,62 @@ describe("mushafLayout", () => {
     expect(computeFittedMushafFontSize(28, 100, 1000, 10)).toBe(10);
     expect(computeFittedMushafFontSize(0, 300, 400, 10)).toBe(10);
     expect(computeFittedMushafFontSize(24, 0, 400, 10)).toBe(24);
+  });
+
+  it("computeLineNaturalWidth sums token widths, minimum inter-word gaps, and safety margin", () => {
+    expect(computeLineNaturalWidth([40, 50, 60], 4, 12)).toBe(40 + 50 + 60 + 2 * 4 + 12);
+    expect(computeLineNaturalWidth([40], 4, 12)).toBe(52);
+    expect(computeLineNaturalWidth([], 4, 12)).toBe(12);
+  });
+
+  it("aligns partial boundary lines with >5 tokens accurately when fullPageVerses is provided", () => {
+    const v9: MushafVerse = {
+      n: 9,
+      arText: "أَن يَنفَعَنَا أَوْ نَتَّخِذَهُ وَلَدًا وَهُمْ لَا يَشْعُرُونَ",
+      fa: "...",
+      page: 386,
+      endPage: 386,
+      endLine: 8,
+      words: [
+        { id: "w9_1", i: 1, ar: "أَن", page: 386, line: 8 },
+        { id: "w9_2", i: 2, ar: "يَنفَعَنَا", page: 386, line: 8 },
+        { id: "w9_3", i: 3, ar: "أَوْ", page: 386, line: 8 },
+        { id: "w9_4", i: 4, ar: "نَتَّخِذَهُ", page: 386, line: 8 },
+        { id: "w9_5", i: 5, ar: "وَلَدًا", page: 386, line: 8 },
+        { id: "w9_6", i: 6, ar: "وَهُمْ", page: 386, line: 8 },
+        { id: "w9_7", i: 7, ar: "لَا", page: 386, line: 8 },
+        { id: "w9_8", i: 8, ar: "يَشْعُرُونَ", page: 386, line: 8 },
+      ],
+    };
+    const v10: MushafVerse = {
+      n: 10,
+      arText: "وَأَصْبَحَ فُؤَادُ",
+      fa: "...",
+      page: 386,
+      endPage: 386,
+      endLine: 9,
+      words: [
+        { id: "w10_1", i: 1, ar: "وَأَصْبَحَ", page: 386, line: 8 },
+        { id: "w10_2", i: 2, ar: "فُؤَادُ", page: 386, line: 9 },
+      ],
+    };
+    const layoutA = buildMushafPageLayout({
+      verses: [v9],
+      fullPageVerses: [v9, v10],
+      activeVerseNums: new Set([9]),
+      targetPage: 386,
+      half: "a",
+      isFullPage: false,
+      isSurahStart: false,
+    });
+    expect(layoutA.lines[0].tokens.length).toBe(9); // 8 words + ayahEnd
+    expect(layoutA.lines[0].alignment).toBe("start");
+  });
+
+  it("formats Arabic-Indic digits and all 30 Juz names", () => {
+    expect(toArabicIndicDigits(385)).toBe("٣٨٥");
+    expect(getJuzNameAr(1)).toContain("الأَوَّلُ");
+    expect(getJuzNameAr(20)).toContain("العِشْرُونَ");
+    expect(getJuzNameAr(30)).toContain("الثَّلَاثُونَ");
   });
 });

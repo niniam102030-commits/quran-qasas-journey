@@ -80,20 +80,28 @@ export function hasMeaningfulProgress(data: {
 let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 let saveQueue: Promise<unknown> = Promise.resolve();
 
+export function cancelScheduledAutoBackup(): void {
+  if (debounceTimer !== null) {
+    clearTimeout(debounceTimer);
+    debounceTimer = null;
+  }
+}
+
 export async function saveAutoBackupNow(
   profileId?: string,
 ): Promise<{ saved: boolean; reason?: string; bytes?: number }> {
   const storage = getStorageAdapter();
   if (!storage) return { saved: false, reason: "unavailable" };
 
-  if (debounceTimer !== null) {
-    clearTimeout(debounceTimer);
-    debounceTimer = null;
-  }
+  cancelScheduledAutoBackup();
 
   const run = async (): Promise<{ saved: boolean; reason?: string; bytes?: number }> => {
     try {
+      const activeId = resolveProfileId();
       const targetProfileId = resolveProfileId(profileId);
+      if (profileId && targetProfileId !== activeId) {
+        return { saved: false, reason: "profile_mismatch" };
+      }
       const payload = await createBackupPayload();
       if (!hasMeaningfulProgress(payload)) {
         return { saved: false, reason: "empty_progress" };

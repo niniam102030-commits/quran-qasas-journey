@@ -15,6 +15,7 @@ export interface MushafFontDef {
   fontFamily: string;
   bundled: boolean;
   sizeKb: number;
+  lineHeight: number;
   url?: string;
 }
 
@@ -26,6 +27,7 @@ export const MUSHAF_FONTS: readonly MushafFontDef[] = [
     fontFamily: "KFGQPC-Hafs",
     bundled: true,
     sizeKb: 88,
+    lineHeight: 2.02,
   },
   {
     id: "amiri-quran",
@@ -34,6 +36,7 @@ export const MUSHAF_FONTS: readonly MushafFontDef[] = [
     fontFamily: "AmiriQuranDL",
     bundled: false,
     sizeKb: 46,
+    lineHeight: 2.3,
     url: "https://cdn.jsdelivr.net/fontsource/fonts/amiri-quran@latest/arabic-400-normal.woff2",
   },
   {
@@ -43,6 +46,7 @@ export const MUSHAF_FONTS: readonly MushafFontDef[] = [
     fontFamily: "ScheherazadeNewDL",
     bundled: false,
     sizeKb: 79,
+    lineHeight: 2.18,
     url: "https://cdn.jsdelivr.net/fontsource/fonts/scheherazade-new@latest/arabic-400-normal.woff2",
   },
   {
@@ -52,6 +56,7 @@ export const MUSHAF_FONTS: readonly MushafFontDef[] = [
     fontFamily: "LateefQuranDL",
     bundled: false,
     sizeKb: 62,
+    lineHeight: 2.0,
     url: "https://cdn.jsdelivr.net/fontsource/fonts/lateef@latest/arabic-400-normal.woff2",
   },
   {
@@ -61,6 +66,7 @@ export const MUSHAF_FONTS: readonly MushafFontDef[] = [
     fontFamily: "NotoNaskhQuranDL",
     bundled: false,
     sizeKb: 53,
+    lineHeight: 2.1,
     url: "https://cdn.jsdelivr.net/fontsource/fonts/noto-naskh-arabic@latest/arabic-400-normal.woff2",
   },
 ] as const;
@@ -114,7 +120,16 @@ export async function getDownloadedMushafFontIds(): Promise<Set<MushafFontId>> {
 
 export async function ensureMushafFontLoaded(id: MushafFontId): Promise<boolean> {
   const def = getMushafFontDef(id);
-  if (def.bundled) return true;
+  if (def.bundled) {
+    try {
+      if (typeof document !== "undefined" && document.fonts?.load) {
+        await document.fonts.load(`24px "${def.fontFamily}"`, "بِسْمِ ٱللَّهِ");
+      }
+    } catch {
+      // ignore font load hint errors
+    }
+    return true;
+  }
   if (loadedFontFaces.has(def.id)) return true;
   if (!def.url || typeof caches === "undefined") return false;
   try {

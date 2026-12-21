@@ -23,10 +23,8 @@ function localDayDiff(fromIso: string, toIso: string): number {
   return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400_000);
 }
 
-function localDayOfYear(d: Date): number {
-  const startUtc = Date.UTC(d.getFullYear(), 0, 1);
-  const curUtc = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
-  return Math.floor((curUtc - startUtc) / 86400_000);
+function localEpochDay(d: Date): number {
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400_000);
 }
 
 export function planMuraja(units: MurajaUnitInput[], today: Date): MurajaPlan {
@@ -63,8 +61,8 @@ export function planMuraja(units: MurajaUnitInput[], today: Date): MurajaPlan {
     buckets[i % bucketCount].push(u.unitId);
   });
 
-  const doy = localDayOfYear(today);
-  const manzilBucket = ((doy % bucketCount) + bucketCount) % bucketCount;
+  const epochDay = localEpochDay(today);
+  const manzilBucket = ((epochDay % bucketCount) + bucketCount) % bucketCount;
 
   return {
     sabq,

@@ -214,7 +214,9 @@ export default function UnitsPage({
         .sort((a, b) => (orderById.get(a.unitId) ?? Number.MAX_SAFE_INTEGER) - (orderById.get(b.unitId) ?? Number.MAX_SAFE_INTEGER))
         .map((p) => ({ ...p, unlocked: true, ...info.get(p.unitId) }));
       setUnits(sorted);
-      const firstIncompleteUnit = sorted.find((u) => Object.values(u.stagePassed || {}).filter(Boolean).length < 8) ?? sorted[0];
+      const activeStages = visibleStagesForGoals(usePreferencesStore.getState().goals);
+      const firstIncompleteUnit =
+        sorted.find((u) => activeStages.filter((s) => !!u.stagePassed[s]).length < activeStages.length) ?? sorted[0];
       setSelectedUnitId((prev) => {
         if (prev && sorted.some((u) => u.unitId === prev)) return prev;
         return firstIncompleteUnit?.unitId ?? null;
@@ -269,7 +271,6 @@ export default function UnitsPage({
       setTodayFacts(facts);
 
       const passedUnits = sorted.filter((u) => !!u.stagePassed[8]);
-      const activeStages = visibleStagesForGoals(usePreferencesStore.getState().goals);
       const firstIncomplete = sorted.find(
         (u) => activeStages.filter((s) => !!u.stagePassed[s]).length < activeStages.length,
       );
@@ -424,7 +425,10 @@ export default function UnitsPage({
         }}
         onStartPractice={() => {
           const u = units.find((x) => x.unitId === mushafUnitId);
-          onStartStage(mushafUnitId, u?.currentStage || 1);
+          const nextStageForUnit = u
+            ? visibleStages.find((s) => !u.stagePassed[s]) ?? visibleStages[0] ?? 1
+            : visibleStages[0] ?? 1;
+          onStartStage(mushafUnitId, nextStageForUnit);
         }}
       />
     );
@@ -435,7 +439,9 @@ export default function UnitsPage({
     stage8Passed: !!u.stagePassed[8],
   }));
 
-  const completedUnitsCount = units.filter((u) => Object.values(u.stagePassed || {}).filter(Boolean).length === 8).length;
+  const completedUnitsCount = units.filter(
+    (u) => visibleStages.length > 0 && visibleStages.every((s) => !!u.stagePassed[s]),
+  ).length;
   const surahProgressPct = units.length > 0 ? Math.round((completedUnitsCount / units.length) * 100) : 0;
   const nextTask = todayTasks.find((t) => !isTaskDone(t)) ?? todayTasks[0] ?? null;
   const doneTasksCount = todayTasks.filter((t) => isTaskDone(t)).length;

@@ -122,9 +122,10 @@ function validateAttempt(raw: unknown, idx: number): AttemptRow {
   if (!isFiniteInRange(stage, 0, 20) || !Number.isInteger(stage)) {
     throw new Error(`شماره مرحله در تلاش #${idx + 1} نامعتبر است.`);
   }
-  if (!isFiniteInRange(at, 0, 9_000_000_000_000) || !isFiniteInRange(responseMs, 0, 86_400_000)) {
+  if (!isFiniteInRange(at, 0, 9_000_000_000_000) || !isFiniteInRange(responseMs, 0, Number.MAX_SAFE_INTEGER)) {
     throw new Error(`زمان ثبت‌شده در تلاش #${idx + 1} نامعتبر است.`);
   }
+  const safeResponseMs = Math.min(86_400_000, responseMs);
   if (typeof correct !== "boolean" || typeof usedHint !== "boolean") {
     throw new Error(`مقادیر منطقی در تلاش #${idx + 1} نامعتبر است.`);
   }
@@ -150,7 +151,7 @@ function validateAttempt(raw: unknown, idx: number): AttemptRow {
     at,
     correct,
     usedHint,
-    responseMs,
+    responseMs: safeResponseMs,
     perTarget: cleanPerTarget,
     sessionType,
   };

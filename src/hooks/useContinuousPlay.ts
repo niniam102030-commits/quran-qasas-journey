@@ -2,6 +2,7 @@
 // هوک و کنترلر پخش پیوستهٔ واحد در مصحف (B3): پخش پشت‌سرهم آیات، هایلایت کلمه‌به‌کلمه و اسکرول خودکار قابل تنظیم
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchAndCacheVerseAudio, getMenshawiUrls } from "../services/menshawiAudio";
+import { getActiveSurahNumber } from "../config/surahConfig";
 import { findActiveWordAtMs, type WordAudioSegment } from "../services/qulReferenceService";
 
 export type ContinuousPlayStatus = "idle" | "loading" | "playing" | "paused";
@@ -64,7 +65,7 @@ export interface ContinuousPlayControllerDeps {
  */
 export function createContinuousPlayController(deps: ContinuousPlayControllerDeps) {
   let verses = buildContinuousVerseQueue(deps.verses);
-  let surahNumber = deps.surahNumber ?? 28;
+  let surahNumber = deps.surahNumber ?? getActiveSurahNumber();
   let audioTimings = deps.audioTimings;
   let autoFollow = deps.autoFollow;
   let onScrollToVerse = deps.onScrollToVerse;
@@ -226,6 +227,10 @@ export function createContinuousPlayController(deps: ContinuousPlayControllerDep
         await audio.play();
         if (myRunId !== runId) return;
         setState({ status: "playing" });
+        if (timer !== null) {
+          clearInterval(timer);
+          timer = null;
+        }
         if (verse !== null && audio) {
           const curAudio = audio;
           timer = setInterval(() => updateWordFor(verse, curAudio, myRunId), 65);
@@ -237,7 +242,14 @@ export function createContinuousPlayController(deps: ContinuousPlayControllerDep
   };
 
   const updateOptions = (next: Partial<Pick<ContinuousPlayControllerDeps, "verses" | "surahNumber" | "audioTimings" | "autoFollow" | "onScrollToVerse">>) => {
-    if (next.verses) verses = buildContinuousVerseQueue(next.verses);
+    if (next.verses) {
+      const nextQueue = buildContinuousVerseQueue(next.verses);
+      const changed = nextQueue.length !== verses.length || nextQueue.some((v, i) => v !== verses[i]);
+      verses = nextQueue;
+      if (changed && state.status !== "idle") {
+        stop();
+      }
+    }
     if (next.surahNumber !== undefined) surahNumber = next.surahNumber;
     if (next.audioTimings) audioTimings = next.audioTimings;
     if (next.autoFollow !== undefined) autoFollow = next.autoFollow;

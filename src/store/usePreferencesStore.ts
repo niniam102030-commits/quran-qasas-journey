@@ -205,6 +205,7 @@ export const usePreferencesStore = create<PreferencesState>((set, get) => ({
       arabicFontSize: readInitialFontSize(),
       paceMode: readInitialPaceMode(),
       learningTrack: readInitialLearningTrack(),
+      goals: readInitialGoals(),
       mushafTheme: readInitialMushafTheme(),
       mushafFont: readInitialMushafFont(),
       mushafViewMode: readInitialMushafViewMode(),

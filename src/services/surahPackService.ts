@@ -10,6 +10,7 @@ import {
   type SurahPackRow,
 } from "../db/learningDb";
 import { clearQulReferenceCache, type QulMorphologyEntry, type WordAudioSegment } from "./qulReferenceService";
+import { clearAudioCache } from "./menshawiAudio";
 import { sha256Hex } from "./sherpaAsr";
 import { usePreferencesStore } from "../store/usePreferencesStore";
 import type { BaseVerse, UnitPlan } from "../types/learning";
@@ -384,6 +385,7 @@ export async function uninstallSurahPack(surahNumber: number): Promise<void> {
   );
 
   clearQulReferenceCache();
+  await clearAudioCache(undefined, surahNumber).catch(() => {});
 
   if (usePreferencesStore.getState().activeSurah === surahNumber) {
     usePreferencesStore.getState().setActiveSurah(28);
@@ -400,9 +402,10 @@ export async function uninstallSurahPack(surahNumber: number): Promise<void> {
 
 /** فهرست سوره‌های نصب‌شده روی پروفایل فعال (سوره قصص همیشه به‌عنوان سورهٔ پایه حاضر است) */
 export async function listInstalledSurahs(): Promise<InstalledSurahInfo[]> {
-  const [packRows, qasasMetaRow] = await Promise.all([
+  const [packRows, qasasMetaRow, qasasQuestionCount] = await Promise.all([
     ldb.surahPacks.toArray(),
     ldb.meta.get("contentHash"),
+    ldb.questions.filter((q) => !/^s\d+_/.test(q.unitId)).count(),
   ]);
 
   const result: InstalledSurahInfo[] = [];
@@ -414,7 +417,7 @@ export async function listInstalledSurahs(): Promise<InstalledSurahInfo[]> {
     nameFa: "سوره قصص",
     verses: 88,
     unitCount: 22,
-    questionCount: 1,
+    questionCount: qasasQuestionCount,
     hasMergedContent: true,
     builtIn: true,
     contentHash: qasasRow?.contentHash ?? (typeof qasasMetaRow?.value === "string" ? qasasMetaRow.value : undefined),

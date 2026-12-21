@@ -18,7 +18,7 @@ import {
   prefetchVersesAudio,
 } from "../services/menshawiAudio";
 import { usePreferencesStore } from "../store/usePreferencesStore";
-import { ACTIVE_SURAH } from "../config/surahConfig";
+import { ACTIVE_SURAH, formatSurahCardKey } from "../config/surahConfig";
 import type { SurahPackMeta } from "../services/surahPackService";
 import AqeeqIcon from "../components/common/AqeeqIcon";
 
@@ -113,20 +113,21 @@ export const ChillehProfilePage: React.FC = () => {
       totalUnits: scopedUnits.length || (activeSurah === 28 ? 22 : 1),
       unitsCompletedLast14Days: recent14.length,
     });
-    const wordCards = new Map(
-      cards.filter((card) => card.key.startsWith("w:")).map((card) => [card.key.slice(2), card]),
+    const isWordInActiveSurah = (unitId: string) =>
+      activeSurah === 28 ? !/^s\d+_/.test(unitId) : unitId.startsWith(`s${activeSurah}_`);
+    const scopedLexicon = lexicon.filter((l) => isWordInActiveSurah(l.unitId));
+    const cardByKey = new Map(cards.map((card) => [card.key, card]));
+    const practicedKeys = new Set(
+      attempts.flatMap((attempt) => Object.keys(attempt.perTarget || {}).filter((key) => key.startsWith("w:"))),
     );
-    const practiced = new Set(
-      attempts.flatMap((attempt) =>
-        Object.keys(attempt.perTarget || {})
-          .filter((key) => key.startsWith("w:"))
-          .map((key) => key.slice(2)),
-      ),
-    );
-    const totalWordsCount = lexicon.length;
-    const learnedWordsCount = lexicon.filter((word) => (wordCards.get(word.wordId)?.state ?? 0) > 0).length;
-    const hardWords = lexicon.filter((word) => word.hard);
-    const hardLearned = hardWords.filter((word) => (wordCards.get(word.wordId)?.state ?? 0) > 0).length;
+    const totalWordsCount = scopedLexicon.length;
+    const learnedWordsCount = scopedLexicon.filter(
+      (word) => (cardByKey.get(formatSurahCardKey("w", word.wordId, activeSurah))?.state ?? 0) > 0,
+    ).length;
+    const hardWords = scopedLexicon.filter((word) => word.hard);
+    const hardLearned = hardWords.filter(
+      (word) => (cardByKey.get(formatSurahCardKey("w", word.wordId, activeSurah))?.state ?? 0) > 0,
+    ).length;
 
     setMasteryStats({
       totalWordsCount,
@@ -135,7 +136,9 @@ export const ChillehProfilePage: React.FC = () => {
       hardLearned,
       hardPercentage: hardWords.length ? Math.round((hardLearned / hardWords.length) * 100) : 0,
       overallPercentage: totalWordsCount ? Math.round((learnedWordsCount / totalWordsCount) * 100) : 0,
-      practicedWordsCount: lexicon.filter((word) => practiced.has(word.wordId)).length,
+      practicedWordsCount: scopedLexicon.filter((word) =>
+        practicedKeys.has(formatSurahCardKey("w", word.wordId, activeSurah)),
+      ).length,
     });
     setAudioStats({
       count: cacheStats.cachedVerses.length,
@@ -151,6 +154,11 @@ export const ChillehProfilePage: React.FC = () => {
   }, [loadProfileData]);
 
   const handleManualDailyCheckIn = async () => {
+    const todayIso = getLocalDateIso(new Date());
+    if (profile?.lastActivityDate === todayIso) {
+      setStatusBanner("انس امروز شما قبلاً در تقویم چله ثبت شده است.");
+      return;
+    }
     const updated = await recordLearningReward({ markDailyActivity: true, xpDelta: 5 });
     setProfile(updated);
     setStatusBanner("✨ انس امروز شما در تقویم چله ثبت شد (+۵ نور).");
@@ -200,11 +208,14 @@ export const ChillehProfilePage: React.FC = () => {
 
   if (!profile) {
     return (
-      <div className="p-8 text-center text-slate-500 dark:text-slate-400">
+      <div dir="rtl" className="min-h-screen bg-termeh-bg dark:bg-lapis-bg p-8 flex items-center justify-center text-center text-slate-500 dark:text-slate-400">
         در حال بارگذاری اطلاعات چله انس...
       </div>
     );
   }
+
+  const todayIsoNow = getLocalDateIso(new Date());
+  const alreadyCheckedInToday = profile.lastActivityDate === todayIsoNow;
 
   const currentStreak = profile.chillehCurrentDays;
   const bestStreak = profile.chillehBestDays;
@@ -267,10 +278,15 @@ export const ChillehProfilePage: React.FC = () => {
 
             <button
               type="button"
+              disabled={alreadyCheckedInToday}
               onClick={() => void handleManualDailyCheckIn()}
-              className="py-2.5 px-4 rounded-2xl font-black text-xs text-white bg-brand-primary hover:brightness-105 active:scale-[0.98] shadow-sm transition-all"
+              className={`py-2.5 px-4 rounded-2xl font-black text-xs shadow-sm transition-all ${
+                alreadyCheckedInToday
+                  ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 cursor-default"
+                  : "text-white bg-brand-primary hover:brightness-105 active:scale-[0.98]"
+              }`}
             >
-              ثبت انس امروز ✨
+              {alreadyCheckedInToday ? "انس امروز ثبت شد ✓" : "ثبت انس امروز ✨"}
             </button>
           </div>
 
@@ -339,7 +355,9 @@ export const ChillehProfilePage: React.FC = () => {
               <div className="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
                 <span>تقویم ۴۰ روزه سفر انس</span>
                 <span>
-                  {toFarsi(currentStreak)} از {toFarsi(currentStage)} روز
+                  {currentStreak > currentStage
+                    ? `${toFarsi(currentStreak)} روز پیوسته (فراتر از چله!)`
+                    : `${toFarsi(currentStreak)} از ${toFarsi(currentStage)} روز`}
                 </span>
               </div>
 
@@ -361,7 +379,7 @@ export const ChillehProfilePage: React.FC = () => {
                           ? "bg-amber-50 dark:bg-amber-900/30 border border-amber-300 text-amber-800 dark:text-amber-300"
                           : "bg-termeh-card dark:bg-lapis-card text-slate-400 border border-termeh-border/60 dark:border-lapis-border/60"
                       }`}
-                      title={`روز ${dayNum} چله`}
+                      title={`روز ${toFarsi(dayNum)} چله`}
                     >
                       <span>{toFarsi(dayNum)}</span>
                       {isMilestone && !isCompleted && (

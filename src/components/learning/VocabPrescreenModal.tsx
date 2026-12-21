@@ -1,9 +1,11 @@
 // src/components/learning/VocabPrescreenModal.tsx
 // فلش‌کارت پیش‌غربال واژگان با تأیید دومرحله‌ای (بلدم ← نمایش معنی ← درست گفتم / اشتباه گفتم)
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X, CheckCircle2, XCircle, Sparkles, BookOpen } from "lucide-react";
 import { ldb, verseKey } from "../../db/learningDb";
-import { getActiveSurahNumber } from "../../config/surahConfig";
+import { formatSurahCardKey, getActiveSurahNumber } from "../../config/surahConfig";
+import { getMushafFontCssStack } from "../../services/mushafFontService";
+import { usePreferencesStore } from "../../store/usePreferencesStore";
 import {
   selectPrescreenWords,
   applyPrescreenOutcomes,
@@ -21,68 +23,72 @@ const farsiDigits = "۰۱۲۳۴۵۶۷۸۹";
 const toFarsi = (n: number | string) => String(n).replace(/[0-9]/g, (d) => farsiDigits[Number(d)]);
 
 export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: Props) {
+  const mushafFont = usePreferencesStore((s) => s.mushafFont);
+  const fontStack = getMushafFontCssStack(mushafFont);
   const [words, setWords] = useState<PrescreenWord[]>([]);
   const [loading, setLoading] = useState(true);
   const [index, setIndex] = useState(0);
   const [step, setStep] = useState<"prompt" | "confirm">("prompt");
   const [outcomes, setOutcomes] = useState<PrescreenOutcome[]>([]);
   const [savedSummary, setSavedSummary] = useState<{ known: number; keep: number } | null>(null);
+  const savingRef = useRef(false);
 
   useEffect(() => {
     let active = true;
     const load = async () => {
       setLoading(true);
-      const [lexRows, allCards] = await Promise.all([
-        ldb.lexicon.where("unitId").equals(unitId).toArray(),
-        ldb.cards.toArray(),
-      ]);
+      try {
+        const [lexRows, allCards] = await Promise.all([
+          ldb.lexicon.where("unitId").equals(unitId).toArray(),
+          ldb.cards.toArray(),
+        ]);
 
-      // استخراج متن عربی هر wordId از جدول baseVerses
-      const parsedMeta = lexRows.map((l) => {
-        const match = /^w\d+_(\d+)_(\d+)$/.exec(l.wordId);
-        return {
-          row: l,
-          verse: match ? Number(match[1]) : 1,
-          wordIdx: match ? Number(match[2]) : 1,
-        };
-      });
-      const verseNums = [...new Set(parsedMeta.map((p) => p.verse))];
-      const surah = getActiveSurahNumber();
-      const verses = await Promise.all(verseNums.map((n) => ldb.baseVerses.get(verseKey(surah, n))));
-      const wordsByVerse = new Map<number, { i: number; ar: string }[]>();
-      for (const v of verses) {
-        if (v) {
-          wordsByVerse.set(v.n, (v.words as { i: number; ar: string }[] | undefined) ?? []);
-        }
-      }
-
-      const prescreenCandidates: PrescreenWord[] = parsedMeta
-        .map(({ row, verse, wordIdx }) => {
-          const ar =
-            wordsByVerse.get(verse)?.find((w) => w.i === wordIdx)?.ar ||
-            String(row.ar ?? row.gloss ?? "");
-          const gloss = String(row.gloss ?? "");
-          const meaningFa = String(row.meaningFa ?? gloss);
+        // استخراج متن عربی هر wordId از جدول baseVerses (سازگار با قالب s36_w36_001_001 و w28_001_001)
+        const parsedMeta = lexRows.map((l) => {
+          const match = /(?:^|_)w\d+_(\d+)_(\d+)$/.exec(l.wordId);
           return {
-            wordId: row.wordId,
-            ar,
-            gloss,
-            meaningFa,
-            hard: Boolean(row.hard),
-            verse,
+            row: l,
+            verse: match ? Number(match[1]) : 1,
+            wordIdx: match ? Number(match[2]) : 1,
           };
-        })
-        .filter((w) => w.ar.trim().length > 0 && w.meaningFa.trim().length > 0);
+        });
+        const verseNums = [...new Set(parsedMeta.map((p) => p.verse))];
+        const surah = getActiveSurahNumber();
+        const verses = await Promise.all(verseNums.map((n) => ldb.baseVerses.get(verseKey(surah, n))));
+        const wordsByVerse = new Map<number, { i: number; ar: string }[]>();
+        for (const v of verses) {
+          if (v) {
+            wordsByVerse.set(v.n, (v.words as { i: number; ar: string }[] | undefined) ?? []);
+          }
+        }
 
-      const cardsMap = new Map(allCards.map((c) => [c.key, c]));
-      // سقف پیش‌فرض تابع ۲۴ کلمه است، ولی واژگان هر واحد ۴۵ تا ۷۵ کلمه‌اند و
-      // با همان سقف، بخشی از کلمه‌های هدفِ مرحله‌ی ۱ اصلاً غربال نمی‌شدند و
-      // سؤال‌هایشان در درس می‌ماند. اینجا همه‌ی واژگان واجد شرایط واحد
-      // پیش‌غربال می‌شوند (ترتیب «سخت‌ها اول» داخل خود تابع حفظ می‌شود).
-      const selected = selectPrescreenWords(prescreenCandidates, cardsMap, 200);
-      if (active) {
-        setWords(selected);
-        setLoading(false);
+        const prescreenCandidates: PrescreenWord[] = parsedMeta
+          .map(({ row, verse, wordIdx }) => {
+            const ar =
+              wordsByVerse.get(verse)?.find((w) => w.i === wordIdx)?.ar ||
+              String(row.ar ?? row.gloss ?? "");
+            const gloss = String(row.gloss ?? "");
+            const meaningFa = String(row.meaningFa ?? gloss);
+            return {
+              wordId: row.wordId,
+              ar,
+              gloss,
+              meaningFa,
+              hard: Boolean(row.hard),
+              verse,
+            };
+          })
+          .filter((w) => w.ar.trim().length > 0 && w.meaningFa.trim().length > 0);
+
+        const cardsMap = new Map(allCards.map((c) => [c.key, c]));
+        const selected = selectPrescreenWords(prescreenCandidates, cardsMap, 200, surah);
+        if (active) {
+          setWords(selected);
+        }
+      } catch {
+        if (active) setWords([]);
+      } finally {
+        if (active) setLoading(false);
       }
     };
     void load();
@@ -92,20 +98,28 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
   }, [unitId]);
 
   const finishAndSave = async (finalOutcomes: PrescreenOutcome[]) => {
-    const keys = finalOutcomes.map((o) => `w:${o.wordId}`);
-    const existingRows = await ldb.cards.bulkGet(keys);
-    const existingMap = new Map(
-      existingRows.filter((c): c is NonNullable<typeof c> => !!c).map((c) => [c.key, c]),
-    );
-    const toSave = applyPrescreenOutcomes(finalOutcomes, existingMap, new Date());
-    if (toSave.length > 0) {
-      await ldb.cards.bulkPut(toSave);
+    if (savingRef.current) return;
+    savingRef.current = true;
+    try {
+      const surah = getActiveSurahNumber();
+      const keys = finalOutcomes.map((o) => formatSurahCardKey("w", o.wordId, surah));
+      const existingRows = await ldb.cards.bulkGet(keys);
+      const existingMap = new Map(
+        existingRows.filter((c): c is NonNullable<typeof c> => !!c).map((c) => [c.key, c]),
+      );
+      const toSave = applyPrescreenOutcomes(finalOutcomes, existingMap, new Date(), surah);
+      if (toSave.length > 0) {
+        await ldb.cards.bulkPut(toSave);
+      }
+      const known = finalOutcomes.filter((o) => o.confirmedKnown).length;
+      setSavedSummary({ known, keep: finalOutcomes.length - known });
+    } finally {
+      savingRef.current = false;
     }
-    const known = finalOutcomes.filter((o) => o.confirmedKnown).length;
-    setSavedSummary({ known, keep: finalOutcomes.length - known });
   };
 
   const recordOutcome = (confirmedKnown: boolean) => {
+    if (savingRef.current) return;
     const current = words[index];
     if (!current) return;
     const nextOutcomes = [...outcomes, { wordId: current.wordId, confirmedKnown }];
@@ -122,7 +136,7 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
 
   return (
     <div dir="rtl" className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-[#1a2332] w-full max-w-md rounded-3xl border-2 border-[#d4af37]/60 dark:border-teal-800 shadow-2xl p-5 sm:p-6 space-y-4">
+      <div className="bg-termeh-card dark:bg-lapis-card w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl border-2 border-[#d4af37]/60 dark:border-lapis-border shadow-2xl p-5 sm:p-6 space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -200,7 +214,7 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
             <div className="p-6 rounded-3xl bg-gradient-to-b from-[#fffdf7] to-[#f8f2e4] dark:from-[#162032] dark:to-[#1a2639] border-2 border-[#d4af37]/65 dark:border-teal-700/70 text-center space-y-3">
               <div
                 className="text-3xl sm:text-4xl text-slate-900 dark:text-white leading-relaxed"
-                style={{ fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif" }}
+                style={{ fontFamily: fontStack }}
               >
                 {current.ar}
               </div>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { VolumeX, Play, RotateCcw, CheckCircle2, XCircle, X, Award } from "lucide-react";
 import { planMutedSession, recordMutedTargetOutcome, type MutedTarget } from "../../learning/mutedAudio";
 import { fetchAndCacheVerseAudio, getMenshawiUrls } from "../../services/menshawiAudio";
+import { getMushafFontCssStack } from "../../services/mushafFontService";
 import { recordLearningReward } from "../../services/profileService";
 import type { WordAudioSegment } from "../../services/qulReferenceService";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
@@ -21,23 +22,36 @@ const toFarsi = (n: number | string) =>
 
 export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Props) {
   const fontSize = usePreferencesStore((s) => s.arabicFontSize);
+  const mushafFont = usePreferencesStore((s) => s.mushafFont);
+  const fontStack = getMushafFontCssStack(mushafFont);
   const [hardMode, setHardMode] = useState(false);
   const [targets, setTargets] = useState<MutedTarget[]>(() =>
     planMutedSession(verses, timings, { count: 8, seed: Date.now() & 0xffff, hard: false }),
   );
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState<"ready" | "playing" | "answering" | "revealHard" | "feedback" | "done">("ready");
+  const [selectedOpt, setSelectedOpt] = useState<string | null>(null);
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [xpAwarded, setXpAwarded] = useState(0);
   const [playError, setPlayError] = useState<string | null>(null);
+  const [busySubmit, setBusySubmit] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
   const muteIntervalRef = useRef<number | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const runIdRef = useRef<number>(0);
+  const mountedRef = useRef<boolean>(true);
+  const submittingRef = useRef<boolean>(false);
   const answerStartRef = useRef<number>(Date.now());
 
   const stopAudio = () => {
+    runIdRef.current += 1;
+    if (abortRef.current) {
+      abortRef.current.abort();
+      abortRef.current = null;
+    }
     if (muteIntervalRef.current !== null) {
       window.clearInterval(muteIntervalRef.current);
       muteIntervalRef.current = null;
@@ -46,6 +60,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
       audioRef.current.pause();
       audioRef.current.onended = null;
       audioRef.current.ontimeupdate = null;
+      audioRef.current.onerror = null;
       audioRef.current = null;
     }
     if (objectUrlRef.current) {
@@ -55,7 +70,11 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
   };
 
   useEffect(() => {
-    return () => stopAudio();
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      stopAudio();
+    };
   }, []);
 
   const current = targets[idx];
@@ -66,6 +85,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
     setTargets(planMutedSession(verses, timings, { count: 8, seed: Date.now() & 0xffff, hard: nextHard }));
     setIdx(0);
     setCorrectCount(0);
+    setSelectedOpt(null);
     setLastCorrect(null);
     setPhase("ready");
   };
@@ -73,15 +93,20 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
   const playMutedVerse = async () => {
     if (!current) return;
     stopAudio();
+    const myRunId = ++runIdRef.current;
+    const controller = new AbortController();
+    abortRef.current = controller;
     setPlayError(null);
     setPhase("playing");
 
     let playUrl: string;
     try {
-      const blob = await fetchAndCacheVerseAudio(current.verse);
+      const blob = await fetchAndCacheVerseAudio(current.verse, controller.signal);
+      if (!mountedRef.current || runIdRef.current !== myRunId || controller.signal.aborted) return;
       playUrl = URL.createObjectURL(blob);
       objectUrlRef.current = playUrl;
     } catch {
+      if (!mountedRef.current || runIdRef.current !== myRunId || controller.signal.aborted) return;
       playUrl = getMenshawiUrls(current.verse)[0];
     }
 
@@ -89,76 +114,103 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
     audioRef.current = audio;
 
     const updateMute = () => {
+      if (runIdRef.current !== myRunId) return;
       const ms = audio.currentTime * 1000;
-      if (ms >= current.startMs - 50 && ms <= current.endMs + 100) {
-        audio.volume = 0;
-      } else {
-        audio.volume = 1;
-      }
+      const shouldMute = ms >= current.startMs - 50 && ms <= current.endMs + 100;
+      audio.muted = shouldMute;
+      audio.volume = shouldMute ? 0 : 1;
     };
 
     audio.ontimeupdate = updateMute;
     muteIntervalRef.current = window.setInterval(updateMute, 30);
 
     audio.onended = () => {
+      if (runIdRef.current !== myRunId) return;
       stopAudio();
       answerStartRef.current = Date.now();
-      setPhase("answering");
+      if (mountedRef.current) setPhase("answering");
     };
 
     audio.onerror = () => {
+      if (runIdRef.current !== myRunId) return;
       stopAudio();
-      setPlayError("پخش صوت آیه ناموفق بود. اتصال شبکه یا کش صوتی را بررسی کنید.");
-      setPhase("ready");
+      if (mountedRef.current) {
+        setPlayError("پخش صوت آیه ناموفق بود. اتصال شبکه یا کش صوتی را بررسی کنید.");
+        setPhase("ready");
+      }
     };
 
     try {
       await audio.play();
+      if (!mountedRef.current || runIdRef.current !== myRunId) {
+        audio.pause();
+      }
     } catch {
+      if (runIdRef.current !== myRunId) return;
       stopAudio();
-      setPlayError("پخش خودکار صوت انجام نشد؛ دوباره روی دکمه پخش بزنید.");
-      setPhase("ready");
+      if (mountedRef.current) {
+        setPlayError("پخش خودکار صوت انجام نشد؛ دوباره روی دکمه پخش بزنید.");
+        setPhase("ready");
+      }
     }
   };
 
-  const submitAnswer = async (correct: boolean) => {
-    if (!current) return;
-    const responseMs = Math.max(300, Date.now() - answerStartRef.current);
-    await recordMutedTargetOutcome({
-      unitId,
-      verse: current.verse,
-      wordIndex: current.wordIndex,
-      correct,
-      responseMs,
-    });
-    setLastCorrect(correct);
-    if (correct) setCorrectCount((c) => c + 1);
-    setPhase("feedback");
+  const submitAnswer = async (correct: boolean, chosenOpt: string | null = null) => {
+    if (!current || submittingRef.current) return;
+    submittingRef.current = true;
+    setBusySubmit(true);
+    setSelectedOpt(chosenOpt);
+    try {
+      const responseMs = Math.max(300, Date.now() - answerStartRef.current);
+      await recordMutedTargetOutcome({
+        unitId,
+        verse: current.verse,
+        wordIndex: current.wordIndex,
+        correct,
+        responseMs,
+      });
+      if (!mountedRef.current) return;
+      setLastCorrect(correct);
+      if (correct) setCorrectCount((c) => c + 1);
+      setPhase("feedback");
+    } finally {
+      submittingRef.current = false;
+      if (mountedRef.current) setBusySubmit(false);
+    }
   };
 
   const handleNext = async () => {
+    if (submittingRef.current) return;
     if (idx + 1 < targets.length) {
       setIdx(idx + 1);
+      setSelectedOpt(null);
       setLastCorrect(null);
       setPhase("ready");
       return;
     }
-    const finalCorrect = correctCount;
-    const xp = finalCorrect * 10;
-    setXpAwarded(xp);
-    if (xp > 0) {
-      try {
-        await recordLearningReward({ xpDelta: xp, markDailyActivity: true });
-      } catch {
-        // ignore
+    submittingRef.current = true;
+    setBusySubmit(true);
+    try {
+      const finalCorrect = correctCount;
+      const xp = finalCorrect * 10;
+      setXpAwarded(xp);
+      if (xp > 0) {
+        try {
+          await recordLearningReward({ xpDelta: xp, markDailyActivity: true });
+        } catch {
+          // ignore
+        }
       }
+      if (mountedRef.current) setPhase("done");
+    } finally {
+      submittingRef.current = false;
+      if (mountedRef.current) setBusySubmit(false);
     }
-    setPhase("done");
   };
 
   return (
     <div dir="rtl" className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4 select-none">
-      <div className="bg-white dark:bg-[#1a2332] w-full max-w-md rounded-3xl border-2 border-[#d4af37]/60 dark:border-teal-800 shadow-2xl p-5 sm:p-6 space-y-4">
+      <div className="bg-termeh-card dark:bg-lapis-card w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl border-2 border-[#d4af37]/60 dark:border-lapis-border shadow-2xl p-5 sm:p-6 space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
@@ -252,22 +304,28 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
             {/* پاسخ‌دهی در حالت عادی */}
             {(phase === "answering" || phase === "feedback") && !hardMode && (
               <div className="grid grid-cols-2 gap-2">
-                {current.options.map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    disabled={phase === "feedback"}
-                    onClick={() => void submitAnswer(opt === current.wordAr)}
-                    style={{ fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif", fontSize: `${Math.min(28, fontSize)}px` }}
-                    className={`p-3 rounded-2xl border-2 text-center transition-all ${
-                      phase === "feedback" && opt === current.wordAr
-                        ? "bg-emerald-100 dark:bg-emerald-950/60 border-emerald-500 text-emerald-900 dark:text-emerald-200"
-                        : "bg-white dark:bg-[#1C2541] border-slate-200 dark:border-slate-700 hover:border-emerald-500"
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
+                {current.options.map((opt) => {
+                  const isCorrectOpt = opt === current.wordAr;
+                  const isWrongSelected = phase === "feedback" && selectedOpt === opt && !isCorrectOpt;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      disabled={phase === "feedback" || busySubmit}
+                      onClick={() => void submitAnswer(isCorrectOpt, opt)}
+                      style={{ fontFamily: fontStack, fontSize: `${Math.min(28, fontSize)}px` }}
+                      className={`p-3 rounded-2xl border-2 text-center transition-all ${
+                        phase === "feedback" && isCorrectOpt
+                          ? "bg-emerald-100 dark:bg-emerald-950/60 border-emerald-500 text-emerald-900 dark:text-emerald-200"
+                          : isWrongSelected
+                          ? "bg-rose-100 dark:bg-rose-950/60 border-rose-500 text-rose-900 dark:text-rose-200"
+                          : "bg-termeh-card dark:bg-lapis-bg text-slate-900 dark:text-slate-100 border-termeh-border dark:border-lapis-border hover:border-emerald-500"
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
               </div>
             )}
 
@@ -288,24 +346,26 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
             {phase === "revealHard" && hardMode && (
               <div className="space-y-3 text-center">
                 <div
-                  className="p-4 rounded-2xl bg-amber-50 dark:bg-slate-900 border border-amber-300 dark:border-slate-700"
-                  style={{ fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif", fontSize: `${fontSize}px` }}
+                  className="p-4 rounded-2xl bg-amber-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-amber-300 dark:border-slate-700"
+                  style={{ fontFamily: fontStack, fontSize: `${fontSize}px` }}
                 >
                   {current.wordAr}
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
+                    disabled={busySubmit}
                     onClick={() => void submitAnswer(true)}
-                    className="py-2.5 rounded-2xl bg-emerald-600 text-white font-black text-xs flex items-center justify-center gap-1"
+                    className="py-2.5 rounded-2xl bg-emerald-600 text-white font-black text-xs flex items-center justify-center gap-1 disabled:opacity-60"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>درست گفتم</span>
                   </button>
                   <button
                     type="button"
+                    disabled={busySubmit}
                     onClick={() => void submitAnswer(false)}
-                    className="py-2.5 rounded-2xl bg-rose-600 text-white font-black text-xs flex items-center justify-center gap-1"
+                    className="py-2.5 rounded-2xl bg-rose-600 text-white font-black text-xs flex items-center justify-center gap-1 disabled:opacity-60"
                   >
                     <XCircle className="w-4 h-4" />
                     <span>اشتباه گفتم</span>
@@ -327,8 +387,9 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                 </div>
                 <button
                   type="button"
+                  disabled={busySubmit}
                   onClick={() => void handleNext()}
-                  className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs"
+                  className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-black text-xs"
                 >
                   ادامه
                 </button>

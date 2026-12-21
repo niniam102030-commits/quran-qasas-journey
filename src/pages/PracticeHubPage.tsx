@@ -1,6 +1,6 @@
 // src/pages/PracticeHubPage.tsx
 // هاب یکپارچهٔ «تمرین من» (مورد ۹ و ۱۲): همهٔ تمرین‌های شخصی در یک درِ ورودی
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   BookOpenText,
@@ -54,13 +54,17 @@ function toFarsiNum(n: number | string): string {
 function formatTargetLabel(target: string): string {
   const parts = target.split(":");
   const kind = parts[0];
-  const verse = parts[1];
-  if (!verse) return target;
+  const rawId = parts.length >= 3 ? parts.slice(2).join(":") : parts[1];
+  if (!rawId) return target;
   if (kind === "vr" || kind === "vt" || kind === "vn" || kind === "sq") {
-    return `آیهٔ ${toFarsiNum(verse)}`;
+    return `آیهٔ ${toFarsiNum(rawId)}`;
   }
-  if (kind === "w") return `واژهٔ آیهٔ ${toFarsiNum(verse)}`;
-  if (kind === "c") return `عبارت آیهٔ ${toFarsiNum(verse)}`;
+  if (kind === "w") {
+    const wm = /(?:^|_)w\d+_(\d+)_\d+$/.exec(rawId);
+    if (wm) return `واژهٔ آیهٔ ${toFarsiNum(Number(wm[1]))}`;
+    return "واژه";
+  }
+  if (kind === "c") return `عبارت آیهٔ ${toFarsiNum(rawId)}`;
   return target;
 }
 
@@ -96,6 +100,7 @@ export default function PracticeHubPage({
   const [blindSpotPack, setBlindSpotPack] = useState<BlindSpotPack | null>(null);
   const [dailyMissions, setDailyMissions] = useState<{ mission: DailyMission; done: number; complete: boolean }[]>([]);
   const [claimedMissions, setClaimedMissions] = useState<string[]>([]);
+  const claimingRef = useRef<Set<string>>(new Set());
   const [showMissions, setShowMissions] = useState<boolean>(false);
   const [showForecast, setShowForecast] = useState<boolean>(false);
 
@@ -163,9 +168,11 @@ export default function PracticeHubPage({
         setMurajaPlan(muraja);
 
         let pack = savedPack;
-        if (!pack || pack.weekIso !== weekIso) {
+        if (!pack || pack.weekIso !== weekIso || pack.questionIds.length === 0) {
           pack = buildBlindSpotPack({ confusions: allConfusions, attempts: allAttempts, now });
-          await setMeta("blindSpotPack", pack);
+          if (pack.questionIds.length > 0) {
+            await setMeta("blindSpotPack", pack);
+          }
         }
         if (!active) return;
         setBlindSpotPack(pack);
@@ -209,11 +216,16 @@ export default function PracticeHubPage({
 
   const handleClaimMission = async (mission: DailyMission) => {
     const todayIso = getLocalDateIso(new Date());
-    if (claimedMissions.includes(mission.kind)) return;
-    await recordLearningReward({ gemsDelta: mission.rewardGems, markDailyActivity: true });
-    const nextClaimed = [...claimedMissions, mission.kind];
-    await setMeta(`missionClaimed:${todayIso}`, nextClaimed);
-    setClaimedMissions(nextClaimed);
+    if (claimedMissions.includes(mission.kind) || claimingRef.current.has(mission.kind)) return;
+    claimingRef.current.add(mission.kind);
+    try {
+      await recordLearningReward({ gemsDelta: mission.rewardGems, markDailyActivity: true });
+      const nextClaimed = [...claimedMissions, mission.kind];
+      await setMeta(`missionClaimed:${todayIso}`, nextClaimed);
+      setClaimedMissions(nextClaimed);
+    } finally {
+      claimingRef.current.delete(mission.kind);
+    }
   };
 
   const noAudioToday = isNoAudioToday();
@@ -363,7 +375,7 @@ export default function PracticeHubPage({
             ابزارهای تمرین
           </h2>
           {onStartReciteDrill && (
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => onStartReciteDrill("hunt")}

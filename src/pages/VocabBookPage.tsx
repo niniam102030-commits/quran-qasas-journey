@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, BookOpenText, ChevronDown, ChevronLeft, ChevronRight, Layers, Search, Sparkles } from "lucide-react";
 import { ldb, verseKey } from "../db/learningDb";
-import { getActiveSurahNumber } from "../config/surahConfig";
+import { formatSurahCardKey } from "../config/surahConfig";
 import { skillLevel } from "../learning/mastery";
 import type { StoredCard } from "../learning/cardScheduler";
+import { usePreferencesStore } from "../store/usePreferencesStore";
 
 interface Props {
   onBack: () => void;
@@ -36,13 +37,25 @@ const LEVEL_LABELS: Record<0 | 1 | 2 | 3, string> = {
   3: "مسلط",
 };
 
+function normalizeSearchText(s: string): string {
+  return s
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+    .replace(/[إأآٱ]/g, "ا")
+    .replace(/[يیى]/g, "ی")
+    .replace(/[كک]/g, "ک")
+    .replace(/ة/g, "ه")
+    .toLowerCase()
+    .trim();
+}
+
 function formatUnitTitle(unitId: string): string {
-  const m = /^u_p(\d+)([ab])$/.exec(unitId);
+  const m = /(?:^|_)u_p(\d+)([ab])$/.exec(unitId);
   if (m) return `صفحه ${toFarsi(m[1])} (${m[2] === "a" ? "نیمه اول" : "نیمه دوم"})`;
   return unitId;
 }
 
 export default function VocabBookPage({ onBack }: Props) {
+  const activeSurah = usePreferencesStore((s) => s.activeSurah);
   const [entries, setEntries] = useState<VocabEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
@@ -54,16 +67,20 @@ export default function VocabBookPage({ onBack }: Props) {
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
     const load = async () => {
       try {
-        const surah = getActiveSurahNumber();
-        const [lexRows, cards, baseVerses] = await Promise.all([
+        const surah = activeSurah;
+        const isSurahUnit = (uid: string) =>
+          surah === 28 ? !/^s\d+_/.test(uid) : uid.startsWith(`s${surah}_`);
+        const [allLexRows, cards, baseVerses] = await Promise.all([
           ldb.lexicon.toArray(),
           ldb.cards.toArray(),
           ldb.baseVerses.where("surah").equals(surah).toArray(),
         ]);
         if (!active) return;
 
+        const lexRows = allLexRows.filter((l) => isSurahUnit(l.unitId));
         const cardByKey = new Map<string, StoredCard>(cards.map((c) => [c.key, c]));
         const wordsByVerse = new Map<number, Map<number, string>>();
         for (const bv of baseVerses) {
@@ -75,12 +92,12 @@ export default function VocabBookPage({ onBack }: Props) {
 
         const list: VocabEntry[] = lexRows.map((l) => {
           let ar = "";
-          const m = /^w(\d+)_(\d+)_(\d+)$/.exec(l.wordId);
+          const m = /(?:^|_)w(\d+)_(\d+)_(\d+)$/.exec(l.wordId);
           if (m && Number(m[1]) === surah) {
             ar = wordsByVerse.get(Number(m[2]))?.get(Number(m[3])) ?? "";
           }
           if (!ar) ar = String(l.ar ?? l.gloss ?? "");
-          const card = cardByKey.get(`w:${l.wordId}`);
+          const card = cardByKey.get(formatSurahCardKey("w", l.wordId, surah));
           const lvl = skillLevel(card);
           return {
             wordId: l.wordId,
@@ -100,7 +117,7 @@ export default function VocabBookPage({ onBack }: Props) {
         const missing = list.filter((e) => !e.ar);
         if (missing.length > 0) {
           for (const item of missing) {
-            const m = /^w(\d+)_(\d+)_(\d+)$/.exec(item.wordId);
+            const m = /(?:^|_)w(\d+)_(\d+)_(\d+)$/.exec(item.wordId);
             if (!m) continue;
             const bv = await ldb.baseVerses.get(verseKey(Number(m[1]), Number(m[2])));
             const ws = (bv?.words as { i: number; ar: string }[] | undefined) ?? [];
@@ -121,19 +138,19 @@ export default function VocabBookPage({ onBack }: Props) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [activeSurah]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearchText(query);
     return entries.filter((e) => {
       if (filter === "weak" && !(e.hasCard && e.level <= 1)) return false;
       if (filter === "hard" && !e.hard) return false;
       if (filter === "mastered" && e.level !== 3) return false;
       if (!q) return true;
       return (
-        e.ar.toLowerCase().includes(q) ||
-        e.meaningFa.toLowerCase().includes(q) ||
-        e.rootAr.toLowerCase().includes(q)
+        normalizeSearchText(e.ar).includes(q) ||
+        normalizeSearchText(e.meaningFa).includes(q) ||
+        normalizeSearchText(e.rootAr).includes(q)
       );
     });
   }, [entries, query, filter]);
@@ -343,8 +360,12 @@ export default function VocabBookPage({ onBack }: Props) {
                       >
                         <button
                           type="button"
-                          onClick={() => setExpandedId(isOpen ? null : e.wordId)}
-                          className="w-full p-3 flex items-center justify-between gap-2 text-right"
+                          onClick={() => {
+                            if (e.tipFa || e.trapFa) setExpandedId(isOpen ? null : e.wordId);
+                          }}
+                          className={`w-full p-3 flex items-center justify-between gap-2 text-right ${
+                            e.tipFa || e.trapFa ? "cursor-pointer" : "cursor-default"
+                          }`}
                         >
                           <div className="min-w-0 flex-1 space-y-0.5">
                             <div className="flex items-center gap-2 flex-wrap">
@@ -383,7 +404,9 @@ export default function VocabBookPage({ onBack }: Props) {
                                 {LEVEL_LABELS[e.level]}
                               </span>
                             </div>
-                            <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                            {(e.tipFa || e.trapFa) && (
+                              <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                            )}
                           </div>
                         </button>
 

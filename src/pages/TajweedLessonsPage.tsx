@@ -1,7 +1,7 @@
 // src/pages/TajweedLessonsPage.tsx
 // صفحه مینی‌درس‌های احکام تجوید با مثال‌های واقعی از سوره قصص و پخش صوتی منشاوی (B2)
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, ChevronRight, Loader2, Play, Square } from "lucide-react";
+import { BookOpen, ChevronRight, Play, Square } from "lucide-react";
 import { ldb } from "../db/learningDb";
 import {
   TAJWEED_RULES,
@@ -136,8 +136,8 @@ export default function TajweedLessonsPage({ onBack }: Props) {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#FAF7F2] dark:bg-[#0B132B] text-slate-900 dark:text-slate-100 pb-24">
-      <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-[#FAF7F2]/95 dark:bg-[#0B132B]/95 backdrop-blur border-b-2 border-[#d4af37]/50 dark:border-teal-800/60">
+    <div dir="rtl" className="min-h-screen bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 pb-24">
+      <header className="app-header flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -177,14 +177,13 @@ export default function TajweedLessonsPage({ onBack }: Props) {
               return (
                 <section
                   key={rule.id}
-                  className="bg-white dark:bg-[#1C2541] rounded-3xl border-2 border-[#E5DEC9] dark:border-[#3A506B] p-4 sm:p-5 shadow-sm space-y-3"
+                  className="app-card p-4 sm:p-5 space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <span className={`w-4 h-4 rounded-full shrink-0 ${rule.swatchClass}`} />
                       <h2 className={`text-base font-black ${rule.colorClass}`}>{rule.nameFa}</h2>
                     </div>
-                    <span className="text-[11px] font-bold text-slate-400">{rule.id}</span>
                   </div>
 
                   <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
@@ -203,7 +202,7 @@ export default function TajweedLessonsPage({ onBack }: Props) {
                           return (
                             <div
                               key={exKey}
-                              className="p-2.5 rounded-2xl bg-[#fcf9f2] dark:bg-slate-900/70 border border-[#e6dbc5] dark:border-slate-700 flex items-center justify-between gap-2"
+                              className="p-2.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg/70 border border-termeh-border dark:border-lapis-border flex items-center justify-between gap-2"
                             >
                               <div className="min-w-0">
                                 <div
@@ -228,8 +227,6 @@ export default function TajweedLessonsPage({ onBack }: Props) {
                               >
                                 {isPlaying ? (
                                   <Square className="w-3.5 h-3.5 fill-white" />
-                                ) : playingKey && playingKey.startsWith(`${rule.id}:`) ? (
-                                  <Loader2 className="w-3.5 h-3.5" />
                                 ) : (
                                   <Play className="w-3.5 h-3.5 fill-current" />
                                 )}

@@ -13,6 +13,8 @@ import { useHapticsAndSfx } from "../hooks/useHapticsAndSfx";
 import { syncDailyReminder } from "../services/reminderService";
 import { ldb, verseKey } from "../db/learningDb";
 import { getActiveSurahNumber } from "../config/surahConfig";
+import { visibleStagesForGoals } from "../learning/tracks";
+import { usePreferencesStore } from "../store/usePreferencesStore";
 
 interface Props {
   unitId: string;
@@ -81,6 +83,9 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
   const startCycleReview = useLearningStore((state) => state.startCycleReview);
   const startDrill = useLearningStore((state) => state.startDrill);
   const startReciteDrill = useLearningStore((state) => state.startReciteDrill);
+  const goals = usePreferencesStore((state) => state.goals);
+  const visibleStages = visibleStagesForGoals(goals);
+  const nextVisibleStage = stage > 0 ? visibleStages.find((st) => st > stage) ?? null : null;
   const { playSfx } = useHapticsAndSfx();
   const q = s.current() as RenderableQuestion | null;
   const [showExitConfirm, setShowExitConfirm] = useState(false);
@@ -236,11 +241,15 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
       if (q.shape === "cloze" && typeof q.answer === "object" && q.answer !== null) {
         const byId = new Map((q.bank ?? []).map((b) => [b.id, b]));
         const wrongKeys = new Set((s.lastResult.wrongOptionIds ?? []).map((w) => w.split(":")[0]));
-        const entries = Object.entries(q.answer as Record<string, string>).filter(
-          ([k]) => wrongKeys.size === 0 || wrongKeys.has(k),
-        );
+        const seenBankIds = new Set<string>();
+        const entries = Object.entries(q.answer as Record<string, string>).filter(([k, id]) => {
+          if (wrongKeys.size > 0 && !wrongKeys.has(k)) return false;
+          if (seenBankIds.has(id)) return false;
+          seenBankIds.add(id);
+          return true;
+        });
         const parts = await Promise.all(
-          entries.map(async ([k, id]) => `[${toFarsiNum(k)}: ${await resolveItem(byId.get(id))}]`),
+          entries.map(async ([, id], idx) => `[${toFarsiNum(idx + 1)}: ${await resolveItem(byId.get(id))}]`),
         );
         return parts.join(" ");
       }
@@ -437,12 +446,12 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
                   : "شروع درس بعدی این مرحله"}
               </button>
             )}
-            {isPassed && !isEmpty && m?.stageCompleted && stage > 0 && stage < 8 && onStartNext && (
+            {isPassed && !isEmpty && m?.stageCompleted && stage > 0 && nextVisibleStage !== null && onStartNext && (
               <button
-                onClick={() => onStartNext(unitId, stage + 1)}
+                onClick={() => onStartNext(unitId, nextVisibleStage)}
                 className="w-full py-3.5 px-6 rounded-2xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-900/15 active:scale-[0.98] transition-all"
               >
-                شروع مرحله {toFarsiNum(stage + 1)}
+                شروع مرحله {toFarsiNum(nextVisibleStage)}
               </button>
             )}
             {!isPassed && !isEmpty && stage > 0 && (

@@ -55,8 +55,8 @@ export default function ProfilesPage({ onBack }: Props) {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#FAF7F2] dark:bg-[#0B132B] text-slate-900 dark:text-slate-100 pb-24">
-      <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-[#FAF7F2]/95 dark:bg-[#0B132B]/95 backdrop-blur border-b-2 border-[#d4af37]/50 dark:border-teal-800/60">
+    <div dir="rtl" className="min-h-screen bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 pb-24">
+      <header className="app-header flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -85,7 +85,7 @@ export default function ProfilesPage({ onBack }: Props) {
         )}
 
         {/* فهرست پروفایل‌ها */}
-        <section className="bg-white dark:bg-[#1C2541] rounded-3xl border-2 border-[#E5DEC9] dark:border-[#3A506B] p-4 sm:p-5 space-y-3 shadow-sm">
+        <section className="app-card p-4 sm:p-5 space-y-3">
           <div className="flex items-center gap-2 text-sm font-black">
             <Users className="w-4 h-4 text-teal-600" />
             <span>انتخاب یا مدیریت پروفایل</span>
@@ -197,7 +197,7 @@ export default function ProfilesPage({ onBack }: Props) {
         </section>
 
         {/* ساخت پروفایل جدید */}
-        <section className="bg-white dark:bg-[#1C2541] rounded-3xl border border-[#e6dbc5] dark:border-slate-800 p-4 sm:p-5 space-y-3 shadow-sm">
+        <section className="app-card p-4 sm:p-5 space-y-3">
           <h2 className="font-bold text-sm">ساخت پروفایل تازه</h2>
           <form onSubmit={handleCreate} className="flex gap-2">
             <input
@@ -206,12 +206,12 @@ export default function ProfilesPage({ onBack }: Props) {
               onChange={(e) => setNewName(e.target.value)}
               placeholder="نام پروفایل (مثلاً: سارا، علی...)"
               maxLength={32}
-              className="flex-1 rounded-2xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 px-3.5 py-2.5 text-xs font-bold"
+              className="flex-1 min-w-0 rounded-2xl border border-termeh-border dark:border-lapis-border bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 px-3.5 py-2.5 text-xs font-bold"
             />
             <button
               type="submit"
               disabled={!newName.trim()}
-              className="px-4 py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 disabled:opacity-45 text-white font-black text-xs flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 disabled:opacity-45 text-white font-black text-xs flex items-center gap-1.5 shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>ساخت و ورود</span>

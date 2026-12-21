@@ -28,6 +28,7 @@ export default function StoryOrderGame({ chapter, onClose }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [seed, setSeed] = useState(() => Date.now() & 0xffff);
   const [selected, setSelected] = useState<string[]>([]);
+  const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{
     exact: number;
     fullyCorrect: boolean;
@@ -74,17 +75,23 @@ export default function StoryOrderGame({ chapter, onClose }: Props) {
   };
 
   const handleCheck = async () => {
-    const scored = scoreOrder(correctEvents, selected);
-    let gemsAwarded = 0;
-    if (scored.fullyCorrect) {
-      const rewarded = await getMeta<string[]>("storyRewarded", []);
-      if (!rewarded.includes(chapter.id)) {
-        await recordLearningReward({ gemsDelta: 8, markDailyActivity: true });
-        await setMeta("storyRewarded", [...rewarded, chapter.id]);
-        gemsAwarded = 8;
+    if (submitting || result || correctEvents.length === 0) return;
+    setSubmitting(true);
+    try {
+      const scored = scoreOrder(correctEvents, selected);
+      let gemsAwarded = 0;
+      if (scored.fullyCorrect) {
+        const rewarded = await getMeta<string[]>("storyRewarded", []);
+        if (!rewarded.includes(chapter.id)) {
+          await recordLearningReward({ gemsDelta: 8, markDailyActivity: true });
+          await setMeta("storyRewarded", [...rewarded, chapter.id]);
+          gemsAwarded = 8;
+        }
       }
+      setResult({ ...scored, gemsAwarded });
+    } finally {
+      setSubmitting(false);
     }
-    setResult({ ...scored, gemsAwarded });
   };
 
   const handleRetry = () => {
@@ -98,7 +105,7 @@ export default function StoryOrderGame({ chapter, onClose }: Props) {
       dir="rtl"
       className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4"
     >
-      <div className="w-full max-w-lg rounded-2xl bg-[#FAF7F2] dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="w-full max-w-lg rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-emerald-200 dark:border-lapis-border shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
         <header className="flex items-center justify-between px-4 py-3 bg-emerald-700 text-white">
           <div className="flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-emerald-200" />
@@ -124,7 +131,12 @@ export default function StoryOrderGame({ chapter, onClose }: Props) {
           {error && (
             <p className="text-center text-sm text-rose-600 py-4">{error}</p>
           )}
-          {!loading && !error && (
+          {!loading && !error && correctEvents.length === 0 && (
+            <p className="text-center text-sm text-slate-500 py-6">
+              واقعه‌ای برای این فصل ثبت نشده است.
+            </p>
+          )}
+          {!loading && !error && correctEvents.length > 0 && (
             <>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 کارت‌های زیر را به ترتیب وقوع در این فصل از سورهٔ قصص لمس کنید تا شماره‌گذاری شوند (برای لغو انتخاب، دوباره روی کارت بزنید):
@@ -205,11 +217,11 @@ export default function StoryOrderGame({ chapter, onClose }: Props) {
                 {!result ? (
                   <button
                     type="button"
-                    disabled={selected.length !== correctEvents.length || correctEvents.length === 0}
+                    disabled={submitting || selected.length !== correctEvents.length || correctEvents.length === 0}
                     onClick={() => void handleCheck()}
                     className="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm disabled:opacity-40 hover:bg-emerald-700 transition-colors"
                   >
-                    بررسی
+                    {submitting ? "در حال بررسی..." : "بررسی"}
                   </button>
                 ) : result.fullyCorrect ? (
                   <button

@@ -460,7 +460,7 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
               <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <span>
                 {q.shape === "choice"
-                  ? `یک گزینه نادرست حذف شد.${verseNumberEnabled && q.stem?.verse ? ` (مربوط به آیه ${toFarsiNum(q.stem.verse)} سوره قصص)` : ""}`
+                  ? `یک گزینه نادرست حذف شد.${verseNumberEnabled && q.stem?.verse ? ` (مربوط به آیه ${toFarsiNum(q.stem.verse)})` : ""}`
                   : q.shape === "order"
                   ? "قطعه بعدی صحیح در کادر پایین با حاشیه طلایی مشخص شد."
                   : q.shape === "match"
@@ -510,6 +510,7 @@ function MatchView({
   const mistakesRef = useRef(0);
   const wrongPairsRef = useRef<string[]>([]);
   const flashTimerRef = useRef<number | null>(null);
+  const rightFlashTimerRef = useRef<number | null>(null);
   const { playSfx } = useHapticsAndSfx();
 
   const leftItems = useMemo(() => q.left ?? [], [q.left]);
@@ -526,7 +527,15 @@ function MatchView({
     mistakesRef.current = 0;
     wrongPairsRef.current = [];
     if (flashTimerRef.current) window.clearTimeout(flashTimerRef.current);
+    if (rightFlashTimerRef.current) window.clearTimeout(rightFlashTimerRef.current);
   }, [q.id]);
+
+  useEffect(() => {
+    return () => {
+      if (flashTimerRef.current) window.clearTimeout(flashTimerRef.current);
+      if (rightFlashTimerRef.current) window.clearTimeout(rightFlashTimerRef.current);
+    };
+  }, []);
 
   const usedL = useMemo(() => new Set(pairs.map((p) => p[0])), [pairs]);
   const usedR = useMemo(() => new Set(pairs.map((p) => p[1])), [pairs]);
@@ -562,7 +571,8 @@ function MatchView({
     setPairs(np);
     setLeftSel(null);
     setRightFlash(rid);
-    window.setTimeout(() => setRightFlash(null), 450);
+    if (rightFlashTimerRef.current) window.clearTimeout(rightFlashTimerRef.current);
+    rightFlashTimerRef.current = window.setTimeout(() => setRightFlash(null), 450);
     if (np.length === need) onDone(np, mistakesRef.current, [...wrongPairsRef.current]);
   };
 

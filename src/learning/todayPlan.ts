@@ -87,8 +87,7 @@ export function buildTodayPlan(input: BuildTodayPlanInput): TodayTask[] {
       ? input.hasPassedUnit
       : input.allUnitsPassed ||
         Boolean(input.lastPassedUnitId) ||
-        input.manzilUnitIds.length > 0 ||
-        (Boolean(input.currentUnitId) && input.currentUnitId !== "u_p385b");
+        input.manzilUnitIds.length > 0;
 
   if (!input.tasmiDoneToday && anyPassed) {
     tasks.push({

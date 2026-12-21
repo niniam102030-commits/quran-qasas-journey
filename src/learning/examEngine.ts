@@ -132,7 +132,7 @@ export function resolveScopeUnitsAndVerses(
   if (scope.type === "chapter") {
     const ch = STORY_CHAPTERS.find((c) => c.id === scope.id);
     if (!ch) return { scopeUnits: [], scopeVerses: [], unitIds: new Set(), verseNums: new Set() };
-    const scopeUnits = sortedUnits.filter((u) => u.verseFrom >= ch.verseFrom && u.verseFrom <= ch.verseTo);
+    const scopeUnits = sortedUnits.filter((u) => u.verseTo >= ch.verseFrom && u.verseFrom <= ch.verseTo);
     const verseNums = new Set<number>();
     for (let n = ch.verseFrom; n <= ch.verseTo; n++) verseNums.add(n);
     const scopeVerses = verses.filter((v) => verseNums.has(v.n));
@@ -174,7 +174,7 @@ export function assembleExamQueue(input: {
     !goals || questionAllowedByGoals(q, goals);
   const rand = rng(seed);
 
-  const { scopeUnits, scopeVerses, unitIds } = resolveScopeUnitsAndVerses(input.scope, input.units, input.verses);
+  const { scopeUnits, scopeVerses, unitIds, verseNums } = resolveScopeUnitsAndVerses(input.scope, input.units, input.verses);
   const standaloneSet = buildStandaloneWordSet(input.verses);
   const versesByNum = new Map(input.verses.map((v) => [v.n, v]));
 
@@ -238,7 +238,14 @@ export function assembleExamQueue(input: {
   const remainingA3 = [...sLinks.slice(li), ...sMids.slice(mi)];
 
   // ۳) استخر بانک سؤال با اولویت مراحل ۳، ۵، ۶ و متشابهات
-  const scopedBank = input.bankQuestions.filter((q) => unitIds.has(q.unitId) && allowQ(q));
+  const scopedBank = input.bankQuestions.filter((q) => {
+    if (!unitIds.has(q.unitId) || !allowQ(q)) return false;
+    if (input.scope.type === "chapter") {
+      const qVerse = typeof q.verse === "number" ? q.verse : typeof (q.stem as { verse?: number } | undefined)?.verse === "number" ? (q.stem as { verse?: number }).verse : undefined;
+      if (typeof qVerse === "number" && !verseNums.has(qVerse)) return false;
+    }
+    return true;
+  });
   const priorityBank = shuffle(
     scopedBank.filter((q) => {
       const tags = Object.values((q.distractorTags as Record<string, string> | undefined) ?? {});
@@ -254,12 +261,22 @@ export function assembleExamQueue(input: {
   const pickedBank = orderedBank.slice(0, targetBank);
   let bankCursor = pickedBank.length;
 
+  const toFaNum = (n: number) => String(n).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
   const shortfallNotes: string[] = [];
+  const hasBankCompensation = orderedBank.length > pickedBank.length;
   if (pickedA1.length < targetA1) {
-    shortfallNotes.push(`موجودی سؤال‌های دقیق (عطف/اعراب/وقف) ${pickedA1.length} از ${targetA1} بود و کسری از بانک جبران شد.`);
+    shortfallNotes.push(
+      hasBankCompensation
+        ? `موجودی سؤال‌های دقیق (عطف/اعراب/وقف) ${toFaNum(pickedA1.length)} از ${toFaNum(targetA1)} بود و کسری از بانک جبران شد.`
+        : `موجودی سؤال‌های دقیق (عطف/اعراب/وقف) ${toFaNum(pickedA1.length)} از ${toFaNum(targetA1)} بود.`,
+    );
   }
   if (pickedA3.length < targetA3) {
-    shortfallNotes.push(`موجودی سؤال‌های اتصال و شروع از وسط ${pickedA3.length} از ${targetA3} بود و کسری از بانک جبران شد.`);
+    shortfallNotes.push(
+      hasBankCompensation
+        ? `موجودی سؤال‌های اتصال و شروع از وسط ${toFaNum(pickedA3.length)} از ${toFaNum(targetA3)} بود و کسری از بانک جبران شد.`
+        : `موجودی سؤال‌های اتصال و شروع از وسط ${toFaNum(pickedA3.length)} از ${toFaNum(targetA3)} بود.`,
+    );
   }
 
   // جبران کسری A1/A3 از بانک (طبق مشخصات)
@@ -277,7 +294,7 @@ export function assembleExamQueue(input: {
     if (orderedBank.length === 0) {
       shortfallNotes.push("این دامنه هنوز بانک سؤال تمرینی ندارد؛ کسری سؤال‌ها از مولّدهای متنی تکمیل شد.");
     } else if (pickedBank.length < targetBank) {
-      shortfallNotes.push(`موجودی بانک سؤال ${pickedBank.length} از ${targetBank} بود.`);
+      shortfallNotes.push(`موجودی بانک سؤال ${toFaNum(pickedBank.length)} از ${toFaNum(targetBank)} بود.`);
     }
     const extraRuntime = [
       ...remainingA1,
@@ -334,6 +351,18 @@ export function scoreExam(answers: readonly { errorType: ExamErrorType; correct:
     connection: { asked: 0, wrong: 0 },
     lafz_mana: { asked: 0, wrong: 0 },
   };
+
+  if (answers.length === 0) {
+    return {
+      score: 0,
+      level: "نیاز به تمرین",
+      xpEarned: 0,
+      byType,
+      total: 0,
+      correctCount: 0,
+      wrongCount: 0,
+    };
+  }
 
   let penalty = 0;
   let correctCount = 0;
