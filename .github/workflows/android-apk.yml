@@ -44,20 +44,56 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Compute & sync release version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION_CODE=$((100 + ${{ github.run_number }}))
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION_NAME="${GITHUB_REF_NAME#v}"
+          else
+            BASE_VER="$(jq -r .version package.json)"
+            IFS='.' read -r MAJOR MINOR PATCH <<< "${BASE_VER%%-*}"
+            MAJOR=${MAJOR:-1}
+            MINOR=${MINOR:-7}
+            PATCH=${PATCH:-0}
+
+            CANDIDATE="${MAJOR}.${MINOR}.${PATCH}"
+            if gh release view "v${CANDIDATE}" >/dev/null 2>&1 || git ls-remote --tags origin "refs/tags/v${CANDIDATE}" | grep -q .; then
+              MAX_PATCH="$PATCH"
+              while IFS= read -r tag; do
+                tag="${tag#v}"
+                if [[ "$tag" =~ ^${MAJOR}\.${MINOR}\.([0-9]+)$ ]]; then
+                  p="${BASH_REMATCH[1]}"
+                  if (( p > MAX_PATCH )); then
+                    MAX_PATCH="$p"
+                  fi
+                fi
+              done < <(
+                {
+                  gh release list --limit 100 --json tagName --jq '.[].tagName' 2>/dev/null || true
+                  git ls-remote --tags origin "refs/tags/v${MAJOR}.${MINOR}.*" | awk '{print $2}' | sed 's|refs/tags/||; s|\^{}$||'
+                } | sort -u
+              )
+              CANDIDATE="${MAJOR}.${MINOR}.$((MAX_PATCH + 1))"
+            fi
+            VERSION_NAME="$CANDIDATE"
+          fi
+
+          if [ "$(jq -r .version package.json)" != "$VERSION_NAME" ]; then
+            npm version "$VERSION_NAME" --no-git-tag-version --allow-same-version
+          fi
+
+          echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "Resolved release versionName=$VERSION_NAME (versionCode=$VERSION_CODE)"
+
       - name: Build web bundle
         run: npm run build
 
       - name: Sync Capacitor Android project
         run: npx cap sync android
-
-      - name: Compute Android version
-        id: version
-        run: |
-          VERSION_CODE=$((100 + ${{ github.run_number }}))
-          VERSION_NAME="$(jq -r .version package.json)"
-          echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
-          echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
-          echo "Building Android versionName=$VERSION_NAME (versionCode=$VERSION_CODE)"
 
       - name: Build Android APK (Signed Release if secrets configured, else Debug fallback)
         working-directory: android
@@ -106,24 +142,8 @@ jobs:
           path: release-apk/${{ env.APK_NAME }}
           retention-days: 30
 
-      # انتشار خودکار: روی پوشِ شاخه، اگر برای نسخهٔ فعلی (package.json) هنوز ریلیزی ساخته نشده،
-      # همین اجرا تگ v<version> و ریلیز را میسازد و APK را ضمیمه میکند؛ دفعات بعد رد میشود.
-      - name: Check whether this version already has a GitHub Release
-        id: relcheck
-        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view "v${{ steps.version.outputs.name }}" >/dev/null 2>&1; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "Release v${{ steps.version.outputs.name }} already exists; skipping auto-release."
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "No release for v${{ steps.version.outputs.name }} yet; this run will create it."
-          fi
-
-      - name: Attach APK to GitHub Release (tags, or first branch build of a version)
-        if: startsWith(github.ref, 'refs/tags/v') || steps.relcheck.outputs.exists == 'false'
+      # انتشار خودکار: روی هر پوش به شاخهٔ اصلی یا تگ، نسخهٔ جدید به‌صورت خودکار با APK در Releases منتشر می‌شود.
+      - name: Publish GitHub Release with APK
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v{0}', steps.version.outputs.name) }}
