@@ -271,7 +271,7 @@ export function genConjunctionQuestion(
     skill: "recall",
     verse: verse.n,
     targets: [surah === 28 ? `vr:${verse.n}` : `vr:${surah}:${verse.n}`],
-    promptFa: "حرف عطفِ حذف‌شده در جای خالی «ـٰـ» کدام است؟",
+    promptFa: "کدام حرف در جای خالی «ـٰـ» قرار می‌گیرد؟",
     stem: {
       ar: arTokens.join(" "),
       verse: verse.n,
@@ -280,7 +280,7 @@ export function genConjunctionQuestion(
     },
     options,
     answer: correct,
-    explanationFa: `در متن آیه ${verse.n}، حرف عطف صحیح «${correct}» است (${cleanWordToken(targetWord.ar)}).`,
+    explanationFa: `در آیهٔ ${verse.n}، حرف درست «${correct}» است (${cleanWordToken(targetWord.ar)}).`,
   };
 }
 
@@ -360,7 +360,7 @@ export function genIrabQuestion(
     skill: "recall",
     verse: verse.n,
     targets: [surah === 28 ? `vr:${verse.n}` : `vr:${surah}:${verse.n}`],
-    promptFa: "اعراب پایانی واژهٔ مشخص‌شده هنگام وصل کدام است؟",
+    promptFa: "حرکت آخر کلمهٔ داخل « » هنگام خواندن پیوسته کدام است؟",
     stem: {
       ar: arTokens.join(" "),
       verse: verse.n,
@@ -370,7 +370,7 @@ export function genIrabQuestion(
     },
     options,
     answer: chosen.diacritic,
-    explanationFa: `در متن آیه ${verse.n}، اعراب پایانی درست «${IRAB_LABEL_FA[chosen.diacritic] ?? chosen.diacritic}» است (${cleanWordToken(targetWord.ar)}).`,
+    explanationFa: `در آیهٔ ${verse.n}، حرکت آخر درست «${IRAB_LABEL_FA[chosen.diacritic] ?? chosen.diacritic}» است (${cleanWordToken(targetWord.ar)}).`,
   };
 }
 
@@ -465,7 +465,7 @@ export function genWaqfQuestion(
     skill: "recall",
     verse: verse.n,
     targets: [surah === 28 ? `vr:${verse.n}` : `vr:${surah}:${verse.n}`],
-    promptFa: "هنگام وقف بر آخرین واژهٔ این آیه، کلمهٔ پایانی چگونه تلفظ می‌شود؟",
+    promptFa: "هنگام توقف (وقف) روی آخرین کلمهٔ این آیه، چگونه خوانده می‌شود؟",
     stem: {
       ar: verse.arText || verse.words.map((w) => w.ar).join(" ").replace(PAUSE_AND_SYM_RE, " ").trim(),
       verse: verse.n,
@@ -474,6 +474,6 @@ export function genWaqfQuestion(
     },
     options,
     answer: stopped,
-    explanationFa: `در وقف بر «${cleaned}»، صورت صحیح وقف «${stopped}» است.`,
+    explanationFa: `در توقف روی «${cleaned}»، شکل درست خواندن «${stopped}» است.`,
   };
 }

@@ -5,6 +5,7 @@ import {
   extractEndingPrefixFromWords,
   formatOpeningPrefix,
 } from "../QuestionRenderer";
+import { buildClearQuestionPrompt, humanizeExplanationFa } from "../questionPrompt";
 
 describe("question option labels", () => {
   it("renders word token text", () => {
@@ -83,10 +84,84 @@ describe("QuestionRenderer helpers for ayah opening & verseNumber goal", () => {
 
   it("adaptPromptForNoVerseNumber removes ayah numbers cleanly", () => {
     expect(adaptPromptForNoVerseNumber("پایان درست آیه ۷ سوره قصص کدام گزینه است؟", "ENDING_CHOICE", true)).toBe(
-      "بخش پایانی این آیه کدام است؟",
+      "پایان درست این آیه کدام است؟",
     );
     expect(adaptPromptForNoVerseNumber("معنای دقیق واژه «ٱلْمُبِينِ» در آیه ۲ چیست؟", "WORD_AR_TO_FA", false)).toBe(
       "معنای دقیق واژه «ٱلْمُبِينِ» در این آیه چیست؟",
     );
+  });
+
+  it("buildClearQuestionPrompt produces short, natural Persian prompts across question types", () => {
+    expect(
+      buildClearQuestionPrompt({
+        id: "q1",
+        type: "CLOZE_AR",
+        shape: "cloze",
+        promptFa: "کلمه جاافتاده در آیه ۲ را از بانک کلمات انتخاب کنید (پوشش محو ۲۵٪):",
+        gapCount: 1,
+        verseNumberEnabled: true,
+      }),
+    ).toBe("کلمهٔ جاافتادهٔ این آیه را انتخاب کن");
+
+    expect(
+      buildClearQuestionPrompt({
+        id: "q2",
+        type: "MUTASHABIH_SPOT",
+        shape: "choice",
+        promptFa: "کدام گزینه متن کاملاً صحیح و منطبق با مصحف برای آیه ۲ سوره قصص است؟",
+        verseNumberEnabled: true,
+      }),
+    ).toBe("کدام گزینه دقیقاً مطابق متن قرآن است؟");
+
+    expect(
+      buildClearQuestionPrompt({
+        id: "q3",
+        type: "WORD_AR_TO_FA",
+        shape: "choice",
+        promptFa: "معنای دقیق واژه «ٱلْمُبِينِ» در آیه ۲ بر اساس ترجمه دقیق کدام است؟",
+        framedAr: "ٱلْمُبِينِ",
+        verseNumberEnabled: true,
+      }),
+    ).toBe("معنای این کلمه چیست؟");
+
+    expect(
+      buildClearQuestionPrompt({
+        id: "q4",
+        type: "WORD_FA_TO_AR",
+        shape: "choice",
+        promptFa: "کدام فعل مضارع در آیه ۴ به معنای «ناتوان و زبون گرفت» به کار رفته است؟",
+        hasFramedFa: true,
+        verseNumberEnabled: true,
+      }),
+    ).toBe("کدام کلمهٔ قرآنی این معنا را دارد؟");
+
+    expect(
+      buildClearQuestionPrompt({
+        id: "q5",
+        type: "NUMBER_TO_VERSE_START",
+        shape: "choice",
+        promptFa: "مطلع (آغاز) آیه ۳ سوره قصص کدام گزینه است؟",
+        stem: { verse: 3 },
+        verseNumberEnabled: true,
+      }),
+    ).toBe("آیهٔ ۳ چگونه آغاز می‌شود؟");
+
+    expect(
+      buildClearQuestionPrompt({
+        id: "exam:irab:28:4:2",
+        type: "ENDING_CHOICE",
+        shape: "choice",
+        verseNumberEnabled: true,
+      }),
+    ).toBe("حرکت آخر کلمهٔ داخل « » هنگام خواندن پیوسته کدام است؟");
+  });
+
+  it("humanizeExplanationFa cleans awkward find-and-replace translation artifacts", () => {
+    expect(
+      humanizeExplanationFa("در ترجمه دقیق، «ٱلْكِتَٰبِ ٱلْمُبِينِ» به «کتاب روشنگر است.» ترجمه شده است."),
+    ).toBe("در ترجمه، «ٱلْكِتَٰبِ ٱلْمُبِينِ» به «کتاب روشنگر است.» ترجمه شده است.");
+    expect(
+      humanizeExplanationFa("«عَلَا» فعل ماضی است و ترجمه دقیق آن را «سرکشی کرد» ترجمه کرده‌اند."),
+    ).toBe("«عَلَا» فعل ماضی است و به معنای «سرکشی کرد» ترجمه شده است.");
   });
 });

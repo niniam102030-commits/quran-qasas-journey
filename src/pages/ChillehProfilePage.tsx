@@ -602,7 +602,7 @@ export const ChillehProfilePage: React.FC = () => {
                 <div className="flex items-center gap-2 font-bold text-sky-900 dark:text-sky-200">
                   <Snowflake className="w-4 h-4 text-sky-600 shrink-0" />
                   <span>
-                    هم‌اکنون {toFarsi(freezeEligibleCount)} کارت مشمول تعویق ۱ روزه هستند. آیا ۴۰ عقیق پرداخت و یخبندان اعمال شود؟
+                    هم‌اکنون {toFarsi(freezeEligibleCount)} کارت مرور برای تعویق ۱ روزه آماده هستند. آیا ۴۰ عقیق پرداخت و استراحت یک‌روزه فعال شود؟
                   </span>
                 </div>
                 <div className="flex gap-2">
@@ -616,7 +616,7 @@ export const ChillehProfilePage: React.FC = () => {
                     }}
                     className="flex-1 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold"
                   >
-                    تأیید و اعمال یخبندان
+                    تأیید و فعال‌سازی استراحت یک‌روزه
                   </button>
                   <button
                     type="button"

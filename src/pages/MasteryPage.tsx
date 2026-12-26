@@ -28,15 +28,15 @@ function toFarsiNum(n: number | string): string {
 }
 
 const CONFUSION_LABELS: Record<string, string> = {
-  false_friend: "تله‌های معنایی و کلمات مشابه ظاهری (False Friends)",
-  neighbor_verse: "خلط با آیات همسوار و قبل و بعد",
-  neighbor_word: "خلط با واژگان مجاور در آیه",
-  adjacent_number: "خطا در تشخیص شماره آیات مجاور",
-  similar_verse: "متشابهات لفظی و آیات مشابه در سوره",
-  same_root: "اشتباه در هم‌ریشه‌ها و ساختار اشتقاق",
-  exam_conj: "خطاهای حرف عطف در آزمون رسمی",
-  exam_irab_waqf: "خطاهای اعراب و وقف در آزمون رسمی",
-  exam_lafz_mana: "خطاهای لفظ و معنا در آزمون رسمی",
+  false_friend: "کلمات شبیه‌به‌هم با معنای متفاوت",
+  neighbor_verse: "اشتباه‌گرفتن با آیات قبل و بعد",
+  neighbor_word: "اشتباه‌گرفتن با کلمات کنار هم",
+  adjacent_number: "اشتباه در شمارهٔ آیات نزدیک",
+  similar_verse: "آیات مشابه در سوره",
+  same_root: "کلمات هم‌ریشه",
+  exam_conj: "حروف ربط (و، ف، ثم) در آزمون رسمی",
+  exam_irab_waqf: "حرکت آخر و وقف در آزمون رسمی",
+  exam_lafz_mana: "کلمات و معنا در آزمون رسمی",
   random: "سایر اشتباهات گزینه‌ای",
 };
 
@@ -366,7 +366,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                           className="px-2.5 py-1 rounded-xl bg-amber-200/70 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 flex items-center gap-1 hover:bg-amber-200 transition-colors"
                         >
                           <GitCompare className="w-3 h-3" />
-                          <span>متشابهات</span>
+                          <span>آیات مشابه</span>
                         </button>
                       )}
                       <button
@@ -580,7 +580,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                     <span>شاخص دقت لفظی</span>
                   </h3>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    میانگین وزن‌دار تسمیع، آزمون میانبر، بررسی تلاوت و آزمون رسمی
+                    میانگین وزن‌دار ازبرخوانی، آزمون میانبر، بررسی تلاوت و آزمون رسمی
                   </p>
                 </div>
                 <div className="px-3.5 py-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center">
@@ -592,7 +592,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
                 <div className="p-2.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border/70 dark:border-lapis-border/60">
-                  <div className="text-[10px] text-slate-500 dark:text-slate-400">تسمیع</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400">ازبرخوانی</div>
                   <div className="font-black text-slate-800 dark:text-slate-100 mt-0.5">
                     {precision.tasmiAvg !== null ? `${toFarsiNum(precision.tasmiAvg)}٪` : "ثبت نشده"}
                   </div>
@@ -647,7 +647,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
               )}
 
               <div className="pt-2 border-t border-termeh-border/60 dark:border-lapis-border/50 text-xs font-bold text-brand-primaryDark dark:text-brand-primary">
-                {fsrsPersonalized ? "زمان‌بندی شخصی‌سازی‌شده FSRS فعال است" : "زمان‌بندی استاندارد FSRS"}
+                {fsrsPersonalized ? "زمان‌بندی مرور هوشمند شخصی‌سازی‌شده فعال است" : "زمان‌بندی استاندارد مرور هوشمند"}
               </div>
             </section>
 

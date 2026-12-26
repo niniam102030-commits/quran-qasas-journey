@@ -62,26 +62,26 @@ export function buildTodayPlan(input: BuildTodayPlanInput): TodayTask[] {
     });
   }
 
-  // ۳) چرخهٔ منزل امروز
+  // ۳) مرور دوره‌ای امروز
   if (input.manzilUnitIds.length > 0) {
     tasks.push({
       kind: "MANZIL",
-      titleFa: "مرور منزل امروز",
-      detailFa: `مرور چرخشی ${toFarsi(input.manzilUnitIds.length)} نیم‌صفحهٔ تثبیت‌شده`,
+      titleFa: "مرور دوره‌ای امروز",
+      detailFa: `مرور چرخشی ${toFarsi(input.manzilUnitIds.length)} نیم‌صفحهٔ حفظ‌شده`,
       count: input.manzilUnitIds.length,
     });
   }
 
-  // ۴) بستهٔ هفتگی نقاط کور
+  // ۴) بستهٔ هفتگی نقاط ضعف
   if (input.blindSpotAvailable) {
     tasks.push({
       kind: "BLINDSPOTS",
-      titleFa: "تمرین نقاط کور هفته",
-      detailFa: "مرور هدفمند بیشترین لغزش‌های اخیر",
+      titleFa: "مرور اشتباهات هفته",
+      detailFa: "تمرین هدفمند بیشترین لغزش‌های اخیر",
     });
   }
 
-  // ۵) تسمیع آخرین واحد پاس‌شده
+  // ۵) ازبرخوانی آخرین واحد تکمیل‌شده
   const anyPassed =
     input.hasPassedUnit !== undefined
       ? input.hasPassedUnit
@@ -92,8 +92,8 @@ export function buildTodayPlan(input: BuildTodayPlanInput): TodayTask[] {
   if (!input.tasmiDoneToday && anyPassed) {
     tasks.push({
       kind: "TASMI",
-      titleFa: "تسمیع از حفظ",
-      detailFa: "خودارزیابی تلاوت آخرین نیم‌صفحهٔ پاس‌شده",
+      titleFa: "ازبرخوانی از حفظ",
+      detailFa: "بررسی خواندن از حفظ آخرین نیم‌صفحهٔ تکمیل‌شده",
       unitId: input.lastPassedUnitId ?? input.manzilUnitIds[input.manzilUnitIds.length - 1],
     });
   }

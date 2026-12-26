@@ -63,7 +63,7 @@ export function missionsForDate(dateIso: string, hasPassedUnit = false): DailyMi
     },
     {
       kind: "TASMI_ONE",
-      titleFa: "ثبت یک تسمیع از حفظ",
+      titleFa: "یک بار ازبرخوانی از حفظ",
       target: 1,
       rewardGems: 4,
     },
@@ -84,7 +84,7 @@ export function missionsForDate(dateIso: string, hasPassedUnit = false): DailyMi
   if (hasPassedUnit) {
     pool.push({
       kind: "CYCLE_ONE",
-      titleFa: "یک جلسه مرور سبقی یا منزل",
+      titleFa: "یک جلسه مرور ماهانه یا دوره‌ای",
       target: 1,
       rewardGems: 3,
     });

@@ -670,7 +670,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
             )}
             <div className="min-w-0">
               <h1 className="text-sm font-black text-slate-800 dark:text-slate-100 truncate">
-                {isFullPageEffective ? "صفحه کامل مصحف (۱۵ سطری)" : "نیم‌صفحه مصحف"}
+                {isFullPageEffective ? "صفحهٔ کامل قرآن (۱۵ سطری)" : "متن قرآن (نیم‌صفحه)"}
               </h1>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                 {surahNameFa} (آیات {verses[0] ? toFarsiNum(verses[0].n) : "..."} تا {verses.length ? toFarsiNum(verses[verses.length - 1].n) : "..."})
@@ -710,7 +710,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
             <button
               type="button"
               onClick={() => setShowTools((t) => !t)}
-              title="ابزارها و تنظیمات مصحف"
+              title="ابزارها و تنظیمات صفحهٔ قرآن"
               aria-expanded={showTools}
               className={`p-2 rounded-xl transition-colors ${
                 showTools
@@ -849,7 +849,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                 className="py-1.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-300 text-xs font-bold flex items-center gap-1.5 transition-colors"
               >
                 <Mic className="w-3.5 h-3.5" />
-                <span>تسمیع نیم‌صفحه</span>
+                <span>ازبرخوانی نیم‌صفحه</span>
               </button>
 
               <button
@@ -864,14 +864,14 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                 className="py-1.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 <VolumeX className="w-3.5 h-3.5" />
-                <span>تمرین صوت ناقص</span>
+                <span>جای‌خالی صوتی</span>
               </button>
             </div>
 
             {/* رنگ کاغذ مصحف */}
             <div className="pt-2.5 border-t border-termeh-border/60 dark:border-lapis-border/60 space-y-2">
               <div className="text-[11px] font-black text-slate-600 dark:text-slate-300">
-                رنگ کاغذ مصحف
+                رنگ صفحهٔ قرآن
               </div>
               <div className="grid grid-cols-4 gap-2">
                 {MUSHAF_PAPER_OPTIONS.map((opt) => {
@@ -905,7 +905,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               <div className="flex items-center justify-between text-[11px] font-black text-slate-600 dark:text-slate-300">
                 <span className="flex items-center gap-1.5">
                   <Type className="w-3.5 h-3.5" />
-                  انتخاب خط و مصحف
+                  انتخاب خط قرآن
                 </span>
                 {fontNotice && (
                   <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400">
@@ -1039,7 +1039,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-3 text-slate-400">
             <BookOpen className="w-8 h-8 animate-pulse text-amber-500" />
-            <span className="text-sm">در حال بارگذاری نیم‌صفحه مصحف...</span>
+            <span className="text-sm">در حال بارگذاری متن قرآن...</span>
           </div>
         ) : (
           <div className={`rounded-3xl p-2.5 sm:p-5 max-w-full overflow-x-clip transition-colors space-y-2 ${paperThemeClass}`}>
@@ -1289,7 +1289,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                         onClick={onOpenTajweedLessons}
                         className="px-3 py-1 rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-[#028090] dark:text-teal-300 font-bold text-[11px]"
                       >
-                        مینی‌درس‌های تجوید
+                        درس‌های کوتاه تجوید
                       </button>
                     )}
                   </div>

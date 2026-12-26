@@ -160,7 +160,7 @@ export default function TasmiModal({
             </div>
             <div>
               <h2 className="font-black text-base text-slate-900 dark:text-white">
-                تسمیع نیم‌صفحه{" "}
+                ازبرخوانی نیم‌صفحه{" "}
                 {page
                   ? `— صفحه ${toFarsi(page)}${half === "a" ? " (نیمه اول)" : half === "b" ? " (نیمه دوم)" : ""}`
                   : ""}
@@ -186,7 +186,7 @@ export default function TasmiModal({
         <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2 leading-relaxed">
           <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <span>
-            تسمیع و آزمون میانبر «عبور از مراحل» را ثبت می‌کنند، نه تسلط حرف‌به‌حرف بر تلاوت را.
+            ازبرخوانی و آزمون میانبر «گذراندن مراحل» را ثبت می‌کنند و جایگزین دقت حرف‌به‌حرف در تلاوت نیستند.
           </span>
         </div>
 
@@ -225,7 +225,7 @@ export default function TasmiModal({
               className="w-full py-3.5 px-6 rounded-2xl bg-[#00A896] hover:bg-[#028090] border-b-4 border-[#016470] active:border-b-0 active:translate-y-0.5 text-white font-black text-sm flex items-center justify-center gap-2 transition-all"
             >
               <Eye className="w-4 h-4" />
-              <span>نمایش متن برای خودارزیابی</span>
+              <span>نمایش متن و بررسی حفظ خودت</span>
             </button>
           </div>
         ) : step === "evaluate" ? (
@@ -283,7 +283,7 @@ export default function TasmiModal({
                 onClick={() => void handleSave()}
                 className="flex-1 py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 border-b-4 border-emerald-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-sm transition-all"
               >
-                {saving ? "در حال ثبت..." : `ثبت نتیجه تسمیع (${toFarsi(slipped.size)} آیه لغزیده)`}
+                {saving ? "در حال ثبت..." : `ثبت نتیجهٔ ازبرخوانی (${toFarsi(slipped.size)} آیه لغزیده)`}
               </button>
               <button
                 type="button"
@@ -300,7 +300,7 @@ export default function TasmiModal({
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div className="space-y-1.5">
-              <h3 className="font-black text-lg text-slate-900 dark:text-white">نتیجهٔ تسمیع ثبت شد</h3>
+              <h3 className="font-black text-lg text-slate-900 dark:text-white">نتیجهٔ ازبرخوانی ثبت شد</h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {toFarsi(savedCounts?.clean ?? 0)} آیهٔ سالم کارت مرور هوشمند (۱۷ روزه برای حفظ و توالی، ۷ روزه برای ترجمه و شماره) گرفتند
                 {savedCounts && savedCounts.slipped > 0

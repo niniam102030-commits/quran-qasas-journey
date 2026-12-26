@@ -87,13 +87,13 @@ const faDigits = "۰۱۲۳۴۵۶۷۸۹";
 const toFa = (n: number | string) => String(n).replace(/[0-9]/g, (d) => faDigits[Number(d)]);
 
 const MODE_TITLES: Record<ReciteSessionItem["spec"]["mode"], string> = {
-  follow: "تلاوت همراه با متن",
-  fade: "تلاوت با متنِ در حال محو",
-  blind: "تلاوت از حفظ (بدون متن)",
-  link: "اتصال آیات — ادامه بده",
-  hunt: "شکار خطا — این آیه را تمیز بخوان",
+  follow: "خواندن همراه با متن",
+  fade: "خواندن با متن کم‌رنگ‌شده",
+  blind: "خواندن از حفظ (بدون متن)",
+  link: "ادامهٔ آیه از حفظ",
+  hunt: "رفع اشتباهات تلاوت — دوباره تمیز بخوان",
   voice: "مرور صوتی — آیه را از حفظ بخوان",
-  witness: "همراهی آزاد — بدون قضاوت",
+  witness: "تمرین آزاد — بدون ثبت خطا",
 };
 
 interface Props {
@@ -523,7 +523,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
       )}
       {spec.mode === "blind" && (
         <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-2">
-          متن آیه پنهان است؛ کامل و تمیز از حفظ بخوان. در این بخش «درست خواندم» و کالیبراسیون شخصی فعال نیست.
+          متن آیه پنهان است؛ کامل و روان از حفظ بخوان. در این آزمون امکان اصلاح دستی کلمات فعال نیست.
         </p>
       )}
 
@@ -629,7 +629,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
             {lastEval.passed
               ? "تلاوت قبول شد."
               : spec.mode === "blind"
-                ? "گیت قبول نشد: برای قبولی، خطای قطعی باید صفر و دقت دست‌کم ۹۰٪ باشد."
+                ? "آزمون خواندن از حفظ قبول نشد: برای قبولی، خطای قطعی باید صفر و دقت دست‌کم ۹۰٪ باشد."
                 : "این تلاش کامل نشد."}{" "}
             شنیده‌شده: {toFa(lastEval.summary.matched)} از {toFa(lastEval.summary.totalWords)} کلمه
             {lastEval.summary.confirmedErrors > 0 &&
@@ -775,7 +775,7 @@ export function ReciteBlockRunner() {
   return (
     <div>
       <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">
-        بخش تلاوت — آیتم {toFa(reciteSession.idx + 1)} از {toFa(reciteSession.items.length)}
+        بخش تلاوت — آیهٔ {toFa(reciteSession.idx + 1)} از {toFa(reciteSession.items.length)}
       </div>
       <ReciteItemView
         key={item.spec.id}

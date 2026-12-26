@@ -30,7 +30,7 @@ export async function countEligibleDebtFreezeCards(now: Date = new Date()): Prom
 export async function applyDebtFreeze(now: Date = new Date()): Promise<{ shifted: number }> {
   const lastAt = await getMeta<number | null>("debtFreezeLastAt", null);
   if (lastAt !== null && now.getTime() - lastAt < SEVEN_DAYS_MS) {
-    throw new Error("یخبندان بدهی مرور حداکثر یک بار در هر ۷ روز قابل استفاده است.");
+    throw new Error("استراحت یک‌روزهٔ مرورها حداکثر یک بار در هر ۷ روز قابل استفاده است.");
   }
 
   const cutoff = endOfDayMs(now);
@@ -72,7 +72,7 @@ export async function purchaseShopItem(
       if (lastAt !== null && now.getTime() - lastAt < SEVEN_DAYS_MS) {
         return {
           ok: false,
-          message: "یخبندان بدهی مرور در ۷ روز گذشته استفاده شده است؛ لطفاً بعداً تلاش کنید.",
+          message: "استراحت یک‌روزهٔ مرورها در ۷ روز گذشته استفاده شده است؛ لطفاً بعداً تلاش کنید.",
         };
       }
 
@@ -80,7 +80,7 @@ export async function purchaseShopItem(
       if (eligibleCount === 0) {
         return {
           ok: false,
-          message: "در حال حاضر هیچ کارت سررسیدشده‌ای برای یخبندان بدهی ندارید.",
+          message: "در حال حاضر هیچ کارت سررسیدشده‌ای برای تعویق ندارید.",
         };
       }
 
@@ -94,7 +94,7 @@ export async function purchaseShopItem(
         scheduleAutoBackup();
         return {
           ok: true,
-          message: `یخبندان بدهی اعمال شد؛ سررسید ${shifted} کارت یک روز به تعویق افتاد.`,
+          message: `استراحت یک‌روزه فعال شد؛ مرور ${shifted} کارت یک روز به تعویق افتاد.`,
           profile: spent.profile,
           shifted,
         };
@@ -109,7 +109,7 @@ export async function purchaseShopItem(
         await setMeta("gemLedger", [...prevLedger, { at: now.getTime(), amount: item.price, reason: "debt_freeze_refund" }].slice(-100));
         return {
           ok: false,
-          message: err instanceof Error ? err.message : "خطا در اعمال یخبندان بدهی؛ عقیق شما بازگردانده شد.",
+          message: err instanceof Error ? err.message : "خطا در فعال‌سازی استراحت یک‌روزه؛ عقیق شما بازگردانده شد.",
           profile: refunded,
         };
       }

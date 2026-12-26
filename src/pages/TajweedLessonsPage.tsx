@@ -149,7 +149,7 @@ export default function TajweedLessonsPage({ onBack }: Props) {
           </button>
           <div>
             <h1 className="text-base font-black text-[#8a5b29] dark:text-amber-400">
-              مینی‌درس‌های احکام تجوید
+              درس‌های کوتاه احکام تجوید
             </h1>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
               آموزش کوتاه ۸ حکم اصلی همراه با مثال‌های واقعی سوره قصص و صدای منشاوی

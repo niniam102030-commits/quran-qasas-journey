@@ -90,7 +90,7 @@ export function buildReverseVocabQuestions(
       shape: "choice",
       difficulty: 2,
       targets: [`w:${target.wordId}`],
-      promptFa: "کدام واژهٔ قرآنی با معنای زیر مطابقت دارد؟",
+      promptFa: "کدام کلمهٔ قرآنی این معنا را دارد؟",
       stem: { fa: target.meaningFa },
       options,
       answer: "o1",

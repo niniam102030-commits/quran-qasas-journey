@@ -46,11 +46,11 @@ export const EXAM_PENALTIES: Record<ExamErrorType, number> = {
 };
 
 export const EXAM_ERROR_LABELS: Record<ExamErrorType, string> = {
-  conj: "حرف عطف",
-  irab_waqf: "اعراب و وقف",
-  mutashabih: "متشابهات",
-  connection: "اتصال و ترتیب",
-  lafz_mana: "لفظ و معنا",
+  conj: "حروف ربط (و، ف، ثم)",
+  irab_waqf: "حرکت آخر و وقف",
+  mutashabih: "آیات مشابه",
+  connection: "پیوستگی و ترتیب آیات",
+  lafz_mana: "کلمات و معنا",
 };
 
 export const EXAM_LOG_LIMIT = 50;

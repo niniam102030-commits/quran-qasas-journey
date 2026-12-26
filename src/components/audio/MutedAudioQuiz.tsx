@@ -215,7 +215,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
         <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <VolumeX className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h3 className="font-black text-base text-slate-900 dark:text-white">تمرین صوت ناقص</h3>
+            <h3 className="font-black text-base text-slate-900 dark:text-white">تمرین جای‌خالی صوتی</h3>
           </div>
           <button
             type="button"
@@ -248,7 +248,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
               onClick={onClose}
               className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs"
             >
-              بازگشت به مصحف
+              بازگشت به متن قرآن
             </button>
           </div>
         ) : !current ? (
@@ -259,7 +259,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
           <div className="space-y-4">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-slate-500">
-                هدف {toFarsi(idx + 1)} از {toFarsi(targets.length)} • آیه {toFarsi(current.verse)}
+                سؤال {toFarsi(idx + 1)} از {toFarsi(targets.length)} • آیه {toFarsi(current.verse)}
               </span>
               <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl">
                 <button
@@ -285,7 +285,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
 
             <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-center space-y-3">
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                به تلاوت آیهٔ {toFarsi(current.verse)} گوش دهید؛ صدای یک کلمه در میانهٔ آیه قطع می‌شود. کلمهٔ بی‌پخش را تشخیص دهید.
+                به صدای آیهٔ {toFarsi(current.verse)} گوش بده؛ صدای یک کلمه در میانه قطع می‌شود. کدام کلمه بود؟
               </p>
 
               <button
@@ -295,7 +295,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                 className="mx-auto py-2.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-black text-xs flex items-center gap-2 transition-all"
               >
                 {phase === "ready" ? <Play className="w-4 h-4 fill-white" /> : <RotateCcw className="w-4 h-4" />}
-                <span>{phase === "playing" ? "در حال پخش آیه با سکوت..." : phase === "ready" ? "پخش تلاوت با سکوت" : "پخش دوباره"}</span>
+                <span>{phase === "playing" ? "در حال پخش آیه..." : phase === "ready" ? "پخش آیه" : "پخش دوباره"}</span>
               </button>
 
               {playError && <p className="text-[11px] text-rose-600 font-bold">{playError}</p>}
@@ -332,7 +332,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
             {/* پاسخ‌دهی در حالت سخت */}
             {phase === "answering" && hardMode && (
               <div className="space-y-2 text-center">
-                <p className="text-xs text-slate-500">کلمهٔ بی‌پخش را از حفظ بگویید، سپس نمایش دهید:</p>
+                <p className="text-xs text-slate-500">کلمهٔ بی‌صداشده را از حفظ بگو، سپس پاسخ را ببین:</p>
                 <button
                   type="button"
                   onClick={() => setPhase("revealHard")}

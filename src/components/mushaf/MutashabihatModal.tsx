@@ -72,7 +72,7 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
           </div>
           <div>
             <h2 className="text-sm sm:text-base font-extrabold text-[#8a5b29] dark:text-amber-400">
-              مقایسه‌گر متشابهات {surahNameFa}
+              مقایسهٔ آیات مشابه {surahNameFa}
             </h2>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
               کلمات مشترک (طلایی) در برابر تفاوت‌های کلیدی (قرمز/آبی)
@@ -104,7 +104,7 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
             />
           </div>
           <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
-            {toFarsi(filteredPairs.length)} جفت متشابه یافت شد
+            {toFarsi(filteredPairs.length)} جفت آیهٔ مشابه یافت شد
           </div>
         </div>
       </div>
@@ -115,11 +115,11 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
           {loading ? (
             <div className="py-16 text-center text-slate-500 text-sm flex flex-col items-center gap-2">
               <Sparkles className="w-6 h-6 animate-pulse text-amber-500" />
-              <span>در حال تحلیل متشابهات {surahNameFa}...</span>
+              <span>در حال بررسی آیات مشابه {surahNameFa}...</span>
             </div>
           ) : filteredPairs.length === 0 ? (
             <div className="py-12 text-center text-slate-500 text-sm">
-              برای این شماره آیه متشابه برجسته‌ای یافت نشد. فیلتر را پاک کنید تا همه جفت‌ها نمایش داده شوند.
+              برای این شماره آیه، آیهٔ مشابه برجسته‌ای یافت نشد. فیلتر را پاک کنید تا همهٔ جفت‌ها نمایش داده شوند.
             </div>
           ) : (
             filteredPairs.map((pair) => {

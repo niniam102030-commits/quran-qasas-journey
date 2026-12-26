@@ -115,12 +115,12 @@ export default function SurahsPage({ onBack }: Props) {
       await refreshInstalled();
       setNotice({
         kind: "ok",
-        text: `پک «${meta.nameFa}» پس از تأیید امضای SHA-256 با موفقیت نصب شد.`,
+        text: `بستهٔ «${meta.nameFa}» پس از تأیید اصالت با موفقیت نصب شد.`,
       });
     } catch (e) {
       setNotice({
         kind: "err",
-        text: e instanceof Error ? e.message : "خطا در دریافت یا نصب پک سوره.",
+        text: e instanceof Error ? e.message : "خطا در دریافت یا نصب بستهٔ سوره.",
       });
     } finally {
       setDownloadState(null);
@@ -138,12 +138,12 @@ export default function SurahsPage({ onBack }: Props) {
       await refreshInstalled();
       setNotice({
         kind: "ok",
-        text: `فایل پک «${meta.nameFa}» با امضای SHA-256 معتبر نصب شد.`,
+        text: `فایل بستهٔ «${meta.nameFa}» با موفقیت نصب شد.`,
       });
     } catch (err) {
       setNotice({
         kind: "err",
-        text: err instanceof Error ? err.message : "فایل پک سوره معتبر نیست.",
+        text: err instanceof Error ? err.message : "فایل بستهٔ سوره معتبر نیست.",
       });
     } finally {
       e.target.value = "";
@@ -161,7 +161,7 @@ export default function SurahsPage({ onBack }: Props) {
         window.location.reload();
         return;
       }
-      setNotice({ kind: "ok", text: "پک سوره حذف شد. داده‌های سایر سوره‌ها و پروفایل‌ها دست‌نخورده ماندند." });
+      setNotice({ kind: "ok", text: "بستهٔ سوره حذف شد. اطلاعات سایر سوره‌ها و کاربران دست‌نخورده ماندند." });
     } catch (e) {
       setNotice({ kind: "err", text: e instanceof Error ? e.message : String(e) });
     }
@@ -185,7 +185,7 @@ export default function SurahsPage({ onBack }: Props) {
           </button>
           <div>
             <h1 className="text-base font-extrabold text-[#8a5b29] dark:text-amber-400">
-              پک‌های سوره و انتخاب سورهٔ فعال
+              بسته‌های سوره و انتخاب سورهٔ فعال
             </h1>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
               پروفایل فعال: {activeProfile.name} • نصب و جابه‌جایی ایمن با راستی‌آزمایی SHA-256
@@ -296,8 +296,8 @@ export default function SurahsPage({ onBack }: Props) {
                         }`}
                       >
                         {s.hasMergedContent
-                          ? "دارای مراحل ۸گانه و بانک تمرین کامل"
-                          : "مصحف، صوت، تسمیع، اتصال آیات و آزمون تخصصی (بدون مراحل ۱ تا ۸)"}
+                          ? "دارای مراحل ۸گانه و مجموعهٔ کامل تمرین"
+                          : "متن قرآن، صوت، ازبرخوانی، پیوستگی آیات و آزمون تخصصی (بدون مراحل ۱ تا ۸)"}
                       </span>
                       {s.contentHash && (
                         <span className="inline-flex items-center gap-1 text-slate-400 font-mono text-[10px]">
@@ -310,7 +310,7 @@ export default function SurahsPage({ onBack }: Props) {
                     {confirming && (
                       <div className="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-xs flex flex-wrap items-center justify-between gap-2">
                         <span className="font-bold text-rose-800 dark:text-rose-200">
-                          آیا پک «{s.nameFa}» حذف شود؟ (پیشرفت سوره قصص و سایر سوره‌ها محفوظ می‌ماند)
+                          آیا بستهٔ «{s.nameFa}» حذف شود؟ (پیشرفت سوره قصص و سایر سوره‌ها محفوظ می‌ماند)
                         </span>
                         <div className="flex items-center gap-2">
                           <button
@@ -342,25 +342,25 @@ export default function SurahsPage({ onBack }: Props) {
           <div className="flex items-center gap-1.5">
             <Sparkles className="w-4 h-4 text-amber-500" />
             <h2 className="text-sm font-black text-slate-800 dark:text-slate-200">
-              دریافت پک‌های سورهٔ تازه (کاتالوگ آنلاین)
+              دریافت بسته‌های سورهٔ جدید (فهرست آنلاین)
             </h2>
           </div>
 
           {loadingCatalog ? (
             <div className="p-5 app-card text-xs text-slate-500 flex items-center justify-center gap-2">
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>در حال بررسی کاتالوگ آنلاین...</span>
+              <span>در حال بررسی فهرست آنلاین...</span>
             </div>
           ) : catalog.length === 0 ? (
             <div className="p-4 app-card text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2.5">
               <WifiOff className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
               <div>
-                فهرست آنلاین پک‌های سوره در حال حاضر در دسترس نیست (حالت آفلاین یا نبود انتشار فعال). می‌توانید فقط از سوره‌های نصب‌شده استفاده کنید یا فایل `.pack.json` را از بخش بالا به‌صورت محلی بارگذاری نمایید.
+                فهرست آنلاین بسته‌های سوره در حال حاضر در دسترس نیست (آفلاین یا بدون اینترنت). می‌توانید از سوره‌های نصب‌شده استفاده کنید یا فایل بسته را از بخش بالا به‌صورت دستی بارگذاری کنید.
               </div>
             </div>
           ) : downloadableCatalog.length === 0 ? (
             <div className="p-4 app-card text-xs text-emerald-700 dark:text-emerald-300 font-bold">
-              تمام پک‌های موجود در کاتالوگ آنلاین هم‌اکنون نصب شده‌اند.
+              تمام بسته‌های موجود در فهرست آنلاین هم‌اکنون نصب شده‌اند.
             </div>
           ) : (
             <div className="space-y-2.5">

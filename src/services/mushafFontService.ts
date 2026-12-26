@@ -22,8 +22,8 @@ export interface MushafFontDef {
 export const MUSHAF_FONTS: readonly MushafFontDef[] = [
   {
     id: "kfgqpc-hafs",
-    nameFa: "مصحف مدینه (خط عثمان طه — حفص)",
-    subtitleFa: "استاندارد مصحف حفظ ۱۵ سطری — آفلاین روی برنامه",
+    nameFa: "خط عثمان طه (قرآن مدینه — ۱۵ سطری)",
+    subtitleFa: "استاندارد قرآن حفظ ۱۵ سطری — آفلاین روی برنامه",
     fontFamily: "KFGQPC-Hafs",
     bundled: true,
     sizeKb: 88,
@@ -31,7 +31,7 @@ export const MUSHAF_FONTS: readonly MushafFontDef[] = [
   },
   {
     id: "amiri-quran",
-    nameFa: "مصحف قاهره (امیری قرآن)",
+    nameFa: "خط امیری (چاپ قاهره)",
     subtitleFa: "خط نسخ کلاسیک چاپ بولاق و قاهره",
     fontFamily: "AmiriQuranDL",
     bundled: false,
@@ -51,8 +51,8 @@ export const MUSHAF_FONTS: readonly MushafFontDef[] = [
   },
   {
     id: "lateef",
-    nameFa: "مصحف هندی-پاکستانی (لطیف)",
-    subtitleFa: "سبک خطاطی مصاحف حفظ شبه‌قاره",
+    nameFa: "خط لطیف (هندی-پاکستانی)",
+    subtitleFa: "سبک خطاطی قرآن‌های حفظ شبه‌قاره",
     fontFamily: "LateefQuranDL",
     bundled: false,
     sizeKb: 62,

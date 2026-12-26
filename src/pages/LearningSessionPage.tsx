@@ -4,6 +4,7 @@ import confetti from "canvas-confetti";
 import { CheckCircle2, XCircle, ArrowRight, RotateCcw, Award, Sparkles, BookOpen, Volume2, VolumeX } from "lucide-react";
 import { isNoAudioToday, setNoAudioToday } from "../services/noAudioService";
 import QuestionRenderer, { type RenderableQuestion } from "../components/learning/QuestionRenderer";
+import { humanizeExplanationFa } from "../components/learning/questionPrompt";
 import { ReciteBlockRunner } from "../components/learning/ReciteItemView";
 import VerseAudioPlayer from "../components/audio/VerseAudioPlayer";
 import { prefetchVersesAudio } from "../services/menshawiAudio";
@@ -294,24 +295,24 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
               {isEmpty
                 ? stage === -6
-                  ? "فعلاً آیتم تلاوتی آماده نیست — یا مدل آفلاین نصب نشده یا هنوز دادهٔ کافی نداریم"
+                  ? "فعلاً تمرینی برای تلاوت آماده نیست — یا تشخیص صدای آفلاین نصب نشده یا هنوز سابقهٔ کافی ثبت نشده است"
                 : stage === -5
-                  ? "سؤال کافی برای دریل اتصال و شروع از وسط موجود نیست"
+                  ? "سؤال کافی برای تمرین پیوستگی و ادامهٔ آیات موجود نیست"
                   : stage === -2
                   ? "سؤال کافی برای آزمون میانبر این واحد موجود نیست"
                   : stage === -1
-                  ? "خطایی برای تمرین ترمیمی ثبت نشده است"
+                  ? "خطایی برای تمرین تقویتی ثبت نشده است"
                   : stage === 0
                   ? "فعلاً کارتی برای مرور سررسید نشده است"
                   : "برای این مرحله هنوز سؤالی بارگذاری نشده است"
                 : stage === -6
                 ? reciteKind === "hunt"
-                  ? "شکار خطای تلاوت به پایان رسید"
+                  ? "رفع اشتباهات تلاوت به پایان رسید"
                   : reciteKind === "exam"
                     ? "آزمون تلاوت به پایان رسید"
-                    : "همراهی آزاد به پایان رسید"
+                    : "تمرین آزاد تلاوت به پایان رسید"
                 : stage === -5
-                ? "دریل اتصال و شروع از وسط به پایان رسید"
+                ? "تمرین پیوستگی و ادامهٔ آیات به پایان رسید"
                 : stage === -2
                 ? isPassed
                   ? "آزمون میانبر با موفقیت گذرانده شد 🎉"
@@ -381,7 +382,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
               )}
               {(m.reciteTotal ?? 0) > 0 && (
                 <div className="col-span-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs font-extrabold text-rose-700 dark:text-rose-300">
-                  بخش تلاوت: {toFarsiNum(m.recitePassedCount ?? 0)} از {toFarsiNum(m.reciteTotal!)} آیتم قبول شد
+                  بخش تلاوت: {toFarsiNum(m.recitePassedCount ?? 0)} از {toFarsiNum(m.reciteTotal!)} آیه قبول شد
                 </div>
               )}
             </div>
@@ -411,7 +412,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
 
           {m?.reciteGateFailed && (
             <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200 text-xs font-bold">
-              گیت تلاوت نابینا قبول نشد، پس این مرحله پاس نشد. برای قبولی: تلاوت کاملِ از حفظ، بدون خطای قطعی و با دقت دست‌کم ۹۰٪. درس را دوباره تکرار کنید.
+              آزمون خواندن از حفظ قبول نشد، بنابراین این مرحله هنوز تکمیل نشده است. برای قبولی: خواندن کامل از حفظ، بدون خطای قطعی و با دقت دست‌کم ۹۰٪. درس را دوباره تکرار کنید.
             </div>
           )}
 
@@ -485,10 +486,10 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             <h2 className="text-base font-black text-slate-800 dark:text-slate-100">
               {stage === -6
                 ? reciteKind === "hunt"
-                  ? "شکار خطای تلاوت"
+                  ? "رفع اشتباهات تلاوت"
                   : reciteKind === "exam"
                     ? "آزمون تلاوت"
-                    : "همراهی آزاد"
+                    : "تمرین آزاد تلاوت"
                 : s.sessionType === "REVIEW"
                   ? "مرور صوتی امروز"
                   : "بخش تلاوت این درس"}
@@ -672,7 +673,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
 
               {q.explanationFa && (
                 <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed pt-0.5">
-                  {renderRichFa(q.explanationFa)}
+                  {renderRichFa(humanizeExplanationFa(q.explanationFa))}
                 </p>
               )}
             </div>

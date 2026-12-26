@@ -502,7 +502,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
             {/* رنگ کاغذ مصحف */}
             <div className="p-4 space-y-2.5">
               <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
-                رنگ کاغذ مصحف
+                رنگ صفحهٔ قرآن
               </div>
               <div className="grid grid-cols-4 gap-2">
                 {MUSHAF_PAPER_OPTIONS.map((opt) => {
@@ -536,7 +536,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                   <Type className="w-4 h-4 text-brand-primary" />
-                  خط مصحف (قابل دانلود)
+                  خط قرآن (قابل دانلود)
                 </span>
                 {fontNotice && (
                   <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
@@ -631,7 +631,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                       سورهٔ فعال: {activeSurah === 28 ? "سوره قصص" : `سوره شماره ${toFarsi(activeSurah)}`}
                     </div>
                     <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                      نصب پک‌های سوره و جابه‌جایی
+                      نصب بسته‌های سوره و جابه‌جایی
                     </div>
                   </div>
                 </div>
@@ -780,7 +780,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
             {/* گزینه‌های مصحف */}
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold block text-slate-800 dark:text-slate-100">رنگ‌های تجوید در مصحف</span>
+                <span className="text-xs font-bold block text-slate-800 dark:text-slate-100">رنگ‌های تجوید در متن قرآن</span>
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
                   نمایش رنگی احکام غنه، اخفا، ادغام، اقلاب، مد و قلقله
                 </span>
@@ -789,7 +789,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 type="button"
                 onClick={toggleTajweedColorsEnabled}
                 aria-pressed={tajweedColorsEnabled}
-                aria-label="رنگ‌های تجوید در مصحف"
+                aria-label="رنگ‌های تجوید در متن قرآن"
                 className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
                   tajweedColorsEnabled ? "bg-brand-primary" : "bg-slate-300 dark:bg-slate-600"
                 }`}
@@ -804,7 +804,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
 
             <div className="p-4 flex items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold block text-slate-800 dark:text-slate-100">دنبال‌کردن خودکار مصحف</span>
+                <span className="text-xs font-bold block text-slate-800 dark:text-slate-100">دنبال‌کردن خودکار متن قرآن</span>
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
                   نگه‌داشتن آیه فعال در مرکز صفحه هنگام پخش پیوسته
                 </span>
@@ -813,7 +813,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 type="button"
                 onClick={toggleAutoFollowMushaf}
                 aria-pressed={autoFollowMushaf}
-                aria-label="دنبال‌کردن خودکار مصحف"
+                aria-label="دنبال‌کردن خودکار متن قرآن"
                 className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
                   autoFollowMushaf ? "bg-brand-primary" : "bg-slate-300 dark:bg-slate-600"
                 }`}
@@ -1012,7 +1012,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
               {/* FSRS Personal Tuning */}
               <div className="p-4 space-y-2.5">
                 <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
-                  شخصی‌سازی الگوریتم مرور (FSRS)
+                  شخصی‌سازی زمان‌بندی مرور هوشمند
                 </div>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
                   وضعیت فعلی: {fsrsPersonalized ? "زمان‌بندی شخصی‌سازی‌شده فعال است" : "پیش‌فرض استاندارد"}
@@ -1022,13 +1022,13 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                   onClick={async () => {
                     await resetFsrsTuning();
                     setFsrsPersonalized(false);
-                    setFsrsResetNotice("شخصی‌سازی FSRS به مقادیر پیش‌فرض بازنشانی شد.");
+                    setFsrsResetNotice("زمان‌بندی مرور هوشمند به حالت پیش‌فرض بازگشت.");
                     setTimeout(() => setFsrsResetNotice(null), 3000);
                   }}
                   className="w-full py-2 px-4 rounded-xl bg-termeh-bg hover:bg-black/5 dark:bg-lapis-bg dark:hover:bg-white/5 text-slate-800 dark:text-slate-200 border border-termeh-border dark:border-lapis-border font-bold text-xs flex items-center justify-center gap-2 transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>بازنشانی شخصی‌سازی FSRS</span>
+                  <span>بازگشت زمان‌بندی مرور به پیش‌فرض</span>
                 </button>
                 {fsrsResetNotice && (
                   <div className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
@@ -1043,7 +1043,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                     <Mic className="w-4 h-4 text-teal-600" />
-                    <span>تشخیص گفتار آفلاین (sherpa-onnx {SHERPA_ONNX_VERSION})</span>
+                    <span>تشخیص صدای آفلاین (نسخهٔ {SHERPA_ONNX_VERSION})</span>
                   </div>
                   <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-black">
                     آزمایشی
@@ -1052,12 +1052,12 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
 
                 {!sherpaAvailable ? (
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                    موتور آفلاین sherpa-onnx فقط در برنامه بومی اندروید فعال است. در مرورگر وب تشخیص گفتار از طریق Web Speech API انجام می‌شود.
+                    تشخیص صدای آفلاین فقط در نسخهٔ اندروید فعال است. در مرورگر وب، تشخیص صدا به‌صورت آنلاین انجام می‌شود.
                   </p>
                 ) : (
                   <div className="space-y-3 text-xs">
                     <div className="flex items-center justify-between p-3 rounded-xl bg-termeh-bg/60 dark:bg-lapis-bg/60 border border-termeh-border/70 dark:border-lapis-border/60">
-                      <span className="font-semibold">استفاده از مدل آفلاین sherpa-onnx</span>
+                      <span className="font-semibold">استفاده از تشخیص صدای آفلاین</span>
                       <button
                         type="button"
                         disabled={!sherpaInstalled}
@@ -1088,7 +1088,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                           />
                         </div>
                         <div className="text-[11px] text-slate-500">
-                          در حال دانلود و راستی‌آزمایی SHA-256 —{" "}
+                          در حال دانلود و بررسی سلامت فایل —{" "}
                           {sherpaProgress.total > 0
                             ? `${toFarsi(Math.min(100, Math.round((sherpaProgress.loaded / sherpaProgress.total) * 100)))}٪`
                             : `${toFarsi(Math.round(sherpaProgress.loaded / 1048576))} مگابایت`}
@@ -1108,7 +1108,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                               await downloadSherpaModel((loaded, total) => setSherpaProgress({ loaded, total }));
                               setSherpaInstalled(true);
                               void appendEventLog("model_installed");
-                              setSherpaNotice("مدل تصحیح آفلاین با موفقیت دانلود و با SHA-256 راستی‌آزمایی شد.");
+                              setSherpaNotice("بستهٔ تشخیص صدای آفلاین با موفقیت دانلود و تأیید شد.");
                             } catch (err) {
                               const st = await getSherpaModelStatus();
                               if (st.installed) {
@@ -1130,7 +1130,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                           className="flex-1 py-2 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-bold flex items-center justify-center gap-2"
                         >
                           <Download className="w-4 h-4" />
-                          <span>دانلود مدل آفلاین ({toFarsi(MODEL_SIZE_MB)} مگابایت)</span>
+                          <span>دانلود بستهٔ تشخیص صدای آفلاین ({toFarsi(MODEL_SIZE_MB)} مگابایت)</span>
                         </button>
                       ) : (
                         <button
@@ -1139,12 +1139,12 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                             await deleteSherpaModel();
                             setSherpaInstalled(false);
                             void appendEventLog("model_deleted");
-                            setSherpaNotice("مدل تصحیح آفلاین از حافظه برنامه حذف شد.");
+                            setSherpaNotice("بستهٔ تشخیص صدای آفلاین از حافظه برنامه حذف شد.");
                           }}
                           className="flex-1 py-2 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-bold flex items-center justify-center gap-2"
                         >
                           <Trash2 className="w-4 h-4" />
-                          <span>حذف مدل آفلاین</span>
+                          <span>حذف بستهٔ تشخیص صدای آفلاین</span>
                         </button>
                       )}
                     </div>

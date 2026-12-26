@@ -212,9 +212,9 @@ export default function OnboardingFlow({ onFinished }: Props) {
               به سفر حفظ و تدبر سوره مبارکه قصص خوش آمدید
             </h1>
             <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 leading-relaxed text-right bg-slate-50 dark:bg-slate-900/60 p-4 rounded-2xl border border-slate-200/70 dark:border-slate-800">
-              <p>• یادگیری گام‌به‌گام ۲۲ نیم‌صفحه مصحف از واژگان و ترجمه تا تسلط کامل حفظ.</p>
-              <p>• مرور هوشمند با الگوریتم علمی FSRS متناسب با حافظه شخصی شما.</p>
-              <p>• امکان تعیین سطح سریع در کمتر از دو دقیقه تا مطالب بلدشده تکرار نشوند.</p>
+              <p>• یادگیری گام‌به‌گام ۲۲ نیم‌صفحهٔ قرآن از واژگان و ترجمه تا حفظ کامل.</p>
+              <p>• مرور هوشمند و زمان‌بندی‌شده متناسب با حافظهٔ شخصی شما.</p>
+              <p>• تعیین سطح سریع در کمتر از دو دقیقه تا مطالبی که بلدید دوباره تکرار نشوند.</p>
             </div>
 
             <div className="space-y-2.5 pt-1">
@@ -250,7 +250,7 @@ export default function OnboardingFlow({ onFinished }: Props) {
         {step === 2 && (
           <div className="space-y-4">
             <h2 className="text-base font-black text-slate-900 dark:text-white text-center">
-              غربال سریع واژگان نیم‌صفحهٔ اول
+              کدام واژه‌های نیم‌صفحهٔ اول را بلدید؟
             </h2>
             {loadingWords ? (
               <div className="py-10 text-center text-xs font-bold text-slate-500">

@@ -171,7 +171,7 @@ export default function AudioQuizPage({ onExit }: Props) {
           <Headphones className="w-10 h-10 mx-auto text-amber-600" />
           <h2 className="font-black text-lg">حالت «بدون صوت» فعال است</h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-            آزمون صوتی نیاز به شنیدن تلاوت دارد. این فعالیت در فهرست «فعالیت‌های معوق» هاب تمرین من ذخیره شد تا وقتی توانستید گوش بدهید انجامش دهید — هیچ جریمه‌ای ندارد و گم نمی‌شود.
+            آزمون صوتی نیاز به شنیدن صدای آیه دارد. این تمرین در بخش «تمرین‌های صوتی باقی‌مانده» ذخیره شد تا هر زمان که فرصت شنیدن داشتید انجامش دهید — هیچ جریمه‌ای ندارد و گم نمی‌شود.
           </p>
           <div className="flex gap-2">
             <button
@@ -329,8 +329,8 @@ export default function AudioQuizPage({ onExit }: Props) {
         <div className="p-5 app-card space-y-4">
           <h2 className="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100">
             {mode === "next_ayah"
-              ? "به تلاوت استاد منشاوی گوش دهید؛ کدام آیه دقیقاً بعد از این آیه می‌آید؟"
-              : `به تلاوت استاد منشاوی گوش دهید؛ این تلاوت مربوط به کدام شماره آیه در ${surahNameFa} است؟`}
+              ? "گوش بده و بگو کدام آیه دقیقاً بعد از این آیه می‌آید؟"
+              : `گوش بده و بگو این آیه شمارهٔ چندِ ${surahNameFa} است؟`}
           </h2>
 
           <VerseAudioPlayer key={`${current.verse.n}:${index}`} verses={[current.verse.n]} compact />

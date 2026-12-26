@@ -98,7 +98,7 @@ export function genUnitLinkQuestions(
       skill: "sequence",
       verse: lastVerse.n,
       targets: [surah === 28 ? `sq:${lastVerse.n}` : `sq:${surah}:${lastVerse.n}`],
-      promptFa: "آیهٔ آغازین واحد بعد کدام است؟",
+      promptFa: "آیهٔ آغازین بخش بعدی کدام است؟",
       stem: {
         ar: lastVerse.arText,
         verse: lastVerse.n,
@@ -185,7 +185,7 @@ export function genMidStartQuestion(
     skill: "recall",
     verse: verse.n,
     targets: [surah === 28 ? `vr:${verse.n}` : `vr:${surah}:${verse.n}`],
-    promptFa: "کلمهٔ بعد چیست؟",
+    promptFa: "کلمهٔ بعدی این آیه کدام است؟",
     stem: {
       ar: `${shownText} …`,
       verse: verse.n,

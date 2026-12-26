@@ -71,7 +71,7 @@ export default function ProfilesPage({ onBack }: Props) {
               پروفایل‌های دستگاه
             </h1>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              هر پروفایل چله، عقیق، باغ، کارت‌های FSRS و کارنامهٔ کاملاً جداگانه دارد
+              هر پروفایل چله، عقیق، باغ حفظ، مرور هوشمند و کارنامهٔ کاملاً جداگانه دارد
             </p>
           </div>
         </div>

@@ -141,7 +141,7 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-[#00A896]" />
-            <h3 className="font-black text-base text-slate-900 dark:text-white">پیش‌غربال واژگان</h3>
+            <h3 className="font-black text-base text-slate-900 dark:text-white">انتخاب واژه‌های بلدشده</h3>
           </div>
           <button
             type="button"
@@ -161,10 +161,10 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
               <Sparkles className="w-7 h-7" />
             </div>
             <div className="space-y-1">
-              <h4 className="font-black text-base text-slate-900 dark:text-white">پیش‌غربال کامل شد</h4>
+              <h4 className="font-black text-base text-slate-900 dark:text-white">بررسی واژگان کامل شد</h4>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                {toFarsi(savedSummary.known)} واژهٔ بلدشده با کارت مرور ۱۰ روزه ثبت و از درس مرحلهٔ ۱ حذف شدند؛{" "}
-                {toFarsi(savedSummary.keep)} واژه برای تمرین در مرحلهٔ ۱ باقی ماندند.
+                {toFarsi(savedSummary.known)} واژهٔ بلدشده برای مرور ۱۰ روز دیگر کنار گذاشته شدند؛{" "}
+                {toFarsi(savedSummary.keep)} واژه برای یادگیری در مرحلهٔ ۱ باقی ماندند.
               </p>
             </div>
             <div className="flex gap-2 pt-1">

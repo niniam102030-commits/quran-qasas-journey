@@ -260,10 +260,10 @@ export default function PracticeHubPage({
             <div className="space-y-0.5 min-w-0">
               <div className="text-xs sm:text-sm font-black text-amber-950 dark:text-amber-200 flex items-center gap-1.5">
                 <Headphones className="w-4 h-4 text-amber-600" />
-                <span>فعالیت‌های صوتی معوق</span>
+                <span>تمرین‌های صوتی باقی‌مانده</span>
               </div>
               <p className="text-[11px] text-amber-900/80 dark:text-amber-300/80">
-                یک فعالیت صوتی از وقتی که نمی‌توانستید گوش بدهید باقی مانده
+                یک آزمون صوتی از وقتی که نمی‌توانستید گوش بدهید باقی مانده است
               </p>
               {noAudioToday && (
                 <p className="text-[11px] font-bold text-rose-700 dark:text-rose-300">
@@ -292,17 +292,17 @@ export default function PracticeHubPage({
             <div className="flex items-center gap-2">
               <RefreshCw className="w-4 h-4 text-brand-primary" />
               <h2 className="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">
-                چرخهٔ مراجعهٔ امروز
+                برنامهٔ مرور حفظ امروز
               </h2>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {(
                 [
-                  { kind: "SABQ" as const, label: "سبق", sub: "۷ روز اخیر", items: murajaPlan.sabq },
-                  { kind: "SABQI" as const, label: "سبقی", sub: "۸ تا ۳۰ روز", items: murajaPlan.sabqi },
+                  { kind: "SABQ" as const, label: "مرور تازه", sub: "۷ روز اخیر", items: murajaPlan.sabq },
+                  { kind: "SABQI" as const, label: "مرور ماهانه", sub: "۸ تا ۳۰ روز", items: murajaPlan.sabqi },
                   {
                     kind: "MANZIL" as const,
-                    label: "منزل",
+                    label: "مرور دوره‌ای",
                     sub:
                       murajaPlan.bucketCount > 0
                         ? `بخش ${toFarsiNum(murajaPlan.manzilBucket + 1)} از ${toFarsiNum(murajaPlan.bucketCount)}`
@@ -350,7 +350,7 @@ export default function PracticeHubPage({
               <div className="space-y-0.5 min-w-0">
                 <div className="flex items-center gap-1.5 text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">
                   <Target className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                  <span>نقاط کور این هفته ({toFarsiNum(blindSpotPack.questionIds.length)} سؤال)</span>
+                  <span>اشتباهات پرتکرار این هفته ({toFarsiNum(blindSpotPack.questionIds.length)} سؤال)</span>
                 </div>
                 {blindSpotPack.topTargets.length > 0 && (
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
@@ -381,8 +381,8 @@ export default function PracticeHubPage({
                 onClick={() => onStartReciteDrill("hunt")}
                 className="app-card p-3 hover:border-rose-400/70 active:scale-[0.98] text-right transition-all"
               >
-                <div className="text-[11px] font-black text-rose-700 dark:text-rose-300">شکار خطای تلاوت</div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">آیاتی که لغزیدی، از نو</div>
+                <div className="text-[11px] font-black text-rose-700 dark:text-rose-300">رفع اشتباهات تلاوت</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">آیاتی که لغزیدی، دوباره بخوان</div>
               </button>
               <button
                 type="button"
@@ -390,14 +390,14 @@ export default function PracticeHubPage({
                 className="app-card p-3 hover:border-rose-400/70 active:scale-[0.98] text-right transition-all"
               >
                 <div className="text-[11px] font-black text-rose-700 dark:text-rose-300">آزمون تلاوت</div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">همراهی، اتصال، نابینا</div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">با متن، پیوستگی و از حفظ</div>
               </button>
               <button
                 type="button"
                 onClick={() => onStartReciteDrill("witness")}
                 className="app-card p-3 hover:border-rose-400/70 active:scale-[0.98] text-right transition-all"
               >
-                <div className="text-[11px] font-black text-rose-700 dark:text-rose-300">همراهی آزاد</div>
+                <div className="text-[11px] font-black text-rose-700 dark:text-rose-300">تمرین آزاد تلاوت</div>
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">فقط بخوان؛ بدون ثبت خطا</div>
               </button>
             </div>
@@ -451,9 +451,9 @@ export default function PracticeHubPage({
                 <Headphones className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-black text-slate-800 dark:text-slate-100">درس شنیداری</div>
+                <div className="text-xs font-black text-slate-800 dark:text-slate-100">گوش‌دادن و تکرار</div>
                 <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
-                  پخش پیوستهٔ چشم‌بسته
+                  پخش پیوسته با مکث برای تکرار
                 </div>
               </div>
             </button>
@@ -540,9 +540,9 @@ export default function PracticeHubPage({
                   <GitCompare className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-black text-slate-800 dark:text-slate-100">متشابهات</div>
+                  <div className="text-xs font-black text-slate-800 dark:text-slate-100">آیات مشابه</div>
                   <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
-                    مقایسهٔ آیات مشابه
+                    مقایسهٔ تفاوت آیات شبیه‌به‌هم
                   </div>
                 </div>
               </button>

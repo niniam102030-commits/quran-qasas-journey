@@ -489,7 +489,7 @@ export default function UnitsPage({
               <button
                 type="button"
                 onClick={onOpenSurahs}
-                title="تغییر سوره یا مدیریت پک‌های سوره"
+                title="تغییر سوره یا مدیریت بسته‌های سوره"
                 className="py-1.5 px-3 rounded-full bg-brand-primary/10 hover:bg-brand-primary/15 text-brand-primaryDark dark:text-brand-primary font-extrabold text-xs flex items-center gap-1.5 transition-colors"
               >
                 <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -732,7 +732,7 @@ export default function UnitsPage({
                           <h2 className="text-sm font-black text-slate-800 dark:text-slate-100 truncate flex items-center gap-1.5">
                             <span>{chapter.titleFa}</span>
                             {chapterMedals.includes(chapter.id) && (
-                              <span title="مدال قبولی آزمون باس فصل" aria-label="مدال فصل">🏅</span>
+                              <span title="مدال قبولی آزمون پایان فصل" aria-label="مدال فصل">🏅</span>
                             )}
                           </h2>
                           <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
@@ -837,7 +837,7 @@ export default function UnitsPage({
                                 </h3>
                                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
                                   آیات {toFarsiNum(u.verseFrom || 1)} تا {toFarsiNum(u.verseTo || 1)}
-                                  {hasUnitQuestions ? ` • ${toFarsiNum(passedCount)} از ${toFarsiNum(visibleStages.length)} مرحله` : " • مصحف و آزمون"}
+                                  {hasUnitQuestions ? ` • ${toFarsiNum(passedCount)} از ${toFarsiNum(visibleStages.length)} مرحله` : " • متن قرآن و آزمون"}
                                 </p>
                               </div>
                             </button>
@@ -849,7 +849,7 @@ export default function UnitsPage({
                                   e.stopPropagation();
                                   setMushafUnitId(u.unitId);
                                 }}
-                                title="نمایش مصحف این نیم‌صفحه"
+                                title="نمایش متن قرآن این نیم‌صفحه"
                                 className="p-2 rounded-xl text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/50 transition-colors"
                               >
                                 <Eye className="w-4 h-4" />
@@ -874,7 +874,7 @@ export default function UnitsPage({
                             <div className="space-y-3.5 pt-1">
                               {!hasUnitQuestions ? (
                                 <div className="p-3.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/70 border border-amber-200 dark:border-slate-700 text-xs font-bold text-amber-900 dark:text-amber-300 text-center">
-                                  محتوای تمرینی این سوره هنوز منتشر نشده — مصحف، صوت، تسمیع، دریل اتصال و آزمون تخصصی A1/A3 آماده است.
+                                  محتوای تمرینی این سوره هنوز منتشر نشده — متن قرآن، صوت، ازبرخوانی، پیوستگی آیات و آزمون تخصصی آماده است.
                                 </div>
                               ) : (
                                 <>
@@ -898,7 +898,7 @@ export default function UnitsPage({
                                       className="py-2.5 px-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/40 border border-amber-200/80 dark:border-amber-800/70 text-amber-900 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 transition-colors"
                                     >
                                       <Eye className="w-4 h-4" />
-                                      <span>مصحف</span>
+                                      <span>متن قرآن</span>
                                     </button>
                                   </div>
 
@@ -976,7 +976,7 @@ export default function UnitsPage({
                                       className="p-2.5 rounded-xl bg-sky-50/80 hover:bg-sky-100 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-800/60 text-sky-800 dark:text-sky-300 text-xs font-bold flex items-center gap-2 transition-colors"
                                     >
                                       <Mic className="w-3.5 h-3.5 shrink-0" />
-                                      <span>تسمیع از حفظ</span>
+                                      <span>ازبرخوانی از حفظ</span>
                                     </button>
                                     {onStartDrill && (
                                       <button
@@ -995,7 +995,7 @@ export default function UnitsPage({
                                         className="p-2.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 transition-colors"
                                       >
                                         <Layers className="w-3.5 h-3.5 shrink-0" />
-                                        <span>پیش‌غربال واژگان</span>
+                                        <span>واژه‌های بلدشده</span>
                                       </button>
                                     )}
                                     {hasUnitQuestions && (!isComplete || devMode) && onStartTestOut && (
@@ -1075,7 +1075,7 @@ export default function UnitsPage({
               <h3 className="font-black text-base text-slate-900 dark:text-white">آزمون میانبر واحد</h3>
             </div>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              اگر این نیم‌صفحه را از قبل بلدی، با یک آزمون ۲۸ سؤالی می‌توانی همهٔ مراحلش را یکجا پاس کنی. قبولی: حداقل ۹۰٪ و بدون راهنما. اگر قبول نشوی، هیچ مرحله‌ای ثبت نمی‌شود ولی پاسخ‌هایت برای مرور هوشمند ذخیره می‌شوند.
+              اگر این نیم‌صفحه را از قبل بلدی، با یک آزمون ۲۸ سؤالی می‌توانی همهٔ مراحلش را یکجا بگذرانی. شرط قبولی: حداقل ۹۰٪ بدون راهنما. اگر قبول نشوی، هیچ مرحله‌ای ثبت نمی‌شود ولی پاسخ‌هایت برای مرور هوشمند ذخیره می‌شوند.
             </p>
             <div className="flex gap-2 pt-1">
               <button

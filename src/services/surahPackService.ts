@@ -156,7 +156,7 @@ export async function downloadSurahPackWithProgress(
 ): Promise<SurahPackFile> {
   const res = await fetch(url, { signal });
   if (!res.ok) {
-    throw new Error(`خطا در دانلود پک سوره (${res.status})`);
+    throw new Error(`خطا در دانلود بستهٔ سوره (${res.status})`);
   }
 
   const totalBytes = Number(res.headers.get("content-length") || 0);
@@ -194,24 +194,24 @@ export async function downloadSurahPackWithProgress(
  */
 export async function validateAndInstallSurahPack(pack: SurahPackFile): Promise<SurahPackMeta> {
   if (!pack || pack.schema !== SURAH_PACK_SCHEMA) {
-    throw new Error("قالب فایل پک سوره نامعتبر است.");
+    throw new Error("قالب فایل بستهٔ سوره نامعتبر است.");
   }
   if (!Number.isInteger(pack.surah) || pack.surah < 1 || pack.surah > 114) {
-    throw new Error("شماره سوره در پک معتبر نیست.");
+    throw new Error("شماره سوره در بسته معتبر نیست.");
   }
   if (pack.surah === 28) {
     throw new Error("سوره قصص به‌صورت پیش‌فرض در برنامه نصب است.");
   }
   if (!Array.isArray(pack.base?.verses) || pack.base.verses.length === 0) {
-    throw new Error("پک سوره فاقد متن آیات است.");
+    throw new Error("بستهٔ سوره فاقد متن آیات است.");
   }
   if (typeof pack.contentHash !== "string" || !/^[0-9a-f]{64}$/i.test(pack.contentHash.trim())) {
-    throw new Error("فیلد امضای SHA-256 پک نامعتبر یا مفقود است.");
+    throw new Error("کد تأیید اصالت فایل (SHA-256) نامعتبر یا موجود نیست.");
   }
 
   const actualHash = await computePackContentHash(pack);
   if (actualHash.toLowerCase() !== pack.contentHash.trim().toLowerCase()) {
-    throw new Error("عدم تطابق امضای SHA-256؛ فایل پک معتبر نیست یا دستکاری شده است.");
+    throw new Error("تأیید اصالت فایل (SHA-256) ناموفق بود؛ فایل بسته معتبر نیست یا دستکاری شده است.");
   }
 
   const slug = pack.slug || `s${String(pack.surah).padStart(3, "0")}`;

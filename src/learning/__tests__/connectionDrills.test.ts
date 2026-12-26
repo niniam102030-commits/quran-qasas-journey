@@ -30,7 +30,7 @@ describe("connectionDrills (A3)", () => {
       const prev = sorted[i];
       const next = sorted[i + 1];
       expect(q.kind).toBe("link");
-      expect(q.promptFa).toBe("آیهٔ آغازین واحد بعد کدام است؟");
+      expect(q.promptFa).toBe("آیهٔ آغازین بخش بعدی کدام است؟");
       expect(q.stem.ar).toBe(verseMap.get(prev.verseTo)!.arText);
       expect(q.answer).toBe(`v:${next.verseFrom}`);
       expect(q.options).toHaveLength(4);
@@ -58,7 +58,7 @@ describe("connectionDrills (A3)", () => {
       if (!q) continue;
       generated++;
       expect(q.kind).toBe("midstart");
-      expect(q.promptFa).toBe("کلمهٔ بعد چیست؟");
+      expect(q.promptFa).toBe("کلمهٔ بعدی این آیه کدام است؟");
       expect(q.options).toHaveLength(4);
       expect(new Set(q.options.map((o) => o.ar)).size).toBe(4);
       const cut = Number(q.stem.cut);

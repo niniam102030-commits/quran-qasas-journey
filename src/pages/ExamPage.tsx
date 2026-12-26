@@ -16,6 +16,7 @@ import {
   XCircle,
 } from "lucide-react";
 import QuestionRenderer, { type RenderableQuestion } from "../components/learning/QuestionRenderer";
+import { cleanFallbackPrompt, humanizeExplanationFa } from "../components/learning/questionPrompt";
 import AqeeqIcon from "../components/common/AqeeqIcon";
 import { STORY_CHAPTERS } from "../learning/chapters";
 import {
@@ -314,8 +315,8 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
               <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 text-xs font-black flex items-center justify-center gap-2">
                 <Medal className="w-4 h-4 text-amber-600" />
                 <span>
-                  🏅 مدال باس فصل ثبت شد!
-                  {s.examState.bossAwarded ? " (+۲۵ عقیق هدیهٔ اولین فتح فصل)" : ""}
+                  🏅 مدال پایان فصل ثبت شد!
+                  {s.examState.bossAwarded ? " (+۲۵ عقیق هدیهٔ اولین قبولی این فصل)" : ""}
                 </span>
               </div>
             )}
@@ -366,7 +367,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
                 className="w-full py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center justify-center gap-2 transition-colors"
               >
                 <Wrench className="w-4 h-4" />
-                <span>ساختن بستهٔ ترمیمی از این آزمون</span>
+                <span>ساختن تمرین تقویتی از اشتباهات این آزمون</span>
               </button>
             )}
           </section>
@@ -381,7 +382,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
                   .map((a, idx) => (
                     <div key={`${a.qid}-${idx}`} className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5 text-xs">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold">{a.promptFa}</span>
+                        <span className="font-bold">{cleanFallbackPrompt(a.promptFa, true)}</span>
                         <span className="px-2 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-[10px] font-bold">
                           {EXAM_ERROR_LABELS[a.errorType]}
                         </span>
@@ -397,7 +398,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
                         </p>
                       )}
                       {a.explanationFa && (
-                        <p className="text-slate-500 dark:text-slate-400">{a.explanationFa}</p>
+                        <p className="text-slate-500 dark:text-slate-400">{humanizeExplanationFa(a.explanationFa)}</p>
                       )}
                     </div>
                   ))}
@@ -447,7 +448,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
           <div>
             <h1 className="text-base font-black text-[#8a5b29] dark:text-amber-400">آزمون تخصصی حفظ و کارنامه‌ها</h1>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              ارزیابی در سطح آزمون رسمی (عطف، اعراب، وقف، اتصال و متشابهات)
+              ارزیابی در سطح آزمون رسمی (حروف ربط، حرکت آخر، وقف، پیوستگی و آیات مشابه)
             </p>
           </div>
         </div>
@@ -471,7 +472,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
               [
                 { id: "unit" as const, label: `یک واحد (${toFarsi(EXAM_QUESTION_COUNTS.unit)} سؤال)` },
                 ...(activeSurah === 28
-                  ? [{ id: "chapter" as const, label: `باس فصل (${toFarsi(EXAM_QUESTION_COUNTS.chapter)} سؤال)` }]
+                  ? [{ id: "chapter" as const, label: `آزمون فصل (${toFarsi(EXAM_QUESTION_COUNTS.chapter)} سؤال)` }]
                   : []),
                 { id: "surah" as const, label: `کل سوره (${toFarsi(EXAM_QUESTION_COUNTS.surah)} سؤال)` },
               ]
@@ -521,7 +522,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
           )}
 
           <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            قواعد جلسه: بدون راهنما، بدون دکمه «نمی‌دانم»، بدون بازگشت به سؤال غلط و بدون نمایش پاسخ تا پایان آزمون. این آزمون روی کارت‌های FSRS اثر نمی‌گذارد.
+            قواعد آزمون: بدون راهنما، بدون بازگشت به سؤال قبلی و بدون نمایش پاسخ تا پایان آزمون. نتیجهٔ این آزمون روی برنامهٔ مرور روزانهٔ شما اثری نمی‌گذارد.
           </p>
 
           <button
@@ -623,7 +624,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
                           className="py-1.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-bold text-[11px] inline-flex items-center gap-1.5"
                         >
                           <Wrench className="w-3.5 h-3.5" />
-                          <span>ساختن بستهٔ ترمیمی از این آزمون</span>
+                          <span>ساختن تمرین تقویتی از اشتباهات این آزمون</span>
                         </button>
                       )}
                     </div>

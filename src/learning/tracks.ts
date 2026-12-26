@@ -98,7 +98,7 @@ export const GOAL_DEFS: GoalDef[] = [
   { id: "vocab", labelFa: "واژگان", descriptionFa: "معنی کلمات و عبارت‌ها" },
   { id: "translation", labelFa: "ترجمه", descriptionFa: "ترجمه‌ی آیه و کامل‌کردن ترجمه" },
   { id: "verseNumber", labelFa: "شماره‌ی آیات", descriptionFa: "سؤال‌های شماره‌ی آیه" },
-  { id: "pageNumber", labelFa: "شماره‌ی صفحه", descriptionFa: "تمرین شماره‌ی صفحه‌ی مصحف از راه کارت‌های صفحه" },
+  { id: "pageNumber", labelFa: "شمارهٔ صفحه", descriptionFa: "تمرین شمارهٔ صفحهٔ قرآن در کارت‌های مرور" },
 ];
 
 export const ALL_GOALS: GoalFlags = {
