@@ -69,6 +69,83 @@ function normFa(text) {
     .trim();
 }
 
+function normFaBase(text) {
+  const stripped = String(text ?? "").replace(/\([^)]*\)/g, "");
+  const base = normFa(stripped);
+  return base || normFa(text);
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function hasWordBoundary(normText, term) {
+  const t = normFa(term);
+  if (!t) return false;
+  return new RegExp(`(?:^|\\s)${escapeRegExp(t)}(?=\\s|$)`).test(normText);
+}
+
+function hasNegativeWord(normText) {
+  return /(?:^|\s)(?:نیست|نبود|نمی\S*|هیچ|نه|ندار\S*|نجست|نگردید)(?=\s|$)/.test(normText);
+}
+
+function stripMedialAlif(tok) {
+  return tok.length >= 4 ? tok[0] + tok.slice(1).replace(/ا/g, "") : tok;
+}
+
+function matchesWordRoot(tok, rootAr) {
+  const root = String(rootAr ?? "").trim();
+  if (!root || root === "-") return false;
+  const letters = normAr(root).replace(/\s+/g, "").split("").filter(Boolean);
+  if (letters.length < 2) return false;
+  let matched = 0;
+  let pos = 0;
+  for (const ch of letters) {
+    const idx = tok.indexOf(ch, pos);
+    if (idx !== -1) {
+      matched++;
+      pos = idx + 1;
+    }
+  }
+  return matched >= 2 && (letters.length <= 2 ? matched === 2 : tok.includes(letters[0]) && tok.includes(letters[1]));
+}
+
+const STORY_ENTITY_CHECKS = [
+  { fa: "موسی", vFa: ["موسی"], vAr: ["موسی"] },
+  { fa: "فرعون", vFa: ["فرعون"], vAr: ["فرعون"] },
+  { fa: "هامان", vFa: ["هامان"], vAr: ["همن"] },
+  { fa: "قارون", vFa: ["قارون"], vAr: ["قرون"] },
+  { fa: "شعیب", vFa: ["شعیب"], vAr: ["شعیب"] },
+  { fa: "نوح", vFa: ["نوح"], vAr: ["نوح"] },
+  { fa: "ابراهیم", vFa: ["ابراهیم"], vAr: ["ابرهیم"] },
+  { fa: "لوط", vFa: ["لوط"], vAr: ["لوط"] },
+  { fa: "اسحاق", vFa: ["اسحاق"], vAr: ["اسحق"] },
+  { fa: "یعقوب", vFa: ["یعقوب"], vAr: ["یعقوب"] },
+  { fa: "کشتی", vFa: ["کشتی", "سفینه"], vAr: ["السفینه", "فلک"] },
+  { fa: "طوفان", vFa: ["طوفان"], vAr: ["الطوفان"] },
+  { fa: "چاه", vFa: ["چاه"], vAr: ["بئر"] },
+  { fa: "فقیر", vFa: ["فقیر", "نیازمند"], vAr: ["فقیر"] },
+  { fa: "چوپان", vFa: ["چوپان"], vAr: ["رعاء"] },
+  { fa: "نیل", vFa: ["نیل"], vAr: ["الیم"] },
+  { fa: "صندوق", vFa: ["صندوق", "تابوت"], vAr: ["التابوت"] },
+  { fa: "عصا", vFa: ["عصا"], vAr: ["عصا"] },
+  { fa: "عنکبوت", vFa: ["عنکبوت"], vAr: ["العنکبوت"] },
+  { fa: "مدین", vFa: ["مدین"], vAr: ["مدین"] },
+  { fa: "عاد", vFa: ["عاد"], vAr: ["عاد"] },
+  { fa: "ثمود", vFa: ["ثمود"], vAr: ["ثمود"] },
+  { fa: "گوساله", vFa: ["گوساله"], vAr: ["عجل"] },
+  { fa: "سلیمان", vFa: ["سلیمان"], vAr: ["سلیمن"] },
+  { fa: "داوود", vFa: ["داوود", "داود"], vAr: ["داود"] },
+  { fa: "یوسف", vFa: ["یوسف"], vAr: ["یوسف"] },
+  { fa: "مریم", vFa: ["مریم"], vAr: ["مریم"] },
+  { fa: "عیسی", vFa: ["عیسی"], vAr: ["عیسی"] },
+  { fa: "یونس", vFa: ["یونس"], vAr: ["یونس"] },
+  { fa: "ایوب", vFa: ["ایوب"], vAr: ["ایوب"] },
+];
+
+const NEGATIVE_MA_GLOSSES = new Set(["نه", "نیست", "نبود", "و نه", "و نیست", "هیچ", "هیچکس"]);
+const INTERROGATIVE_PERSON_GLOSSES = new Set(["چه کسی", "چه کس", "کیست", "و چه کسی", "و کیست"]);
+
 const reExact = (pattern) => new RegExp(pattern.normalize("NFC"));
 const RE_MAN = reExact("^(?:وَ|فَ)?مَ(?:ّ)?نْ?$");
 const RE_MIN = reExact("^(?:وَ|فَ)?مِ(?:ّ)?ن");
@@ -79,8 +156,7 @@ const RE_ANA = reExact("^أَنَا");
 const RE_ANNA_PL = reExact("^(?:أَنَّا|أَنَّآ|وَأَنَّا)");
 const RE_AAMANNA = reExact("^(?:ءَامَنَّا|آمَنَّا)");
 const RE_LAMMA = reExact("^(?:وَلَمَّا|فَلَمَّا|لَمَّا)ٓ?$");
-const RE_CONTEXT_AR_REF =
-  /(?:در|در\s+ترکیب|در\s+کنار|در\s+عبارت|در\s+آیه|بر\s+سر|همراه|پیش\s+از|پس\s+از|مضاف[\u200C ]?الیه\s+برای|برای)\s+«([^»]+)»/g;
+const RE_ALL_QUOTES = /«([^»]+)»/g;
 
 function hasAny(text, list) {
   const n = normFa(text);
@@ -133,11 +209,14 @@ export async function validateGoldenData(golden, input, options = {}) {
   const goldenVerseByN = new Map((golden?.verses ?? []).map((v) => [v.n, v]));
   const lexByWordId = new Map((golden?.lexicon ?? []).map((l) => [l.wordId, l]));
   const unitGlossMap = new Map(); // `${unitId}||${normFa(gloss)}` -> Set<arNorm>
+  const unitBaseGlossMap = new Map(); // `${unitId}||${normFaBase(gloss)}` -> Set<arNorm>
+  const inputVerses = input?.verses ?? [];
+  const inputVerseByN = new Map(inputVerses.map((v) => [v.n, v]));
 
   let hardCount = 0;
   let sameGlossMeaningCount = 0;
 
-  for (const iv of input?.verses ?? []) {
+  for (const iv of inputVerses) {
     const gv = goldenVerseByN.get(iv.n);
     if (!gv) {
       errors.push(`Missing verse ${iv.n}`);
@@ -174,6 +253,14 @@ export async function validateGoldenData(golden, input, options = {}) {
     }
 
     const verseArNormText = normAr(iv.arText || "");
+    const verseTokensNoMedialAlif = verseArNormText.split(/\s+/).filter(Boolean).map(stripMedialAlif);
+    const windowNums = [iv.n - 1, iv.n, iv.n + 1];
+    const windowArNorm = windowNums
+      .map((n) => normAr(inputVerseByN.get(n)?.arText || ""))
+      .join(" ");
+    const windowFaNorm = windowNums
+      .map((n) => normFa(goldenVerseByN.get(n)?.fa || ""))
+      .join(" ");
     const wordsArr = iv.words ?? [];
 
     for (let idx = 0; idx < wordsArr.length; idx++) {
@@ -257,17 +344,51 @@ export async function validateGoldenData(golden, input, options = {}) {
       ) {
         errors.push(`${w.id}: contradictory multi-sense gloss '${gloss}' is forbidden`);
       }
-      for (const refMatch of metaCombined.matchAll(RE_CONTEXT_AR_REF)) {
-        const q = String(refMatch[1] ?? "").trim();
-        if (!q || /[پچژگ]/.test(q) || !/[\u0621-\u064A]/.test(q)) continue;
-        const tokens = normAr(q).split(/\s+/).filter(Boolean);
-        if (tokens.length === 0 || tokens.every((t) => t.length <= 1)) continue;
-        for (const tok of tokens) {
-          if (tok.length >= 2 && !verseArNormText.includes(tok)) {
+
+      // اسکن همهٔ نقل‌قول‌های عربی در tipFa/trapFa/meaningFa (بدون وابستگی به حرف اضافه)
+      for (const fieldText of [tipFa, trapFa, meaningFa]) {
+        if (!fieldText) continue;
+        for (const refMatch of fieldText.matchAll(RE_ALL_QUOTES)) {
+          const q = String(refMatch[1] ?? "").trim();
+          if (!q || /[پچژگ]/.test(q)) continue;
+          const hasArabicCitationSignal = /[\u064B-\u0652\u0670]/.test(q);
+          if (!hasArabicCitationSignal) continue;
+          const tokens = normAr(q).split(/\s+/).filter(Boolean);
+          if (tokens.length === 0 || tokens.every((t) => t.length <= 1)) continue;
+          const beforeQuote = fieldText.slice(Math.max(0, (refMatch.index ?? 0) - 28), refMatch.index ?? 0);
+          const afterQuote = fieldText.slice((refMatch.index ?? 0) + refMatch[0].length, (refMatch.index ?? 0) + refMatch[0].length + 24);
+          const isExplicitContrast =
+            tokens.length === 1 &&
+            (/(?:نه|با|در\s+برابر|غیر\s+از)\s*$/.test(beforeQuote) || /^\s*\([^)]+\)\s*اشتباه\s+نشود|^\s*اشتباه\s+نشود/.test(afterQuote));
+          if (isExplicitContrast) continue;
+          for (const tok of tokens) {
+            if (tok.length < 2) continue;
+            const tokStem = stripMedialAlif(tok);
+            const inVerse =
+              verseArNormText.includes(tok) ||
+              (tokStem.length >= 2 && verseTokensNoMedialAlif.some((vt) => vt.includes(tokStem))) ||
+              matchesWordRoot(tok, w.rootAr);
+            if (!inVerse) {
+              errors.push(
+                `${w.id}: Arabic quote «${q}» in tip/trap/meaning mentions word '${tok}' absent from verse ${iv.n}`,
+              );
+              break;
+            }
+          }
+        }
+      }
+
+      // اسکن موجودیت‌ها و رویدادهای داستانی فارسی در tipFa و meaningFa (در پنجرهٔ محلی آیه)
+      const tipAndMeaningNorm = normFa(`${tipFa} ${meaningFa}`);
+      if (tipAndMeaningNorm) {
+        for (const entity of STORY_ENTITY_CHECKS) {
+          if (!hasWordBoundary(tipAndMeaningNorm, entity.fa)) continue;
+          const inWindowFa = entity.vFa.some((x) => hasWordBoundary(windowFaNorm, x) || windowFaNorm.includes(normFa(x)));
+          const inWindowAr = entity.vAr.some((x) => windowArNorm.includes(x));
+          if (!inWindowFa && !inWindowAr) {
             errors.push(
-              `${w.id}: contextual reference «${q}» in tip/trap/meaning mentions word '${tok}' absent from verse ${iv.n}`,
+              `${w.id}: tip/meaning references story entity/event '${entity.fa}' absent from verse ${iv.n} context`,
             );
-            break;
           }
         }
       }
@@ -277,18 +398,31 @@ export async function validateGoldenData(golden, input, options = {}) {
       const arNorm = w.arNorm || normAr(w.ar);
       const coveringChunk = chunks.find((c) => w.i >= c.from && w.i <= c.to);
       const clauseFa = coveringChunk?.fa || gv.fa || "";
+      const clauseNorm = normFa(clauseFa);
       const nextWordNorm = wordsArr[idx + 1] ? normAr(wordsArr[idx + 1].ar) : "";
+      const prevWordNorm = idx > 0 ? normAr(wordsArr[idx - 1].ar) : "";
 
-      // مَن / مَّنْ (فتحه روی میم) vs مِن (کسره روی میم)
-      if (RE_MAN.test(arExact)) {
+      // مَن / مَّنْ (فتحه روی میم یا QUL pos=N) vs مِن (کسره روی میم یا QUL pos=P)
+      if (RE_MAN.test(arExact) || (arNorm === "من" && w.pos === "N")) {
         if (["از", "و از", "از میان", "از آن"].includes(glossN)) {
           errors.push(`${w.id} (${w.ar}): مَن with fatha cannot have gloss '${gloss}'`);
         }
         if (!hasAny(gloss, ["کس", "هر کس", "چه کس", "آن که", "آنکه", "آن کس", "کسی"])) {
           errors.push(`${w.id} (${w.ar}): مَن requires person gloss, got '${gloss}'`);
         }
+        if (INTERROGATIVE_PERSON_GLOSSES.has(glossN)) {
+          const isInterrogative =
+            ["سالتهم", "یسئلونک", "سال", "تسئل"].includes(prevWordNorm) ||
+            String(gv.fa ?? "").includes("؟") ||
+            hasAny(gv.fa ?? "", ["چه کسی", "کیست"]);
+          if (!isInterrogative) {
+            errors.push(
+              `${w.id} (${w.ar}): interrogative gloss '${gloss}' does not match non-interrogative context in verse ${iv.n}`,
+            );
+          }
+        }
       }
-      if (RE_MIN.test(arExact) && ["من", "ممن", "ومن", "فمن"].includes(arNorm)) {
+      if ((RE_MIN.test(arExact) || w.pos === "P") && ["من", "ممن", "ومن", "فمن"].includes(arNorm)) {
         if (hasAny(gloss, ["کسی که", "هر کس", "چه کس"])) {
           errors.push(`${w.id} (${w.ar}): مِن with kasra cannot have person gloss '${gloss}'`);
         }
@@ -369,15 +503,31 @@ export async function validateGoldenData(golden, input, options = {}) {
         }
       }
 
-      // مَا موصوله در برابر مَا نافیه
+      // مَا موصوله در برابر مَا نافیه (بر اساس نقش نحوی QUL به‌ازای هر رخداد + بررسی مرز واژه‌ای بافت)
       if (arNorm === "ما") {
-        const clauseHasRelative = hasAny(clauseFa, ["آنچه", "آن چه", "هر چه", "چیزی که", "چیزهایی که"]);
-        const clauseHasNegative = hasAny(clauseFa, ["نیست", "نبود", "نمی", "هیچ", "نه ", "ندار", "نجست", "نگردید"]);
-        if (clauseHasRelative && !clauseHasNegative && ["نه", "نیست", "و نه"].includes(glossN)) {
-          errors.push(`${w.id} (${w.ar}): relative مَا in '${clauseFa}' cannot have negative gloss '${gloss}'`);
-        }
-        if (clauseHasNegative && !clauseHasRelative && hasAny(gloss, ["آنچه", "آن چه"])) {
-          errors.push(`${w.id} (${w.ar}): negative مَا in '${clauseFa}' cannot have relative gloss '${gloss}'`);
+        const isNegativeGloss =
+          NEGATIVE_MA_GLOSSES.has(glossN) ||
+          glossN.startsWith("نه ") ||
+          meaningN.includes("حرف نفی");
+        const isRelativeGloss = hasAny(gloss, ["آنچه", "آن چه", "هر چه", "چیزی که"]);
+
+        if (w.pos === "N" && isNegativeGloss) {
+          errors.push(
+            `${w.id} (${w.ar}): nominal/relative مَا (QUL pos=N) cannot have negative gloss '${gloss}'`,
+          );
+        } else if (w.pos === "P" && isRelativeGloss) {
+          errors.push(
+            `${w.id} (${w.ar}): particle/negative مَا (QUL pos=P) cannot have relative gloss '${gloss}'`,
+          );
+        } else {
+          const clauseHasRelative = hasAny(clauseFa, ["آنچه", "آن چه", "هر چه", "چیزی که", "چیزهایی که"]);
+          const clauseHasNegative = hasNegativeWord(clauseNorm);
+          if (clauseHasRelative && !clauseHasNegative && isNegativeGloss) {
+            errors.push(`${w.id} (${w.ar}): relative مَا in '${clauseFa}' cannot have negative gloss '${gloss}'`);
+          }
+          if (clauseHasNegative && !clauseHasRelative && isRelativeGloss) {
+            errors.push(`${w.id} (${w.ar}): negative مَا in '${clauseFa}' cannot have relative gloss '${gloss}'`);
+          }
         }
       }
 
@@ -388,7 +538,7 @@ export async function validateGoldenData(golden, input, options = {}) {
         }
       }
 
-      // ۵. یکتایی gloss در هر واحد برای جلوگیری از ابهام WORD_FA_TO_AR
+      // ۵. یکتایی gloss (و پایش هم‌پوشانی base بدون پرانتز) در هر واحد
       if (glossN) {
         const uk = `${iv.unitId}||${glossN}`;
         let set = unitGlossMap.get(uk);
@@ -397,6 +547,17 @@ export async function validateGoldenData(golden, input, options = {}) {
           unitGlossMap.set(uk, set);
         }
         set.add(arNorm);
+
+        const baseN = normFaBase(gloss);
+        if (baseN) {
+          const bk = `${iv.unitId}||${baseN}`;
+          let bset = unitBaseGlossMap.get(bk);
+          if (!bset) {
+            bset = new Set();
+            unitBaseGlossMap.set(bk, bset);
+          }
+          bset.add(arNorm);
+        }
       }
     }
   }
@@ -407,6 +568,14 @@ export async function validateGoldenData(golden, input, options = {}) {
       errors.push(
         `Ambiguous WORD_FA_TO_AR gloss '${glossN}' in unit ${unitId} shared by distinct words: ${[...arSet].join(", ")}`,
       );
+    }
+  }
+  for (const [bk, arSet] of unitBaseGlossMap.entries()) {
+    if (arSet.size > 1) {
+      const [unitId, baseN] = bk.split("||");
+      const msg = `Base-gloss overlap '${baseN}' in unit ${unitId} shared by: ${[...arSet].join(", ")}`;
+      if (options.strictBaseGloss) errors.push(msg);
+      else warnings.push(msg);
     }
   }
 

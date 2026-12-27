@@ -5,15 +5,22 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { STRICT_EXACT_HOMOGRAPHS } from "./prepare-golden-input.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
 
 const PLACEHOLDER_TRAPS = new Set(["-", "ندارد", "ندارد.", "هیچ", "ندارند"]);
+const INTERROGATIVE_PERSON_GLOSSES = new Set(["چه کسی", "چه کس", "کیست", "و چه کسی", "و کیست"]);
 
-const STRICT_EXACT_HOMOGRAPHS = new Set([
-  "ان", "من", "وان", "ومن", "انا", "وانا", "ام", "ما", "وما", "فما", "لا", "ولا", "فلا",
-]);
+function normFaKey(text) {
+  return String(text ?? "")
+    .replace(/[\u200C\u200D]/g, "")
+    .replace(/[ي]/g, "ی")
+    .replace(/[ك]/g, "ک")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 function parseCliArgs(argv) {
   let surah = 29;
@@ -51,24 +58,10 @@ function cleanOptionalText(val) {
   return s;
 }
 
-export async function compileGolden(surah = 29) {
-  const slug = surah === 28 ? "qasas" : `s${String(surah).padStart(3, "0")}`;
-  const workRoot = path.join(ROOT_DIR, "content-golden", "work");
-  const sourcesDir = path.join(ROOT_DIR, "content-golden", "sources");
-
-  const input = JSON.parse(await fs.readFile(path.join(workRoot, `${slug}.golden-input.json`), "utf8"));
-
-  const sourceFiles = (await fs.readdir(sourcesDir))
-    .filter(
-      (f) =>
-        f === `surah-${surah}.curated.json` ||
-        new RegExp(`^surah-${surah}\\.(batch|lexicon|overrides).*\\.json$`).test(f),
-    )
-    .sort();
-
-  if (sourceFiles.length === 0) {
-    throw new Error(`No curated source files found in ${sourcesDir} for Surah ${surah}`);
-  }
+export async function compileGoldenFromObjects(input, sourceObjects, options = {}) {
+  const surah = Number(options.surah ?? input?.surah ?? 29);
+  const slug = options.slug ?? (surah === 28 ? "qasas" : `s${String(surah).padStart(3, "0")}`);
+  const writeFile = options.writeFile !== false;
 
   const curatedVerses = new Map();
   const wordLexiconExact = {};
@@ -76,8 +69,7 @@ export async function compileGolden(surah = 29) {
   const wordLexicon = {};
   const wordOverrides = {};
 
-  for (const f of sourceFiles) {
-    const raw = JSON.parse(await fs.readFile(path.join(sourcesDir, f), "utf8"));
+  for (const { fileName: f, data: raw } of sourceObjects) {
     for (const v of raw.verses ?? []) {
       curatedVerses.set(Number(v.n), v);
     }
@@ -112,6 +104,7 @@ export async function compileGolden(surah = 29) {
   const goldenVerses = [];
   const goldenLexicon = [];
   const missingWords = [];
+  const contextErrors = [];
   const matchedExactKeys = new Set();
   const matchedOverrideKeys = new Set();
 
@@ -128,7 +121,9 @@ export async function compileGolden(surah = 29) {
       ...(Array.isArray(cv.distractorsFa) && cv.distractorsFa.length > 0 ? { distractorsFa: cv.distractorsFa } : {}),
     });
 
-    for (const w of iv.words) {
+    const wordsArr = iv.words ?? [];
+    for (let idx = 0; idx < wordsArr.length; idx++) {
+      const w = wordsArr[idx];
       const arExact = normalizeArExact(w.ar);
       const exactHit = Object.prototype.hasOwnProperty.call(wordLexiconExact, arExact);
       if (exactHit) matchedExactKeys.add(arExact);
@@ -146,6 +141,21 @@ export async function compileGolden(surah = 29) {
       if (!merged || !merged.gloss || !merged.meaningFa) {
         missingWords.push({ wordId: w.id, verse: iv.n, ar: w.ar, arNorm: w.arNorm });
         continue;
+      }
+
+      if ((w.arNorm === "من" || w.arNorm === "ومن") && !overrideHit && INTERROGATIVE_PERSON_GLOSSES.has(normFaKey(merged.gloss))) {
+        const prevWordNorm = idx > 0 ? normalizeArWord(wordsArr[idx - 1].ar) : "";
+        const verseFa = String(cv.fa ?? "");
+        const hasInterrogativeCue =
+          ["سالتهم", "یسئلونک", "سال", "تسئل"].includes(prevWordNorm) ||
+          verseFa.includes("؟") ||
+          verseFa.includes("چه کسی") ||
+          verseFa.includes("کیست");
+        if (!hasInterrogativeCue) {
+          contextErrors.push(
+            `Contextual wordOverride required for polysemous exact form '${w.ar}' at ${w.id} (verse ${iv.n}): exact gloss '${merged.gloss}' is interrogative in a non-interrogative verse`,
+          );
+        }
       }
 
       const hard = Boolean(merged.hard);
@@ -180,14 +190,19 @@ export async function compileGolden(surah = 29) {
       `Missing Surah-native lexicon entries for ${missingWords.length} words (first 5: ${JSON.stringify(missingWords.slice(0, 5))})`,
     );
   }
+  if (contextErrors.length > 0) {
+    throw new Error(contextErrors.join("\n"));
+  }
 
   const exactTotal = Object.keys(wordLexiconExact).length;
   const overridesTotal = Object.keys(wordOverrides).length;
   const unusedExact = Object.keys(wordLexiconExact).filter((k) => !matchedExactKeys.has(k));
   const unusedOverrides = Object.keys(wordOverrides).filter((k) => !matchedOverrideKeys.has(k));
-  console.log(
-    `🎯 Exact keys matched: ${matchedExactKeys.size}/${exactTotal} | Overrides matched: ${matchedOverrideKeys.size}/${overridesTotal}`,
-  );
+  if (writeFile) {
+    console.log(
+      `🎯 Exact keys matched: ${matchedExactKeys.size}/${exactTotal} | Overrides matched: ${matchedOverrideKeys.size}/${overridesTotal}`,
+    );
+  }
   if (unusedExact.length > 0 || unusedOverrides.length > 0) {
     throw new Error(
       `Unmatched lexicon keys detected (exact unused=${unusedExact.length}: ${unusedExact.join(", ")}; overrides unused=${unusedOverrides.length}: ${unusedOverrides.join(", ")})`,
@@ -206,8 +221,10 @@ export async function compileGolden(surah = 29) {
   };
 
   const outPath = path.join(ROOT_DIR, "content-golden", `surah-${surah}.golden.json`);
-  await fs.writeFile(outPath, JSON.stringify(outObj, null, 2), "utf8");
-  console.log(`🎉 Compiled Golden Data: ${outPath} (${goldenVerses.length} verses, ${goldenLexicon.length} lexicon entries)`);
+  if (writeFile) {
+    await fs.writeFile(outPath, JSON.stringify(outObj, null, 2), "utf8");
+    console.log(`🎉 Compiled Golden Data: ${outPath} (${goldenVerses.length} verses, ${goldenLexicon.length} lexicon entries)`);
+  }
   return {
     outPath,
     versesCount: goldenVerses.length,
@@ -216,7 +233,41 @@ export async function compileGolden(surah = 29) {
     exactTotal,
     overridesMatched: matchedOverrideKeys.size,
     overridesTotal,
+    golden: outObj,
   };
+}
+
+export async function compileGolden(surah = 29, options = {}) {
+  const slug = surah === 28 ? "qasas" : `s${String(surah).padStart(3, "0")}`;
+  const workRoot = path.join(ROOT_DIR, "content-golden", "work");
+  const sourcesDir = path.join(ROOT_DIR, "content-golden", "sources");
+
+  const input = JSON.parse(await fs.readFile(path.join(workRoot, `${slug}.golden-input.json`), "utf8"));
+
+  const sourceFiles = (await fs.readdir(sourcesDir))
+    .filter(
+      (f) =>
+        f === `surah-${surah}.curated.json` ||
+        new RegExp(`^surah-${surah}\\.(batch|lexicon|overrides).*\\.json$`).test(f),
+    )
+    .sort();
+
+  if (sourceFiles.length === 0) {
+    throw new Error(`No curated source files found in ${sourcesDir} for Surah ${surah}`);
+  }
+
+  const sourceObjects = await Promise.all(
+    sourceFiles.map(async (fileName) => ({
+      fileName,
+      data: JSON.parse(await fs.readFile(path.join(sourcesDir, fileName), "utf8")),
+    })),
+  );
+
+  return compileGoldenFromObjects(input, sourceObjects, {
+    surah,
+    slug,
+    writeFile: options.writeFile !== false,
+  });
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

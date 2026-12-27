@@ -154,7 +154,7 @@ describe("structuralGen (deterministic zero-risk structural question generator)"
     const v9 = verses29.find((v) => v.n === 9)!;
     const v58 = verses29.find((v) => v.n === 58)!;
 
-    for (const seed of [1, 7, 42, 99]) {
+    for (const seed of Array.from({ length: 50 }, (_, i) => i + 1)) {
       const q9 = genEndingChoice(v9, verses29, sim29, {
         surah: 29,
         unitId: "s29_u_p397a",
@@ -185,25 +185,27 @@ describe("structuralGen (deterministic zero-risk structural question generator)"
         expect(rivals).toHaveLength(0);
       }
 
-      for (const v of qasasVerses) {
-        const q = genEndingChoice(v, qasasVerses, similarity, {
-          surah: 28,
-          unitId: "u",
-          stage: 3,
-          seed,
-        }) as unknown as (Question & { stem: { openingAr: string }; answer: string; options: { id: string; ar: string }[] }) | null;
-        if (!q) continue;
-        const openNorm = normalizeArabic(q.stem.openingAr);
-        const ansNorm = normalizeArabic(q.options.find((o) => o.id === q.answer)?.ar ?? "");
-        const diffEndingRivals = qasasVerses.filter(
-          (o) =>
-            o.n !== v.n &&
-            normalizeArabic(o.arText).startsWith(openNorm + " ") &&
-            normalizeArabic(o.words.slice(-2).map((w) => w.ar).join(" ")) !== ansNorm &&
-            normalizeArabic(o.words.slice(-3).map((w) => w.ar).join(" ")) !== ansNorm,
-        );
-        expect(diffEndingRivals).toHaveLength(0);
+      if (seed <= 4) {
+        for (const v of qasasVerses) {
+          const q = genEndingChoice(v, qasasVerses, similarity, {
+            surah: 28,
+            unitId: "u",
+            stage: 3,
+            seed,
+          }) as unknown as (Question & { stem: { openingAr: string }; answer: string; options: { id: string; ar: string }[] }) | null;
+          if (!q) continue;
+          const openNorm = normalizeArabic(q.stem.openingAr);
+          const ansNorm = normalizeArabic(q.options.find((o) => o.id === q.answer)?.ar ?? "");
+          const diffEndingRivals = qasasVerses.filter(
+            (o) =>
+              o.n !== v.n &&
+              normalizeArabic(o.arText).startsWith(openNorm + " ") &&
+              normalizeArabic(o.words.slice(-2).map((w) => w.ar).join(" ")) !== ansNorm &&
+              normalizeArabic(o.words.slice(-3).map((w) => w.ar).join(" ")) !== ansNorm,
+          );
+          expect(diffEndingRivals).toHaveLength(0);
+        }
       }
     }
-  });
+  }, 45_000);
 });

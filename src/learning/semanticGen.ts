@@ -118,10 +118,17 @@ function verseWordsList(v: BaseVerse): { i: number; ar: string; id?: string }[] 
 
 function normalizeFa(text: string): string {
   return String(text ?? "")
+    .replace(/[\u200C\u200D]/g, "")
     .replace(/[ي]/g, "ی")
     .replace(/[ك]/g, "ک")
     .replace(/[.,،؛:؟!«»()[\]\s]+/g, " ")
     .trim();
+}
+
+export function normalizeFaBase(text: string): string {
+  const stripped = String(text ?? "").replace(/\([^)]*\)/g, "");
+  const base = normalizeFa(stripped);
+  return base || normalizeFa(text);
 }
 
 function buildWordIndexMap(
@@ -260,19 +267,24 @@ export function genWordArToFa(
   if (!target.ar || !target.gloss) return null;
   const rand = rng((opts.seed ?? 1) + target.verse * 131 + target.wordIndex * 17);
   const usedNorm = new Set<string>([normalizeFa(target.gloss)]);
+  const usedBase = new Set<string>([normalizeFaBase(target.gloss)]);
 
   const distractors: Array<{ fa: string; tag: string }> = [];
   for (const d of target.distractorsFa ?? []) {
     const norm = normalizeFa(d);
-    if (norm && !usedNorm.has(norm)) {
+    const base = normalizeFaBase(d);
+    if (norm && base && !usedNorm.has(norm) && !usedBase.has(base)) {
       usedNorm.add(norm);
+      usedBase.add(base);
       distractors.push({ fa: d, tag: "near_miss" });
     }
   }
   if (distractors.length < 3 && target.trapFa && target.trapFa.length <= 65) {
     const norm = normalizeFa(target.trapFa);
-    if (norm && !usedNorm.has(norm)) {
+    const base = normalizeFaBase(target.trapFa);
+    if (norm && base && !usedNorm.has(norm) && !usedBase.has(base)) {
       usedNorm.add(norm);
+      usedBase.add(base);
       distractors.push({ fa: target.trapFa, tag: "false_friend" });
     }
   }
@@ -293,8 +305,10 @@ export function genWordArToFa(
   for (const cand of [...samePosUnit, ...samePosAll, ...fallbackAll]) {
     if (distractors.length >= 3) break;
     const norm = normalizeFa(cand.gloss);
-    if (!norm || usedNorm.has(norm)) continue;
+    const base = normalizeFaBase(cand.gloss);
+    if (!norm || !base || usedNorm.has(norm) || usedBase.has(base)) continue;
     usedNorm.add(norm);
+    usedBase.add(base);
     distractors.push({
       fa: cand.gloss,
       tag: cand.unitId === target.unitId ? "neighbor_word" : "neighbor_verse",
@@ -371,11 +385,12 @@ export function genWordFaToAr(
   );
 
   const targetFaNorm = normalizeFa(target.gloss);
+  const targetFaBase = normalizeFaBase(target.gloss);
   const distractors: Array<{ ar: string; tag: string }> = [];
   for (const cand of [...samePosUnit, ...samePosAll, ...fallbackAll]) {
     if (distractors.length >= 3) break;
     if (!cand.arNorm || usedAr.has(cand.arNorm)) continue;
-    if (normalizeFa(cand.gloss) === targetFaNorm) continue;
+    if (normalizeFa(cand.gloss) === targetFaNorm || normalizeFaBase(cand.gloss) === targetFaBase) continue;
     usedAr.add(cand.arNorm);
     distractors.push({
       ar: cand.ar,
@@ -450,11 +465,14 @@ export function genMatchWords(
   const unique: WordEntry[] = [];
   const usedAr = new Set<string>();
   const usedFa = new Set<string>();
+  const usedFaBase = new Set<string>();
   for (const e of ordered) {
     const faNorm = normalizeFa(e.gloss);
-    if (!e.arNorm || !faNorm || usedAr.has(e.arNorm) || usedFa.has(faNorm)) continue;
+    const faBase = normalizeFaBase(e.gloss);
+    if (!e.arNorm || !faNorm || !faBase || usedAr.has(e.arNorm) || usedFa.has(faNorm) || usedFaBase.has(faBase)) continue;
     usedAr.add(e.arNorm);
     usedFa.add(faNorm);
+    usedFaBase.add(faBase);
     unique.push(e);
   }
 
@@ -466,7 +484,7 @@ export function genMatchWords(
   if (picked.length < 3) return null;
 
   const extra = shuffle(
-    allEntries.filter((e) => !usedFa.has(normalizeFa(e.gloss))),
+    allEntries.filter((e) => !usedFa.has(normalizeFa(e.gloss)) && !usedFaBase.has(normalizeFaBase(e.gloss))),
     rand,
   )[0];
 

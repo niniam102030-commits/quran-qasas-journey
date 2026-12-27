@@ -17,10 +17,13 @@ import {
   generateSemanticReviewQuestionForCard,
   generateSemanticStageQuestions,
   generateSemanticUnitQuestions,
+  normalizeFaBase,
 } from "../semanticGen";
 import type { SimilarityMap } from "../structuralGen";
 // @ts-expect-error ESM validation script has no TypeScript declaration file
 import { validateGoldenData } from "../../../scripts/validate-golden.mjs";
+// @ts-expect-error ESM compile script has no TypeScript declaration file
+import { compileGoldenFromObjects, normalizeArWord } from "../../../scripts/compile-golden.mjs";
 
 async function loadSurah29Pack(): Promise<SurahPackFile> {
   const gz = await fs.readFile(path.resolve(process.cwd(), "release", "packs", "surah-29.pack.json.gz"));
@@ -512,4 +515,167 @@ describe("semanticGen (Golden Data Stage 1-2 generator)", () => {
     expect(res.errors.some((e: string) => e.includes("w99_001_004") && e.includes("إِنَّ"))).toBe(true);
     expect(res.errors.some((e: string) => e.includes("w99_001_001") && e.includes("absent from verse 1"))).toBe(true);
   });
+
+  it("blocks all 6 relative مَا occurrences individually, all 3 absent-tip forms, لو fallback, and missing w29_040_005 override", async () => {
+    const pack = await loadSurah29Pack();
+    const goldenRaw = await fs.readFile(path.resolve(process.cwd(), "content-golden", "surah-29.golden.json"), "utf8");
+    const goldenBase = JSON.parse(goldenRaw) as {
+      schema: string;
+      surah: number;
+      verses: Array<{ n: number; unitId: string; fa: string; chunks: Array<{ from: number; to: number; fa: string }> }>;
+      lexicon: Array<Record<string, unknown>>;
+    };
+    const unitByVerse = new Map<number, string>();
+    for (const u of pack.base.unitsPlan) {
+      for (let vn = u.verseFrom; vn <= u.verseTo; vn++) unitByVerse.set(vn, u.id);
+    }
+    const validationInput = {
+      verses: pack.base.verses.map((bv) => ({
+        n: bv.n,
+        unitId: unitByVerse.get(bv.n) || "",
+        arText: bv.arText,
+        words: (bv.words ?? []).map((w) => ({
+          id: w.id,
+          i: w.i,
+          ar: w.ar,
+          pos: pack.morphology?.[w.id]?.pos || "",
+          rootAr: pack.morphology?.[w.id]?.rootAr || "-",
+        })),
+      })),
+    };
+
+    const s28Empty = { tips: new Set<string>(), traps: new Set<string>() };
+    // ۱) هر شش رخداد مَا موصوله در عنکبوت (به‌ویژه آیات ۸، ۴۵، ۵۲) به‌تنهایی با gloss «نه» باید رد شوند
+    for (const wid of ["w29_008_009", "w29_042_004", "w29_045_002", "w29_045_020", "w29_052_008", "w29_055_011"]) {
+      const gClone = structuredClone(goldenBase);
+      const entry = gClone.lexicon.find((l) => l.wordId === wid)!;
+      entry.gloss = "نه";
+      const res = await validateGoldenData(gClone, validationInput, { surah: 29, surah28Sets: s28Empty });
+      expect(res.ok).toBe(false);
+      expect(res.errors.some((e: string) => e.includes(wid) && e.includes("pos=N"))).toBe(true);
+    }
+
+    // ۲) هر سه شکل نکتهٔ ارجاع به غایب در آیهٔ ۲ باید رد شوند
+    const absentTips = [
+      "اشاره به فقیر کنار چاه است",
+      "«تَقْتُلُوهُ» نشان‌دهندهٔ نهی است",
+      "اشاره به کشتی نوح و طوفان دارد",
+    ];
+    for (const badTip of absentTips) {
+      const gClone = structuredClone(goldenBase);
+      const entry = gClone.lexicon.find((l) => l.wordId === "w29_002_007")!;
+      entry.tipFa = badTip;
+      const res = await validateGoldenData(gClone, validationInput, { surah: 29, surah28Sets: s28Empty });
+      expect(res.ok).toBe(false);
+      expect(res.errors.some((e: string) => e.includes("w29_002_007"))).toBe(true);
+    }
+
+    // ۳) آزمایش کامپایلر: fallback عمومی «لو» و حذف override آیهٔ ۴۰ (w29_040_005)
+    const sourcesDir = path.resolve(process.cwd(), "content-golden", "sources");
+    const sourceFiles = (await fs.readdir(sourcesDir))
+      .filter((f) => /^surah-29\.(batch|lexicon|overrides).*\.json$/.test(f))
+      .sort();
+    const sourceObjects = await Promise.all(
+      sourceFiles.map(async (fileName) => ({
+        fileName,
+        data: JSON.parse(await fs.readFile(path.join(sourcesDir, fileName), "utf8")),
+      })),
+    );
+    const compileInput = {
+      surah: 29,
+      nameAr: pack.nameAr,
+      nameFa: pack.nameFa,
+      versesCount: pack.verses,
+      verses: validationInput.verses.map((v) => ({
+        ...v,
+        words: v.words.map((w) => ({ ...w, arNorm: normalizeArWord(w.ar) })),
+      })),
+    };
+
+    const withLawFallback = structuredClone(sourceObjects);
+    withLawFallback[0].data.wordLexicon = { ...(withLawFallback[0].data.wordLexicon ?? {}), لو: { gloss: "اگر", meaningFa: "اگر", hard: false } };
+    await expect(
+      compileGoldenFromObjects(compileInput, withLawFallback, { surah: 29, writeFile: false }),
+    ).rejects.toThrow(/homograph 'لو'/);
+
+    const withoutV40Override = structuredClone(sourceObjects);
+    for (const s of withoutV40Override) {
+      if (s.data.wordOverrides?.w29_040_005) delete s.data.wordOverrides.w29_040_005;
+    }
+    await expect(
+      compileGoldenFromObjects(compileInput, withoutV40Override, { surah: 29, writeFile: false }),
+    ).rejects.toThrow(/w29_040_005/);
+
+    const gV40Bad = structuredClone(goldenBase);
+    gV40Bad.lexicon.find((l) => l.wordId === "w29_040_005")!.gloss = "چه کسی";
+    const resV40 = await validateGoldenData(gV40Bad, validationInput, { surah: 29, surah28Sets: s28Empty });
+    expect(resV40.ok).toBe(false);
+    expect(resV40.errors.some((e: string) => e.includes("w29_040_005") && e.includes("interrogative"))).toBe(true);
+  }, 20_000);
+
+  it("produces zero parenthetical base-gloss competitors across 50 seeds on all 16 Surah 29 units", async () => {
+    const pack = await loadSurah29Pack();
+    const allVerses = pack.base.verses as unknown as BaseVerse[];
+    const units = pack.base.unitsPlan;
+    const similarity = pack.base.similarity as SimilarityMap;
+    const morphology = pack.morphology as Record<string, QulMorphologyEntry>;
+
+    const allLexicon: LexiconRow[] = [];
+    const allChunks: ChunkRow[] = [];
+    for (const part of pack.mergedParts ?? []) {
+      for (const l of part.lexicon ?? []) {
+        allLexicon.push({ ...l, unitId: part.unitId } as unknown as LexiconRow);
+      }
+      for (const c of part.chunks ?? []) {
+        allChunks.push({ ...c, id: `${part.unitId}:${c.verse}`, unitId: part.unitId } as unknown as ChunkRow);
+      }
+    }
+    const baseByWordId = new Map(allLexicon.map((l) => [String(l.wordId), normalizeFaBase(String(l.gloss ?? ""))]));
+
+    let baseCollisions = 0;
+    for (let seed = 1; seed <= 50; seed++) {
+      for (const u of units) {
+        const unitVerses = allVerses.filter((v) => v.n >= u.verseFrom && v.n <= u.verseTo);
+        const unitLexicon = allLexicon.filter((l) => l.unitId === u.id);
+        const unitChunks = allChunks.filter((c) => c.unitId === u.id);
+        const qs = generateSemanticStageQuestions({
+          surah: 29,
+          unitId: u.id,
+          stage: 1,
+          unitVerses,
+          allVerses,
+          unitLexicon,
+          allLexicon,
+          unitChunks,
+          allChunks,
+          morphology,
+          similarity,
+          seed,
+        });
+        for (const q of qs) {
+          if (q.type === "WORD_AR_TO_FA") {
+            const opts = (q.options as Array<{ fa?: string }>) ?? [];
+            const bases = opts.map((o) => normalizeFaBase(o.fa ?? ""));
+            if (new Set(bases).size !== opts.length) baseCollisions++;
+          } else if (q.type === "WORD_FA_TO_AR") {
+            const targetWid = String((q.stem as { wordId?: string } | undefined)?.wordId ?? "");
+            const targetBase = baseByWordId.get(targetWid) ?? "";
+            const opts = (q.options as Array<{ id: string; ar?: string }>) ?? [];
+            for (const o of opts) {
+              if (o.id === q.answer) continue;
+              const optEntry = unitLexicon.find((l) => l.ar === o.ar) ?? allLexicon.find((l) => l.ar === o.ar);
+              if (optEntry && normalizeFaBase(String(optEntry.gloss ?? "")) === targetBase) {
+                baseCollisions++;
+              }
+            }
+          } else if (q.type === "MATCH_WORDS") {
+            const right = (q.right as Array<{ fa?: string }>) ?? [];
+            const bases = right.map((r) => normalizeFaBase(r.fa ?? ""));
+            if (new Set(bases).size !== right.length) baseCollisions++;
+          }
+        }
+      }
+    }
+    expect(baseCollisions).toBe(0);
+  }, 45_000);
 });
