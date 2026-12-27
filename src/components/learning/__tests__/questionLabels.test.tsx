@@ -154,6 +154,28 @@ describe("QuestionRenderer helpers for ayah opening & verseNumber goal", () => {
         verseNumberEnabled: true,
       }),
     ).toBe("حرکت آخر کلمهٔ داخل « » هنگام خواندن پیوسته کدام است؟");
+
+    expect(
+      buildClearQuestionPrompt({
+        id: "q_ctx_ar",
+        type: "WORD_AR_TO_FA",
+        shape: "choice",
+        framedAr: "مَا",
+        hasWordContext: true,
+        verseNumberEnabled: true,
+      }),
+    ).toBe("معنای کلمهٔ مشخص‌شده در عبارت زیر چیست؟");
+
+    expect(
+      buildClearQuestionPrompt({
+        id: "q_ctx_fa",
+        type: "WORD_FA_TO_AR",
+        shape: "choice",
+        hasFramedFa: true,
+        hasWordContext: true,
+        verseNumberEnabled: true,
+      }),
+    ).toBe("کدام کلمه در جای خالیِ عبارت زیر این معنا را دارد؟");
   });
 
   it("humanizeExplanationFa cleans awkward find-and-replace translation artifacts", () => {

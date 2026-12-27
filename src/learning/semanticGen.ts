@@ -9,6 +9,11 @@ import { normalizeArabic } from "./mutashabihat";
 import { rng, shuffle } from "./sessionPlanner";
 import type { SimilarityMap } from "./structuralGen";
 import { isGloballyMastered, normalizeVocabKey, type GlobalVocabRecord } from "./globalVocab";
+import {
+  buildWordContextSnippet,
+  isContextDependentWord,
+  type WordContextSnippet,
+} from "./wordContext";
 
 export const SEMANTIC_QUESTION_TYPES: ReadonlySet<QuestionType> = new Set([
   "WORD_AR_TO_FA",
@@ -49,6 +54,49 @@ interface SemanticGenOpts {
   unitId: string;
   stage: 1 | 2;
   seed?: number;
+  verseWordsByVerse?: ReadonlyMap<number, readonly { i: number; ar: string }[]>;
+  glossVariantsByArNorm?: ReadonlyMap<string, number>;
+}
+
+function countGlossVariantsByArNorm(allEntries: readonly WordEntry[]): Map<string, number> {
+  const byNorm = new Map<string, Set<string>>();
+  for (const e of allEntries) {
+    if (!e.arNorm || !e.gloss) continue;
+    let set = byNorm.get(e.arNorm);
+    if (!set) {
+      set = new Set<string>();
+      byNorm.set(e.arNorm, set);
+    }
+    set.add(normalizeFa(e.gloss));
+  }
+  const counts = new Map<string, number>();
+  for (const [k, set] of byNorm) counts.set(k, set.size);
+  return counts;
+}
+
+function resolveWordContext(
+  target: WordEntry,
+  allEntries: readonly WordEntry[],
+  opts: SemanticGenOpts,
+): WordContextSnippet | null {
+  let variantCount = opts.glossVariantsByArNorm?.get(target.arNorm);
+  if (variantCount === undefined) {
+    const distinct = new Set<string>();
+    for (const e of allEntries) {
+      if (e.arNorm === target.arNorm && e.gloss) distinct.add(normalizeFa(e.gloss));
+    }
+    variantCount = distinct.size;
+  }
+  if (!isContextDependentWord(target.ar, { pos: target.pos, glossVariantCount: variantCount })) {
+    return null;
+  }
+  const words =
+    opts.verseWordsByVerse?.get(target.verse) ??
+    allEntries
+      .filter((e) => e.verse === target.verse)
+      .sort((a, b) => a.wordIndex - b.wordIndex)
+      .map((e) => ({ i: e.wordIndex, ar: e.ar }));
+  return buildWordContextSnippet(words, target.wordIndex);
 }
 
 const farsiDigits = "۰۱۲۳۴۵۶۷۸۹";
@@ -267,6 +315,19 @@ export function genWordArToFa(
     return { id, fa: o.fa };
   });
 
+  const ctx = resolveWordContext(target, allEntries, opts);
+  const stem: Record<string, unknown> = {
+    wordId: target.wordId,
+    ar: target.ar,
+    verse: target.verse,
+  };
+  if (ctx) {
+    if (ctx.beforeAr) stem.contextBefore = ctx.beforeAr;
+    if (ctx.afterAr) stem.contextAfter = ctx.afterAr;
+    if (ctx.hasMoreBefore) stem.contextHasMoreBefore = true;
+    if (ctx.hasMoreAfter) stem.contextHasMoreAfter = true;
+  }
+
   const tip = target.tipFa ? ` ${target.tipFa}` : "";
   return {
     id: `sem_s${opts.surah}_${opts.unitId}_st${opts.stage}_WAF_${target.wordId}`,
@@ -278,7 +339,7 @@ export function genWordArToFa(
     difficulty: target.hard ? 2 : 1,
     targets: [formatSurahCardKey("w", target.wordId, opts.surah)],
     promptFa: `معنای «${target.ar}» در آیه ${toFarsi(target.verse)} چیست؟`,
-    stem: { wordId: target.wordId, ar: target.ar, verse: target.verse },
+    stem,
     options,
     answer,
     distractorTags,
@@ -336,6 +397,19 @@ export function genWordFaToAr(
     return { id, ar: o.ar };
   });
 
+  const ctx = resolveWordContext(target, allEntries, opts);
+  const stem: Record<string, unknown> = {
+    wordId: target.wordId,
+    fa: target.gloss,
+    verse: target.verse,
+  };
+  if (ctx) {
+    if (ctx.beforeAr) stem.contextBefore = ctx.beforeAr;
+    if (ctx.afterAr) stem.contextAfter = ctx.afterAr;
+    if (ctx.hasMoreBefore) stem.contextHasMoreBefore = true;
+    if (ctx.hasMoreAfter) stem.contextHasMoreAfter = true;
+  }
+
   return {
     id: `sem_s${opts.surah}_${opts.unitId}_st${opts.stage}_WFA_${target.wordId}`,
     unitId: opts.unitId,
@@ -346,7 +420,7 @@ export function genWordFaToAr(
     difficulty: target.hard ? 2 : 1,
     targets: [formatSurahCardKey("w", target.wordId, opts.surah)],
     promptFa: `کدام کلمه در آیه ${toFarsi(target.verse)} به معنای «${target.gloss}» است؟`,
-    stem: { wordId: target.wordId, fa: target.gloss, verse: target.verse },
+    stem,
     options,
     answer,
     distractorTags,
@@ -360,9 +434,17 @@ export function genMatchWords(
   opts: SemanticGenOpts & { groupIndex?: number },
 ): QuestionRow | null {
   const rand = rng((opts.seed ?? 1) + (opts.groupIndex ?? 0) * 97 + 41);
+  const glossVariants = opts.glossVariantsByArNorm ?? countGlossVariantsByArNorm(allEntries);
+  const isCtx = (e: WordEntry) =>
+    isContextDependentWord(e.ar, {
+      pos: e.pos,
+      glossVariantCount: glossVariants.get(e.arNorm) ?? 1,
+    });
   const ordered = [
-    ...unitEntries.filter((e) => e.hard),
-    ...unitEntries.filter((e) => !e.hard),
+    ...unitEntries.filter((e) => !isCtx(e) && e.hard),
+    ...unitEntries.filter((e) => !isCtx(e) && !e.hard),
+    ...unitEntries.filter((e) => isCtx(e) && e.hard),
+    ...unitEntries.filter((e) => isCtx(e) && !e.hard),
   ];
 
   const unique: WordEntry[] = [];
@@ -388,7 +470,16 @@ export function genMatchWords(
     rand,
   )[0];
 
-  const left = picked.map((p, idx) => ({ id: `l${idx + 1}`, ar: p.ar }));
+  const left = picked.map((p, idx) => {
+    const ctx = isCtx(p) ? resolveWordContext(p, allEntries, opts) : null;
+    const item: { id: string; ar: string; contextBefore?: string; contextAfter?: string } = {
+      id: `l${idx + 1}`,
+      ar: p.ar,
+    };
+    if (ctx?.beforeAr) item.contextBefore = ctx.beforeAr;
+    if (ctx?.afterAr) item.contextAfter = ctx.afterAr;
+    return item;
+  });
   const rightPool = [
     ...picked.map((p, idx) => ({ origIdx: idx, fa: p.gloss, isDistractor: false })),
     ...(extra ? [{ origIdx: -1, fa: extra.gloss, isDistractor: true }] : []),
@@ -817,11 +908,22 @@ export function generateSemanticStageQuestions(input: {
   const push = (q: QuestionRow | null) => {
     if (q) out.push(q);
   };
-  const opts: SemanticGenOpts = { surah, unitId, stage, seed };
+  const verseWordsByVerse = new Map<number, readonly { i: number; ar: string }[]>(
+    allVerses.map((v) => [v.n, verseWordsList(v)]),
+  );
+  const glossVariantsByArNorm = countGlossVariantsByArNorm(allEntries);
+  const opts: SemanticGenOpts = {
+    surah,
+    unitId,
+    stage,
+    seed,
+    verseWordsByVerse,
+    glossVariantsByArNorm,
+  };
 
   if (stage === 1) {
     const uniqueWords: WordEntry[] = [];
-    const seenAr = new Set<string>();
+    const seenSense = new Set<string>();
     const nowMs = Date.now();
     const scorePriority = (e: WordEntry) => {
       const mastered = isGloballyMastered(globalVocabMastery?.[normalizeVocabKey(e.ar)], nowMs);
@@ -831,8 +933,9 @@ export function generateSemanticStageQuestions(input: {
     };
     const prioritized = unitEntries.slice().sort((a, b) => scorePriority(a) - scorePriority(b));
     for (const e of prioritized) {
-      if (seenAr.has(e.arNorm)) continue;
-      seenAr.add(e.arNorm);
+      const senseKey = `${e.arNorm}::${normalizeFa(e.gloss)}`;
+      if (seenSense.has(senseKey)) continue;
+      seenSense.add(senseKey);
       uniqueWords.push(e);
     }
 
@@ -917,7 +1020,18 @@ export function generateSemanticReviewQuestionForCard(input: {
     const entry = byWordId.get(parsed.targetId) ?? byWordId.get(`s${input.surah}_${parsed.targetId}`);
     if (!entry) return null;
     const unitEntries = allEntries.filter((e) => e.unitId === entry.unitId);
-    const opts: SemanticGenOpts = { surah: input.surah, unitId: entry.unitId, stage: 1, seed: input.seed };
+    const verseWordsByVerse = new Map<number, readonly { i: number; ar: string }[]>(
+      input.allVerses.map((v) => [v.n, verseWordsList(v)]),
+    );
+    const glossVariantsByArNorm = countGlossVariantsByArNorm(allEntries);
+    const opts: SemanticGenOpts = {
+      surah: input.surah,
+      unitId: entry.unitId,
+      stage: 1,
+      seed: input.seed,
+      verseWordsByVerse,
+      glossVariantsByArNorm,
+    };
     return (
       genWordArToFa(entry, unitEntries, allEntries, opts) ??
       genWordFaToAr(entry, unitEntries, allEntries, opts)

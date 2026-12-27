@@ -2,6 +2,7 @@
 // منطق خالص ساخت زمان‌اجرای فلش‌کارت معکوس معنا (فارسی ← عربی) برای مرحلهٔ ۲ (L6)
 import type { QuestionRow } from "../db/learningDb";
 import { rng, shuffle, type PlannerQuestion } from "./sessionPlanner";
+import { isContextDependentWord } from "./wordContext";
 
 export interface ReverseLexiconInput {
   wordId: string;
@@ -13,7 +14,7 @@ export interface ReverseLexiconInput {
 
 export interface ReverseVocabQuestion extends PlannerQuestion, QuestionRow {
   promptFa: string;
-  stem: { fa: string };
+  stem: { fa: string; wordId?: string };
   options: { id: string; ar: string }[];
   answer: string;
   distractorTags: Record<string, string>;
@@ -50,7 +51,9 @@ export function buildReverseVocabQuestions(
   if (pool.length < 4) return [];
 
   const rand = rng(seed);
-  const chosenTargets = shuffle(pool, rand).slice(0, Math.min(count, pool.length));
+  const unambiguousPool = pool.filter((w) => !isContextDependentWord(w.ar));
+  const candidateTargets = unambiguousPool.length >= count ? unambiguousPool : pool;
+  const chosenTargets = shuffle(candidateTargets, rand).slice(0, Math.min(count, candidateTargets.length));
   const out: ReverseVocabQuestion[] = [];
 
   for (const target of chosenTargets) {
@@ -91,7 +94,7 @@ export function buildReverseVocabQuestions(
       difficulty: 2,
       targets: [`w:${target.wordId}`],
       promptFa: "کدام کلمهٔ قرآنی این معنا را دارد؟",
-      stem: { fa: target.meaningFa },
+      stem: { fa: target.meaningFa, wordId: target.wordId },
       options,
       answer: "o1",
       distractorTags: {

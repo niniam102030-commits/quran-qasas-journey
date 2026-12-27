@@ -12,6 +12,12 @@ import { buildClearQuestionPrompt, cleanFallbackPrompt, hasQuranicMarks } from "
 import { shuffleItems, shuffleMatchRight, shuffleOrderBank } from "./questionShuffle";
 import { formatQuranDisplay, isPersianLabelInArSlot } from "../../utils/quranDisplay";
 import {
+  buildWordContextSnippet,
+  extractWordIdRef,
+  isContextDependentWord,
+  type WordContextSnippet,
+} from "../../learning/wordContext";
+import {
   resolveMatchHintPair,
   resolveMatchPick,
   type MatchPending,
@@ -29,6 +35,8 @@ interface Item {
   wordsAr?: string[];
   wordIdx?: number[];
   wordRange?: { verse: number; from: number; to: number };
+  contextBefore?: string;
+  contextAfter?: string;
 }
 
 export interface StemData {
@@ -44,6 +52,10 @@ export interface StemData {
   num?: number;
   number?: number;
   wordId?: string;
+  contextBefore?: string;
+  contextAfter?: string;
+  contextHasMoreBefore?: boolean;
+  contextHasMoreAfter?: boolean;
   hiddenIdx?: number[];
   faHidden?: { start: number; text: string }[];
   faSegments?: string[];
@@ -152,11 +164,29 @@ const isArabicItem = (o: Item, rangeLabels: Record<string, string>) =>
 
 const label = (o: Item, rangeLabels: Record<string, string>, arStyle: React.CSSProperties) => {
   const text = labelOption(o, rangeLabels);
-  return isArabicItem(o, rangeLabels) && !isPersianLabelInArSlot(text) ? (
-    <span style={arStyle} className="text-slate-900 dark:text-slate-100">{formatQuranDisplay(text)}</span>
-  ) : (
-    <span className="text-sm font-semibold">{text}</span>
-  );
+  if (isArabicItem(o, rangeLabels) && !isPersianLabelInArSlot(text)) {
+    if (o.contextBefore || o.contextAfter) {
+      return (
+        <span style={arStyle} className="inline-flex flex-wrap items-baseline justify-center gap-1 leading-relaxed">
+          {o.contextBefore && (
+            <span className="text-slate-400 dark:text-slate-500 text-[0.84em]">
+              {formatQuranDisplay(o.contextBefore)}
+            </span>
+          )}
+          <span className="px-1.5 py-0.2 rounded-lg bg-amber-100/80 dark:bg-teal-900/50 text-slate-900 dark:text-slate-100 border-b-2 border-amber-500 dark:border-teal-400">
+            {formatQuranDisplay(text)}
+          </span>
+          {o.contextAfter && (
+            <span className="text-slate-400 dark:text-slate-500 text-[0.84em]">
+              {formatQuranDisplay(o.contextAfter)}
+            </span>
+          )}
+        </span>
+      );
+    }
+    return <span style={arStyle} className="text-slate-900 dark:text-slate-100">{formatQuranDisplay(text)}</span>;
+  }
+  return <span className="text-sm font-semibold">{text}</span>;
 };
 
 export default function QuestionRenderer({ q, locked, disableHint = false, noHintNoticeFa, feedback = null, onSubmit }: Props) {
@@ -165,7 +195,11 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
   const [hint, setHint] = useState(false);
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [resolvedLabels, setResolvedLabels] = useState<Record<string, string>>({});
-  const [resolvedStem, setResolvedStem] = useState<{ arText?: string; fa?: string }>({});
+  const [resolvedStem, setResolvedStem] = useState<{
+    arText?: string;
+    fa?: string;
+    wordContext?: WordContextSnippet;
+  }>({});
   const [shuffleSalt] = useState(() => Math.floor(Math.random() * 0xffff));
   const arabicFontSize = usePreferencesStore((s) => s.arabicFontSize);
   const verseNumberEnabled = usePreferencesStore((s) => s.goals.verseNumber);
@@ -190,6 +224,39 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
       ? new Set(Object.values(q.answer as Record<string, string>)).size
       : undefined;
 
+  const precomputedWordContext = useMemo<WordContextSnippet | undefined>(() => {
+    if (q.shape !== "choice" || q.stem?.showVerse || q.stem?.showAr) return undefined;
+    const beforeAr = q.stem?.contextBefore?.trim() ?? "";
+    const afterAr = q.stem?.contextAfter?.trim() ?? "";
+    if (!beforeAr && !afterAr) return undefined;
+    if (q.type === "WORD_AR_TO_FA") {
+      const targetAr = (q.stem?.ar ?? q.stem?.arText ?? "").trim();
+      if (!targetAr) return undefined;
+      return {
+        beforeAr,
+        targetAr,
+        afterAr,
+        hasMoreBefore: Boolean(q.stem?.contextHasMoreBefore),
+        hasMoreAfter: Boolean(q.stem?.contextHasMoreAfter),
+      };
+    }
+    if (q.type === "WORD_FA_TO_AR" || q.type === "REVERSE_MEANING") {
+      return {
+        beforeAr,
+        targetAr: "",
+        afterAr,
+        hasMoreBefore: Boolean(q.stem?.contextHasMoreBefore),
+        hasMoreAfter: Boolean(q.stem?.contextHasMoreAfter),
+      };
+    }
+    return undefined;
+  }, [q.shape, q.type, q.stem]);
+
+  const activeWordContext =
+    q.shape === "choice" && !q.stem?.showVerse && !q.stem?.showAr
+      ? precomputedWordContext ?? resolvedStem.wordContext
+      : undefined;
+
   const displayPrompt = useMemo(
     () =>
       buildClearQuestionPrompt({
@@ -204,9 +271,10 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
         gapCount,
         framedAr,
         hasFramedFa,
+        hasWordContext: Boolean(activeWordContext),
         verseNumberEnabled,
       }),
-    [q.id, q.type, q.shape, q.promptFa, q.verse, q.stem, q.bank?.length, q.answer, gapCount, framedAr, hasFramedFa, verseNumberEnabled],
+    [q.id, q.type, q.shape, q.promptFa, q.verse, q.stem, q.bank?.length, q.answer, gapCount, framedAr, hasFramedFa, activeWordContext, verseNumberEnabled],
   );
   // راهنمای هوشمند بدون لو دادن پاسخ: در سوالات چهارگزینه‌ای یک گزینه نادرست حذف می‌شود
   const eliminatedChoiceId = useMemo(() => {
@@ -254,11 +322,11 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
   useEffect(() => {
     let active = true;
     const stem = q.stem;
-    const wordIdMatch = typeof stem?.wordId === "string" ? /(?:^|_)w\d+_(\d+)_(\d+)$/.exec(stem.wordId) : null;
+    const wordRef = extractWordIdRef(stem?.wordId, q.targets);
     const verseNum =
       stem?.shownVerse ??
       stem?.verse ??
-      (typeof q.verse === "number" ? q.verse : wordIdMatch ? Number(wordIdMatch[1]) : undefined);
+      (typeof q.verse === "number" ? q.verse : wordRef?.verse);
 
     const TYPES_NEEDING_ANCHOR_AR = new Set([
       "VERSE_TO_NUMBER",
@@ -279,11 +347,22 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
         !stem?.ar &&
         !stem?.arText &&
         !needAr &&
-        wordIdMatch,
+        wordRef,
     );
     const needEndingPrefix = Boolean(q.type === "ENDING_CHOICE" && !stem?.ar && !stem?.arText && !directOpeningAr);
+    const isWordChoice =
+      q.shape === "choice" &&
+      (q.type === "WORD_AR_TO_FA" || q.type === "WORD_FA_TO_AR" || q.type === "REVERSE_MEANING");
+    const needWordContext = Boolean(
+      isWordChoice &&
+        !needAr &&
+        !stem?.showVerse &&
+        !stem?.showAr &&
+        !precomputedWordContext &&
+        wordRef,
+    );
 
-    if (!verseNum || (!needFa && !needAr && !needSingleWordAr && !needEndingPrefix)) {
+    if (!verseNum || (!needFa && !needAr && !needSingleWordAr && !needEndingPrefix && !needWordContext)) {
       setResolvedStem({});
       return () => { active = false; };
     }
@@ -291,9 +370,22 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
       if (!active) return;
       const words = (verse?.words as { i: number; ar: string }[] | undefined) ?? [];
       const singleWord =
-        needSingleWordAr && wordIdMatch
-          ? words.find((w) => w.i === Number(wordIdMatch[2]))?.ar
+        needSingleWordAr && wordRef
+          ? words.find((w) => w.i === wordRef.wordIndex)?.ar
           : undefined;
+      let wordContext: WordContextSnippet | undefined;
+      if (needWordContext && wordRef) {
+        const targetWord = words.find((w) => w.i === wordRef.wordIndex);
+        if (targetWord && isContextDependentWord(targetWord.ar)) {
+          const snippet = buildWordContextSnippet(words, wordRef.wordIndex);
+          if (snippet) {
+            wordContext =
+              q.type === "WORD_FA_TO_AR" || q.type === "REVERSE_MEANING"
+                ? { ...snippet, targetAr: "" }
+                : snippet;
+          }
+        }
+      }
       setResolvedStem({
         arText: needAr
           ? (verse?.arText as string | undefined)
@@ -303,12 +395,13 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
           ? extractEndingPrefixFromWords(words, q)
           : undefined,
         fa: needFa ? (verse?.fa as string | undefined) : undefined,
+        wordContext,
       });
     }).catch(() => {
       if (active) setResolvedStem({});
     });
     return () => { active = false; };
-  }, [q.id, q.stem, q.type, q.shape, q.verse, directOpeningAr]);
+  }, [q.id, q.stem, q.targets, q.type, q.shape, q.verse, directOpeningAr, precomputedWordContext]);
 
   useEffect(() => {
     t0.current = Date.now();
@@ -341,15 +434,75 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
         </h2>
 
         {/* Stem Arabic or Persian Text (Iranian-Islamic Tazhib Frame) */}
-        {framedAr && (
-          <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-b from-[#fffdf7] to-[#f8f2e4] dark:from-[#162032] dark:to-[#1a2639] border-2 border-[#d4af37]/65 dark:border-teal-700/70 tazhib-frame text-center">
-            <p style={arStyle}>{formatQuranDisplay(framedAr)}</p>
+        {q.type === "WORD_AR_TO_FA" && activeWordContext ? (
+          <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-b from-[#fffdf7] to-[#f8f2e4] dark:from-[#162032] dark:to-[#1a2639] border-2 border-[#d4af37]/65 dark:border-teal-700/70 tazhib-frame text-center space-y-2">
+            <p style={arStyle} className="leading-relaxed">
+              {activeWordContext.hasMoreBefore && (
+                <span className="text-slate-400/70 dark:text-slate-500/70 ml-1.5">…</span>
+              )}
+              {activeWordContext.beforeAr && (
+                <span className="text-slate-500/70 dark:text-slate-400/65 ml-1.5">
+                  {formatQuranDisplay(activeWordContext.beforeAr)}
+                </span>
+              )}
+              <span className="inline-block px-2.5 py-0.5 mx-0.5 rounded-xl bg-amber-100/90 dark:bg-teal-900/60 text-amber-950 dark:text-teal-100 border-b-2 border-amber-500 dark:border-teal-400 shadow-sm">
+                {formatQuranDisplay(activeWordContext.targetAr)}
+              </span>
+              {activeWordContext.afterAr && (
+                <span className="text-slate-500/70 dark:text-slate-400/65 mr-1.5">
+                  {formatQuranDisplay(activeWordContext.afterAr)}
+                </span>
+              )}
+              {activeWordContext.hasMoreAfter && (
+                <span className="text-slate-400/70 dark:text-slate-500/70 mr-1.5">…</span>
+              )}
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              فقط معنای کلمهٔ مشخص‌شده را انتخاب کن؛ کلمات کمرنگ فقط برای تشخیص کاربرد آن در آیه‌اند.
+            </p>
           </div>
+        ) : (
+          framedAr && (
+            <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-b from-[#fffdf7] to-[#f8f2e4] dark:from-[#162032] dark:to-[#1a2639] border-2 border-[#d4af37]/65 dark:border-teal-700/70 tazhib-frame text-center">
+              <p style={arStyle}>{formatQuranDisplay(framedAr)}</p>
+            </div>
+          )
         )}
         {q.type !== "CLOZE_FA" && ((q.stem?.fa && !q.stem.ar) || resolvedStem.fa) && (
           <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
             <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
               «{q.stem?.fa ?? resolvedStem.fa}»
+            </p>
+          </div>
+        )}
+        {(q.type === "WORD_FA_TO_AR" || q.type === "REVERSE_MEANING") && activeWordContext && (
+          <div className="p-3.5 sm:p-4 rounded-3xl bg-gradient-to-b from-[#fffdf7] to-[#f8f2e4] dark:from-[#162032] dark:to-[#1a2639] border-2 border-[#d4af37]/55 dark:border-teal-700/60 tazhib-frame text-center space-y-1.5">
+            <p style={arStyle} className="leading-relaxed">
+              {activeWordContext.hasMoreBefore && (
+                <span className="text-slate-400/70 dark:text-slate-500/70 ml-1.5">…</span>
+              )}
+              {activeWordContext.beforeAr && (
+                <span className="text-slate-600/80 dark:text-slate-300/80 ml-1.5">
+                  {formatQuranDisplay(activeWordContext.beforeAr)}
+                </span>
+              )}
+              <span
+                aria-label="جای خالی کلمهٔ مورد سؤال"
+                className="inline-flex items-center justify-center min-w-[3.2rem] px-2.5 py-0.5 mx-0.5 rounded-xl border-2 border-dashed border-amber-500 dark:border-teal-400 bg-amber-50/80 dark:bg-teal-950/40 text-amber-700 dark:text-teal-300 text-[0.78em] font-sans font-bold align-middle"
+              >
+                ؟
+              </span>
+              {activeWordContext.afterAr && (
+                <span className="text-slate-600/80 dark:text-slate-300/80 mr-1.5">
+                  {formatQuranDisplay(activeWordContext.afterAr)}
+                </span>
+              )}
+              {activeWordContext.hasMoreAfter && (
+                <span className="text-slate-400/70 dark:text-slate-500/70 mr-1.5">…</span>
+              )}
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              بافت آیه برای تشخیص نقش و معنای کلمهٔ مورد نظر
             </p>
           </div>
         )}

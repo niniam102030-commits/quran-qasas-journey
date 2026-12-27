@@ -89,6 +89,7 @@ export interface PromptBuildInput {
   gapCount?: number;
   framedAr?: string;
   hasFramedFa?: boolean;
+  hasWordContext?: boolean;
   verseNumberEnabled: boolean;
 }
 
@@ -151,6 +152,10 @@ export function buildClearQuestionPrompt(input: PromptBuildInput): string {
       const normFramed = framedAr ? normSpaces(framedAr) : "";
       const showingFullVerse = Boolean(stem?.showVerse || stem?.showAr);
 
+      if (input.hasWordContext && !showingFullVerse) {
+        return "معنای کلمهٔ مشخص‌شده در عبارت زیر چیست؟";
+      }
+
       if (framedAr && !showingFullVerse) {
         // خود کلمه داخل کادر نمایش داده شده است
         const contextQuote = quotes.find(
@@ -178,6 +183,9 @@ export function buildClearQuestionPrompt(input: PromptBuildInput): string {
 
     case "WORD_FA_TO_AR":
     case "REVERSE_MEANING":
+      if (input.hasWordContext) {
+        return "کدام کلمه در جای خالیِ عبارت زیر این معنا را دارد؟";
+      }
       if (hasFramedFa) {
         return "کدام کلمهٔ قرآنی این معنا را دارد؟";
       }

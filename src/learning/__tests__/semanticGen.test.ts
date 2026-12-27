@@ -11,6 +11,7 @@ import { faClozeServable, type FaClozeQuestion } from "../faCloze";
 import { normalizeArabic } from "../mutashabihat";
 import {
   SEMANTIC_QUESTION_TYPES,
+  genMatchWords,
   genWordArToFa,
   genWordFaToAr,
   generateSemanticReviewQuestionForCard,
@@ -288,5 +289,112 @@ describe("semanticGen (Golden Data Stage 1-2 generator)", () => {
     });
     expect(res.ok).toBe(false);
     expect(res.errors.some((e: string) => e.includes("relative مَا"))).toBe(true);
+  });
+
+  it("attaches disambiguating context snippets for polysemous words without leaking target in FA->AR", async () => {
+    const pack = await loadSurah29Pack();
+    const allVerses = pack.base.verses as unknown as BaseVerse[];
+    const allLexicon: LexiconRow[] = [];
+    for (const part of pack.mergedParts ?? []) {
+      for (const l of part.lexicon ?? []) {
+        allLexicon.push({ ...l, unitId: part.unitId } as unknown as LexiconRow);
+      }
+    }
+    const morphology = (pack.morphology ?? null) as Record<string, QulMorphologyEntry> | null;
+    const verseWordsByVerse = new Map(
+      allVerses.map((v) => [v.n, (v.words ?? []) as Array<{ i: number; ar: string; id?: string }>]),
+    );
+    const arByWordId = new Map<string, string>();
+    for (const v of allVerses) {
+      for (const w of v.words ?? []) {
+        if (w.id) arByWordId.set(w.id, w.ar);
+      }
+    }
+
+    const allWordEntries = allLexicon.map((l) => {
+      const wid = String(l.wordId);
+      const m = /w\d+_(\d+)_(\d+)$/.exec(wid);
+      const ar = arByWordId.get(wid) ?? String(l.ar ?? "");
+      return {
+        wordId: wid,
+        unitId: l.unitId,
+        verse: m ? Number(m[1]) : 0,
+        wordIndex: m ? Number(m[2]) : 0,
+        ar,
+        arNorm: normalizeArabic(ar),
+        gloss: String(l.gloss ?? ""),
+        meaningFa: String(l.meaningFa ?? ""),
+        hard: Boolean(l.hard),
+        pos: morphology?.[wid]?.pos ?? "",
+        trapFa: typeof l.trapFa === "string" ? l.trapFa : undefined,
+        tipFa: typeof l.tipFa === "string" ? l.tipFa : undefined,
+        distractorsFa: Array.isArray(l.distractorsFa) ? (l.distractorsFa as string[]) : undefined,
+      };
+    });
+
+    const contextCases = [
+      { wid: "w29_004_009", expectAfter: "يَحْكُمُونَ" },
+      { wid: "w29_028_008", expectAfter: "سَبَقَكُم" },
+      { wid: "w29_045_020", expectAfter: "تَصْنَعُونَ" },
+      { wid: "w29_033_012", expectAfter: "تَخَفْ" },
+      { wid: "w29_002_009", expectAfter: "يُفْتَنُونَ" },
+    ];
+
+    for (const c of contextCases) {
+      const target = allWordEntries.find((e) => e.wordId === c.wid);
+      expect(target).toBeDefined();
+      const unitEntries = allWordEntries.filter((e) => e.unitId === target!.unitId);
+      const opts = {
+        surah: 29,
+        unitId: target!.unitId,
+        stage: 1 as const,
+        seed: 7,
+        verseWordsByVerse,
+      };
+
+      const qAr = genWordArToFa(target!, unitEntries, allWordEntries, opts);
+      expect(qAr).not.toBeNull();
+      const arStem = qAr!.stem as Record<string, unknown>;
+      expect(String(arStem.contextAfter ?? "")).toContain(c.expectAfter);
+
+      const qFa = genWordFaToAr(target!, unitEntries, allWordEntries, opts);
+      expect(qFa).not.toBeNull();
+      const faStem = qFa!.stem as Record<string, unknown>;
+      expect(faStem.ar).toBeUndefined();
+      expect(String(faStem.contextAfter ?? "")).toContain(c.expectAfter);
+      expect(String(faStem.contextBefore ?? "").split(/\s+/)).not.toContain(target!.ar);
+      expect(String(faStem.contextAfter ?? "").split(/\s+/)).not.toContain(target!.ar);
+    }
+
+    // Unambiguous content word (e.g. ٱلْعَنكَبُوتِ) should not attach context snippet
+    const spiderWord = allWordEntries.find((e) => e.wordId === "w29_041_007");
+    expect(spiderWord).toBeDefined();
+    const spiderUnit = allWordEntries.filter((e) => e.unitId === spiderWord!.unitId);
+    const qSpider = genWordArToFa(spiderWord!, spiderUnit, allWordEntries, {
+      surah: 29,
+      unitId: spiderWord!.unitId,
+      stage: 1,
+      seed: 7,
+      verseWordsByVerse,
+    });
+    expect((qSpider!.stem as Record<string, unknown>).contextBefore).toBeUndefined();
+    expect((qSpider!.stem as Record<string, unknown>).contextAfter).toBeUndefined();
+
+    // genMatchWords prioritizes unambiguous content words over bare particles
+    const firstUnitId = allWordEntries[0].unitId;
+    const firstUnitEntries = allWordEntries.filter((e) => e.unitId === firstUnitId);
+    const qMatch = genMatchWords(firstUnitEntries, allWordEntries, {
+      surah: 29,
+      unitId: firstUnitId,
+      stage: 1,
+      seed: 7,
+      groupIndex: 0,
+      verseWordsByVerse,
+    });
+    expect(qMatch).not.toBeNull();
+    const leftWords = ((qMatch!.left as Array<{ ar?: string }>) ?? []).map((l) =>
+      normalizeArabic(l.ar ?? ""),
+    );
+    expect(leftWords.some((w) => ["ما", "لا", "ان", "من"].includes(w))).toBe(false);
   });
 });
