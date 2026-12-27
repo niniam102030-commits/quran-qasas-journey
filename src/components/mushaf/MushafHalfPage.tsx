@@ -1090,6 +1090,17 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                 </div>
               )}
 
+              {/* جایگاه نیمهٔ بالایی صفحهٔ ۴۰۴ (سطرهای ۱ تا ۹ پایان سوره عنکبوت) در نمای صفحهٔ کامل سوره روم */}
+              {isFullPageEffective && activeSurah === 30 && renderedLayout.pageNumber === 404 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 3.6)}px` }}
+                >
+                  <span className="font-bold">پایان سورهٔ عنکبوت</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۱ تا ۹ صفحهٔ ۴۰۴</span>
+                </div>
+              )}
+
               {/* کادر سرسوره (سطر ۸) و بسم‌الله (سطر ۹) در ابتدای سوره */}
               {renderedLayout.showSurahHeaderAboveLine !== null && (
                 <div className="space-y-1 pb-1">

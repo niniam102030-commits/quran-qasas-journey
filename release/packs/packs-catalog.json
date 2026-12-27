@@ -24,5 +24,50 @@
     "encoding": "gzip",
     "contentHash": "fad7ca0beb67210ae6f0b7cff5383f8068c733a5c7a34332aeb75523df23b2bc",
     "hasMergedContent": true
+  },
+  {
+    "surah": 30,
+    "slug": "s030",
+    "nameAr": "الروم",
+    "nameFa": "سوره روم",
+    "verses": 60,
+    "sizeKb": 62,
+    "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-30.pack.json.gz",
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-30.pack.json.gz"
+    ],
+    "encoding": "gzip",
+    "contentHash": "05138d6e8f5ab618c4d7739449f1ce2aa3c73fe9c240d5bb9f79be7ce7fa3cc2",
+    "hasMergedContent": true
+  },
+  {
+    "surah": 31,
+    "slug": "s031",
+    "nameAr": "لقمان",
+    "nameFa": "سوره لقمان",
+    "verses": 34,
+    "sizeKb": 42,
+    "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-31.pack.json.gz",
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-31.pack.json.gz"
+    ],
+    "encoding": "gzip",
+    "contentHash": "4a3bd33a2939d2a66881fa66d9dfd4ad8013ca2eb47428f0e575472d7776afbb",
+    "hasMergedContent": true
+  },
+  {
+    "surah": 32,
+    "slug": "s032",
+    "nameAr": "السجدة",
+    "nameFa": "سوره سجده",
+    "verses": 30,
+    "sizeKb": 32,
+    "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-32.pack.json.gz",
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-32.pack.json.gz"
+    ],
+    "encoding": "gzip",
+    "contentHash": "b3b83cf1dc72ded627b6d469a5e96a735ebc0009dc10671e05eff504696db0b9",
+    "hasMergedContent": true
   }
 ]

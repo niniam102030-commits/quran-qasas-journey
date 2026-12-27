@@ -13,6 +13,9 @@ const SURAH_NAMES_FA = {
   28: "سوره قصص",
   29: "سوره عنکبوت",
   30: "سوره روم",
+  31: "سوره لقمان",
+  32: "سوره سجده",
+  33: "سوره احزاب",
   36: "سوره یس",
   55: "سوره الرحمن",
   56: "سوره واقعه",
@@ -177,6 +180,9 @@ function buildUnitsPlan(baseVerses, surah = 28) {
   const rawUnits = [];
   let currentUnit = null;
 
+  const firstPage = baseVerses[0]?.page;
+  const firstLine = baseVerses[0]?.words?.[0]?.line ?? 1;
+
   for (const v of baseVerses) {
     const page = v.endPage;
     let half = v.endLine <= 8 ? "a" : "b";
@@ -184,6 +190,9 @@ function buildUnitsPlan(baseVerses, surah = 28) {
       half = "b";
     }
     if (surah === 29 && page === 396) {
+      half = "b";
+    }
+    if (surah !== 28 && surah !== 29 && page === firstPage && firstLine >= 9) {
       half = "b";
     }
 

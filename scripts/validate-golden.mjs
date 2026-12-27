@@ -152,7 +152,7 @@ const RE_MIN = reExact("^(?:وَ|فَ)?مِ(?:ّ)?ن");
 const RE_INNA = reExact("^(?:وَ|فَ)?إِنَّ$");
 const RE_IN_COND = reExact("^(?:وَ)?إِنْ?$");
 const RE_AN = reExact("^(?:أَن|أَنْ)$");
-const RE_ANA = reExact("^أَنَا");
+const RE_ANA = reExact("^أَنَا$");
 const RE_ANNA_PL = reExact("^(?:أَنَّا|أَنَّآ|وَأَنَّا)");
 const RE_AAMANNA = reExact("^(?:ءَامَنَّا|آمَنَّا)");
 const RE_LAMMA = reExact("^(?:وَلَمَّا|فَلَمَّا|لَمَّا)ٓ?$");
@@ -498,7 +498,7 @@ export async function validateGoldenData(golden, input, options = {}) {
 
       // لا نافیه vs لای نهی
       if (arNorm === "لا" && (meaningN.includes("نهی") || normFa(tipFa).includes("نهی"))) {
-        if (!hasAny(clauseFa, ["مکن", "نکن", "مترس", "مباش", "مخور", "نباید", "برمدار", "پیروی مکن", "مجادله نکنید"])) {
+        if (!hasAny(clauseFa, ["مکن", "نکن", "مترس", "مباش", "مخور", "نباید", "برمدار", "پیروی مکن", "مجادله نکنید", "میاور", "مرو", "برمتاب"])) {
           errors.push(`${w.id} (${w.ar}): labeled as لای نهی but clause '${clauseFa}' is not prohibitive`);
         }
       }
