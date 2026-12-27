@@ -9,7 +9,10 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const SURAH_NAMES_FA = {
   1: "سوره حمد (فاتحه)",
   18: "سوره کهف",
+  27: "سوره نمل",
   28: "سوره قصص",
+  29: "سوره عنکبوت",
+  30: "سوره روم",
   36: "سوره یس",
   55: "سوره الرحمن",
   56: "سوره واقعه",
@@ -180,6 +183,9 @@ function buildUnitsPlan(baseVerses, surah = 28) {
     if (surah === 28 && page === 385) {
       half = "b";
     }
+    if (surah === 29 && page === 396) {
+      half = "b";
+    }
 
     const baseId = `u_p${page}${half}`;
     const unitId = surah === 28 ? baseId : `s${surah}_${baseId}`;
@@ -199,6 +205,17 @@ function buildUnitsPlan(baseVerses, surah = 28) {
       currentUnit.verseTo = v.n;
       currentUnit.verses.push(v.id);
       currentUnit.lines.to = v.endLine;
+    }
+  }
+
+  if (surah !== 28 && rawUnits.length >= 2) {
+    const last = rawUnits[rawUnits.length - 1];
+    const prev = rawUnits[rawUnits.length - 2];
+    if (last.page === prev.page && last.verses.length === 1 && last.lines.to <= 10) {
+      prev.verseTo = last.verseTo;
+      prev.verses.push(...last.verses);
+      prev.lines.to = last.lines.to;
+      rawUnits.pop();
     }
   }
 

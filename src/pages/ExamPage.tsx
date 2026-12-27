@@ -76,6 +76,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
     initialScope?.type === "chapter" ? initialScope.id : STORY_CHAPTERS[0].id,
   );
   const [units, setUnits] = useState<UnitPlan[]>([]);
+  const [surahNameFa, setSurahNameFa] = useState<string>("سوره قصص");
   const [examLog, setExamLog] = useState<ExamLogEntry[]>([]);
   const [chapterMedals, setChapterMedals] = useState<string[]>([]);
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -94,6 +95,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
 
       let loadedUnits: UnitPlan[] = [];
       if (activeSurah === 28) {
+        setSurahNameFa("سوره قصص");
         try {
           const res = await fetch(`${import.meta.env.BASE_URL || "/"}content/base/units-plan.json`);
           if (res.ok) loadedUnits = (await res.json()) as UnitPlan[];
@@ -101,7 +103,8 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
           // ignore
         }
       } else {
-        const packMeta = await getMeta<{ units?: UnitPlan[] } | null>(`surahPackMeta:${activeSurah}`, null);
+        const packMeta = await getMeta<{ units?: UnitPlan[]; nameFa?: string } | null>(`surahPackMeta:${activeSurah}`, null);
+        setSurahNameFa(packMeta?.nameFa || `سوره ${toFarsi(activeSurah)}`);
         loadedUnits = packMeta?.units ?? [];
       }
       if (!active) return;
@@ -171,7 +174,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
       scope = {
         type: "surah",
         id: `surah_${activeSurah}`,
-        labelFa: activeSurah === 28 ? "کل سوره قصص" : `کل سوره ${toFarsi(activeSurah)}`,
+        labelFa: activeSurah === 28 ? "کل سوره قصص" : `کل ${surahNameFa}`,
       };
     }
     setEmptyNotice(null);

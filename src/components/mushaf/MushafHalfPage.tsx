@@ -1068,13 +1068,24 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
 
             <div className="mushaf-inner-frame px-2.5 py-3 sm:px-5 sm:py-4 space-y-1.5 max-w-full overflow-x-clip min-w-0">
               {/* جایگاه نیمهٔ بالایی صفحهٔ ۳۸۵ (سطرهای ۱ تا ۷ پایان سوره نمل) با تناسب واقعی در نمای صفحهٔ کامل */}
-              {isFullPageEffective && renderedLayout.pageNumber === 385 && (
+              {isFullPageEffective && activeSurah === 28 && renderedLayout.pageNumber === 385 && (
                 <div
                   className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
                   style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 3.2)}px` }}
                 >
                   <span className="font-bold">پایان سورهٔ نمل</span>
                   <span className="text-[10px] opacity-80">سطرهای ۱ تا ۷ صفحهٔ ۳۸۵</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ بالایی صفحهٔ ۳۹۶ (سطرهای ۱ تا ۷ پایان سوره قصص) در نمای صفحهٔ کامل سوره عنکبوت */}
+              {isFullPageEffective && activeSurah === 29 && renderedLayout.pageNumber === 396 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 3.2)}px` }}
+                >
+                  <span className="font-bold">پایان سورهٔ قصص</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۱ تا ۷ صفحهٔ ۳۹۶</span>
                 </div>
               )}
 
@@ -1258,13 +1269,24 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               )}
 
               {/* جایگاه نیمهٔ پایینی صفحهٔ ۳۹۶ (سطرهای ۸ تا ۱۵ آغاز سوره عنکبوت) در نمای صفحهٔ کامل */}
-              {isFullPageEffective && renderedLayout.pageNumber === 396 && (
+              {isFullPageEffective && activeSurah === 28 && renderedLayout.pageNumber === 396 && (
                 <div
                   className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
                   style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 3.5)}px` }}
                 >
                   <span className="font-bold">آغاز سورهٔ عنکبوت</span>
                   <span className="text-[10px] opacity-80">سطرهای ۸ تا ۱۵ صفحهٔ ۳۹۶</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ پایینی صفحهٔ ۴۰۴ (سطرهای ۱۰ تا ۱۵ آغاز سوره روم) در نمای صفحهٔ کامل سوره عنکبوت */}
+              {isFullPageEffective && activeSurah === 29 && renderedLayout.pageNumber === 404 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 3.0)}px` }}
+                >
+                  <span className="font-bold">آغاز سورهٔ روم</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۱۰ تا ۱۵ صفحهٔ ۴۰۴</span>
                 </div>
               )}
 

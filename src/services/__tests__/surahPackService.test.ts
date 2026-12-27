@@ -28,6 +28,11 @@ import {
 import { genConjunctionQuestion, genIrabQuestion, genWaqfQuestion, buildStandaloneWordSet } from "../../learning/precisionGen";
 import { buildConnectionDrillQueue } from "../../learning/connectionDrills";
 import { assembleExamQueue } from "../../learning/examEngine";
+import {
+  generateStructuralStageQuestions,
+  generateStructuralUnitQuestions,
+  type SimilarityMap,
+} from "../../learning/structuralGen";
 import { newCard } from "../../learning/cardScheduler";
 import type { BaseVerse, UnitPlan } from "../../types/learning";
 
@@ -422,5 +427,94 @@ describe("surahPackService", () => {
     expect(res.usedDelta).toBe(false);
     expect(res.meta.version).toBe(2);
     expect(res.meta.contentHash).toBe(newPack.contentHash);
+  });
+
+  it("installs real gzipped Surah 29 (Al-Ankabut) pack and generates structural questions across all units", async () => {
+    const gzPath = path.resolve(process.cwd(), "release", "packs", "surah-29.pack.json.gz");
+    const gzBytes = new Uint8Array(await fs.readFile(gzPath));
+    const pack = await decodePackBytes(gzBytes);
+
+    expect(pack.schema).toBe("qasas.surah-pack.v1");
+    expect(pack.surah).toBe(29);
+    expect(pack.verses).toBe(69);
+    expect(pack.nameFa).toBe("سوره عنکبوت");
+    expect(await computePackContentHash(pack)).toBe(pack.contentHash);
+
+    const meta = await validateAndInstallSurahPack(pack);
+    expect(meta.surah).toBe(29);
+    expect(meta.units.length).toBe(16);
+
+    // اطمینان از مصون ماندن داده‌های سوره ۲۸
+    expect(await ldb.baseVerses.get(verseKey(28, 1))).toBeTruthy();
+
+    const storedVerses = await ldb.baseVerses.where("surah").equals(29).toArray();
+    expect(storedVerses.length).toBe(69);
+    const verses = storedVerses.sort((a, b) => a.n - b.n) as unknown as BaseVerse[];
+    const simMeta = await ldb.meta.get("surahSimilarity:29");
+    const similarity = (simMeta?.value ?? {}) as SimilarityMap;
+
+    let totalGenerated = 0;
+    const minByUnit: Array<{ unitId: string; stage: number; count: number }> = [];
+    for (const u of meta.units) {
+      const unitVerses = verses.filter((v) => v.n >= u.verseFrom && v.n <= u.verseTo);
+      for (const stage of [3, 4, 5, 6, 7, 8] as const) {
+        const qs = generateStructuralStageQuestions({
+          surah: 29,
+          unitId: u.id,
+          stage,
+          unitVerses,
+          allVerses: verses,
+          similarity,
+        });
+        totalGenerated += qs.length;
+        if (qs.length < 4) {
+          minByUnit.push({ unitId: u.id, stage, count: qs.length });
+        }
+        expect(qs.length).toBeGreaterThan(0);
+      }
+    }
+    expect(minByUnit).toEqual([]);
+    expect(totalGenerated).toBeGreaterThan(500);
+
+    const firstUnit = meta.units[0];
+    const lastUnit = meta.units[meta.units.length - 1];
+    const firstTestOut = generateStructuralUnitQuestions({
+      surah: 29,
+      unitId: firstUnit.id,
+      unitVerses: verses.filter((v) => v.n >= firstUnit.verseFrom && v.n <= firstUnit.verseTo),
+      allVerses: verses,
+      similarity,
+    });
+    const lastTestOut = generateStructuralUnitQuestions({
+      surah: 29,
+      unitId: lastUnit.id,
+      unitVerses: verses.filter((v) => v.n >= lastUnit.verseFrom && v.n <= lastUnit.verseTo),
+      allVerses: verses,
+      similarity,
+    });
+    expect(firstTestOut.length).toBeGreaterThanOrEqual(10);
+    expect(lastTestOut.length).toBeGreaterThanOrEqual(10);
+
+    const drill = buildConnectionDrillQueue({
+      units: meta.units,
+      verses,
+      surah: 29,
+      seed: 20261227,
+    });
+    expect(drill.length).toBeGreaterThan(0);
+
+    const exam = assembleExamQueue({
+      scope: { type: "surah", id: "surah-29", labelFa: "کل سوره عنکبوت" },
+      units: meta.units,
+      verses,
+      bankQuestions: [],
+      surah: 29,
+      seed: 20261227,
+    });
+    expect(exam.queue.length).toBeGreaterThan(0);
+
+    await uninstallSurahPack(29);
+    expect(await ldb.baseVerses.where("surah").equals(29).count()).toBe(0);
+    expect(await ldb.baseVerses.get(verseKey(28, 1))).toBeTruthy();
   });
 });

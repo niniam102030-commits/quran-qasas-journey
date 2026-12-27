@@ -18,7 +18,10 @@ import type { BaseVerse, UnitPlan } from "../types/learning";
 export const PACKS_CATALOG_URL =
   "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/packs-catalog.json";
 
-export const PACKS_CATALOG_MIRRORS: readonly string[] = [PACKS_CATALOG_URL];
+export const PACKS_CATALOG_MIRRORS: readonly string[] = [
+  PACKS_CATALOG_URL,
+  "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/packs-catalog.json",
+];
 
 export const CUSTOM_CATALOG_URL_STORAGE_KEY = "surah_packs_custom_catalog_url";
 

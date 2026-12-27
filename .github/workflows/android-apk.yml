@@ -149,4 +149,6 @@ jobs:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v{0}', steps.version.outputs.name) }}
           name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v{0}', steps.version.outputs.name) }}
           body: انتشار خودکار نسخهٔ ${{ steps.version.outputs.name }} از شاخهٔ master (ساخت CI).
-          files: release-apk/${{ env.APK_NAME }}
+          files: |
+            release-apk/${{ env.APK_NAME }}
+            release/packs/*

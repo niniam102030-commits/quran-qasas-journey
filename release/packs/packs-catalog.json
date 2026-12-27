@@ -9,5 +9,20 @@
     "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-1.pack.json",
     "contentHash": "b9bd6d0a009f5f38feae21c6c4d009e430042c7c36d3b3ac99167c5c5f1be2e3",
     "hasMergedContent": false
+  },
+  {
+    "surah": 29,
+    "slug": "s029",
+    "nameAr": "العنكبوت",
+    "nameFa": "سوره عنکبوت",
+    "verses": 69,
+    "sizeKb": 48,
+    "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-29.pack.json.gz",
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-29.pack.json.gz"
+    ],
+    "encoding": "gzip",
+    "contentHash": "a2068e18bb9ca1be1fca3dd9aabaf605dfced02783a4dbadaab4e7db41586817",
+    "hasMergedContent": false
   }
 ]

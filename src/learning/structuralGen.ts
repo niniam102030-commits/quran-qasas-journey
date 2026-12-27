@@ -927,6 +927,29 @@ export function generateStructuralStageQuestions(input: {
     push(genMatchNumberOpening(sortedUnit, { ...opts(8), startIndex: 0 }));
   }
 
+  // تکمیل خودکار برای واحدهای تک‌آیه‌ای تا هر مرحله دست‌کم ۴ پرسش داشته باشد
+  if (sortedUnit.length < 2) {
+    const v = sortedUnit[0];
+    const extras: Array<() => QuestionRow | null> = [
+      () => genClozeAr(v, allVerses, similarity, { ...opts(stage), gaps: 2 }),
+      () => genClozeCompleteRest(v, allVerses, similarity, opts(stage)),
+      () => genBuildFromNumber(v, allVerses, similarity, opts(stage)),
+      () => genEndingChoice(v, allVerses, similarity, opts(stage)),
+      () => genVerseToNumber(v, allVerses, opts(stage)),
+      () => genNumberToVerseStart(v, allVerses, similarity, opts(stage)),
+      () => genNextVerseChoice(v, allVerses, similarity, opts(stage)),
+      () => genPrevVerseChoice(v, allVerses, similarity, opts(stage)),
+    ];
+    for (const make of extras) {
+      const existingIds = new Set(out.map((q) => q.id));
+      if (existingIds.size >= 4) break;
+      const cand = make();
+      if (cand && !existingIds.has(cand.id)) {
+        out.push(cand);
+      }
+    }
+  }
+
   // تضمین یکتایی شناسه
   const seen = new Set<string>();
   return out.filter((q) => {
