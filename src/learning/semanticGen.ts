@@ -8,6 +8,7 @@ import { faClozeServable, type FaClozeQuestion } from "./faCloze";
 import { normalizeArabic } from "./mutashabihat";
 import { rng, shuffle } from "./sessionPlanner";
 import type { SimilarityMap } from "./structuralGen";
+import { isGloballyMastered, normalizeVocabKey, type GlobalVocabRecord } from "./globalVocab";
 
 export const SEMANTIC_QUESTION_TYPES: ReadonlySet<QuestionType> = new Set([
   "WORD_AR_TO_FA",
@@ -775,6 +776,7 @@ export function generateSemanticStageQuestions(input: {
   allChunks: readonly ChunkRow[];
   morphology?: Record<string, QulMorphologyEntry> | null;
   similarity?: SimilarityMap | null;
+  globalVocabMastery?: Record<string, GlobalVocabRecord> | null;
   seed?: number;
 }): QuestionRow[] {
   const {
@@ -789,6 +791,7 @@ export function generateSemanticStageQuestions(input: {
     allChunks,
     morphology,
     similarity,
+    globalVocabMastery,
     seed = 1,
   } = input;
 
@@ -814,7 +817,14 @@ export function generateSemanticStageQuestions(input: {
   if (stage === 1) {
     const uniqueWords: WordEntry[] = [];
     const seenAr = new Set<string>();
-    const prioritized = [...unitEntries.filter((e) => e.hard), ...unitEntries.filter((e) => !e.hard)];
+    const nowMs = Date.now();
+    const scorePriority = (e: WordEntry) => {
+      const mastered = isGloballyMastered(globalVocabMastery?.[normalizeVocabKey(e.ar)], nowMs);
+      if (!mastered && e.hard) return 0;
+      if (!mastered) return 1;
+      return 2;
+    };
+    const prioritized = unitEntries.slice().sort((a, b) => scorePriority(a) - scorePriority(b));
     for (const e of prioritized) {
       if (seenAr.has(e.arNorm)) continue;
       seenAr.add(e.arNorm);
@@ -864,6 +874,7 @@ export function generateSemanticUnitQuestions(input: {
   allChunks: readonly ChunkRow[];
   morphology?: Record<string, QulMorphologyEntry> | null;
   similarity?: SimilarityMap | null;
+  globalVocabMastery?: Record<string, GlobalVocabRecord> | null;
   seed?: number;
 }): QuestionRow[] {
   const seen = new Set<string>();

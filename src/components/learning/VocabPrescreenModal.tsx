@@ -5,7 +5,14 @@ import { X, CheckCircle2, XCircle, Sparkles, BookOpen } from "lucide-react";
 import { ldb, verseKey } from "../../db/learningDb";
 import { formatSurahCardKey, getActiveSurahNumber } from "../../config/surahConfig";
 import { getMushafFontCssStack } from "../../services/mushafFontService";
+import { getMeta, setMeta } from "../../services/metaStore";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
+import {
+  GLOBAL_VOCAB_META_KEY,
+  normalizeVocabKey,
+  seedGlobalVocabKnown,
+  type GlobalVocabRecord,
+} from "../../learning/globalVocab";
 import {
   selectPrescreenWords,
   applyPrescreenOutcomes,
@@ -38,9 +45,10 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
     const load = async () => {
       setLoading(true);
       try {
-        const [lexRows, allCards] = await Promise.all([
+        const [lexRows, allCards, globalVocabMap] = await Promise.all([
           ldb.lexicon.where("unitId").equals(unitId).toArray(),
           ldb.cards.toArray(),
+          getMeta<Record<string, GlobalVocabRecord>>(GLOBAL_VOCAB_META_KEY, {}),
         ]);
 
         // استخراج متن عربی هر wordId از جدول baseVerses (سازگار با قالب s36_w36_001_001 و w28_001_001)
@@ -81,7 +89,7 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
           .filter((w) => w.ar.trim().length > 0 && w.meaningFa.trim().length > 0);
 
         const cardsMap = new Map(allCards.map((c) => [c.key, c]));
-        const selected = selectPrescreenWords(prescreenCandidates, cardsMap, 200, surah);
+        const selected = selectPrescreenWords(prescreenCandidates, cardsMap, 200, surah, globalVocabMap);
         if (active) {
           setWords(selected);
         }
@@ -110,6 +118,18 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
       const toSave = applyPrescreenOutcomes(finalOutcomes, existingMap, new Date(), surah);
       if (toSave.length > 0) {
         await ldb.cards.bulkPut(toSave);
+      }
+      const knownIds = new Set(finalOutcomes.filter((o) => o.confirmedKnown).map((o) => o.wordId));
+      if (knownIds.size > 0) {
+        const globalMap = { ...(await getMeta<Record<string, GlobalVocabRecord>>(GLOBAL_VOCAB_META_KEY, {})) };
+        const now = new Date();
+        for (const w of words) {
+          if (!knownIds.has(w.wordId)) continue;
+          const arNorm = normalizeVocabKey(w.ar);
+          if (!arNorm) continue;
+          globalMap[arNorm] = seedGlobalVocabKnown(globalMap[arNorm], { arNorm, surah, now });
+        }
+        await setMeta(GLOBAL_VOCAB_META_KEY, globalMap);
       }
       const known = finalOutcomes.filter((o) => o.confirmedKnown).length;
       setSavedSummary({ known, keep: finalOutcomes.length - known });

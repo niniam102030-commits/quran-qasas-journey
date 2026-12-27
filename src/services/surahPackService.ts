@@ -13,6 +13,7 @@ import { clearQulReferenceCache, type QulMorphologyEntry, type WordAudioSegment 
 import { clearAudioCache } from "./menshawiAudio";
 import { sha256Hex } from "./sherpaAsr";
 import { usePreferencesStore } from "../store/usePreferencesStore";
+import type { SurahTajweedData } from "../learning/tajweed";
 import type { BaseVerse, UnitPlan } from "../types/learning";
 
 export const PACKS_CATALOG_URL =
@@ -78,6 +79,7 @@ export interface SurahPackFile {
   };
   morphology: Record<string, QulMorphologyEntry>;
   timings: Record<string, WordAudioSegment[]>;
+  tajweed?: SurahTajweedData;
   mergedParts: SurahPackMergedPart[];
 }
 
@@ -157,6 +159,7 @@ export async function computePackContentHash(
     },
     morphology: pack.morphology ?? {},
     timings: pack.timings ?? {},
+    ...(pack.tajweed !== undefined ? { tajweed: pack.tajweed } : {}),
     mergedParts: pack.mergedParts ?? [],
   };
   const bytes = new TextEncoder().encode(canonicalJson(payload));
@@ -620,6 +623,7 @@ export async function validateAndInstallSurahPack(pack: SurahPackFile): Promise<
         { key: `surahPackMeta:${pack.surah}`, value: packMeta },
         { key: `surahTimings:${pack.surah}`, value: pack.timings ?? {} },
         { key: `surahMorph:${pack.surah}`, value: pack.morphology ?? {} },
+        { key: `surahTajweed:${pack.surah}`, value: pack.tajweed ?? null },
       ];
       if (pack.base.similarity !== undefined) {
         metaRows.push({ key: `surahSimilarity:${pack.surah}`, value: pack.base.similarity });
@@ -860,6 +864,7 @@ export async function uninstallSurahPack(surahNumber: number): Promise<void> {
         `surahPackMeta:${surahNumber}`,
         `surahTimings:${surahNumber}`,
         `surahMorph:${surahNumber}`,
+        `surahTajweed:${surahNumber}`,
         `surahSimilarity:${surahNumber}`,
       ]);
       await ldb.surahPacks.delete(surahNumber);

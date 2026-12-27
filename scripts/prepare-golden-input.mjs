@@ -285,8 +285,7 @@ export async function prepareGoldenInput(surah = 29) {
       const arNorm = normalizeArWord(w.ar);
       uniqueNormSet.add(arNorm);
       const m = surahData.morphWords[w.id] ?? {};
-      const lemmaKey = m.lemmaAr && m.pos ? `${normalizeArWord(m.lemmaAr)}|${m.pos}` : "";
-      const cachedLex = cache.normMap[arNorm] || (lemmaKey ? cache.lemmaPosMap[lemmaKey] : undefined);
+      const cachedLex = cache.normMap[arNorm];
       if (cachedLex) {
         cacheHitWords++;
       } else {

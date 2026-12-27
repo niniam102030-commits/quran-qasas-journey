@@ -238,7 +238,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
     Promise.all([
       loadQulAudioTimings("qasas", activeSurah),
       loadQulMorphology("qasas", activeSurah),
-      activeSurah === 28 ? loadTajweedData("qasas") : Promise.resolve(null),
+      loadTajweedData("qasas", activeSurah),
     ]).then(([timings, morph, tajweed]) => {
       if (!active) return;
       setAudioTimings(timings);

@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { fetchBaseDataForSurah } from "./fetch-base-data.mjs";
 import { syncQulForSurah } from "./sync-qul-data.mjs";
+import { syncTajweedForSurah } from "./sync-tajweed-data.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -93,6 +94,7 @@ export function computePackHashSync(unsignedPack) {
     },
     morphology: unsignedPack.morphology ?? {},
     timings: unsignedPack.timings ?? {},
+    ...(unsignedPack.tajweed !== undefined ? { tajweed: unsignedPack.tajweed } : {}),
     mergedParts: unsignedPack.mergedParts ?? [],
   };
   return crypto.createHash("sha256").update(canonicalJson(payload), "utf8").digest("hex");
@@ -138,6 +140,13 @@ export async function buildSurahPack({
       syncQulForSurah({ surah, outDir: workDir }),
       loadMergedParts(mergedDir),
     ]);
+
+    let tajweedData = null;
+    try {
+      tajweedData = await syncTajweedForSurah({ surah, baseVerses: baseData.baseVerses });
+    } catch (err) {
+      console.warn(`⚠️ Skipping Tajweed for Surah ${surah}:`, err.message);
+    }
 
     let strippedCount = 0;
     let mergedParts = stripStructural
@@ -223,6 +232,7 @@ export async function buildSurahPack({
       },
       morphology: qulData.morphology?.words ?? {},
       timings: qulData.audioTiming?.verses ?? {},
+      ...(tajweedData ? { tajweed: tajweedData } : {}),
       mergedParts,
     };
 
@@ -239,6 +249,7 @@ export async function buildSurahPack({
       base: unsignedPack.base,
       morphology: unsignedPack.morphology,
       timings: unsignedPack.timings,
+      ...(unsignedPack.tajweed ? { tajweed: unsignedPack.tajweed } : {}),
       mergedParts: unsignedPack.mergedParts,
     };
 

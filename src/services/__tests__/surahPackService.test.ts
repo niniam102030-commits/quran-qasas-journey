@@ -34,6 +34,7 @@ import {
   type SimilarityMap,
 } from "../../learning/structuralGen";
 import { generateSemanticStageQuestions } from "../../learning/semanticGen";
+import { loadTajweedData } from "../qulReferenceService";
 import { useLearningStore } from "../../store/useLearningStore";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
 import { newCard } from "../../learning/cardScheduler";
@@ -441,12 +442,16 @@ describe("surahPackService", () => {
     expect(pack.surah).toBe(29);
     expect(pack.verses).toBe(69);
     expect(pack.nameFa).toBe("سوره عنکبوت");
+    expect(pack.tajweed?.surah).toBe(29);
+    expect(Object.keys(pack.tajweed?.verses ?? {}).length).toBeGreaterThan(60);
     expect(await computePackContentHash(pack)).toBe(pack.contentHash);
 
     const meta = await validateAndInstallSurahPack(pack);
     expect(meta.surah).toBe(29);
     expect(meta.units.length).toBe(16);
     expect(meta.hasMergedContent).toBe(true);
+    const loadedTajweed = await loadTajweedData("s029", 29);
+    expect(loadedTajweed?.surah).toBe(29);
 
     // اطمینان از مصون ماندن داده‌های سوره ۲۸
     expect(await ldb.baseVerses.get(verseKey(28, 1))).toBeTruthy();
@@ -570,6 +575,7 @@ describe("surahPackService", () => {
 
     await uninstallSurahPack(29);
     expect(await ldb.baseVerses.where("surah").equals(29).count()).toBe(0);
+    expect(await loadTajweedData("s029", 29)).toBeNull();
     expect(await ldb.baseVerses.get(verseKey(28, 1))).toBeTruthy();
   });
 });

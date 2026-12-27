@@ -109,15 +109,13 @@ export function extractRulesFromWordHtml(tajweedHtml) {
   return { rules, unknownTags };
 }
 
-async function main() {
-  const baseRaw = JSON.parse(await fs.readFile(BASE_PATH, "utf8"));
-  const baseVerses = Array.isArray(baseRaw) ? baseRaw : baseRaw.verses;
+export async function syncTajweedForSurah({ surah, baseVerses, outPath } = {}) {
   if (!Array.isArray(baseVerses) || baseVerses.length === 0) {
-    throw new Error(`Base verses missing or empty at ${BASE_PATH}`);
+    throw new Error(`Base verses missing or empty for Surah ${surah}`);
   }
 
-  console.log(`🔄 Fetching QUL word-level Tajweed for Surah ${SURAH} (${baseVerses.length} verses)...`);
-  const qulVerses = await fetchQulTajweedVerses(SURAH);
+  console.log(`🔄 Fetching QUL word-level Tajweed for Surah ${surah} (${baseVerses.length} verses)...`);
+  const qulVerses = await fetchQulTajweedVerses(surah);
   if (qulVerses.length !== baseVerses.length) {
     throw new Error(`Verse count mismatch: expected ${baseVerses.length}, got ${qulVerses.length}`);
   }
@@ -162,21 +160,32 @@ async function main() {
 
   const output = {
     schema: "qasas.tajweed.v1",
-    surah: SURAH,
+    surah,
     source: "Quran.com API v4 / QUL (word_fields=text_uthmani_tajweed)",
     verses: versesOut,
   };
 
-  await fs.mkdir(path.dirname(OUT_PATH), { recursive: true });
-  await fs.writeFile(OUT_PATH, JSON.stringify(output, null, 2), "utf8");
-  console.log(`✅ Saved ${OUT_PATH}`);
+  if (outPath) {
+    await fs.mkdir(path.dirname(outPath), { recursive: true });
+    await fs.writeFile(outPath, JSON.stringify(output, null, 2), "utf8");
+    console.log(`✅ Saved ${outPath}`);
+  }
   console.log(
-    `📊 Coverage: ${baseVerses.length}/${baseVerses.length} verses validated, ${Object.keys(versesOut).length} verses with tagged words, ${taggedWordsTotal} tagged words.`,
+    `📊 Tajweed coverage: ${baseVerses.length}/${baseVerses.length} verses validated, ${Object.keys(versesOut).length} verses with tagged words, ${taggedWordsTotal} tagged words.`,
   );
-  console.log("📊 Rule distribution:", ruleCounts);
+  return output;
 }
 
-main().catch((err) => {
-  console.error("❌ sync-tajweed-data failed:", err);
-  process.exit(1);
-});
+async function main() {
+  const baseRaw = JSON.parse(await fs.readFile(BASE_PATH, "utf8"));
+  const baseVerses = Array.isArray(baseRaw) ? baseRaw : baseRaw.verses;
+  await syncTajweedForSurah({ surah: SURAH, baseVerses, outPath: OUT_PATH });
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  main().catch((err) => {
+    console.error("❌ sync-tajweed-data failed:", err);
+    process.exit(1);
+  });
+}

@@ -92,10 +92,34 @@ async function fetchAudioTimings(surah) {
 }
 
 async function fetchMorphology(surah) {
-  const url = "https://raw.githubusercontent.com/mustafa0x/quran-morphology/master/quran-morphology.txt";
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Quranic morphology corpus fetch failed: HTTP ${res.status}`);
-  const text = await res.text();
+  const cachePath = path.join(ROOT_DIR, "content-golden", "work", "quran-morphology.txt");
+  let text = "";
+  try {
+    text = await fs.readFile(cachePath, "utf8");
+  } catch {
+    const urls = [
+      "https://raw.githubusercontent.com/mustafa0x/quran-morphology/master/quran-morphology.txt",
+      "https://cdn.jsdelivr.net/gh/mustafa0x/quran-morphology@master/quran-morphology.txt",
+    ];
+    let lastStatus = "";
+    for (const url of urls) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          text = await res.text();
+          break;
+        }
+        lastStatus = `HTTP ${res.status}`;
+      } catch (err) {
+        lastStatus = err.message;
+      }
+    }
+    if (!text) {
+      throw new Error(`Quranic morphology corpus fetch failed: ${lastStatus}`);
+    }
+    await fs.mkdir(path.dirname(cachePath), { recursive: true });
+    await fs.writeFile(cachePath, text, "utf8").catch(() => {});
+  }
   const prefix = `${surah}:`;
 
   // Map wordId -> aggregated morphology

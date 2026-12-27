@@ -2,6 +2,7 @@
 // منطق خالص پیش‌غربال واژگان (فلش‌کارت تأیید دومرحله‌ای) — بدون وابستگی به UI/DB.
 import { formatSurahCardKey } from "../config/surahConfig";
 import { hasRealFsrsHistory, seedKnownCard, type StoredCard } from "./cardScheduler";
+import { isGloballyMastered, normalizeVocabKey, type GlobalVocabRecord } from "./globalVocab";
 
 export const PRESCREEN_MAX_WORDS = 24;
 export const PRESCREEN_KNOWN_INTERVAL_DAYS = 10;
@@ -29,10 +30,16 @@ export function selectPrescreenWords(
   cards: Map<string, StoredCard>,
   maxWords: number = PRESCREEN_MAX_WORDS,
   surahNumber = 28,
+  globalVocabMastery?: Record<string, GlobalVocabRecord> | null,
 ): PrescreenWord[] {
+  const nowMs = Date.now();
   const eligible = words.filter((w) => {
     const c = cards.get(formatSurahCardKey("w", w.wordId, surahNumber));
-    return !(c && c.state === 2 && c.stability >= 7);
+    if (c && c.state === 2 && c.stability >= 7) return false;
+    if (globalVocabMastery && isGloballyMastered(globalVocabMastery[normalizeVocabKey(w.ar)], nowMs)) {
+      return false;
+    }
+    return true;
   });
 
   const sorted = eligible.slice().sort((a, b) => {

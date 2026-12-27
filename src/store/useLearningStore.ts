@@ -51,6 +51,13 @@ import {
   generateSemanticStageQuestions,
   generateSemanticUnitQuestions,
 } from "../learning/semanticGen";
+import {
+  GLOBAL_VOCAB_META_KEY,
+  normalizeVocabKey,
+  prioritizeUnmasteredStage1Questions,
+  updateGlobalVocabRecord,
+  type GlobalVocabRecord,
+} from "../learning/globalVocab";
 import { getMeta, setMeta } from "../services/metaStore";
 import { usePreferencesStore } from "./usePreferencesStore";
 import {
@@ -414,6 +421,10 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     let stageQs = rawStageQs.filter((q) => questionAllowedByGoals(q, goals));
 
     // تکمیل خودکار سؤال‌های معنایی (مراحل ۱ و ۲) از دادهٔ طلایی وقتی بانکِ این مرحله خالی یا ناقص است
+    let globalVocabMap: Record<string, GlobalVocabRecord> = {};
+    if (stage === 1) {
+      globalVocabMap = await getMeta<Record<string, GlobalVocabRecord>>(GLOBAL_VOCAB_META_KEY, {});
+    }
     if ((stage === 1 || stage === 2) && stageQs.length < 4) {
       const surah = getActiveSurahNumber();
       const sctx = await loadSurahSemanticContext(surah, unitId);
@@ -434,6 +445,7 @@ export const useLearningStore = create<LearningState>((set, get) => ({
           allChunks: sctx.allChunks,
           morphology: sctx.morphology,
           similarity: sctx.similarity,
+          globalVocabMastery: globalVocabMap,
           seed: Date.now() & 0xffff,
         }).filter((q) => questionAllowedByGoals(q, goals));
         const seenIds = new Set(stageQs.map((q) => q.id));
@@ -483,7 +495,19 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     reviewQs = dropUnservableClozeFa(reviewQs, baseFa);
     const allTargets = [...stageQs, ...reviewQs].flatMap((q) => q.targets);
     const cards = await loadCards(allTargets);
-    const effectiveStageQs = stage === 1 ? filterPrescreenedStage1Questions(stageQs, cards) : stageQs;
+    let effectiveStageQs = stage === 1 ? filterPrescreenedStage1Questions(stageQs, cards) : stageQs;
+    if (stage === 1 && Object.keys(globalVocabMap).length > 0) {
+      const wordArByWordId = new Map<string, string>();
+      const lexRows = await ldb.lexicon.where("unitId").equals(unitId).toArray();
+      for (const l of lexRows) {
+        if (typeof l.ar === "string" && l.ar.trim()) wordArByWordId.set(l.wordId, l.ar);
+      }
+      effectiveStageQs = prioritizeUnmasteredStage1Questions(
+        effectiveStageQs as Array<QuestionRow & { stem?: { wordId?: string; ar?: string }; left?: Array<{ ar?: string }> }>,
+        globalVocabMap,
+        wordArByWordId,
+      );
+    }
     const recent = new Set((await ldb.attempts.where("unitId").equals(unitId).reverse().limit(30).toArray()).map((a) => a.qid));
     const plan = planStage(effectiveStageQs.map(asPlanner), reviewQs.map(asPlanner), cards, { size, seed: Date.now() & 0xffff, recentIds: recent });
     if (!stageQs.length) {
@@ -1293,6 +1317,58 @@ export const useLearningStore = create<LearningState>((set, get) => ({
         await ldb.confusions.bulkAdd(keys.map((t) => ({ qid: q.id, target: t, chosenTag: wrongTag, at: now.getTime() })));
       }
     });
+    if (!skipFsrsMutation) {
+      const wordKeys = cardKeys
+        .map((k) => ({ key: k, parsed: parseSurahCardKey(k) }))
+        .filter((x): x is { key: string; parsed: NonNullable<ReturnType<typeof parseSurahCardKey>> } => !!x.parsed && x.parsed.kind === "w");
+      if (wordKeys.length > 0) {
+        try {
+          const globalMap = { ...(await getMeta<Record<string, GlobalVocabRecord>>(GLOBAL_VOCAB_META_KEY, {})) };
+          const stemObj = (q as { stem?: { wordId?: string; ar?: string; verse?: number } }).stem;
+          const leftArr = (q as { left?: Array<{ ar?: string }> }).left;
+          const updatedByKey = new Map(updated.map((u) => [u.key, u]));
+          let changed = false;
+
+          for (let idx = 0; idx < wordKeys.length; idx++) {
+            const { key, parsed } = wordKeys[idx];
+            let ar = "";
+            if (wordKeys.length === 1 && stemObj?.ar) {
+              ar = stemObj.ar;
+            } else if (Array.isArray(leftArr) && leftArr[idx]?.ar) {
+              ar = leftArr[idx].ar!;
+            } else {
+              const lex = await ldb.lexicon.get(parsed.targetId);
+              if (typeof lex?.ar === "string" && lex.ar) {
+                ar = lex.ar;
+              } else {
+                const m = /(?:^|_)w\d+_(\d+)_(\d+)$/.exec(parsed.targetId);
+                if (m) {
+                  const bv = await ldb.baseVerses.get(verseKey(parsed.surahNumber, Number(m[1])));
+                  const words = (bv?.words as Array<{ i: number; ar: string }> | undefined) ?? [];
+                  ar = words.find((w) => w.i === Number(m[2]))?.ar ?? "";
+                }
+              }
+            }
+            const arNorm = normalizeVocabKey(ar);
+            if (!arNorm) continue;
+            globalMap[arNorm] = updateGlobalVocabRecord(globalMap[arNorm], {
+              arNorm,
+              correct: Boolean(res.perTarget[key]),
+              surah: parsed.surahNumber,
+              now,
+              cardStability: updatedByKey.get(key)?.stability,
+              usedHint: !!meta.usedHint,
+            });
+            changed = true;
+          }
+          if (changed) {
+            await setMeta(GLOBAL_VOCAB_META_KEY, globalMap);
+          }
+        } catch {
+          // ignore global vocab update failure
+        }
+      }
+    }
     scheduleAutoBackup();
 
     const firstTime = !s.seen.has(q.id);

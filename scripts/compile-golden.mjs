@@ -82,11 +82,9 @@ export async function compileGolden(surah = 29) {
     });
 
     for (const w of iv.words) {
-      const lemmaKey = w.lemmaAr && w.pos ? `${normalizeArWord(w.lemmaAr)}|${w.pos}` : "";
       const baseEntry =
         wordLexicon[w.arNorm] ||
         cache.normMap?.[w.arNorm] ||
-        (lemmaKey ? cache.lemmaPosMap?.[lemmaKey] : undefined) ||
         null;
       const override = wordOverrides[w.id] || null;
       const merged = baseEntry || override ? { ...(baseEntry ?? {}), ...(override ?? {}) } : null;

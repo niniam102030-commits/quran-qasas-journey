@@ -116,16 +116,28 @@ export async function loadQulMorphology(
 
 export async function loadTajweedData(
   slug: string = ACTIVE_SURAH.slug,
+  surahNumber: number = getActiveSurahNumber(),
 ): Promise<SurahTajweedData | null> {
-  if (tajweedCache.has(slug)) return tajweedCache.get(slug) ?? null;
+  const cacheKey = `${slug}:${surahNumber}`;
+  if (tajweedCache.has(cacheKey)) return tajweedCache.get(cacheKey) ?? null;
+  if (surahNumber !== 28) {
+    try {
+      const row = await ldb.meta.get(`surahTajweed:${surahNumber}`);
+      const data = (row?.value as SurahTajweedData | null | undefined) ?? null;
+      tajweedCache.set(cacheKey, data);
+      return data;
+    } catch {
+      return null;
+    }
+  }
   try {
     const res = await fetch(`${basePrefix()}content/base/${slug}.tajweed.json`);
     if (!res.ok) {
-      tajweedCache.set(slug, null);
+      tajweedCache.set(cacheKey, null);
       return null;
     }
     const data = (await res.json()) as SurahTajweedData;
-    tajweedCache.set(slug, data);
+    tajweedCache.set(cacheKey, data);
     return data;
   } catch {
     return null;
