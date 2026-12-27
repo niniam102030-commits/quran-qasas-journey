@@ -283,12 +283,21 @@ async function loadBaseFaMap(qs: VerseRef[]): Promise<Map<number, string>> {
   return m;
 }
 
+function unitBelongsToSurah(unitId: string, surah: number): boolean {
+  return surah === 28 ? !/^s\d+_/.test(unitId) : unitId.startsWith(`s${surah}_`);
+}
+
 /** ساخت صف واحد مرور روزانه — هم در startReview و هم در شمارندهٔ صفحهٔ اصلی استفاده می‌شود. */
 export async function buildDailyReviewQueue(reviewLimit: number, now: Date = new Date()): Promise<QuestionRow[]> {
   const cards = await ldb.cards.toArray();
   const goals = usePreferencesStore.getState().goals;
+  const activeSurah = getActiveSurahNumber();
   const dueKeys = cards
-    .filter((c) => isDueForDailyReview(c, now) && targetAllowedByGoals(c.key, goals))
+    .filter((c) => {
+      if (!isDueForDailyReview(c, now) || !targetAllowedByGoals(c.key, goals)) return false;
+      const parsed = parseSurahCardKey(c.key);
+      return !parsed || parsed.surahNumber === activeSurah;
+    })
     .sort((a, b) => a.due.localeCompare(b.due))
     .map((c) => c.key);
   const picked = new Map<string, QuestionRow>();
@@ -483,12 +492,23 @@ export const useLearningStore = create<LearningState>((set, get) => ({
         }
       }
     }
-    // مرور درهم: سوال‌های مرحله ۸ و ۷ واحدهای قبلی
+    // مرور درهم: سوال‌های مرحله ۸ و ۷ واحدهای قبلیِ همین سوره (با حفظ تفکیک مهارت در مراحل ۱ و ۲)
+    const activeSurah = getActiveSurahNumber();
     const prog = await ldb.unitProgress.toArray();
-    const done = new Set(prog.filter((p) => p.stagePassed[8]).map((p) => p.unitId));
-    let reviewQs = (await ldb.questions.where("stage").anyOf(7, 8).toArray()).filter(
-      (q) => done.has(q.unitId) && q.unitId !== unitId && questionAllowedByGoals(q, goals),
+    const done = new Set(
+      prog
+        .filter((p) => p.stagePassed[8] && unitBelongsToSurah(p.unitId, activeSurah))
+        .map((p) => p.unitId),
     );
+    let reviewQs = (await ldb.questions.where("stage").anyOf(7, 8).toArray()).filter((q) => {
+      if (!done.has(q.unitId) || q.unitId === unitId || !unitBelongsToSurah(q.unitId, activeSurah)) {
+        return false;
+      }
+      if (!questionAllowedByGoals(q, goals)) return false;
+      if (stage === 1) return q.skill === "word";
+      if (stage === 2) return q.skill === "word" || q.skill === "translation";
+      return true;
+    });
     // CLOZE_FAهای بدون قالبِ قابل‌ساخت در هیچ درسی سرو نمی‌شوند
     const baseFa = await loadBaseFaMap([...stageQs, ...reviewQs]);
     stageQs = dropUnservableClozeFa(stageQs, baseFa);
@@ -830,13 +850,14 @@ export const useLearningStore = create<LearningState>((set, get) => ({
       ? await ldb.questions.bulkGet(pack.questionIds.slice(0, size))
       : [];
     const goals = usePreferencesStore.getState().goals;
+    const activeSurah = getActiveSurahNumber();
     let queue = rawQs
       .filter((q): q is QuestionRow => Boolean(q))
-      .filter((q) => questionAllowedByGoals(q, goals));
+      .filter((q) => unitBelongsToSurah(q.unitId, activeSurah) && questionAllowedByGoals(q, goals));
     if (queue.length === 0 && usePreferencesStore.getState().devMode) {
       const allQs = await ldb.questions.toArray();
       queue = shuffle(
-        allQs.filter((q) => questionAllowedByGoals(q, goals)),
+        allQs.filter((q) => unitBelongsToSurah(q.unitId, activeSurah) && questionAllowedByGoals(q, goals)),
         rng(Date.now() & 0xffff),
       ).slice(0, size);
     }

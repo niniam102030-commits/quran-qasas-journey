@@ -16,13 +16,13 @@
     "nameAr": "العنكبوت",
     "nameFa": "سوره عنکبوت",
     "verses": 69,
-    "sizeKb": 80,
+    "sizeKb": 75,
     "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-29.pack.json.gz",
     "mirrors": [
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-29.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "3092c1ed855fc3a1cfed4e27c2157fac04f19bb15f563ad8e2f0de7e36e19c04",
+    "contentHash": "036db443e28b48c89f33cf9300e25e74aca144087d9eee09d286177d55ee9caf",
     "hasMergedContent": true
   }
 ]

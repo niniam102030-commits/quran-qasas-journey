@@ -1,5 +1,5 @@
 // scripts/prepare-golden-input.mjs
-// گردآوری ۵ ترجمهٔ معتبر فارسی از Tanzil + حافظهٔ واژگان مشترک سوره‌ها + مورفولوژی QUL برای تولید سریع دادهٔ طلایی
+// گردآوری ۵ ترجمهٔ معتبر فارسی از Tanzil + مورفولوژی QUL + کشِ صرفاً glossِ واژگان غیرهم‌نگاره برای تولید سریع دادهٔ طلایی
 // اجرا: node scripts/prepare-golden-input.mjs --surah=29
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -19,12 +19,34 @@ const TANZIL_SOURCES = [
   { key: "ansarian", url: "https://tanzil.net/trans/fa.ansarian" },
 ];
 
+// هم‌نگاره‌ها و حروف پرکاربردی که هرگز نباید از کش بین‌سوره‌ای مقدار بگیرند
+export const NON_CACHEABLE_HOMOGRAPHS = new Set([
+  "ما", "وما", "فما", "بما", "عما", "مما", "لما", "ولما", "فلما",
+  "من", "ومن", "فمن", "ممن", "بمن", "لمن",
+  "ان", "وان", "فان", "لئن", "ولئن", "انما", "وانما", "فانما", "انهم", "انکم", "انا", "وانا",
+  "ام", "او", "لا", "ولا", "فلا", "لو", "لولا", "ولولا",
+  "اذ", "اذا", "فاذا", "کل", "بکل", "شیء",
+  "هو", "وهو", "هی", "لهی", "هم", "لهم", "بهم", "فیهم", "علیهم", "عنهم", "منهم", "فمنهم", "ومنهم",
+  "الله", "بالله", "والله", "لله", "الناس", "للناس", "الی", "والی", "علی", "وعلی", "فی", "به", "له", "لک", "لکم",
+  "الیم", "ولی", "ءامنا", "جاء", "جاءه", "جاءهم", "جاءت", "کان", "کانوا", "وکانوا", "کانت", "کنا", "کنت", "کنتم",
+  "الیه", "والیه", "الیک", "الیکم", "الینا", "هذا", "هذه", "ذلک", "ذلکم", "تلک", "وتلک", "اولئک", "واولئک", "هؤلاء",
+]);
+
 export function normalizeArWord(text) {
   return String(text ?? "")
     .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
     .replace(/[إأآٱ]/g, "ا")
     .replace(/ة/g, "ه")
     .replace(/ى/g, "ي")
+    .replace(/ي/g, "ی")
+    .replace(/ك/g, "ک")
+    .trim();
+}
+
+/** نرمال‌سازیِ حافظ اعراب (فقط علائم وقف و فاصله‌های انتهایی را حذف می‌کند) */
+export function normalizeArExact(text) {
+  return String(text ?? "")
+    .replace(/[\u06D6-\u06ED\u06DE\s]+/g, "")
     .replace(/ي/g, "ی")
     .replace(/ك/g, "ک")
     .trim();
@@ -84,43 +106,41 @@ async function fetchAllPersianTranslations(surah) {
   return out;
 }
 
-function recordCandidate(bucket, key, entry) {
-  if (!key || !entry.gloss || !entry.meaningFa) return;
+function recordGlossCandidate(bucket, key, gloss) {
+  const g = String(gloss ?? "").trim();
+  if (!key || !g) return;
   let list = bucket.get(key);
   if (!list) {
     list = [];
     bucket.set(key, list);
   }
-  list.push(entry);
+  list.push(g);
 }
 
-function pickBestEntry(candidates) {
+function pickBestGloss(candidates) {
   if (!candidates || candidates.length === 0) return null;
   const counts = new Map();
-  for (const c of candidates) {
-    const sig = `${c.gloss}||${c.meaningFa}`;
-    const prev = counts.get(sig);
-    if (prev) prev.count++;
-    else counts.set(sig, { count: 1, entry: c });
+  for (const g of candidates) {
+    counts.set(g, (counts.get(g) ?? 0) + 1);
   }
-  let best = null;
-  for (const item of counts.values()) {
-    if (
-      !best ||
-      item.count > best.count ||
-      (item.count === best.count && (item.entry.distractorsFa?.length ?? 0) > (best.entry.distractorsFa?.length ?? 0))
-    ) {
-      best = item;
+  let bestGloss = null;
+  let bestCount = 0;
+  for (const [g, count] of counts.entries()) {
+    if (count > bestCount) {
+      bestCount = count;
+      bestGloss = g;
     }
   }
-  return best?.entry ?? null;
+  return bestGloss ? { gloss: bestGloss } : null;
 }
 
+/**
+ * ساخت کشِ صرفاً gloss (بدون انتقال tipFa / trapFa / meaningFa / hard بین سوره‌ها)
+ * و فقط روی شکل اعراب‌دارِ غیرهم‌نگاره و غیرحرف (pos !== "P").
+ */
 async function buildGlobalLexiconCache(targetSurah) {
-  const byNorm = new Map();
-  const byLemmaPos = new Map();
+  const byExact = new Map();
 
-  // ۱. خواندن واژگان پالایش‌شدهٔ سوره قصص (۲۸)
   if (targetSurah !== 28) {
     try {
       const base28 = JSON.parse(
@@ -141,33 +161,14 @@ async function buildGlobalLexiconCache(targetSurah) {
       const files = (await fs.readdir(mergedDir)).filter((f) => f.endsWith(".partA.json")).sort();
       for (const f of files) {
         const part = JSON.parse(await fs.readFile(path.join(mergedDir, f), "utf8"));
-        const qByWordId = new Map();
-        for (const q of part.questions ?? []) {
-          if (q.type === "WORD_AR_TO_FA" && q.stem?.wordId && Array.isArray(q.options)) {
-            const distractors = q.options
-              .filter((o) => o.id !== q.answer && typeof o.fa === "string" && o.fa.trim())
-              .map((o) => o.fa.trim());
-            if (distractors.length > 0) qByWordId.set(q.stem.wordId, distractors.slice(0, 2));
-          }
-        }
         for (const l of part.lexicon ?? []) {
           const ar = wordTextById.get(l.wordId);
           if (!ar) continue;
           const arNorm = normalizeArWord(ar);
+          const arExact = normalizeArExact(ar);
           const m = morph28[l.wordId];
-          const entry = {
-            gloss: String(l.gloss ?? "").trim(),
-            meaningFa: String(l.meaningFa ?? "").trim(),
-            hard: Boolean(l.hard),
-            rootAr: String(l.rootAr || m?.rootAr || "-"),
-            ...(l.trapFa && l.trapFa !== "-" ? { trapFa: String(l.trapFa).trim() } : {}),
-            ...(l.tipFa && l.tipFa !== "-" ? { tipFa: String(l.tipFa).trim() } : {}),
-            ...(qByWordId.get(l.wordId) ? { distractorsFa: qByWordId.get(l.wordId) } : {}),
-          };
-          recordCandidate(byNorm, arNorm, entry);
-          if (m?.lemmaAr && m?.pos) {
-            recordCandidate(byLemmaPos, `${normalizeArWord(m.lemmaAr)}|${m.pos}`, entry);
-          }
+          if (m?.pos === "P" || NON_CACHEABLE_HOMOGRAPHS.has(arNorm)) continue;
+          recordGlossCandidate(byExact, arExact, l.gloss);
         }
       }
     } catch (err) {
@@ -175,7 +176,6 @@ async function buildGlobalLexiconCache(targetSurah) {
     }
   }
 
-  // ۲. خواندن فایل‌های golden سایر سوره‌ها در content-golden/
   const goldenDir = path.join(ROOT_DIR, "content-golden");
   try {
     const entries = await fs.readdir(goldenDir);
@@ -184,36 +184,24 @@ async function buildGlobalLexiconCache(targetSurah) {
       if (!m || Number(m[1]) === targetSurah) continue;
       const g = JSON.parse(await fs.readFile(path.join(goldenDir, f), "utf8"));
       for (const l of g.lexicon ?? []) {
-        if (!l.arNorm && !l.ar) continue;
+        if (!l.ar) continue;
         const arNorm = l.arNorm || normalizeArWord(l.ar);
-        const entry = {
-          gloss: String(l.gloss ?? "").trim(),
-          meaningFa: String(l.meaningFa ?? "").trim(),
-          hard: Boolean(l.hard),
-          rootAr: String(l.rootAr || "-"),
-          ...(l.trapFa ? { trapFa: l.trapFa } : {}),
-          ...(l.tipFa ? { tipFa: l.tipFa } : {}),
-          ...(Array.isArray(l.distractorsFa) ? { distractorsFa: l.distractorsFa } : {}),
-        };
-        recordCandidate(byNorm, arNorm, entry);
+        const arExact = normalizeArExact(l.ar);
+        if (NON_CACHEABLE_HOMOGRAPHS.has(arNorm)) continue;
+        recordGlossCandidate(byExact, arExact, l.gloss);
       }
     }
   } catch {
     // content-golden may not exist yet
   }
 
-  const normMap = {};
-  for (const [k, list] of byNorm.entries()) {
-    const best = pickBestEntry(list);
-    if (best) normMap[k] = best;
-  }
-  const lemmaPosMap = {};
-  for (const [k, list] of byLemmaPos.entries()) {
-    const best = pickBestEntry(list);
-    if (best) lemmaPosMap[k] = best;
+  const exactGlossMap = {};
+  for (const [k, list] of byExact.entries()) {
+    const best = pickBestGloss(list);
+    if (best) exactGlossMap[k] = best;
   }
 
-  return { normMap, lemmaPosMap };
+  return { exactGlossMap };
 }
 
 async function loadBaseAndQul(surah, workDir) {
@@ -274,7 +262,7 @@ export async function prepareGoldenInput(surah = 29) {
   }
 
   let totalWords = 0;
-  let cacheHitWords = 0;
+  let cacheHintWords = 0;
   const uniqueNormSet = new Set();
   const newWordsMap = new Map();
 
@@ -283,25 +271,31 @@ export async function prepareGoldenInput(surah = 29) {
     const words = (v.words ?? []).map((w) => {
       totalWords++;
       const arNorm = normalizeArWord(w.ar);
+      const arExact = normalizeArExact(w.ar);
       uniqueNormSet.add(arNorm);
       const m = surahData.morphWords[w.id] ?? {};
-      const cachedLex = cache.normMap[arNorm];
-      if (cachedLex) {
-        cacheHitWords++;
+      const isHomographOrParticle = m.pos === "P" || NON_CACHEABLE_HOMOGRAPHS.has(arNorm);
+      const cachedHint = isHomographOrParticle ? undefined : cache.exactGlossMap[arExact];
+      if (cachedHint) {
+        cacheHintWords++;
       } else {
-        let nw = newWordsMap.get(arNorm);
+        const key = isHomographOrParticle ? `${w.id}` : arNorm;
+        let nw = newWordsMap.get(key);
         if (!nw) {
           nw = {
+            key,
             arNorm,
+            arExact,
             arSample: w.ar,
             rootAr: m.rootAr || "-",
             lemmaAr: m.lemmaAr || "",
             pos: m.pos || "",
             posFa: m.posFa || "",
+            isHomographOrParticle,
             count: 0,
             verses: [],
           };
-          newWordsMap.set(arNorm, nw);
+          newWordsMap.set(key, nw);
         }
         nw.count++;
         if (!nw.verses.includes(v.n)) nw.verses.push(v.n);
@@ -311,11 +305,12 @@ export async function prepareGoldenInput(surah = 29) {
         i: w.i,
         ar: w.ar,
         arNorm,
+        arExact,
         rootAr: m.rootAr || "-",
         lemmaAr: m.lemmaAr || "",
         pos: m.pos || "",
         posFa: m.posFa || "",
-        ...(cachedLex ? { cachedLex } : {}),
+        ...(cachedHint ? { glossHint: cachedHint.gloss } : {}),
       };
     });
 
@@ -339,9 +334,9 @@ export async function prepareGoldenInput(surah = 29) {
   const stats = {
     totalWords,
     uniqueNormalizedWords: uniqueNormSet.size,
-    cacheHitWords,
-    cacheHitPercent: totalWords > 0 ? Number(((cacheHitWords / totalWords) * 100).toFixed(1)) : 0,
-    newUniqueWords: newWords.length,
+    cacheHintWords,
+    cacheHintPercent: totalWords > 0 ? Number(((cacheHintWords / totalWords) * 100).toFixed(1)) : 0,
+    wordsRequiringSurahCuration: newWords.length,
   };
 
   const payload = {

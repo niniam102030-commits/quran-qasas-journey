@@ -10,6 +10,7 @@ import { gzipSync } from "node:zlib";
 import { fetchBaseDataForSurah } from "./fetch-base-data.mjs";
 import { syncQulForSurah } from "./sync-qul-data.mjs";
 import { syncTajweedForSurah } from "./sync-tajweed-data.mjs";
+import { validateGoldenData } from "./validate-golden.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -307,6 +308,31 @@ export async function buildSurahPack({
       }
       if (!Array.isArray(golden.verses) || golden.verses.length !== baseData.baseVerses.length) {
         throw new Error(`Golden verse count mismatch for Surah ${surah}`);
+      }
+      const unitByVerse = new Map();
+      for (const u of baseData.unitsPlan) {
+        for (let vn = u.verseFrom; vn <= u.verseTo; vn++) unitByVerse.set(vn, u.id);
+      }
+      const morphWords = qulData.morphology?.words ?? {};
+      const validationInput = {
+        verses: baseData.baseVerses.map((bv) => ({
+          n: bv.n,
+          unitId: unitByVerse.get(bv.n) || baseData.unitsPlan[0]?.id || "",
+          arText: bv.arText,
+          words: (bv.words ?? []).map((w) => ({
+            id: w.id,
+            i: w.i,
+            ar: w.ar,
+            pos: morphWords[w.id]?.pos || "",
+            rootAr: morphWords[w.id]?.rootAr || "-",
+          })),
+        })),
+      };
+      const semCheck = await validateGoldenData(golden, validationInput, { surah });
+      if (!semCheck.ok) {
+        throw new Error(
+          `Golden semantic validation failed (${semCheck.errors.length} error(s)):\n  - ${semCheck.errors.slice(0, 15).join("\n  - ")}`,
+        );
       }
       const goldenByN = new Map(golden.verses.map((v) => [v.n, v]));
       for (const bv of baseData.baseVerses) {

@@ -8,13 +8,18 @@ import type { SurahPackFile } from "../../services/surahPackService";
 import { gradeQuestion } from "../../services/grading";
 import type { BaseVerse, Question } from "../../types/learning";
 import { faClozeServable, type FaClozeQuestion } from "../faCloze";
+import { normalizeArabic } from "../mutashabihat";
 import {
   SEMANTIC_QUESTION_TYPES,
+  genWordArToFa,
+  genWordFaToAr,
   generateSemanticReviewQuestionForCard,
   generateSemanticStageQuestions,
   generateSemanticUnitQuestions,
 } from "../semanticGen";
 import type { SimilarityMap } from "../structuralGen";
+// @ts-expect-error ESM validation script has no TypeScript declaration file
+import { validateGoldenData } from "../../../scripts/validate-golden.mjs";
 
 async function loadSurah29Pack(): Promise<SurahPackFile> {
   const gz = await fs.readFile(path.resolve(process.cwd(), "release", "packs", "surah-29.pack.json.gz"));
@@ -141,5 +146,147 @@ describe("semanticGen (Golden Data Stage 1-2 generator)", () => {
     });
     expect(vtCardQ).not.toBeNull();
     expect(vtCardQ?.targets).toContain("vt:29:41");
+
+    // بررسی دقیق همهٔ رخدادهای هم‌نگاره و واژگان بحرانی در چندین بذر بدون گزینهٔ «ندارد» یا رقیب هم‌معنا
+    const criticalExpectations: Record<string, string[]> = {
+      w29_004_009: ["چه بد"],
+      w29_008_009: ["آن‌چه"],
+      w29_042_004: ["آن‌چه"],
+      w29_045_002: ["آن‌چه"],
+      w29_045_020: ["آن‌چه"],
+      w29_052_008: ["آن‌چه"],
+      w29_055_011: ["آن‌چه"],
+      w29_028_008: ["نه", "هیچ"],
+      w29_023_013: ["دردناک"],
+      w29_002_007: ["ایمان آوردیم"],
+      w29_010_005: ["ایمان آوردیم"],
+      w29_046_014: ["ایمان آوردیم"],
+      w29_004_001: ["آیا", "یا"],
+      w29_022_015: ["سرپرست"],
+      w29_010_017: ["بیاید"],
+      w29_041_017: ["اگر"],
+      w29_064_013: ["اگر"],
+      w29_068_011: ["هنگامی که"],
+      w29_050_014: ["من"],
+      w29_051_003: ["که ما"],
+      w29_067_003: ["که ما"],
+    };
+
+    const arByWordId = new Map<string, string>();
+    for (const v of allVerses) {
+      for (const w of v.words ?? []) {
+        if (w.id) arByWordId.set(w.id, w.ar);
+      }
+    }
+    const allWordEntries = allLexicon.map((l) => {
+      const wid = String(l.wordId);
+      const m = /w\d+_(\d+)_(\d+)$/.exec(wid);
+      const ar = arByWordId.get(wid) ?? String(l.ar ?? "");
+      return {
+        wordId: wid,
+        unitId: l.unitId,
+        verse: m ? Number(m[1]) : 0,
+        wordIndex: m ? Number(m[2]) : 0,
+        ar,
+        arNorm: normalizeArabic(ar),
+        gloss: String(l.gloss ?? ""),
+        meaningFa: String(l.meaningFa ?? ""),
+        hard: Boolean(l.hard),
+        pos: morphology?.[wid]?.pos ?? "",
+        trapFa: typeof l.trapFa === "string" ? l.trapFa : undefined,
+        tipFa: typeof l.tipFa === "string" ? l.tipFa : undefined,
+        distractorsFa: Array.isArray(l.distractorsFa) ? (l.distractorsFa as string[]) : undefined,
+      };
+    });
+
+    for (const seed of [1, 7, 42, 99]) {
+      for (const [wid, mustContain] of Object.entries(criticalExpectations)) {
+        const target = allWordEntries.find((e) => e.wordId === wid);
+        expect(target).toBeDefined();
+        const unitEntries = allWordEntries.filter((e) => e.unitId === target!.unitId);
+        const qAr = genWordArToFa(target!, unitEntries, allWordEntries, {
+          surah: 29,
+          unitId: target!.unitId,
+          stage: 1,
+          seed,
+        });
+        expect(qAr).not.toBeNull();
+        const opts = (qAr!.options as Array<{ id: string; fa: string }>) ?? [];
+        const ans = opts.find((o) => o.id === qAr!.answer);
+        expect(ans).toBeDefined();
+        expect(mustContain.some((m) => ans!.fa.includes(m))).toBe(true);
+        for (const o of opts) {
+          expect(o.fa.trim()).not.toBe("ندارد");
+        }
+
+        const qFa = genWordFaToAr(target!, unitEntries, allWordEntries, {
+          surah: 29,
+          unitId: target!.unitId,
+          stage: 1,
+          seed,
+        });
+        expect(qFa).not.toBeNull();
+        const faOpts = (qFa!.options as Array<{ id: string; ar: string }>) ?? [];
+        const faAns = faOpts.find((o) => o.id === qFa!.answer);
+        expect(faAns?.ar).toBe(target!.ar);
+      }
+    }
+  });
+
+  it("rejects intentionally planted homograph contamination in validateGoldenData", async () => {
+    const syntheticInput = {
+      verses: [
+        {
+          n: 1,
+          unitId: "s99_u_p1a",
+          arText: "مَا تَعْمَلُونَ",
+          words: [
+            { id: "w99_001_001", i: 1, ar: "مَا", arNorm: "ما", pos: "N", rootAr: "-" },
+            { id: "w99_001_002", i: 2, ar: "تَعْمَلُونَ", arNorm: "تعملون", pos: "V", rootAr: "ع م ل" },
+          ],
+        },
+      ],
+    };
+    const syntheticGolden = {
+      schema: "qasas.golden.v1",
+      surah: 99,
+      verses: [
+        {
+          n: 1,
+          unitId: "s99_u_p1a",
+          fa: "آنچه انجام می‌دهید.",
+          chunks: [{ from: 1, to: 2, fa: "آنچه انجام می‌دهید" }],
+        },
+      ],
+      lexicon: [
+        {
+          wordId: "w99_001_001",
+          unitId: "s99_u_p1a",
+          ar: "مَا",
+          arNorm: "ما",
+          gloss: "نه", // خطای عمدی هم‌نگاره روی ما موصوله
+          meaningFa: "نه (حرف نفی)",
+          hard: false,
+          rootAr: "-",
+        },
+        {
+          wordId: "w99_001_002",
+          unitId: "s99_u_p1a",
+          ar: "تَعْمَلُونَ",
+          arNorm: "تعملون",
+          gloss: "انجام می‌دهید",
+          meaningFa: "عمل می‌کنید",
+          hard: false,
+          rootAr: "ع م ل",
+        },
+      ],
+    };
+
+    const res = await validateGoldenData(syntheticGolden, syntheticInput, {
+      surah: 99,
+      surah28Sets: { tips: new Set(), traps: new Set() },
+    });
+    expect(res.ok).toBe(false);
+    expect(res.errors.some((e: string) => e.includes("relative مَا"))).toBe(true);
   });
 });

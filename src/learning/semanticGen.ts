@@ -121,7 +121,10 @@ function buildWordIndexMap(
       meaningFa,
       hard: Boolean(row.hard),
       pos: morph?.pos ?? "",
-      trapFa: typeof row.trapFa === "string" && row.trapFa !== "-" ? row.trapFa.trim() : undefined,
+      trapFa:
+        typeof row.trapFa === "string" && !["-", "ندارد", "ندارد.", "هیچ"].includes(row.trapFa.trim())
+          ? row.trapFa.trim()
+          : undefined,
       tipFa: typeof row.tipFa === "string" && row.tipFa !== "-" ? row.tipFa.trim() : undefined,
       distractorsFa: Array.isArray(row.distractorsFa)
         ? row.distractorsFa.map((x) => String(x).trim()).filter(Boolean)
@@ -306,10 +309,12 @@ export function genWordFaToAr(
     rand,
   );
 
+  const targetFaNorm = normalizeFa(target.gloss);
   const distractors: Array<{ ar: string; tag: string }> = [];
   for (const cand of [...samePosUnit, ...samePosAll, ...fallbackAll]) {
     if (distractors.length >= 3) break;
     if (!cand.arNorm || usedAr.has(cand.arNorm)) continue;
+    if (normalizeFa(cand.gloss) === targetFaNorm) continue;
     usedAr.add(cand.arNorm);
     distractors.push({
       ar: cand.ar,

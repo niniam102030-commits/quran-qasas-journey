@@ -1,5 +1,6 @@
 // scripts/compile-golden.mjs
-// تجمیع و بسط دسته‌های پالایش‌شدهٔ سوره (sources/surah-<N>.batch*.json) + حافظهٔ واژگان مشترک به فایل استاندارد qasas.golden.v1
+// تجمیع و بسط دسته‌های پالایش‌شدهٔ سوره به فایل استاندارد qasas.golden.v1
+// قانون قطعی: هیچ tipFa / trapFa / meaningFa / hard از سورهٔ دیگر به ارث نمی‌رسد.
 // اجرا: node scripts/compile-golden.mjs --surah=29
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -7,6 +8,8 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
+
+const PLACEHOLDER_TRAPS = new Set(["-", "ندارد", "ندارد.", "هیچ", "ندارند"]);
 
 function parseCliArgs(argv) {
   let surah = 29;
@@ -29,16 +32,33 @@ export function normalizeArWord(text) {
     .trim();
 }
 
+export function normalizeArExact(text) {
+  return String(text ?? "")
+    .replace(/[\u06D6-\u06ED\u06DE\s]+/g, "")
+    .replace(/ي/g, "ی")
+    .replace(/ك/g, "ک")
+    .trim();
+}
+
+function cleanOptionalText(val) {
+  const s = String(val ?? "").trim();
+  if (!s || PLACEHOLDER_TRAPS.has(s)) return undefined;
+  return s;
+}
+
 export async function compileGolden(surah = 29) {
   const slug = surah === 28 ? "qasas" : `s${String(surah).padStart(3, "0")}`;
   const workRoot = path.join(ROOT_DIR, "content-golden", "work");
   const sourcesDir = path.join(ROOT_DIR, "content-golden", "sources");
 
   const input = JSON.parse(await fs.readFile(path.join(workRoot, `${slug}.golden-input.json`), "utf8"));
-  const cache = JSON.parse(await fs.readFile(path.join(workRoot, "global-lexicon-cache.json"), "utf8"));
 
   const sourceFiles = (await fs.readdir(sourcesDir))
-    .filter((f) => f === `surah-${surah}.curated.json` || new RegExp(`^surah-${surah}\\.batch.*\\.json$`).test(f))
+    .filter(
+      (f) =>
+        f === `surah-${surah}.curated.json` ||
+        new RegExp(`^surah-${surah}\\.(batch|lexicon|overrides).*\\.json$`).test(f),
+    )
     .sort();
 
   if (sourceFiles.length === 0) {
@@ -46,6 +66,7 @@ export async function compileGolden(surah = 29) {
   }
 
   const curatedVerses = new Map();
+  const wordLexiconExact = {};
   const wordLexicon = {};
   const wordOverrides = {};
 
@@ -53,6 +74,11 @@ export async function compileGolden(surah = 29) {
     const raw = JSON.parse(await fs.readFile(path.join(sourcesDir, f), "utf8"));
     for (const v of raw.verses ?? []) {
       curatedVerses.set(Number(v.n), v);
+    }
+    if (raw.wordLexiconExact && typeof raw.wordLexiconExact === "object") {
+      for (const [k, val] of Object.entries(raw.wordLexiconExact)) {
+        wordLexiconExact[normalizeArExact(k)] = val;
+      }
     }
     if (raw.wordLexicon && typeof raw.wordLexicon === "object") {
       for (const [k, val] of Object.entries(raw.wordLexicon)) {
@@ -82,16 +108,27 @@ export async function compileGolden(surah = 29) {
     });
 
     for (const w of iv.words) {
-      const baseEntry =
-        wordLexicon[w.arNorm] ||
-        cache.normMap?.[w.arNorm] ||
-        null;
+      const arExact = w.arExact || normalizeArExact(w.ar);
+      const baseEntry = wordLexiconExact[arExact] || wordLexicon[w.arNorm] || null;
       const override = wordOverrides[w.id] || null;
       const merged = baseEntry || override ? { ...(baseEntry ?? {}), ...(override ?? {}) } : null;
+
       if (!merged || !merged.gloss || !merged.meaningFa) {
         missingWords.push({ wordId: w.id, verse: iv.n, ar: w.ar, arNorm: w.arNorm });
         continue;
       }
+
+      const hard = Boolean(merged.hard);
+      const trapFa = cleanOptionalText(merged.trapFa);
+      const tipFa = cleanOptionalText(merged.tipFa);
+      const distractorsFa = Array.isArray(merged.distractorsFa)
+        ? merged.distractorsFa.map((x) => cleanOptionalText(x)).filter(Boolean)
+        : [];
+
+      // حروف و کلمات بدون ریشه در QUL هرگز نباید ریشهٔ ساختگی داشته باشند
+      const qulRoot = String(w.rootAr || "-").trim();
+      const rootAr = qulRoot === "-" ? "-" : String(merged.rootAr && merged.rootAr !== "-" ? merged.rootAr : qulRoot);
+
       goldenLexicon.push({
         wordId: w.id,
         unitId: iv.unitId,
@@ -99,20 +136,18 @@ export async function compileGolden(surah = 29) {
         arNorm: w.arNorm,
         gloss: String(merged.gloss).trim(),
         meaningFa: String(merged.meaningFa).trim(),
-        hard: Boolean(merged.hard),
-        rootAr: String(merged.rootAr && merged.rootAr !== "-" ? merged.rootAr : w.rootAr || "-"),
-        ...(merged.trapFa ? { trapFa: String(merged.trapFa).trim() } : {}),
-        ...(merged.tipFa ? { tipFa: String(merged.tipFa).trim() } : {}),
-        ...(Array.isArray(merged.distractorsFa) && merged.distractorsFa.length > 0
-          ? { distractorsFa: merged.distractorsFa.map((x) => String(x).trim()).filter(Boolean) }
-          : {}),
+        hard,
+        rootAr,
+        ...(trapFa ? { trapFa } : {}),
+        ...(tipFa ? { tipFa } : {}),
+        ...(distractorsFa.length > 0 ? { distractorsFa } : {}),
       });
     }
   }
 
   if (missingWords.length > 0) {
     throw new Error(
-      `Missing lexicon entries for ${missingWords.length} words (first 5: ${JSON.stringify(missingWords.slice(0, 5))})`,
+      `Missing Surah-native lexicon entries for ${missingWords.length} words (first 5: ${JSON.stringify(missingWords.slice(0, 5))})`,
     );
   }
 

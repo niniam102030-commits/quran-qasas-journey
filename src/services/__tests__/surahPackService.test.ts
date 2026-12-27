@@ -528,8 +528,35 @@ describe("surahPackService", () => {
     localStorage.setItem("active_surah", "29");
     usePreferencesStore.getState().setActiveSurah(29);
     try {
+      // کاشت واحد تکمیل‌شده از سوره ۲۸ با سؤال NEXT_VERSE_CHOICE تا اطمینان حاصل شود به سوره ۲۹ نشت نمی‌کند
+      await ldb.unitProgress.put({
+        unitId: "u_p386a",
+        unlocked: true,
+        stagePassed: { 8: true },
+        currentStage: 8,
+        mastered: true,
+        updatedAt: Date.now(),
+      });
+      await ldb.questions.put({
+        id: "q_s28_leak_test",
+        unitId: "u_p386a",
+        stage: 8,
+        skill: "sequence",
+        type: "NEXT_VERSE_CHOICE",
+        shape: "choice",
+        difficulty: 2,
+        targets: ["sq:8"],
+        stem: { verse: 8, ar: "فَالْتَقَطَهُ آلُ فِرْعَوْنَ" },
+        options: [{ id: "o1", ar: "وَقَالَتِ امْرَأَتُ فِرْعَوْنَ قُرَّتُ عَيْنٍ لِّي وَلَكَ" }],
+        answer: "o1",
+      });
+
       await useLearningStore.getState().startStage(meta.units[0].id, 1);
-      expect(useLearningStore.getState().queue.length).toBeGreaterThan(0);
+      const q1 = useLearningStore.getState().queue;
+      expect(q1.length).toBeGreaterThan(0);
+      expect(q1.some((q) => q.id === "q_s28_leak_test" || q.unitId === "u_p386a")).toBe(false);
+      expect(q1.some((q) => q.type === "NEXT_VERSE_CHOICE" || q.type === "PREV_VERSE_CHOICE")).toBe(false);
+
       await useLearningStore.getState().startStage(meta.units[0].id, 2);
       expect(useLearningStore.getState().queue.length).toBeGreaterThan(0);
     } finally {
