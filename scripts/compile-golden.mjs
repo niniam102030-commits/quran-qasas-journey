@@ -11,6 +11,10 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 
 const PLACEHOLDER_TRAPS = new Set(["-", "ندارد", "ندارد.", "هیچ", "ندارند"]);
 
+const STRICT_EXACT_HOMOGRAPHS = new Set([
+  "ان", "من", "وان", "ومن", "انا", "وانا", "ام", "ما", "وما", "فما", "لا", "ولا", "فلا",
+]);
+
 function parseCliArgs(argv) {
   let surah = 29;
   for (let i = 0; i < argv.length; i++) {
@@ -34,6 +38,7 @@ export function normalizeArWord(text) {
 
 export function normalizeArExact(text) {
   return String(text ?? "")
+    .normalize("NFC")
     .replace(/[\u06D6-\u06ED\u06DE\s]+/g, "")
     .replace(/ي/g, "ی")
     .replace(/ك/g, "ک")
@@ -67,6 +72,7 @@ export async function compileGolden(surah = 29) {
 
   const curatedVerses = new Map();
   const wordLexiconExact = {};
+  const exactKeyRawMap = new Map();
   const wordLexicon = {};
   const wordOverrides = {};
 
@@ -77,12 +83,25 @@ export async function compileGolden(surah = 29) {
     }
     if (raw.wordLexiconExact && typeof raw.wordLexiconExact === "object") {
       for (const [k, val] of Object.entries(raw.wordLexiconExact)) {
-        wordLexiconExact[normalizeArExact(k)] = val;
+        const normKey = normalizeArExact(k);
+        if (exactKeyRawMap.has(normKey)) {
+          throw new Error(
+            `Duplicate normalized wordLexiconExact key '${normKey}' (from '${exactKeyRawMap.get(normKey)}' and '${k}' in ${f})`,
+          );
+        }
+        exactKeyRawMap.set(normKey, k);
+        wordLexiconExact[normKey] = val;
       }
     }
     if (raw.wordLexicon && typeof raw.wordLexicon === "object") {
       for (const [k, val] of Object.entries(raw.wordLexicon)) {
-        wordLexicon[normalizeArWord(k)] = val;
+        const normW = normalizeArWord(k);
+        if (STRICT_EXACT_HOMOGRAPHS.has(normW)) {
+          throw new Error(
+            `Forbidden ambiguous fallback in wordLexicon for homograph '${k}' (normalized: '${normW}') in ${f}. Use wordLexiconExact or wordOverrides instead.`,
+          );
+        }
+        wordLexicon[normW] = val;
       }
     }
     if (raw.wordOverrides && typeof raw.wordOverrides === "object") {
@@ -93,6 +112,8 @@ export async function compileGolden(surah = 29) {
   const goldenVerses = [];
   const goldenLexicon = [];
   const missingWords = [];
+  const matchedExactKeys = new Set();
+  const matchedOverrideKeys = new Set();
 
   for (const iv of input.verses) {
     const cv = curatedVerses.get(iv.n);
@@ -108,9 +129,18 @@ export async function compileGolden(surah = 29) {
     });
 
     for (const w of iv.words) {
-      const arExact = w.arExact || normalizeArExact(w.ar);
-      const baseEntry = wordLexiconExact[arExact] || wordLexicon[w.arNorm] || null;
-      const override = wordOverrides[w.id] || null;
+      const arExact = normalizeArExact(w.ar);
+      const exactHit = Object.prototype.hasOwnProperty.call(wordLexiconExact, arExact);
+      if (exactHit) matchedExactKeys.add(arExact);
+      const overrideHit = Object.prototype.hasOwnProperty.call(wordOverrides, w.id);
+      if (overrideHit) matchedOverrideKeys.add(w.id);
+
+      const baseEntry = exactHit
+        ? wordLexiconExact[arExact]
+        : STRICT_EXACT_HOMOGRAPHS.has(w.arNorm)
+        ? null
+        : wordLexicon[w.arNorm] || null;
+      const override = overrideHit ? wordOverrides[w.id] : null;
       const merged = baseEntry || override ? { ...(baseEntry ?? {}), ...(override ?? {}) } : null;
 
       if (!merged || !merged.gloss || !merged.meaningFa) {
@@ -151,6 +181,19 @@ export async function compileGolden(surah = 29) {
     );
   }
 
+  const exactTotal = Object.keys(wordLexiconExact).length;
+  const overridesTotal = Object.keys(wordOverrides).length;
+  const unusedExact = Object.keys(wordLexiconExact).filter((k) => !matchedExactKeys.has(k));
+  const unusedOverrides = Object.keys(wordOverrides).filter((k) => !matchedOverrideKeys.has(k));
+  console.log(
+    `🎯 Exact keys matched: ${matchedExactKeys.size}/${exactTotal} | Overrides matched: ${matchedOverrideKeys.size}/${overridesTotal}`,
+  );
+  if (unusedExact.length > 0 || unusedOverrides.length > 0) {
+    throw new Error(
+      `Unmatched lexicon keys detected (exact unused=${unusedExact.length}: ${unusedExact.join(", ")}; overrides unused=${unusedOverrides.length}: ${unusedOverrides.join(", ")})`,
+    );
+  }
+
   const outObj = {
     schema: "qasas.golden.v1",
     surah,
@@ -165,7 +208,15 @@ export async function compileGolden(surah = 29) {
   const outPath = path.join(ROOT_DIR, "content-golden", `surah-${surah}.golden.json`);
   await fs.writeFile(outPath, JSON.stringify(outObj, null, 2), "utf8");
   console.log(`🎉 Compiled Golden Data: ${outPath} (${goldenVerses.length} verses, ${goldenLexicon.length} lexicon entries)`);
-  return { outPath, versesCount: goldenVerses.length, lexiconCount: goldenLexicon.length };
+  return {
+    outPath,
+    versesCount: goldenVerses.length,
+    lexiconCount: goldenLexicon.length,
+    exactMatched: matchedExactKeys.size,
+    exactTotal,
+    overridesMatched: matchedOverrideKeys.size,
+    overridesTotal,
+  };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

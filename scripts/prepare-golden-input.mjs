@@ -43,9 +43,10 @@ export function normalizeArWord(text) {
     .trim();
 }
 
-/** نرمال‌سازیِ حافظ اعراب (فقط علائم وقف و فاصله‌های انتهایی را حذف می‌کند) */
+/** نرمال‌سازیِ حافظ اعراب و یکدست‌سازی ترتیب نشانه‌های ترکیبی (NFC) */
 export function normalizeArExact(text) {
   return String(text ?? "")
+    .normalize("NFC")
     .replace(/[\u06D6-\u06ED\u06DE\s]+/g, "")
     .replace(/ي/g, "ی")
     .replace(/ك/g, "ک")

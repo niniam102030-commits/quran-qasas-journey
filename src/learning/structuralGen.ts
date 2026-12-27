@@ -529,6 +529,23 @@ export function genMatchNumberOpening(
   } as unknown as QuestionRow;
 }
 
+function findSameOpeningRivals(
+  openingNorm: string,
+  targetVerseNum: number,
+  allVerses: readonly BaseVerse[],
+): Set<number> {
+  const rivals = new Set<number>();
+  if (!openingNorm) return rivals;
+  for (const v of allVerses) {
+    if (v.n === targetVerseNum) continue;
+    const vn = normalizeArabic(v.arText);
+    if (vn === openingNorm || vn.startsWith(openingNorm + " ")) {
+      rivals.add(v.n);
+    }
+  }
+  return rivals;
+}
+
 export function genEndingChoice(
   verse: BaseVerse,
   allVerses: readonly BaseVerse[],
@@ -538,19 +555,51 @@ export function genEndingChoice(
   const words = verseWordsList(verse);
   if (words.length < 4) return null;
 
-  const hideLastWords = words.length >= 7 ? 3 : 2;
-  const keepCount = words.length - hideLastWords;
+  let hideLastWords = words.length >= 7 ? 3 : 2;
+  let keepCount = words.length - hideLastWords;
   if (keepCount < 2) return null;
 
-  const openingAr = words.slice(0, keepCount).map((w) => w.ar).join(" ");
+  let openingAr = words.slice(0, keepCount).map((w) => w.ar).join(" ");
+  const initialRivals = findSameOpeningRivals(normalizeArabic(openingAr), verse.n, allVerses);
+  const excludedRivals = new Set<number>(initialRivals);
+  if (initialRivals.size > 0 && hideLastWords > 2) {
+    hideLastWords = 2;
+    keepCount = words.length - hideLastWords;
+    openingAr = words.slice(0, keepCount).map((w) => w.ar).join(" ");
+    for (const r of findSameOpeningRivals(normalizeArabic(openingAr), verse.n, allVerses)) {
+      excludedRivals.add(r);
+    }
+  }
+
   const endingFn = (v: BaseVerse) => {
     const ws = verseWordsList(v);
     if (ws.length < 2) return "";
     const take = Math.min(hideLastWords, ws.length - 1);
     return ws.slice(-take).map((w) => w.ar).join(" ");
   };
+  const excludedEndings = new Set<string>();
+  for (const v of allVerses) {
+    if (excludedRivals.has(v.n)) {
+      const normEnd = normalizeArabic(endingFn(v));
+      if (normEnd) excludedEndings.add(normEnd);
+    }
+  }
+  const safeEndingFn = (v: BaseVerse) => {
+    if (excludedRivals.has(v.n)) return "";
+    const raw = endingFn(v);
+    if (excludedEndings.has(normalizeArabic(raw))) return "";
+    return raw;
+  };
   const correctEnding = words.slice(keepCount).map((w) => w.ar).join(" ");
   if (!correctEnding) return null;
+
+  const remainingRivals = findSameOpeningRivals(normalizeArabic(openingAr), verse.n, allVerses);
+  const correctEndingNorm = normalizeArabic(correctEnding);
+  const hasDifferentEndingRival = [...remainingRivals].some((rn) => {
+    const rv = allVerses.find((x) => x.n === rn);
+    return rv ? normalizeArabic(endingFn(rv)) !== correctEndingNorm : false;
+  });
+  if (hasDifferentEndingRival) return null;
 
   const rand = rng((opts.seed ?? verse.n * 53 + opts.surah * 23) >>> 0);
   const distractors = pickDistractorVerses(
@@ -558,11 +607,13 @@ export function genEndingChoice(
     allVerses,
     similarity,
     "end",
-    endingFn,
+    safeEndingFn,
     3,
     rand,
     opts.surah,
+    excludedRivals,
   );
+  if (distractors.length < 3) return null;
 
   return makeChoiceRow({
     id: `gen:end:${opts.surah}:${opts.unitId}:${verse.n}`,

@@ -397,4 +397,119 @@ describe("semanticGen (Golden Data Stage 1-2 generator)", () => {
     );
     expect(leftWords.some((w) => ["ما", "لا", "ان", "من"].includes(w))).toBe(false);
   });
+
+  it("fixes all 13 إِنَّ, 3 مَّنْ/مَّن, and 4 وَإِنَّ entries with zero hedged metadata", async () => {
+    const pack = await loadSurah29Pack();
+    const allLexicon = (pack.mergedParts ?? []).flatMap((p) => p.lexicon ?? []) as Array<
+      Record<string, unknown>
+    >;
+    const byId = new Map(allLexicon.map((l) => [String(l.wordId), l]));
+
+    const innaIds = [
+      "w29_006_006", "w29_017_009", "w29_019_009", "w29_020_014", "w29_024_015",
+      "w29_031_012", "w29_032_002", "w29_042_001", "w29_044_006", "w29_045_009",
+      "w29_051_009", "w29_056_004", "w29_062_010",
+    ];
+    for (const id of innaIds) {
+      expect(byId.get(id)?.gloss).toBe("همانا");
+    }
+
+    for (const id of ["w29_040_005", "w29_061_003", "w29_063_003"]) {
+      const gloss = String(byId.get(id)?.gloss ?? "");
+      expect(gloss).not.toBe("از");
+      expect(gloss).toMatch(/کس/);
+    }
+
+    for (const id of ["w29_041_012", "w29_054_003", "w29_064_008", "w29_069_006"]) {
+      expect(byId.get(id)?.gloss).toBe("و همانا");
+    }
+
+    for (const l of allLexicon) {
+      expect(String(l.meaningFa ?? "")).not.toContain("بر حسب اعراب");
+      expect(String(l.gloss ?? "")).not.toBe("و اگر / و همانا");
+    }
+  });
+
+  it("catches all 3 planted combining-mark/ZWNJ bugs and absent contextual references in validateGoldenData", async () => {
+    const syntheticInput = {
+      verses: [
+        {
+          n: 1,
+          unitId: "s99_u_p1a",
+          arText: "مَا تَعْمَلُونَ إِنَّ وَإِنَّ",
+          words: [
+            { id: "w99_001_001", i: 1, ar: "مَا", arNorm: "ما", pos: "N", rootAr: "-" },
+            { id: "w99_001_002", i: 2, ar: "تَعْمَلُونَ", arNorm: "تعملون", pos: "V", rootAr: "ع م ل" },
+            { id: "w99_001_003", i: 3, ar: "إِ\u0646\u0651\u064E", arNorm: "ان", pos: "P", rootAr: "-" },
+            { id: "w99_001_004", i: 4, ar: "وَإِ\u0646\u0651\u064E", arNorm: "وان", pos: "P", rootAr: "-" },
+          ],
+        },
+      ],
+    };
+    const syntheticGolden = {
+      schema: "qasas.golden.v1",
+      surah: 99,
+      verses: [
+        {
+          n: 1,
+          unitId: "s99_u_p1a",
+          fa: "آن\u200Cچه انجام می‌دهید همانا.",
+          chunks: [{ from: 1, to: 4, fa: "آن\u200Cچه انجام می‌دهید" }],
+        },
+      ],
+      lexicon: [
+        {
+          wordId: "w99_001_001",
+          unitId: "s99_u_p1a",
+          ar: "مَا",
+          arNorm: "ما",
+          gloss: "نه",
+          meaningFa: "نه (حرف نفی)",
+          hard: false,
+          rootAr: "-",
+          tipFa: "در ترکیب «مِنْ بَعْدِ» آمده است.",
+        },
+        {
+          wordId: "w99_001_002",
+          unitId: "s99_u_p1a",
+          ar: "تَعْمَلُونَ",
+          arNorm: "تعملون",
+          gloss: "انجام می‌دهید",
+          meaningFa: "عمل می‌کنید",
+          hard: false,
+          rootAr: "ع م ل",
+        },
+        {
+          wordId: "w99_001_003",
+          unitId: "s99_u_p1a",
+          ar: "إِ\u0646\u0651\u064E",
+          arNorm: "ان",
+          gloss: "که",
+          meaningFa: "که",
+          hard: false,
+          rootAr: "-",
+        },
+        {
+          wordId: "w99_001_004",
+          unitId: "s99_u_p1a",
+          ar: "وَإِ\u0646\u0651\u064E",
+          arNorm: "وان",
+          gloss: "و اگر",
+          meaningFa: "و اگر",
+          hard: false,
+          rootAr: "-",
+        },
+      ],
+    };
+
+    const res = await validateGoldenData(syntheticGolden, syntheticInput, {
+      surah: 99,
+      surah28Sets: { tips: new Set(), traps: new Set() },
+    });
+    expect(res.ok).toBe(false);
+    expect(res.errors.some((e: string) => e.includes("w99_001_001") && e.includes("relative مَا"))).toBe(true);
+    expect(res.errors.some((e: string) => e.includes("w99_001_003") && e.includes("إِنَّ"))).toBe(true);
+    expect(res.errors.some((e: string) => e.includes("w99_001_004") && e.includes("إِنَّ"))).toBe(true);
+    expect(res.errors.some((e: string) => e.includes("w99_001_001") && e.includes("absent from verse 1"))).toBe(true);
+  });
 });

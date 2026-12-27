@@ -4,6 +4,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -52,6 +53,7 @@ function normAr(text) {
 
 function normArExact(text) {
   return String(text ?? "")
+    .normalize("NFC")
     .replace(/[\u06D6-\u06ED\u06DE\s]+/g, "")
     .replace(/ي/g, "ی")
     .replace(/ك/g, "ک")
@@ -60,11 +62,25 @@ function normArExact(text) {
 
 function normFa(text) {
   return String(text ?? "")
+    .replace(/[\u200C\u200D]/g, "")
     .replace(/[ي]/g, "ی")
     .replace(/[ك]/g, "ک")
     .replace(/[.,،؛:؟!«»()[\]\s]+/g, " ")
     .trim();
 }
+
+const reExact = (pattern) => new RegExp(pattern.normalize("NFC"));
+const RE_MAN = reExact("^(?:وَ|فَ)?مَ(?:ّ)?نْ?$");
+const RE_MIN = reExact("^(?:وَ|فَ)?مِ(?:ّ)?ن");
+const RE_INNA = reExact("^(?:وَ|فَ)?إِنَّ$");
+const RE_IN_COND = reExact("^(?:وَ)?إِنْ?$");
+const RE_AN = reExact("^(?:أَن|أَنْ)$");
+const RE_ANA = reExact("^أَنَا");
+const RE_ANNA_PL = reExact("^(?:أَنَّا|أَنَّآ|وَأَنَّا)");
+const RE_AAMANNA = reExact("^(?:ءَامَنَّا|آمَنَّا)");
+const RE_LAMMA = reExact("^(?:وَلَمَّا|فَلَمَّا|لَمَّا)ٓ?$");
+const RE_CONTEXT_AR_REF =
+  /(?:در|در\s+ترکیب|در\s+کنار|در\s+عبارت|در\s+آیه|بر\s+سر|همراه|پیش\s+از|پس\s+از|مضاف[\u200C ]?الیه\s+برای|برای)\s+«([^»]+)»/g;
 
 function hasAny(text, list) {
   const n = normFa(text);
@@ -230,15 +246,41 @@ export async function validateGoldenData(golden, input, options = {}) {
         }
       }
 
-      // ۴. فهرست سفید هم‌نگاره‌ها و حروف با اعراب دقیق
+      // ۳ب. ممنوعیت توضیح مبهم یا دوپهلو و اسکن عمومی ارجاع عبارتیِ غایب از آیه در tip/trap/meaning
+      if (meaningFa.includes("بر حسب اعراب")) {
+        errors.push(`${w.id}: ambiguous hedged meaningFa '${meaningFa}' is forbidden`);
+      }
+      if (
+        gloss.includes("/") &&
+        ((hasAny(gloss, ["اگر"]) && hasAny(gloss, ["همانا"])) ||
+          (hasAny(gloss, ["از"]) && hasAny(gloss, ["کس"])))
+      ) {
+        errors.push(`${w.id}: contradictory multi-sense gloss '${gloss}' is forbidden`);
+      }
+      for (const refMatch of metaCombined.matchAll(RE_CONTEXT_AR_REF)) {
+        const q = String(refMatch[1] ?? "").trim();
+        if (!q || /[پچژگ]/.test(q) || !/[\u0621-\u064A]/.test(q)) continue;
+        const tokens = normAr(q).split(/\s+/).filter(Boolean);
+        if (tokens.length === 0 || tokens.every((t) => t.length <= 1)) continue;
+        for (const tok of tokens) {
+          if (tok.length >= 2 && !verseArNormText.includes(tok)) {
+            errors.push(
+              `${w.id}: contextual reference «${q}» in tip/trap/meaning mentions word '${tok}' absent from verse ${iv.n}`,
+            );
+            break;
+          }
+        }
+      }
+
+      // ۴. فهرست سفید هم‌نگاره‌ها و حروف با اعراب دقیق (NFC-normalized)
       const arExact = normArExact(w.ar);
       const arNorm = w.arNorm || normAr(w.ar);
       const coveringChunk = chunks.find((c) => w.i >= c.from && w.i <= c.to);
       const clauseFa = coveringChunk?.fa || gv.fa || "";
       const nextWordNorm = wordsArr[idx + 1] ? normAr(wordsArr[idx + 1].ar) : "";
 
-      // مَن (فتحه روی میم) vs مِن (کسره روی میم)
-      if (/^(?:وَ|فَ)?مَنْ?$/.test(arExact)) {
+      // مَن / مَّنْ (فتحه روی میم) vs مِن (کسره روی میم)
+      if (RE_MAN.test(arExact)) {
         if (["از", "و از", "از میان", "از آن"].includes(glossN)) {
           errors.push(`${w.id} (${w.ar}): مَن with fatha cannot have gloss '${gloss}'`);
         }
@@ -246,34 +288,34 @@ export async function validateGoldenData(golden, input, options = {}) {
           errors.push(`${w.id} (${w.ar}): مَن requires person gloss, got '${gloss}'`);
         }
       }
-      if (/^(?:وَ|فَ)?مِ[نّ]/.test(arExact) && ["من", "ممن", "ومن", "فمن"].includes(arNorm)) {
+      if (RE_MIN.test(arExact) && ["من", "ممن", "ومن", "فمن"].includes(arNorm)) {
         if (hasAny(gloss, ["کسی که", "هر کس", "چه کس"])) {
           errors.push(`${w.id} (${w.ar}): مِن with kasra cannot have person gloss '${gloss}'`);
         }
       }
 
-      // إِنَّ vs إِنْ vs أَنْ vs أَنَّا vs أَنَا
-      if (/^(?:وَ|فَ)?إِنَّ$/.test(arExact)) {
-        if (["که", "اگر", "و اگر"].includes(glossN)) {
-          errors.push(`${w.id} (${w.ar}): إِنَّ (emphasis) cannot have gloss '${gloss}'`);
+      // إِنَّ / وَإِنَّ / فَإِنَّ vs إِنْ vs أَنْ vs أَنَّا vs أَنَا
+      if (RE_INNA.test(arExact)) {
+        if (hasAny(gloss, ["که", "اگر"]) || !hasAny(gloss, ["همانا", "بی‌گمان", "بی‌تردید", "قطعاً", "به راستی"])) {
+          errors.push(`${w.id} (${w.ar}): إِنَّ (emphasis) requires emphasis gloss, got '${gloss}'`);
         }
       }
-      if (/^(?:وَ)?إِنْ?$/.test(arExact) && arExact.includes("إِ") && !arExact.includes("ّ")) {
-        if (glossN === "که") {
+      if (RE_IN_COND.test(arExact) && arExact.includes("إِ") && !arExact.includes("\u0651")) {
+        if (glossN === "که" || hasAny(gloss, ["همانا"])) {
           errors.push(`${w.id} (${w.ar}): إِنْ (conditional) cannot have gloss '${gloss}'`);
         }
       }
-      if (/^(?:أَن|أَنْ)$/.test(arExact)) {
+      if (RE_AN.test(arExact)) {
         if (["همانا", "بی‌گمان"].includes(glossN)) {
           errors.push(`${w.id} (${w.ar}): أَنْ cannot have gloss '${gloss}'`);
         }
       }
-      if (/^أَنَا/.test(arExact) && !arExact.includes("ّ")) {
+      if (RE_ANA.test(arExact) && !arExact.includes("\u0651")) {
         if (glossN.includes("ما") || !hasAny(gloss, ["من"])) {
           errors.push(`${w.id} (${w.ar}): أَنَا means 'من', got '${gloss}'`);
         }
       }
-      if (/^(?:أَنَّا|وَأَنَّا)/.test(arExact)) {
+      if (RE_ANNA_PL.test(arExact)) {
         if (!hasAny(gloss, ["ما"])) {
           errors.push(`${w.id} (${w.ar}): أَنَّا must include 'ما', got '${gloss}'`);
         }
@@ -295,7 +337,7 @@ export async function validateGoldenData(golden, input, options = {}) {
       }
 
       // ءَامَنَّا vs آمِنًا
-      if (/^(?:ءَامَنَّا|آمَنَّا)/.test(arExact) || (arNorm === "ءامنا" && w.pos === "V")) {
+      if (RE_AAMANNA.test(arExact) || (arNorm === "ءامنا" && w.pos === "V")) {
         if (glossN === "امن" || meaningN.includes("امن و امان")) {
           errors.push(`${w.id} (${w.ar}): آمَنَّا means ایمان آوردیم, got '${gloss}'`);
         }
@@ -314,7 +356,7 @@ export async function validateGoldenData(golden, input, options = {}) {
       }
 
       // لَمَّا با فعل ماضی (ظرف زمان)
-      if (/^(?:وَلَمَّا|فَلَمَّا|لَمَّا)$/.test(arExact) && ["جاء", "جاءت", "جاءهم", "نجیهم"].includes(nextWordNorm)) {
+      if (RE_LAMMA.test(arExact) && ["جاء", "جاءت", "جاءهم", "نجیهم"].includes(nextWordNorm)) {
         if (hasAny(gloss, ["به آنچه", "آنچه", "از آنچه"])) {
           errors.push(`${w.id} (${w.ar}): لَمَّا before past verb means هنگامی که/چون, got '${gloss}'`);
         }
@@ -387,7 +429,34 @@ export async function validateGolden(surah = 29) {
   const inputPath = path.join(ROOT_DIR, "content-golden", "work", `${slug}.golden-input.json`);
 
   const golden = JSON.parse(await fs.readFile(goldenPath, "utf8"));
-  const input = JSON.parse(await fs.readFile(inputPath, "utf8"));
+  let input;
+  try {
+    input = JSON.parse(await fs.readFile(inputPath, "utf8"));
+  } catch (err) {
+    if (err?.code !== "ENOENT") throw err;
+    const packPath = path.join(ROOT_DIR, "release", "packs", `surah-${surah}.pack.json.gz`);
+    const pack = JSON.parse(gunzipSync(await fs.readFile(packPath)).toString("utf8"));
+    const unitByVerse = new Map();
+    for (const u of pack.base?.unitsPlan ?? []) {
+      for (let vn = u.verseFrom; vn <= u.verseTo; vn++) unitByVerse.set(vn, u.id);
+    }
+    const morphWords = pack.morphology ?? {};
+    input = {
+      verses: (pack.base?.verses ?? []).map((bv) => ({
+        n: bv.n,
+        unitId: unitByVerse.get(bv.n) || pack.base?.unitsPlan?.[0]?.id || "",
+        arText: bv.arText,
+        words: (bv.words ?? []).map((w) => ({
+          id: w.id,
+          i: w.i,
+          ar: w.ar,
+          pos: morphWords[w.id]?.pos || "",
+          rootAr: morphWords[w.id]?.rootAr || "-",
+        })),
+      })),
+    };
+    console.log(`ℹ️ Using ${path.relative(ROOT_DIR, packPath)} as validation input (work file absent).`);
+  }
 
   const res = await validateGoldenData(golden, input, { surah });
   if (!res.ok) {

@@ -1,12 +1,14 @@
 // src/learning/__tests__/structuralGen.test.ts
 import fs from "node:fs";
 import path from "node:path";
+import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import type { BaseVerse, Question, UnitPlan } from "../../types/learning";
 import { gradeQuestion } from "../../services/grading";
 import { normalizeArabic } from "../mutashabihat";
 import {
   STRUCTURAL_QUESTION_TYPES,
+  genEndingChoice,
   generateStructuralReviewQuestionForCard,
   generateStructuralStageQuestions,
   type SimilarityMap,
@@ -138,6 +140,70 @@ describe("structuralGen (deterministic zero-risk structural question generator)"
       const q = revQ as unknown as Question;
       expect(q.targets).toContain(key);
       expect(gradeQuestion(q, q.shape === "match" ? q.pairs : q.answer).correct).toBe(true);
+    }
+  });
+
+  it("never includes same-opening rival endings in ENDING_CHOICE across Surah 29 & Surah 28", () => {
+    const s29Path = path.resolve(process.cwd(), "release/packs/surah-29.pack.json.gz");
+    const s29Pack = JSON.parse(gunzipSync(fs.readFileSync(s29Path)).toString("utf8")) as {
+      base: { verses: BaseVerse[]; unitsPlan: UnitPlan[]; similarity?: SimilarityMap };
+    };
+    const verses29 = s29Pack.base.verses;
+    const sim29 = s29Pack.base.similarity ?? null;
+    const v7 = verses29.find((v) => v.n === 7)!;
+    const v9 = verses29.find((v) => v.n === 9)!;
+    const v58 = verses29.find((v) => v.n === 58)!;
+
+    for (const seed of [1, 7, 42, 99]) {
+      const q9 = genEndingChoice(v9, verses29, sim29, {
+        surah: 29,
+        unitId: "s29_u_p397a",
+        stage: 3,
+        seed,
+      }) as unknown as Question & { stem: { openingAr: string; hideLastWords: number }; options: { id: string; ar: string }[] };
+      expect(q9).not.toBeNull();
+      expect(q9.stem.hideLastWords).toBe(2);
+      expect(normalizeArabic(q9.stem.openingAr)).toContain(normalizeArabic("لَنُدْخِلَنَّهُمْ"));
+      const optNorms = new Set(q9.options.map((o) => normalizeArabic(o.ar)));
+      expect(optNorms.has(normalizeArabic(v7.words.slice(-2).map((w) => w.ar).join(" ")))).toBe(false);
+      expect(optNorms.has(normalizeArabic(v58.words.slice(-2).map((w) => w.ar).join(" ")))).toBe(false);
+      expect(optNorms.has(normalizeArabic(v7.words.slice(-3).map((w) => w.ar).join(" ")))).toBe(false);
+      expect(optNorms.has(normalizeArabic(v58.words.slice(-3).map((w) => w.ar).join(" ")))).toBe(false);
+
+      for (const v of verses29) {
+        const q = genEndingChoice(v, verses29, sim29, {
+          surah: 29,
+          unitId: "u",
+          stage: 3,
+          seed,
+        }) as unknown as (Question & { stem: { openingAr: string }; options: { id: string; ar: string }[] }) | null;
+        if (!q) continue;
+        const openNorm = normalizeArabic(q.stem.openingAr);
+        const rivals = verses29.filter(
+          (o) => o.n !== v.n && normalizeArabic(o.arText).startsWith(openNorm + " "),
+        );
+        expect(rivals).toHaveLength(0);
+      }
+
+      for (const v of qasasVerses) {
+        const q = genEndingChoice(v, qasasVerses, similarity, {
+          surah: 28,
+          unitId: "u",
+          stage: 3,
+          seed,
+        }) as unknown as (Question & { stem: { openingAr: string }; answer: string; options: { id: string; ar: string }[] }) | null;
+        if (!q) continue;
+        const openNorm = normalizeArabic(q.stem.openingAr);
+        const ansNorm = normalizeArabic(q.options.find((o) => o.id === q.answer)?.ar ?? "");
+        const diffEndingRivals = qasasVerses.filter(
+          (o) =>
+            o.n !== v.n &&
+            normalizeArabic(o.arText).startsWith(openNorm + " ") &&
+            normalizeArabic(o.words.slice(-2).map((w) => w.ar).join(" ")) !== ansNorm &&
+            normalizeArabic(o.words.slice(-3).map((w) => w.ar).join(" ")) !== ansNorm,
+        );
+        expect(diffEndingRivals).toHaveLength(0);
+      }
     }
   });
 });

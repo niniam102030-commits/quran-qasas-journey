@@ -1,146 +1,710 @@
 {
   "wordLexiconExact": {
-    "مَن": { "gloss": "کسی که / هر کس", "meaningFa": "آن کس که / هر که (موصول یا شرطیه)", "hard": true, "trapFa": "از میان (حرف جر مِن)", "tipFa": "«مَنْ» با فتحهٔ میم به معنای «کسی که / هر کس» است، نه حرف جر «مِنْ».", "distractorsFa": ["از میان", "اگر"] },
-    "مَنْ": { "gloss": "کسی که / هر کس", "meaningFa": "آن کس که / هر که", "hard": true, "trapFa": "از میان (حرف جر مِن)", "tipFa": "«مَنْ» با فتحهٔ میم به معنای «کسی که» است.", "distractorsFa": ["از سوی", "در"] },
-    "مَّنْ": { "gloss": "چه کسی", "meaningFa": "چه کسی (استفهامیه)", "hard": false },
-    "مَّن": { "gloss": "چه کسی", "meaningFa": "چه کسی (استفهامیه)", "hard": false },
-    "وَمَن": { "gloss": "و هر کس", "meaningFa": "و هر کسی که", "hard": false },
-    "وَمَنْ": { "gloss": "و چه کسی", "meaningFa": "و کیست", "hard": false },
-    "فَمَن": { "gloss": "پس هر کس", "meaningFa": "پس آن کس که", "hard": false },
-    "لِمَن": { "gloss": "برای هر که", "meaningFa": "برای کسی که بخواهد", "hard": false },
-    "بِمَن": { "gloss": "به کسانی که", "meaningFa": "به افرادی که در آن‌جا هستند", "hard": false },
-    "مِمَّنِ": { "gloss": "از آن کس که", "meaningFa": "نسبت به کسی که", "hard": false },
-    "مِن": { "gloss": "از", "meaningFa": "از (حرف جر)", "hard": false },
-    "مِنْ": { "gloss": "از", "meaningFa": "از (حرف جر)", "hard": false },
-    "مِنَ": { "gloss": "از", "meaningFa": "از میان / از", "hard": false },
-    "مِّن": { "gloss": "از", "meaningFa": "از (حرف جر)", "hard": false },
-    "مِّنَ": { "gloss": "از", "meaningFa": "از میان / از", "hard": false },
-    "مِنۢ": { "gloss": "از / پس از", "meaningFa": "پس از (در ترکیب مِنْ بَعْدِ)", "hard": false },
-    "وَمِنَ": { "gloss": "و از میان", "meaningFa": "و از جملهٔ", "hard": false },
-    "وَمِن": { "gloss": "و از", "meaningFa": "و از سوی", "hard": false },
-    "إِنَّ": { "gloss": "همانا", "meaningFa": "به راستی و بی‌تردید (حرف تأکید)", "hard": false },
-    "وَإِنَّ": { "gloss": "و همانا", "meaningFa": "و بی‌گمان (حرف تأکید)", "hard": false },
-    "فَإِنَّ": { "gloss": "پس همانا", "meaningFa": "پس بی‌تردید (حرف تأکید)", "hard": false },
-    "إِن": { "gloss": "اگر", "meaningFa": "اگر (حرف شرط)", "hard": true, "trapFa": "همانا", "tipFa": "«إِنْ» با کسرهٔ همزه و سکون نون حرف شرط است به معنای «اگر».", "distractorsFa": ["که", "جز"] },
-    "وَإِن": { "gloss": "و اگر", "meaningFa": "و هرگاه (حرف شرط)", "hard": false },
-    "أَن": { "gloss": "که", "meaningFa": "که (حرف مصدریه)", "hard": false },
-    "أَنْ": { "gloss": "که", "meaningFa": "که (حرف مصدریه)", "hard": false },
-    "أَنَا": { "gloss": "من", "meaningFa": "من (ضمیر متکلم وحده)", "hard": false },
-    "أَنَّا": { "gloss": "که ما", "meaningFa": "این‌که ما (تأکید + ضمیر متکلم مع‌الغیر)", "hard": false },
-    "إِنَّا": { "gloss": "همانا ما", "meaningFa": "بی‌تردید ما", "hard": false },
-    "إِنَّمَا": { "gloss": "جز این نیست که", "meaningFa": "فقط و تنها (برای حصر)", "hard": false },
-    "فَإِنَّمَا": { "gloss": "پس تنها", "meaningFa": "پس جز این نیست که فقط", "hard": false },
-    "وَإِنَّمَآ": { "gloss": "و تنها", "meaningFa": "و فقط و منحصراً", "hard": false },
-    "وَلَئِن": { "gloss": "و هرگاه (شرط مؤکد)", "meaningFa": "و اگر (برای شرط مؤکد)", "hard": false },
-    "أَمْ": { "gloss": "آیا / یا", "meaningFa": "یا / آیا (استفهام انکاری)", "hard": true, "trapFa": "مادر", "tipFa": "«أَمْ» با فتحهٔ همزه به معنای «آیا / یا» است؛ «أُمّ» با ضمه به معنای مادر.", "distractorsFa": ["اگر", "سپس"] },
-    "أَلِيمٌ": { "gloss": "دردناک", "meaningFa": "سخت و دردآور", "hard": true, "trapFa": "نادان", "tipFa": "«أَلِیم» از ریشهٔ «أ ل م» یعنی بسیار دردناک.", "distractorsFa": ["آسان", "پنهان"] },
-    "ءَامَنَّا": { "gloss": "ایمان آوردیم", "meaningFa": "گرویدیم و ایمان آوردیم", "hard": false },
-    "ءَامِنًا": { "gloss": "امن و امان", "meaningFa": "در امن و ایمنی", "hard": false },
-    "وَلِىٍّ": { "gloss": "سرپرست و یار", "meaningFa": "حامی و سرپرست کارساز", "hard": true, "trapFa": "پشت‌کننده", "tipFa": "«وَلِیّ» یعنی سرپرست و یار نزدیک.", "distractorsFa": ["دشمن", "بیگانه"] },
-    "لَوْ": { "gloss": "اگر", "meaningFa": "اگر (حرف شرط)", "hard": false },
-    "وَلَمَّا": { "gloss": "و هنگامی که", "meaningFa": "و چون (ظرف زمان)", "hard": false },
-    "وَلَمَّآ": { "gloss": "و چون", "meaningFa": "و هنگامی که (ظرف زمان)", "hard": false },
-    "فَلَمَّا": { "gloss": "پس چون", "meaningFa": "پس هنگامی که", "hard": false },
-    "لَمَّا": { "gloss": "چون / هنگامی که", "meaningFa": "آنگاه که", "hard": false },
-    "ٱلنَّاسُ": { "gloss": "مردم", "meaningFa": "مردم (در حالت فاعلی یا نایب فاعل)", "hard": false },
-    "ٱلنَّاسِ": { "gloss": "مردم (مضاف‌الیه/مجرور)", "meaningFa": "مردمان", "hard": false },
-    "لِلنَّاسِ": { "gloss": "برای مردم", "meaningFa": "برای مردمان", "hard": false },
-    "لَا": { "gloss": "نه / نمی‌...", "meaningFa": "نه (حرف نفی)", "hard": false },
-    "لَّا": { "gloss": "نه / نمی‌...", "meaningFa": "نه (حرف نفی)", "hard": false },
-    "وَلَا": { "gloss": "و نه", "meaningFa": "و نه (حرف نفی عطفی)", "hard": false },
-    "فَلَا": { "gloss": "پس مکن / پس نه", "meaningFa": "پس هرگز (حرف نهی)", "hard": false },
-    "مَا": { "gloss": "آن‌چه", "meaningFa": "آن‌چه (اسم موصول)", "hard": false },
-    "مَآ": { "gloss": "آن‌چه", "meaningFa": "آن‌چه (اسم موصول)", "hard": false },
-    "وَمَا": { "gloss": "و نیست", "meaningFa": "و هیچ‌چیز نیست (حرف نفی)", "hard": false },
-    "وَمَآ": { "gloss": "و نیستید / و نه", "meaningFa": "و نیستید (حرف نفی)", "hard": false },
-    "فَمَا": { "gloss": "پس نبود", "meaningFa": "پس هیچ نبود (حرف نفی)", "hard": false },
-    "بِمَا": { "gloss": "به آن‌چه / به سزای آن‌چه", "meaningFa": "به سبب آن‌چه انجام می‌دادند", "hard": false },
-    "بِمَآ": { "gloss": "به آن‌چه", "meaningFa": "به آن‌چه عطا کردیم", "hard": false },
-    "عَمَّا": { "gloss": "از آن‌چه", "meaningFa": "دربارهٔ آن‌چه", "hard": false }
+    "مَن": {
+      "gloss": "کسی که / هر کس",
+      "meaningFa": "آن کس که / هر که (موصول یا شرطیه)",
+      "hard": true,
+      "trapFa": "از میان (حرف جر مِن)",
+      "tipFa": "«مَنْ» با فتحهٔ میم به معنای «کسی که / هر کس» است، نه حرف جر «مِنْ».",
+      "distractorsFa": [
+        "از میان",
+        "اگر"
+      ]
+    },
+    "مَّنْ": {
+      "gloss": "چه کسی",
+      "meaningFa": "چه کسی (استفهامیه)",
+      "hard": false
+    },
+    "مَّن": {
+      "gloss": "چه کسی",
+      "meaningFa": "چه کسی (استفهامیه)",
+      "hard": false
+    },
+    "وَمَن": {
+      "gloss": "و هر کس",
+      "meaningFa": "و هر کسی که",
+      "hard": false
+    },
+    "وَمَنْ": {
+      "gloss": "و چه کسی",
+      "meaningFa": "و کیست",
+      "hard": false
+    },
+    "لِمَن": {
+      "gloss": "برای هر که",
+      "meaningFa": "برای کسی که بخواهد",
+      "hard": false
+    },
+    "بِمَن": {
+      "gloss": "به کسانی که",
+      "meaningFa": "به افرادی که در آن‌جا هستند",
+      "hard": false
+    },
+    "مِمَّنِ": {
+      "gloss": "از آن کس که",
+      "meaningFa": "نسبت به کسی که",
+      "hard": false
+    },
+    "مِن": {
+      "gloss": "از",
+      "meaningFa": "از (حرف جر)",
+      "hard": false
+    },
+    "مِنْ": {
+      "gloss": "از",
+      "meaningFa": "از (حرف جر)",
+      "hard": false
+    },
+    "مِنَ": {
+      "gloss": "از",
+      "meaningFa": "از میان / از",
+      "hard": false
+    },
+    "مِّن": {
+      "gloss": "از",
+      "meaningFa": "از (حرف جر)",
+      "hard": false
+    },
+    "مِّنَ": {
+      "gloss": "از",
+      "meaningFa": "از میان / از",
+      "hard": false
+    },
+    "وَمِنَ": {
+      "gloss": "و از میان",
+      "meaningFa": "و از جملهٔ",
+      "hard": false
+    },
+    "وَمِن": {
+      "gloss": "و از",
+      "meaningFa": "و از سوی",
+      "hard": false
+    },
+    "إِنَّ": {
+      "gloss": "همانا",
+      "meaningFa": "به راستی و بی‌تردید (حرف تأکید)",
+      "hard": false
+    },
+    "وَإِنَّ": {
+      "gloss": "و همانا",
+      "meaningFa": "و بی‌گمان (حرف تأکید)",
+      "hard": false
+    },
+    "فَإِنَّ": {
+      "gloss": "پس همانا",
+      "meaningFa": "پس بی‌تردید (حرف تأکید)",
+      "hard": false
+    },
+    "إِن": {
+      "gloss": "اگر",
+      "meaningFa": "اگر (حرف شرط)",
+      "hard": true,
+      "trapFa": "همانا",
+      "tipFa": "«إِنْ» با کسرهٔ همزه و سکون نون حرف شرط است به معنای «اگر».",
+      "distractorsFa": [
+        "که",
+        "جز"
+      ]
+    },
+    "وَإِن": {
+      "gloss": "و اگر",
+      "meaningFa": "و هرگاه (حرف شرط)",
+      "hard": false
+    },
+    "أَن": {
+      "gloss": "که",
+      "meaningFa": "که (حرف مصدریه)",
+      "hard": false
+    },
+    "أَنَا": {
+      "gloss": "من",
+      "meaningFa": "من (ضمیر متکلم وحده)",
+      "hard": false
+    },
+    "أَنَّا": {
+      "gloss": "که ما",
+      "meaningFa": "این‌که ما (تأکید + ضمیر متکلم مع‌الغیر)",
+      "hard": false
+    },
+    "إِنَّا": {
+      "gloss": "همانا ما",
+      "meaningFa": "بی‌تردید ما",
+      "hard": false
+    },
+    "إِنَّمَا": {
+      "gloss": "جز این نیست که",
+      "meaningFa": "فقط و تنها (برای حصر)",
+      "hard": false
+    },
+    "فَإِنَّمَا": {
+      "gloss": "پس تنها",
+      "meaningFa": "پس جز این نیست که فقط",
+      "hard": false
+    },
+    "وَإِنَّمَآ": {
+      "gloss": "و تنها",
+      "meaningFa": "و فقط و منحصراً",
+      "hard": false
+    },
+    "وَلَئِن": {
+      "gloss": "و هرگاه (شرط مؤکد)",
+      "meaningFa": "و اگر (برای شرط مؤکد)",
+      "hard": false
+    },
+    "أَمْ": {
+      "gloss": "آیا / یا",
+      "meaningFa": "یا / آیا (استفهام انکاری)",
+      "hard": true,
+      "trapFa": "مادر",
+      "tipFa": "«أَمْ» با فتحهٔ همزه به معنای «آیا / یا» است؛ «أُمّ» با ضمه به معنای مادر.",
+      "distractorsFa": [
+        "اگر",
+        "سپس"
+      ]
+    },
+    "أَلِيمٌ": {
+      "gloss": "دردناک",
+      "meaningFa": "سخت و دردآور",
+      "hard": true,
+      "trapFa": "نادان",
+      "tipFa": "«أَلِیم» از ریشهٔ «أ ل م» یعنی بسیار دردناک.",
+      "distractorsFa": [
+        "آسان",
+        "پنهان"
+      ]
+    },
+    "ءَامَنَّا": {
+      "gloss": "ایمان آوردیم",
+      "meaningFa": "گرویدیم و ایمان آوردیم",
+      "hard": false
+    },
+    "ءَامِنًا": {
+      "gloss": "امن و امان",
+      "meaningFa": "در امن و ایمنی",
+      "hard": false
+    },
+    "وَلِىٍّ": {
+      "gloss": "سرپرست و یار",
+      "meaningFa": "حامی و سرپرست کارساز",
+      "hard": true,
+      "trapFa": "پشت‌کننده",
+      "tipFa": "«وَلِیّ» یعنی سرپرست و یار نزدیک.",
+      "distractorsFa": [
+        "دشمن",
+        "بیگانه"
+      ]
+    },
+    "لَوْ": {
+      "gloss": "اگر",
+      "meaningFa": "اگر (حرف شرط)",
+      "hard": false
+    },
+    "وَلَمَّا": {
+      "gloss": "و هنگامی که",
+      "meaningFa": "و چون (ظرف زمان)",
+      "hard": false
+    },
+    "وَلَمَّآ": {
+      "gloss": "و چون",
+      "meaningFa": "و هنگامی که (ظرف زمان)",
+      "hard": false
+    },
+    "فَلَمَّا": {
+      "gloss": "پس چون",
+      "meaningFa": "پس هنگامی که",
+      "hard": false
+    },
+    "لَمَّا": {
+      "gloss": "چون / هنگامی که",
+      "meaningFa": "آنگاه که",
+      "hard": false
+    },
+    "ٱلنَّاسُ": {
+      "gloss": "مردم",
+      "meaningFa": "مردم (در حالت فاعلی یا نایب فاعل)",
+      "hard": false
+    },
+    "ٱلنَّاسِ": {
+      "gloss": "مردم (مضاف‌الیه/مجرور)",
+      "meaningFa": "مردمان",
+      "hard": false
+    },
+    "لِلنَّاسِ": {
+      "gloss": "برای مردم",
+      "meaningFa": "برای مردمان",
+      "hard": false
+    },
+    "لَا": {
+      "gloss": "نه / نمی‌...",
+      "meaningFa": "نه (حرف نفی)",
+      "hard": false
+    },
+    "لَّا": {
+      "gloss": "نه / نمی‌...",
+      "meaningFa": "نه (حرف نفی)",
+      "hard": false
+    },
+    "وَلَا": {
+      "gloss": "و نه",
+      "meaningFa": "و نه (حرف نفی عطفی)",
+      "hard": false
+    },
+    "فَلَا": {
+      "gloss": "پس مکن / پس نه",
+      "meaningFa": "پس هرگز (حرف نهی)",
+      "hard": false
+    },
+    "مَا": {
+      "gloss": "آن‌چه",
+      "meaningFa": "آن‌چه (اسم موصول)",
+      "hard": false
+    },
+    "مَآ": {
+      "gloss": "آن‌چه",
+      "meaningFa": "آن‌چه (اسم موصول)",
+      "hard": false
+    },
+    "وَمَا": {
+      "gloss": "و نیست",
+      "meaningFa": "و هیچ‌چیز نیست (حرف نفی)",
+      "hard": false
+    },
+    "وَمَآ": {
+      "gloss": "و نیستید / و نه",
+      "meaningFa": "و نیستید (حرف نفی)",
+      "hard": false
+    },
+    "فَمَا": {
+      "gloss": "پس نبود",
+      "meaningFa": "پس هیچ نبود (حرف نفی)",
+      "hard": false
+    },
+    "بِمَا": {
+      "gloss": "به آن‌چه / به سزای آن‌چه",
+      "meaningFa": "به سبب آن‌چه انجام می‌دادند",
+      "hard": false
+    },
+    "بِمَآ": {
+      "gloss": "به آن‌چه",
+      "meaningFa": "به آن‌چه عطا کردیم",
+      "hard": false
+    },
+    "عَمَّا": {
+      "gloss": "از آن‌چه",
+      "meaningFa": "دربارهٔ آن‌چه",
+      "hard": false
+    },
+    "وَمِنْ": {
+      "gloss": "و از",
+      "meaningFa": "و برخی از / و از میان",
+      "hard": false
+    }
   },
   "wordLexicon": {
-    "وهم": { "gloss": "و آنان", "meaningFa": "و ایشان (ضمیر جمع)", "hard": false },
-    "الذین": { "gloss": "کسانی که", "meaningFa": "آنانی که (اسم موصول جمع)", "hard": false },
-    "عن": { "gloss": "از (بازداری/دوری)", "meaningFa": "از (حرف جر مجاوزت)", "hard": false },
-    "الذی": { "gloss": "آن‌که", "meaningFa": "آن‌که / آن‌چه (اسم موصول مفرد)", "hard": false },
-    "جعل": { "gloss": "قرار داد", "meaningFa": "پنداشت و شمرد", "hard": false },
-    "یوم": { "gloss": "روز", "meaningFa": "روز (قیامت یا داوری)", "hard": false },
-    "القیمه": { "gloss": "قیامت", "meaningFa": "روز رستاخیز و برپایی", "hard": false },
-    "یفترون": { "gloss": "دروغ می‌بستند", "meaningFa": "بهتان و افترا می‌زدند", "hard": true, "trapFa": "فروتن می‌شدند", "tipFa": "«اِفتِراء» یعنی دروغ و تهمت بستن به خدا.", "distractorsFa": ["پشیمان می‌شدند", "انکار می‌کردند"] },
-    "الا": { "gloss": "جز / مگر", "meaningFa": "به جز / مگر (اداة استثناء)", "hard": false },
-    "قال": { "gloss": "گفت", "meaningFa": "سخن گفت", "hard": false },
-    "خیر": { "gloss": "بهتر", "meaningFa": "خیر و سودمندتر", "hard": false },
-    "ترجعون": { "gloss": "بازگردانده می‌شوید", "meaningFa": "به سوی خدا برگردانده می‌شوید", "hard": false },
-    "المبین": { "gloss": "آشکار", "meaningFa": "روشن و آشکار", "hard": false },
-    "ثم": { "gloss": "سپس", "meaningFa": "آنگاه و سپس", "hard": false },
-    "قل": { "gloss": "بگو", "meaningFa": "فرمان به پیامبر: بگو", "hard": false },
-    "الارض": { "gloss": "زمین", "meaningFa": "سرزمین و کرهٔ زمین", "hard": false },
-    "لقوم": { "gloss": "برای مردمی", "meaningFa": "برای گروه و مردمی", "hard": false },
-    "یؤمنون": { "gloss": "ایمان می‌آورند", "meaningFa": "باور قلبی دارند و می‌گروند", "hard": false },
-    "انی": { "gloss": "همانا من", "meaningFa": "بی‌تردید من", "hard": false },
-    "ربی": { "gloss": "پروردگارم", "meaningFa": "پروردگار من", "hard": false },
-    "انه": { "gloss": "همانا او", "meaningFa": "بی‌گمان او", "hard": false },
-    "السبیل": { "gloss": "راه", "meaningFa": "مسیر حق / راه تداوم نسل", "hard": false },
-    "رب": { "gloss": "پروردگارا", "meaningFa": "ای پروردگار من", "hard": false },
-    "القوم": { "gloss": "قوم", "meaningFa": "مردم و گروه", "hard": false },
-    "المفسدین": { "gloss": "فسادگران", "meaningFa": "تبهکاران و مفسدان", "hard": false },
-    "اهل": { "gloss": "اهل / مردم", "meaningFa": "ساکنان و اهل", "hard": false },
-    "اهلها": { "gloss": "مردمش", "meaningFa": "ساکنان آن شهر", "hard": false },
-    "فیها": { "gloss": "در آن‌جا", "meaningFa": "در آن مکان", "hard": false },
-    "تحزن": { "gloss": "اندوهگین شو", "meaningFa": "غمگین شو (با لا: غم مخور)", "hard": false },
-    "منها": { "gloss": "از آن", "meaningFa": "از آن شهر و واقعه", "hard": false },
-    "مدین": { "gloss": "مدین", "meaningFa": "سرزمین و قوم مدین", "hard": false },
-    "فقال": { "gloss": "پس گفت", "meaningFa": "آنگاه گفت", "hard": false },
-    "الشیطن": { "gloss": "شیطان", "meaningFa": "شیطان وسوسه‌گر", "hard": false },
-    "وفرعون": { "gloss": "و فرعون", "meaningFa": "و فرعون مصر", "hard": false },
-    "وهمن": { "gloss": "و هامان", "meaningFa": "و هامان وزیر فرعون", "hard": false },
-    "موسی": { "gloss": "موسی", "meaningFa": "حضرت موسی (ع)", "hard": false },
-    "علیه": { "gloss": "بر او", "meaningFa": "بر سر او / بر او", "hard": false },
-    "ولکن": { "gloss": "ولی", "meaningFa": "اما و لکن", "hard": false },
-    "یعلمون": { "gloss": "می‌دانند", "meaningFa": "آگاه‌اند و می‌دانند", "hard": false },
-    "بالحق": { "gloss": "به حق", "meaningFa": "بر پایهٔ حق و حکمت", "hard": false },
-    "الکتب": { "gloss": "کتاب", "meaningFa": "کتاب آسمانی (قرآن)", "hard": false },
-    "بالذی": { "gloss": "به آن‌چه", "meaningFa": "به کتابی که", "hard": false },
-    "وکذلک": { "gloss": "و بدین‌سان", "meaningFa": "و همین‌گونه", "hard": false },
-    "ءایت": { "gloss": "آیات", "meaningFa": "نشانه‌ها و آیات روشن", "hard": false },
-    "نذیر": { "gloss": "هشداردهنده", "meaningFa": "بیم‌دهنده و هشدارگر", "hard": false },
-    "مبین": { "gloss": "آشکار", "meaningFa": "روشن‌گر و آشکار", "hard": false },
-    "علیک": { "gloss": "بر تو", "meaningFa": "بر تو (خطاب به پیامبر)", "hard": false },
-    "یتلی": { "gloss": "خوانده می‌شود", "meaningFa": "تلاوت می‌شود", "hard": false },
-    "یشعرون": { "gloss": "می‌فهمند", "meaningFa": "درک می‌کنند و متوجه می‌شوند", "hard": false },
-    "ویقدر": { "gloss": "و تنگ می‌سازد", "meaningFa": "و روزی را محدود و اندازه‌گیری می‌کند", "hard": true, "trapFa": "و توانا می‌شود", "tipFa": "«یَقْدِرُ» در کنار «یَبْسُطُ» یعنی تنگ و محدود کردن روزی، نه قدرت داشتن.", "distractorsFa": ["و می‌بخشد", "و می‌افزاید"] },
-    "ماء": { "gloss": "آبی", "meaningFa": "آب باران", "hard": false },
-    "اکثرهم": { "gloss": "بیشترشان", "meaningFa": "اکثریت آنان", "hard": false },
-    "الدار": { "gloss": "سرای", "meaningFa": "خانه و سرای جاوید", "hard": false },
-    "المحسنین": { "gloss": "نیکوکاران", "meaningFa": "احسان‌کنندگان و نیکوکاران", "hard": false },
-    "الناس": { "gloss": "مردم", "meaningFa": "مردمان", "hard": false },
-    "الله": { "gloss": "خدا", "meaningFa": "خداوند یکتا (الله)", "hard": false },
-    "کان": { "gloss": "بود / باشد", "meaningFa": "بود / هست", "hard": false },
-    "ان": { "gloss": "که", "meaningFa": "که (مصدریه یا شرط/تأکید بر حسب اعراب)", "hard": false },
-    "کانوا": { "gloss": "بودند / می‌بودند", "meaningFa": "بوده‌اند / پیوسته انجام می‌دادند", "hard": false },
-    "لک": { "gloss": "برای تو", "meaningFa": "نزد تو / برای تو", "hard": false },
-    "به": { "gloss": "به آن / به او", "meaningFa": "بدان / به سبب آن", "hard": false },
-    "الی": { "gloss": "به سوی", "meaningFa": "به طرف و سوی", "hard": false },
-    "کنتم": { "gloss": "بودید", "meaningFa": "شما بودید / هستید", "hard": false },
-    "فی": { "gloss": "در", "meaningFa": "درون / در", "hard": false },
-    "فاذا": { "gloss": "پس هنگامی که", "meaningFa": "آنگاه که", "hard": false },
-    "من": { "gloss": "از", "meaningFa": "از (حرف جر؛ با فتحه: کسی که)", "hard": false },
-    "انا": { "gloss": "همانا ما", "meaningFa": "بی‌تردید ما (با یک نون و فتحه: من)", "hard": false },
-    "لکم": { "gloss": "برای شما", "meaningFa": "از آنِ شما / برای شما", "hard": false },
-    "له": { "gloss": "برای او", "meaningFa": "از آنِ او / به او", "hard": false },
-    "علی": { "gloss": "بر", "meaningFa": "بر / بر عهدهٔ", "hard": false },
-    "ذلک": { "gloss": "این / آن", "meaningFa": "این حقیقت / آن امر", "hard": false },
-    "ولی": { "gloss": "سرپرست و یار", "meaningFa": "حامی و سرپرست کارساز", "hard": true, "trapFa": "پشت‌کننده", "tipFa": "«وَلِیّ» یعنی سرپرست و یار نزدیک.", "distractorsFa": ["دشمن", "بیگانه"] },
-    "اولئک": { "gloss": "آنان (اسم اشاره)", "meaningFa": "آن گروه (اسم اشاره برای جمع)", "hard": false },
-    "لهم": { "gloss": "برای آنان", "meaningFa": "برای ایشان", "hard": false },
-    "الیم": { "gloss": "دردناک", "meaningFa": "سخت و دردآور", "hard": true, "trapFa": "نادان", "tipFa": "«أَلِیم» از ریشهٔ «أ ل م» یعنی بسیار دردناک.", "distractorsFa": ["آسان", "پنهان"] },
-    "او": { "gloss": "یا", "meaningFa": "یا (حرف عطف تردید/تخییر)", "hard": false },
-    "هو": { "gloss": "او", "meaningFa": "او (ضمیر مفرد مذکر غایب)", "hard": false },
-    "ولما": { "gloss": "و چون", "meaningFa": "و هنگامی که", "hard": false },
-    "الیک": { "gloss": "به سوی تو", "meaningFa": "بر تو (خطاب به پیامبر)", "hard": false },
-    "ومن": { "gloss": "و از", "meaningFa": "و از میان / و برخی", "hard": false },
-    "لولا": { "gloss": "چرا نه / اگر نه", "meaningFa": "چرا (نازل نشد) / اگر نبود", "hard": false },
-    "لا": { "gloss": "نه / نمی‌...", "meaningFa": "نه (حرف نفی)", "hard": false },
-    "فلما": { "gloss": "پس چون", "meaningFa": "پس هنگامی که", "hard": false }
+    "وهم": {
+      "gloss": "و آنان",
+      "meaningFa": "و ایشان (ضمیر جمع)",
+      "hard": false
+    },
+    "الذین": {
+      "gloss": "کسانی که",
+      "meaningFa": "آنانی که (اسم موصول جمع)",
+      "hard": false
+    },
+    "عن": {
+      "gloss": "از (بازداری/دوری)",
+      "meaningFa": "از (حرف جر مجاوزت)",
+      "hard": false
+    },
+    "الذی": {
+      "gloss": "آن‌که",
+      "meaningFa": "آن‌که / آن‌چه (اسم موصول مفرد)",
+      "hard": false
+    },
+    "جعل": {
+      "gloss": "قرار داد",
+      "meaningFa": "پنداشت و شمرد",
+      "hard": false
+    },
+    "یوم": {
+      "gloss": "روز",
+      "meaningFa": "روز (قیامت یا داوری)",
+      "hard": false
+    },
+    "القیمه": {
+      "gloss": "قیامت",
+      "meaningFa": "روز رستاخیز و برپایی",
+      "hard": false
+    },
+    "یفترون": {
+      "gloss": "دروغ می‌بستند",
+      "meaningFa": "بهتان و افترا می‌زدند",
+      "hard": true,
+      "trapFa": "فروتن می‌شدند",
+      "tipFa": "«اِفتِراء» یعنی دروغ و تهمت بستن به خدا.",
+      "distractorsFa": [
+        "پشیمان می‌شدند",
+        "انکار می‌کردند"
+      ]
+    },
+    "الا": {
+      "gloss": "جز / مگر",
+      "meaningFa": "به جز / مگر (اداة استثناء)",
+      "hard": false
+    },
+    "قال": {
+      "gloss": "گفت",
+      "meaningFa": "سخن گفت",
+      "hard": false
+    },
+    "خیر": {
+      "gloss": "بهتر",
+      "meaningFa": "خیر و سودمندتر",
+      "hard": false
+    },
+    "ترجعون": {
+      "gloss": "بازگردانده می‌شوید",
+      "meaningFa": "به سوی خدا برگردانده می‌شوید",
+      "hard": false
+    },
+    "المبین": {
+      "gloss": "آشکار",
+      "meaningFa": "روشن و آشکار",
+      "hard": false
+    },
+    "ثم": {
+      "gloss": "سپس",
+      "meaningFa": "آنگاه و سپس",
+      "hard": false
+    },
+    "قل": {
+      "gloss": "بگو",
+      "meaningFa": "فرمان به پیامبر: بگو",
+      "hard": false
+    },
+    "الارض": {
+      "gloss": "زمین",
+      "meaningFa": "سرزمین و کرهٔ زمین",
+      "hard": false
+    },
+    "لقوم": {
+      "gloss": "برای مردمی",
+      "meaningFa": "برای گروه و مردمی",
+      "hard": false
+    },
+    "یؤمنون": {
+      "gloss": "ایمان می‌آورند",
+      "meaningFa": "باور قلبی دارند و می‌گروند",
+      "hard": false
+    },
+    "انی": {
+      "gloss": "همانا من",
+      "meaningFa": "بی‌تردید من",
+      "hard": false
+    },
+    "ربی": {
+      "gloss": "پروردگارم",
+      "meaningFa": "پروردگار من",
+      "hard": false
+    },
+    "انه": {
+      "gloss": "همانا او",
+      "meaningFa": "بی‌گمان او",
+      "hard": false
+    },
+    "السبیل": {
+      "gloss": "راه",
+      "meaningFa": "مسیر حق / راه تداوم نسل",
+      "hard": false
+    },
+    "رب": {
+      "gloss": "پروردگارا",
+      "meaningFa": "ای پروردگار من",
+      "hard": false
+    },
+    "القوم": {
+      "gloss": "قوم",
+      "meaningFa": "مردم و گروه",
+      "hard": false
+    },
+    "المفسدین": {
+      "gloss": "فسادگران",
+      "meaningFa": "تبهکاران و مفسدان",
+      "hard": false
+    },
+    "اهل": {
+      "gloss": "اهل / مردم",
+      "meaningFa": "ساکنان و اهل",
+      "hard": false
+    },
+    "اهلها": {
+      "gloss": "مردمش",
+      "meaningFa": "ساکنان آن شهر",
+      "hard": false
+    },
+    "فیها": {
+      "gloss": "در آن‌جا",
+      "meaningFa": "در آن مکان",
+      "hard": false
+    },
+    "تحزن": {
+      "gloss": "اندوهگین شو",
+      "meaningFa": "غمگین شو (با لا: غم مخور)",
+      "hard": false
+    },
+    "منها": {
+      "gloss": "از آن",
+      "meaningFa": "از آن شهر و واقعه",
+      "hard": false
+    },
+    "مدین": {
+      "gloss": "مدین",
+      "meaningFa": "سرزمین و قوم مدین",
+      "hard": false
+    },
+    "فقال": {
+      "gloss": "پس گفت",
+      "meaningFa": "آنگاه گفت",
+      "hard": false
+    },
+    "الشیطن": {
+      "gloss": "شیطان",
+      "meaningFa": "شیطان وسوسه‌گر",
+      "hard": false
+    },
+    "وفرعون": {
+      "gloss": "و فرعون",
+      "meaningFa": "و فرعون مصر",
+      "hard": false
+    },
+    "وهمن": {
+      "gloss": "و هامان",
+      "meaningFa": "و هامان وزیر فرعون",
+      "hard": false
+    },
+    "موسی": {
+      "gloss": "موسی",
+      "meaningFa": "حضرت موسی (ع)",
+      "hard": false
+    },
+    "علیه": {
+      "gloss": "بر او",
+      "meaningFa": "بر سر او / بر او",
+      "hard": false
+    },
+    "ولکن": {
+      "gloss": "ولی",
+      "meaningFa": "اما و لکن",
+      "hard": false
+    },
+    "یعلمون": {
+      "gloss": "می‌دانند",
+      "meaningFa": "آگاه‌اند و می‌دانند",
+      "hard": false
+    },
+    "بالحق": {
+      "gloss": "به حق",
+      "meaningFa": "بر پایهٔ حق و حکمت",
+      "hard": false
+    },
+    "الکتب": {
+      "gloss": "کتاب",
+      "meaningFa": "کتاب آسمانی (قرآن)",
+      "hard": false
+    },
+    "بالذی": {
+      "gloss": "به آن‌چه",
+      "meaningFa": "به کتابی که",
+      "hard": false
+    },
+    "وکذلک": {
+      "gloss": "و بدین‌سان",
+      "meaningFa": "و همین‌گونه",
+      "hard": false
+    },
+    "ءایت": {
+      "gloss": "آیات",
+      "meaningFa": "نشانه‌ها و آیات روشن",
+      "hard": false
+    },
+    "نذیر": {
+      "gloss": "هشداردهنده",
+      "meaningFa": "بیم‌دهنده و هشدارگر",
+      "hard": false
+    },
+    "مبین": {
+      "gloss": "آشکار",
+      "meaningFa": "روشن‌گر و آشکار",
+      "hard": false
+    },
+    "علیک": {
+      "gloss": "بر تو",
+      "meaningFa": "بر تو (خطاب به پیامبر)",
+      "hard": false
+    },
+    "یتلی": {
+      "gloss": "خوانده می‌شود",
+      "meaningFa": "تلاوت می‌شود",
+      "hard": false
+    },
+    "یشعرون": {
+      "gloss": "می‌فهمند",
+      "meaningFa": "درک می‌کنند و متوجه می‌شوند",
+      "hard": false
+    },
+    "ویقدر": {
+      "gloss": "و تنگ می‌سازد",
+      "meaningFa": "و روزی را محدود و اندازه‌گیری می‌کند",
+      "hard": true,
+      "trapFa": "و توانا می‌شود",
+      "tipFa": "«یَقْدِرُ» در کنار «یَبْسُطُ» یعنی تنگ و محدود کردن روزی، نه قدرت داشتن.",
+      "distractorsFa": [
+        "و می‌بخشد",
+        "و می‌افزاید"
+      ]
+    },
+    "ماء": {
+      "gloss": "آبی",
+      "meaningFa": "آب باران",
+      "hard": false
+    },
+    "اکثرهم": {
+      "gloss": "بیشترشان",
+      "meaningFa": "اکثریت آنان",
+      "hard": false
+    },
+    "الدار": {
+      "gloss": "سرای",
+      "meaningFa": "خانه و سرای جاوید",
+      "hard": false
+    },
+    "المحسنین": {
+      "gloss": "نیکوکاران",
+      "meaningFa": "احسان‌کنندگان و نیکوکاران",
+      "hard": false
+    },
+    "الناس": {
+      "gloss": "مردم",
+      "meaningFa": "مردمان",
+      "hard": false
+    },
+    "الله": {
+      "gloss": "خدا",
+      "meaningFa": "خداوند یکتا (الله)",
+      "hard": false
+    },
+    "کان": {
+      "gloss": "بود / باشد",
+      "meaningFa": "بود / هست",
+      "hard": false
+    },
+    "کانوا": {
+      "gloss": "بودند / می‌بودند",
+      "meaningFa": "بوده‌اند / پیوسته انجام می‌دادند",
+      "hard": false
+    },
+    "لک": {
+      "gloss": "برای تو",
+      "meaningFa": "نزد تو / برای تو",
+      "hard": false
+    },
+    "به": {
+      "gloss": "به آن / به او",
+      "meaningFa": "بدان / به سبب آن",
+      "hard": false
+    },
+    "الی": {
+      "gloss": "به سوی",
+      "meaningFa": "به طرف و سوی",
+      "hard": false
+    },
+    "کنتم": {
+      "gloss": "بودید",
+      "meaningFa": "شما بودید / هستید",
+      "hard": false
+    },
+    "فی": {
+      "gloss": "در",
+      "meaningFa": "درون / در",
+      "hard": false
+    },
+    "فاذا": {
+      "gloss": "پس هنگامی که",
+      "meaningFa": "آنگاه که",
+      "hard": false
+    },
+    "لکم": {
+      "gloss": "برای شما",
+      "meaningFa": "از آنِ شما / برای شما",
+      "hard": false
+    },
+    "له": {
+      "gloss": "برای او",
+      "meaningFa": "از آنِ او / به او",
+      "hard": false
+    },
+    "علی": {
+      "gloss": "بر",
+      "meaningFa": "بر / بر عهدهٔ",
+      "hard": false
+    },
+    "ذلک": {
+      "gloss": "این / آن",
+      "meaningFa": "این حقیقت / آن امر",
+      "hard": false
+    },
+    "ولی": {
+      "gloss": "سرپرست و یار",
+      "meaningFa": "حامی و سرپرست کارساز",
+      "hard": true,
+      "trapFa": "پشت‌کننده",
+      "tipFa": "«وَلِیّ» یعنی سرپرست و یار نزدیک.",
+      "distractorsFa": [
+        "دشمن",
+        "بیگانه"
+      ]
+    },
+    "اولئک": {
+      "gloss": "آنان (اسم اشاره)",
+      "meaningFa": "آن گروه (اسم اشاره برای جمع)",
+      "hard": false
+    },
+    "لهم": {
+      "gloss": "برای آنان",
+      "meaningFa": "برای ایشان",
+      "hard": false
+    },
+    "الیم": {
+      "gloss": "دردناک",
+      "meaningFa": "سخت و دردآور",
+      "hard": true,
+      "trapFa": "نادان",
+      "tipFa": "«أَلِیم» از ریشهٔ «أ ل م» یعنی بسیار دردناک.",
+      "distractorsFa": [
+        "آسان",
+        "پنهان"
+      ]
+    },
+    "او": {
+      "gloss": "یا",
+      "meaningFa": "یا (حرف عطف تردید/تخییر)",
+      "hard": false
+    },
+    "هو": {
+      "gloss": "او",
+      "meaningFa": "او (ضمیر مفرد مذکر غایب)",
+      "hard": false
+    },
+    "الیک": {
+      "gloss": "به سوی تو",
+      "meaningFa": "بر تو (خطاب به پیامبر)",
+      "hard": false
+    },
+    "لولا": {
+      "gloss": "چرا نه",
+      "meaningFa": "چرا (نازل نشد — حرف تحضیض)",
+      "hard": false
+    }
   }
 }
