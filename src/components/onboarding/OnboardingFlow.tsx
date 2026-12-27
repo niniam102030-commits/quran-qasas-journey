@@ -14,6 +14,7 @@ import { PACE_MODE_LIST } from "../../learning/pace";
 import { setMeta } from "../../services/metaStore";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
 import LearningSessionPage from "../../pages/LearningSessionPage";
+import { formatQuranDisplay } from "../../utils/quranDisplay";
 
 export const ONBOARDING_STORAGE_KEY = "qasas.onboardingDone.v1";
 
@@ -283,7 +284,7 @@ export default function OnboardingFlow({ onFinished }: Props) {
                     className="text-3xl text-slate-900 dark:text-white leading-relaxed"
                     style={{ fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif" }}
                   >
-                    {words[wordIdx].ar}
+                    {formatQuranDisplay(words[wordIdx].ar)}
                   </div>
                   {cardPhase === "confirm" && (
                     <div className="pt-3 border-t border-amber-200/80 dark:border-slate-700 space-y-1">

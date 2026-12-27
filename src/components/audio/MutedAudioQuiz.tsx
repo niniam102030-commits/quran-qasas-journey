@@ -5,6 +5,7 @@ import { VolumeX, Play, RotateCcw, CheckCircle2, XCircle, X, Award } from "lucid
 import { planMutedSession, recordMutedTargetOutcome, type MutedTarget } from "../../learning/mutedAudio";
 import { fetchAndCacheVerseAudio, getMenshawiUrls } from "../../services/menshawiAudio";
 import { getMushafFontCssStack } from "../../services/mushafFontService";
+import { formatQuranDisplay } from "../../utils/quranDisplay";
 import { recordLearningReward } from "../../services/profileService";
 import type { WordAudioSegment } from "../../services/qulReferenceService";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
@@ -322,7 +323,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                           : "bg-termeh-card dark:bg-lapis-bg text-slate-900 dark:text-slate-100 border-termeh-border dark:border-lapis-border hover:border-emerald-500"
                       }`}
                     >
-                      {opt}
+                      {formatQuranDisplay(opt)}
                     </button>
                   );
                 })}
@@ -349,7 +350,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                   className="p-4 rounded-2xl bg-amber-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-amber-300 dark:border-slate-700"
                   style={{ fontFamily: fontStack, fontSize: `${fontSize}px` }}
                 >
-                  {current.wordAr}
+                  {formatQuranDisplay(current.wordAr)}
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -383,7 +384,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                       : "bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800"
                   }`}
                 >
-                  <span>{lastCorrect ? "آفرین! تشخیص درست بود." : `کلمهٔ درست: ${current.wordAr}`}</span>
+                  <span>{lastCorrect ? "آفرین! تشخیص درست بود." : `کلمهٔ درست: ${formatQuranDisplay(current.wordAr)}`}</span>
                 </div>
                 <button
                   type="button"

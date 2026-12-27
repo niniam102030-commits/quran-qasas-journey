@@ -1,5 +1,6 @@
 // src/components/learning/questionPrompt.ts
 // ساده‌سازی، یکدست‌سازی و روان کردن صورت سؤال‌ها و توضیحات برای درک فوری در نگاه اول
+import { PERSIAN_ONLY_CHARS_RE } from "../../utils/quranDisplay";
 
 const farsiDigits = "۰۱۲۳۴۵۶۷۸۹";
 function toFarsiNum(n: number | string): string {
@@ -8,7 +9,7 @@ function toFarsiNum(n: number | string): string {
 
 /** تشخیص عبارت قرآنی (دارای اعراب و بدون حروف اختصاصی فارسی) */
 export function hasQuranicMarks(s: string): boolean {
-  if (/[گچپژ]/.test(s)) return false;
+  if (PERSIAN_ONLY_CHARS_RE.test(s) || /[\u06F0-\u06F9]/.test(s)) return false;
   const letters = (s.match(/[\u0621-\u064A\u066E-\u06D3]/g) ?? []).length;
   if (letters === 0) return false;
   const marks = (s.match(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g) ?? []).length;

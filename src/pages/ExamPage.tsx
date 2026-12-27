@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import QuestionRenderer, { type RenderableQuestion } from "../components/learning/QuestionRenderer";
 import { cleanFallbackPrompt, humanizeExplanationFa } from "../components/learning/questionPrompt";
+import { formatQuranDisplay } from "../utils/quranDisplay";
 import AqeeqIcon from "../components/common/AqeeqIcon";
 import { STORY_CHAPTERS } from "../learning/chapters";
 import {
@@ -392,7 +393,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
                       </div>
                       {a.stemAr && (
                         <p className="quran-text text-base text-slate-800 dark:text-slate-100 leading-loose">
-                          {a.stemAr}
+                          {formatQuranDisplay(a.stemAr)}
                         </p>
                       )}
                       {a.expectedLabel && (

@@ -100,6 +100,144 @@ export function computePackHashSync(unsignedPack) {
   return crypto.createHash("sha256").update(canonicalJson(payload), "utf8").digest("hex");
 }
 
+// نگهبان سازگاری گلیف با فونت همراه برنامه (هم‌راستا با src/utils/quranDisplay.ts)
+export const KFGQPC_SUPPORTED_0600_CODEPOINTS = new Set([
+  0x061c,
+  ...Array.from({ length: 0x063a - 0x0621 + 1 }, (_, i) => 0x0621 + i),
+  ...Array.from({ length: 0x0657 - 0x0640 + 1 }, (_, i) => 0x0640 + i),
+  0x065e,
+  ...Array.from({ length: 0x0669 - 0x0660 + 1 }, (_, i) => 0x0660 + i),
+  0x066e,
+  0x0670,
+  0x0671,
+  ...Array.from({ length: 0x06dd - 0x06d6 + 1 }, (_, i) => 0x06d6 + i),
+  0x06de,
+  0x06e0,
+  0x06e1,
+  0x06e2,
+  0x06e4,
+  0x06e5,
+  0x06e6,
+  0x06e7,
+  0x06e8,
+  0x06e9,
+  0x06ea,
+  0x06ec,
+  0x06ed,
+]);
+
+export const DISPLAY_STRIPPED_QURAN_MARKS_CODEPOINTS = new Set([
+  0x0615,
+  0x0616,
+  0x0617,
+  0x0618,
+  0x0619,
+  0x061a,
+  0x06df,
+  0x06e3,
+  0x06eb,
+]);
+
+const PERSIAN_ONLY_CHARS_RE = /[\u067E\u0686\u0698\u06A9\u06AF\u06CC]/;
+
+function isPersianLabelInArSlot(text) {
+  const trimmed = String(text ?? "").trim();
+  if (!trimmed) return false;
+  if (PERSIAN_ONLY_CHARS_RE.test(trimmed)) return true;
+  if (/^[\u06F0-\u06F9\s.,:()\-–—]+$/.test(trimmed)) return true;
+  return false;
+}
+
+/**
+ * بررسی همهٔ متن‌های عربی پک سوره در برابر فهرست گلیف‌های واقعی KFGQPC-Hafs.woff2.
+ * نشانه‌هایی که در لایهٔ نمایش حذف می‌شوند (مثل U+06DF) فقط گزارش می‌شوند،
+ * اما هر نویسهٔ پشتیبانی‌نشدهٔ جدید خطا تولید می‌کند.
+ */
+export function assertSupportedQuranGlyphs(pack) {
+  const sanitizedSeen = new Map();
+  const unsupported = [];
+
+  const checkText = (raw, location, allowPersianLabel = false) => {
+    if (typeof raw !== "string" || !raw) return;
+    if (allowPersianLabel && isPersianLabelInArSlot(raw)) return;
+    for (const ch of raw) {
+      const cp = ch.codePointAt(0);
+      if (
+        cp === 0x20 ||
+        cp === 0x00a0 ||
+        cp === 0x200c ||
+        cp === 0x200d ||
+        cp === 0x200e ||
+        cp === 0x200f ||
+        KFGQPC_SUPPORTED_0600_CODEPOINTS.has(cp)
+      ) {
+        continue;
+      }
+      if (DISPLAY_STRIPPED_QURAN_MARKS_CODEPOINTS.has(cp)) {
+        const hex = `U+${cp.toString(16).toUpperCase().padStart(4, "0")}`;
+        sanitizedSeen.set(hex, (sanitizedSeen.get(hex) ?? 0) + 1);
+        continue;
+      }
+      // ارقام فارسی در رشتهٔ ترکیبی توسط formatQuranDisplay به ارقام عربی-هندی تبدیل می‌شوند
+      if (allowPersianLabel && cp >= 0x06f0 && cp <= 0x06f9) continue;
+      if (cp < 0x80) continue;
+      if ((cp >= 0x0600 && cp <= 0x06ff) || /\p{M}/u.test(ch)) {
+        unsupported.push({
+          hex: `U+${cp.toString(16).toUpperCase().padStart(4, "0")}`,
+          location,
+          sample: raw.slice(0, 60),
+        });
+      }
+    }
+  };
+
+  for (const v of pack.base?.verses ?? []) {
+    checkText(v.arText, `verse:${v.n}.arText`, false);
+    for (const w of v.words ?? []) {
+      checkText(w.ar, `word:${w.id}.ar`, false);
+    }
+  }
+
+  for (const part of pack.mergedParts ?? []) {
+    for (const q of part.questions ?? []) {
+      const qid = q.id ?? "unknown";
+      checkText(q.stem?.ar, `q:${qid}.stem.ar`, true);
+      checkText(q.stem?.arText, `q:${qid}.stem.arText`, true);
+      checkText(q.stem?.openingAr, `q:${qid}.stem.openingAr`, false);
+      checkText(q.stem?.arPrefix, `q:${qid}.stem.arPrefix`, false);
+      for (const field of ["options", "left", "right", "bank"]) {
+        for (const item of q[field] ?? []) {
+          checkText(item?.ar, `q:${qid}.${field}[${item?.id ?? "?"}].ar`, true);
+          for (const wa of item?.wordsAr ?? []) {
+            checkText(wa, `q:${qid}.${field}[${item?.id ?? "?"}].wordsAr`, false);
+          }
+        }
+      }
+    }
+    for (const lex of part.lexicon ?? []) {
+      checkText(lex?.ar, `lex:${lex?.wordId ?? "?"}.ar`, false);
+      checkText(lex?.rootAr, `lex:${lex?.wordId ?? "?"}.rootAr`, false);
+      for (const seg of lex?.segments ?? []) {
+        checkText(seg?.text, `lex:${lex?.wordId ?? "?"}.segments`, false);
+      }
+    }
+  }
+
+  if (unsupported.length > 0) {
+    const summary = unsupported
+      .slice(0, 10)
+      .map((u) => `${u.hex} @ ${u.location} (${u.sample})`)
+      .join("\n  - ");
+    throw new Error(
+      `Unsupported Quran font glyph(s) detected for bundled KFGQPC-Hafs.woff2 (${unsupported.length} hit(s)):\n  - ${summary}`,
+    );
+  }
+
+  return {
+    sanitizedMarks: Object.fromEntries(sanitizedSeen),
+  };
+}
+
 async function loadMergedParts(mergedDir) {
   if (!mergedDir) return [];
   const entries = (await fs.readdir(mergedDir)).filter((f) => f.endsWith(".json")).sort();
@@ -235,6 +373,13 @@ export async function buildSurahPack({
       ...(tajweedData ? { tajweed: tajweedData } : {}),
       mergedParts,
     };
+
+    const glyphReport = assertSupportedQuranGlyphs(unsignedPack);
+    const sanitizedKeys = Object.entries(glyphReport.sanitizedMarks);
+    if (sanitizedKeys.length > 0) {
+      const desc = sanitizedKeys.map(([hex, n]) => `${hex}×${n}`).join(", ");
+      console.log(`ℹ️ Display-sanitized Quran marks (stripped in UI for KFGQPC-Hafs): ${desc}`);
+    }
 
     const contentHash = computePackHashSync(unsignedPack);
     const fullPack = {

@@ -7,6 +7,7 @@ import { getActiveSurahNumber } from "../../config/surahConfig";
 import { diffVersePair, findMutashabihatPairs, type SimpleVerse } from "../../learning/mutashabihat";
 import { getMeta } from "../../services/metaStore";
 import { getMushafFontCssStack } from "../../services/mushafFontService";
+import { formatQuranDisplay } from "../../utils/quranDisplay";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
 import VerseAudioPlayer from "../audio/VerseAudioPlayer";
 
@@ -165,7 +166,7 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
                                 : "bg-rose-100 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 font-bold"
                             }`}
                           >
-                            {w.ar}
+                            {formatQuranDisplay(w.ar)}
                           </span>
                         ))}
                       </p>
@@ -195,7 +196,7 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
                                 : "bg-sky-100 dark:bg-sky-950/60 text-sky-900 dark:text-sky-200 font-bold"
                             }`}
                           >
-                            {w.ar}
+                            {formatQuranDisplay(w.ar)}
                           </span>
                         ))}
                       </p>

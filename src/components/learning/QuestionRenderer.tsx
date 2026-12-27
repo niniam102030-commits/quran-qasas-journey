@@ -10,6 +10,14 @@ import { useHapticsAndSfx } from "../../hooks/useHapticsAndSfx";
 import { labelOption } from "./questionOptionLabel";
 import { buildClearQuestionPrompt, cleanFallbackPrompt, hasQuranicMarks } from "./questionPrompt";
 import { shuffleItems, shuffleMatchRight, shuffleOrderBank } from "./questionShuffle";
+import { formatQuranDisplay, isPersianLabelInArSlot } from "../../utils/quranDisplay";
+import {
+  resolveMatchHintPair,
+  resolveMatchPick,
+  type MatchPending,
+  type MatchSide,
+  type MatchTargetFlash,
+} from "./matchSelection";
 
 interface Item {
   id: string;
@@ -88,7 +96,7 @@ function renderRichFa(text: string | undefined) {
     if (part.startsWith("«") && part.endsWith("»") && hasQuranicMarks(part)) {
       return (
         <span key={idx} className="quran-text font-normal text-[1.18em] mx-0.5">
-          {part}
+          {formatQuranDisplay(part)}
         </span>
       );
     }
@@ -144,8 +152,8 @@ const isArabicItem = (o: Item, rangeLabels: Record<string, string>) =>
 
 const label = (o: Item, rangeLabels: Record<string, string>, arStyle: React.CSSProperties) => {
   const text = labelOption(o, rangeLabels);
-  return isArabicItem(o, rangeLabels) ? (
-    <span style={arStyle} className="text-slate-900 dark:text-slate-100">{text}</span>
+  return isArabicItem(o, rangeLabels) && !isPersianLabelInArSlot(text) ? (
+    <span style={arStyle} className="text-slate-900 dark:text-slate-100">{formatQuranDisplay(text)}</span>
   ) : (
     <span className="text-sm font-semibold">{text}</span>
   );
@@ -335,7 +343,7 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
         {/* Stem Arabic or Persian Text (Iranian-Islamic Tazhib Frame) */}
         {framedAr && (
           <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-b from-[#fffdf7] to-[#f8f2e4] dark:from-[#162032] dark:to-[#1a2639] border-2 border-[#d4af37]/65 dark:border-teal-700/70 tazhib-frame text-center">
-            <p style={arStyle}>{framedAr}</p>
+            <p style={arStyle}>{formatQuranDisplay(framedAr)}</p>
           </div>
         )}
         {q.type !== "CLOZE_FA" && ((q.stem?.fa && !q.stem.ar) || resolvedStem.fa) && (
@@ -497,13 +505,13 @@ function MatchView({
   markChanged: () => void;
 }) {
   const [pairs, setPairs] = useState<[string, string][]>([]);
-  const [leftSel, setLeftSel] = useState<string | null>(null);
+  const [pending, setPending] = useState<MatchPending | null>(null);
   const [wrongFlash, setWrongFlash] = useState<{ leftId: string; rightId: string } | null>(null);
-  const [rightFlash, setRightFlash] = useState<string | null>(null);
+  const [matchedFlash, setMatchedFlash] = useState<MatchTargetFlash | null>(null);
   const mistakesRef = useRef(0);
   const wrongPairsRef = useRef<string[]>([]);
   const flashTimerRef = useRef<number | null>(null);
-  const rightFlashTimerRef = useRef<number | null>(null);
+  const matchedFlashTimerRef = useRef<number | null>(null);
   const { playSfx } = useHapticsAndSfx();
 
   const leftItems = useMemo(() => q.left ?? [], [q.left]);
@@ -514,19 +522,19 @@ function MatchView({
 
   useEffect(() => {
     setPairs([]);
-    setLeftSel(null);
+    setPending(null);
     setWrongFlash(null);
-    setRightFlash(null);
+    setMatchedFlash(null);
     mistakesRef.current = 0;
     wrongPairsRef.current = [];
     if (flashTimerRef.current) window.clearTimeout(flashTimerRef.current);
-    if (rightFlashTimerRef.current) window.clearTimeout(rightFlashTimerRef.current);
+    if (matchedFlashTimerRef.current) window.clearTimeout(matchedFlashTimerRef.current);
   }, [q.id]);
 
   useEffect(() => {
     return () => {
       if (flashTimerRef.current) window.clearTimeout(flashTimerRef.current);
-      if (rightFlashTimerRef.current) window.clearTimeout(rightFlashTimerRef.current);
+      if (matchedFlashTimerRef.current) window.clearTimeout(matchedFlashTimerRef.current);
     };
   }, []);
 
@@ -534,39 +542,55 @@ function MatchView({
   const usedR = useMemo(() => new Set(pairs.map((p) => p[1])), [pairs]);
   const need = leftItems.length;
 
-  // راهنمای هوشمند تطبیق: مشخص کردن همتای یک موردِ هنوز جفت‌نشده
-  const hintPair = useMemo(() => {
-    if (!hintActive || !q.pairs?.length) return null;
-    const focusLeft = leftSel && !usedL.has(leftSel)
-      ? leftSel
-      : leftItems.find((l) => !usedL.has(l.id))?.id;
-    if (!focusLeft) return null;
-    const match = q.pairs.find(([l]) => l === focusLeft);
-    return match ? { leftId: match[0], rightId: match[1] } : null;
-  }, [hintActive, q.pairs, leftSel, leftItems, usedL]);
+  // راهنمای هوشمند تطبیق: مشخص کردن همتای مورد انتخاب‌شده (از هر یک از دو ستون) یا یک مورد جفت‌نشده
+  const hintPair = useMemo(
+    () =>
+      resolveMatchHintPair({
+        hintActive,
+        expectedPairs: q.pairs,
+        pending,
+        leftIds: leftItems.map((l) => l.id),
+        usedLeft: usedL,
+        usedRight: usedR,
+      }),
+    [hintActive, q.pairs, pending, leftItems, usedL, usedR],
+  );
 
-  const pickRight = (rid: string) => {
-    if (!leftSel || locked) return;
-    const expected = q.pairs?.find(([l]) => l === leftSel)?.[1];
-    if (expected !== undefined && expected !== rid) {
-      // جفت غلط: بازخورد فوری، بدون ثبت جفت؛ کلمهٔ انتخاب‌شده فعال می‌ماند
+  const pickItem = (side: MatchSide, id: string) => {
+    const outcome = resolveMatchPick({
+      side,
+      id,
+      pending,
+      expectedPairs: q.pairs,
+      usedLeft: usedL,
+      usedRight: usedR,
+      locked,
+    });
+    if (!outcome) return;
+
+    if (outcome.changed) markChanged();
+    playSfx(outcome.sfx);
+    setPending(outcome.pending);
+
+    if (outcome.wrongPair && outcome.wrongPairKey) {
       mistakesRef.current += 1;
-      wrongPairsRef.current.push(`${leftSel}>${rid}`);
-      markChanged();
-      playSfx("error-thud");
-      setWrongFlash({ leftId: leftSel, rightId: rid });
+      wrongPairsRef.current.push(outcome.wrongPairKey);
+      setWrongFlash(outcome.wrongPair);
       if (flashTimerRef.current) window.clearTimeout(flashTimerRef.current);
       flashTimerRef.current = window.setTimeout(() => setWrongFlash(null), 900);
       return;
     }
-    playSfx("snap-click");
-    const np: [string, string][] = [...pairs, [leftSel, rid]];
-    setPairs(np);
-    setLeftSel(null);
-    setRightFlash(rid);
-    if (rightFlashTimerRef.current) window.clearTimeout(rightFlashTimerRef.current);
-    rightFlashTimerRef.current = window.setTimeout(() => setRightFlash(null), 450);
-    if (np.length === need) onDone(np, mistakesRef.current, [...wrongPairsRef.current]);
+
+    if (outcome.matchedPair) {
+      const np: [string, string][] = [...pairs, outcome.matchedPair];
+      setPairs(np);
+      if (outcome.targetFlash) {
+        setMatchedFlash(outcome.targetFlash);
+        if (matchedFlashTimerRef.current) window.clearTimeout(matchedFlashTimerRef.current);
+        matchedFlashTimerRef.current = window.setTimeout(() => setMatchedFlash(null), 450);
+      }
+      if (np.length === need) onDone(np, mistakesRef.current, [...wrongPairsRef.current]);
+    }
   };
 
   return (
@@ -576,23 +600,26 @@ function MatchView({
         <div className="grid gap-2 h-full" style={{ gridTemplateRows: `repeat(${Math.max(need, 1)}, minmax(0, 1fr))` }}>
           {leftItems.map((l) => {
             const isUsed = usedL.has(l.id);
-            const isSelected = leftSel === l.id;
+            const isSelected = pending?.side === "left" && pending.id === l.id;
+            const awaitingMatch = pending?.side === "right";
             const isHinted = hintPair?.leftId === l.id;
             const myPair = pairs.find((p) => p[0] === l.id);
             const pairWrong = locked && !!feedback && !!myPair && feedback.wrongIds.includes(`${myPair[0]}>${myPair[1]}`);
             const pairRight = locked && !!feedback && !!myPair && !pairWrong;
             const isWrongFlashL = wrongFlash?.leftId === l.id;
+            const isMatchedFlashL = matchedFlash?.side === "left" && matchedFlash.id === l.id;
             return (
               <button
                 key={l.id}
+                type="button"
+                aria-pressed={isSelected}
                 disabled={locked || isUsed}
-                onClick={() => {
-                  playSfx("snap-click");
-                  setLeftSel(l.id);
-                }}
+                onClick={() => pickItem("left", l.id)}
                 className={`w-full h-full flex items-center justify-center p-3 rounded-2xl border-2 text-center transition-all ${
                   isWrongFlashL
                     ? "border-rose-500 bg-rose-100 dark:bg-rose-950/50 ring-2 ring-rose-400 animate-pulse"
+                    : isMatchedFlashL
+                    ? "border-emerald-500 bg-emerald-100 dark:bg-emerald-950/50"
                     : isUsed && pairWrong
                     ? "border-rose-500 bg-rose-50 dark:bg-rose-950/40 ring-2 ring-rose-300 dark:ring-rose-800"
                     : isUsed && pairRight
@@ -602,8 +629,10 @@ function MatchView({
                     : isSelected
                     ? "border-amber-500 bg-amber-100/70 dark:bg-amber-950/40 text-amber-900 shadow-sm"
                     : isHinted
-                    ? "border-amber-400 ring-2 ring-amber-300 dark:ring-amber-700 bg-amber-50/70 dark:bg-amber-950/30"
-                    : "border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1e2738] hover:border-amber-300"
+                    ? "border-amber-400 ring-2 ring-amber-300 dark:ring-amber-700 bg-amber-50/70 dark:bg-amber-950/30 cursor-pointer"
+                    : awaitingMatch
+                    ? "border-amber-300 dark:border-amber-700/60 bg-white dark:bg-[#1e2738] hover:bg-amber-50/50 cursor-pointer"
+                    : "border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1e2738] hover:border-amber-300 cursor-pointer"
                 }`}
               >
                 {label(l, rangeLabels, arStyle)}
@@ -616,21 +645,25 @@ function MatchView({
         <div className="grid gap-2 h-full" style={{ gridTemplateRows: `repeat(${Math.max(need, 1)}, minmax(0, 1fr))` }}>
           {rightItems.map((r) => {
             const isUsed = usedR.has(r.id);
+            const isSelected = pending?.side === "right" && pending.id === r.id;
+            const awaitingMatch = pending?.side === "left";
             const isHinted = hintPair?.rightId === r.id;
             const myPairR = pairs.find((p) => p[1] === r.id);
             const pairWrongR = locked && !!feedback && !!myPairR && feedback.wrongIds.includes(`${myPairR[0]}>${myPairR[1]}`);
             const pairRightR = locked && !!feedback && !!myPairR && !pairWrongR;
             const isWrongFlashR = wrongFlash?.rightId === r.id;
-            const isRightFlashR = rightFlash === r.id;
+            const isMatchedFlashR = matchedFlash?.side === "right" && matchedFlash.id === r.id;
             return (
               <button
                 key={r.id}
-                disabled={locked || isUsed || !leftSel}
-                onClick={() => pickRight(r.id)}
+                type="button"
+                aria-pressed={isSelected}
+                disabled={locked || isUsed}
+                onClick={() => pickItem("right", r.id)}
                 className={`w-full h-full flex items-center justify-center p-3 rounded-2xl border-2 text-center transition-all ${
                   isWrongFlashR
                     ? "border-rose-500 bg-rose-100 dark:bg-rose-950/50 ring-2 ring-rose-400 animate-pulse"
-                    : isRightFlashR
+                    : isMatchedFlashR
                     ? "border-emerald-500 bg-emerald-100 dark:bg-emerald-950/50"
                     : isUsed && pairWrongR
                     ? "border-rose-500 bg-rose-50 dark:bg-rose-950/40 ring-2 ring-rose-300 dark:ring-rose-800"
@@ -638,11 +671,13 @@ function MatchView({
                     ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40"
                     : isUsed
                     ? "opacity-30 border-dashed border-slate-300 dark:border-slate-700 bg-transparent"
+                    : isSelected
+                    ? "border-amber-500 bg-amber-100/70 dark:bg-amber-950/40 text-amber-900 shadow-sm"
                     : isHinted
                     ? "border-amber-400 ring-2 ring-amber-300 dark:ring-amber-700 bg-amber-50/70 dark:bg-amber-950/30 cursor-pointer"
-                    : leftSel
+                    : awaitingMatch
                     ? "border-amber-300 dark:border-amber-700/60 bg-white dark:bg-[#1e2738] hover:bg-amber-50/50 cursor-pointer"
-                    : "border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-[#1e2738]/70"
+                    : "border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1e2738] hover:border-amber-300 cursor-pointer"
                 }`}
               >
                 {label(r, rangeLabels, arStyle)}
@@ -657,7 +692,11 @@ function MatchView({
           <button
             onClick={() => {
               setPairs([]);
-              setLeftSel(null);
+              setPending(null);
+              setWrongFlash(null);
+              setMatchedFlash(null);
+              if (flashTimerRef.current) window.clearTimeout(flashTimerRef.current);
+              if (matchedFlashTimerRef.current) window.clearTimeout(matchedFlashTimerRef.current);
               markChanged();
             }}
             className="text-xs text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 flex items-center gap-1 py-1 px-3 rounded-lg hover:bg-black/5"
@@ -1035,7 +1074,7 @@ function ClozeView({
               }
               return (
                 <span key={w.i} className="inline-block mx-1">
-                  {w.ar}
+                  {formatQuranDisplay(w.ar)}
                 </span>
               );
             })}

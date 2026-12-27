@@ -16,6 +16,7 @@ import {
   type WordAudioSegment,
 } from "../services/qulReferenceService";
 import type { BaseVerse } from "../types/learning";
+import { formatQuranDisplay } from "../utils/quranDisplay";
 
 interface Props {
   onBack: () => void;
@@ -209,7 +210,7 @@ export default function TajweedLessonsPage({ onBack }: Props) {
                                   className={`quran-text text-xl leading-loose ${rule.colorClass}`}
                                   style={{ fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif" }}
                                 >
-                                  {ex.wordAr}
+                                  {formatQuranDisplay(ex.wordAr)}
                                 </div>
                                 <div className="text-[10px] text-slate-500 dark:text-slate-400">
                                   آیه {toFarsi(ex.verse)}

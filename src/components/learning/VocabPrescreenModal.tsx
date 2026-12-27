@@ -5,6 +5,7 @@ import { X, CheckCircle2, XCircle, Sparkles, BookOpen } from "lucide-react";
 import { ldb, verseKey } from "../../db/learningDb";
 import { formatSurahCardKey, getActiveSurahNumber } from "../../config/surahConfig";
 import { getMushafFontCssStack } from "../../services/mushafFontService";
+import { formatQuranDisplay } from "../../utils/quranDisplay";
 import { getMeta, setMeta } from "../../services/metaStore";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
 import {
@@ -236,7 +237,7 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
                 className="text-3xl sm:text-4xl text-slate-900 dark:text-white leading-relaxed"
                 style={{ fontFamily: fontStack }}
               >
-                {current.ar}
+                {formatQuranDisplay(current.ar)}
               </div>
               {step === "confirm" && (
                 <div className="pt-3 border-t border-amber-200/80 dark:border-slate-700 space-y-1">

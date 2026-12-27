@@ -3,6 +3,7 @@
 // در قالب‌های همراهی/محو/نابینا/اتصال/شکار خطا/مرور صوتی/همراهی بدون قضاوت.
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Mic, Eye, RotateCcw, ArrowLeft, CheckCircle2, XCircle, SkipForward, Loader2 } from "lucide-react";
+import { formatQuranDisplay } from "../../utils/quranDisplay";
 import {
   judgeRecitationAttempt,
   segmentVerse,
@@ -510,7 +511,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
               : "با توجه به این آیه، آیهٔ بعدی را از حفظ بخوان:"}
           </div>
           <div className="quran-text text-lg leading-9 text-slate-800 dark:text-slate-100">
-            {linkWords.map((w) => w.ar).join(" ")}
+            {formatQuranDisplay(linkWords.map((w) => w.ar).join(" "))}
           </div>
         </div>
       )}
@@ -535,7 +536,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
           <span className="text-slate-700 dark:text-slate-200">
             تا کلمهٔ{" "}
             <span className="quran-text font-bold text-amber-950 dark:text-amber-100 px-1.5 py-0.5 rounded-lg bg-white/80 dark:bg-slate-800 border border-amber-300 dark:border-amber-700">
-              {activeEndWord.ar}
+              {formatQuranDisplay(activeEndWord.ar)}
             </span>{" "}
             بخوانید و رها کنید
           </span>
@@ -581,7 +582,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
                       !locked && spec.mode !== "witness" && !isBusy && w.evaluated ? "cursor-pointer" : "cursor-default"
                     }`}
                   >
-                    <span>{displayText(w, idx)}</span>
+                    <span>{formatQuranDisplay(displayText(w, idx))}</span>
                     {isStopWord && (
                       <span className="font-sans text-[9px] font-black px-1 py-0.2 rounded bg-amber-200/90 dark:bg-amber-800/80 text-amber-950 dark:text-amber-100">
                         توقف

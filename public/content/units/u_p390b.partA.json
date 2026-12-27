@@ -9,7 +9,7 @@
       "gloss": "و تکبّر کرد",
       "hard": true,
       "meaningFa": "سرکشی و بزرگ‌بینی کرد",
-      "rootAr": "ک ب ر",
+      "rootAr": "ك ب ر",
       "trapFa": null,
       "tipFa": "استکبر با «کبیر/اکبر» هم‌ریشه است: خود را بزرگ دانستن.",
       "segments": [
@@ -18,7 +18,7 @@
           "type": "prefix"
         },
         {
-          "text": "استکبر",
+          "text": "استكبر",
           "type": "root"
         }
       ]
@@ -157,7 +157,7 @@
       "gloss": "دریا",
       "hard": true,
       "meaningFa": "دریا",
-      "rootAr": "ی م م",
+      "rootAr": "ي م م",
       "trapFa": null,
       "tipFa": "«یمّ» واژه‌ی کم‌کاربرد برای دریا است؛ با «یَوم» (روز) اشتباه نشود.",
       "segments": [
@@ -166,7 +166,7 @@
           "type": "prefix"
         },
         {
-          "text": "یم",
+          "text": "يم",
           "type": "root"
         }
       ]
@@ -342,7 +342,7 @@
           "type": "prefix"
         },
         {
-          "text": "مقبوحین",
+          "text": "مقبوحين",
           "type": "root"
         }
       ]

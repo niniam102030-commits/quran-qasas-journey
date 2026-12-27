@@ -9,6 +9,7 @@ import { getMeta } from "../services/metaStore";
 import { newCard, review } from "../learning/cardScheduler";
 import { recordLearningReward } from "../services/profileService";
 import { getMushafFontCssStack } from "../services/mushafFontService";
+import { formatQuranDisplay } from "../utils/quranDisplay";
 import { usePreferencesStore } from "../store/usePreferencesStore";
 import { useHapticsAndSfx } from "../hooks/useHapticsAndSfx";
 import { isNoAudioToday, setNoAudioToday, addDeferredAudio } from "../services/noAudioService";
@@ -353,7 +354,7 @@ export default function AudioQuizPage({ onExit }: Props) {
               }}
               className="p-3.5 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border dark:border-lapis-border text-center"
             >
-              {current.verse.arText}
+              {formatQuranDisplay(current.verse.arText)}
             </div>
           )}
         </div>
@@ -384,7 +385,7 @@ export default function AudioQuizPage({ onExit }: Props) {
                       lineHeight: 2.2,
                     }}
                   >
-                    {opt.arText}
+                    {formatQuranDisplay(opt.arText)}
                   </span>
                 ) : (
                   <span className="font-extrabold text-sm">آیه {toFarsi(opt.n)} {surahNameFa}</span>

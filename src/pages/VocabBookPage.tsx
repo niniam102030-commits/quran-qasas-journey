@@ -7,6 +7,7 @@ import { formatSurahCardKey } from "../config/surahConfig";
 import { skillLevel } from "../learning/mastery";
 import type { StoredCard } from "../learning/cardScheduler";
 import { usePreferencesStore } from "../store/usePreferencesStore";
+import { formatQuranDisplay } from "../utils/quranDisplay";
 
 interface Props {
   onBack: () => void;
@@ -201,7 +202,7 @@ export default function VocabBookPage({ onBack }: Props) {
             className="w-full min-h-[16rem] p-6 rounded-3xl bg-termeh-card dark:bg-lapis-card border-2 border-termeh-border dark:border-lapis-border shadow-md flex flex-col items-center justify-center text-center gap-4 transition-all active:scale-[0.99]"
           >
             <span className="quran-text text-3xl sm:text-4xl text-slate-900 dark:text-white">
-              {card.ar}
+              {formatQuranDisplay(card.ar)}
             </span>
             {card.rootAr && card.rootAr !== "-" && (
               <span className="px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 text-[11px] font-bold text-teal-800 dark:text-teal-300">
@@ -370,7 +371,7 @@ export default function VocabBookPage({ onBack }: Props) {
                           <div className="min-w-0 flex-1 space-y-0.5">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="quran-text text-lg text-slate-900 dark:text-white leading-tight">
-                                {e.ar}
+                                {formatQuranDisplay(e.ar)}
                               </span>
                               {e.rootAr && e.rootAr !== "-" && (
                                 <span className="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 text-[10px] font-bold text-teal-800 dark:text-teal-300">

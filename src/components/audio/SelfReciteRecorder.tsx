@@ -15,6 +15,7 @@ import {
   SkipForward,
   Check,
 } from "lucide-react";
+import { formatQuranDisplay } from "../../utils/quranDisplay";
 import {
   alignTranscriptToVerse,
   buildVerifierTranscriptFromAlignment,
@@ -1009,7 +1010,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
                       canConfirm ? "cursor-pointer hover:brightness-95 active:scale-95" : "cursor-default"
                     }`}
                   >
-                    <span>{w.ref}</span>
+                    <span>{formatQuranDisplay(w.ref)}</span>
                     {w.userConfirmed && (
                       <Check className="w-3 h-3 text-emerald-700 dark:text-emerald-300 shrink-0" />
                     )}

@@ -8,6 +8,7 @@ import { planTasmiCards } from "../../learning/tasmi";
 import { getMeta, setMeta } from "../../services/metaStore";
 import { scheduleAutoBackup } from "../../services/autoBackupService";
 import { getMushafFontCssStack } from "../../services/mushafFontService";
+import { formatQuranDisplay } from "../../utils/quranDisplay";
 import { getLocalDateIso } from "../../services/profileService";
 import { usePreferencesStore } from "../../store/usePreferencesStore";
 import SelfReciteRecorder from "../audio/SelfReciteRecorder";
@@ -269,7 +270,7 @@ export default function TasmiModal({
                         fontSize: `${arabicFontSize}px`,
                       }}
                     >
-                      {v.textAr}
+                      {formatQuranDisplay(v.textAr)}
                     </p>
                   </button>
                 );

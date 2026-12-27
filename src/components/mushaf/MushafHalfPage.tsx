@@ -3,6 +3,7 @@ import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef } fr
 import { Eye, EyeOff, BookOpen, Sparkles, ChevronRight, Maximize2, Minimize2, Footprints, Flame, AlertCircle, VolumeX, Mic, Play, Pause, X, Loader2, Palette, SlidersHorizontal, Download, Trash2, Check, Type, Columns2, FileText } from "lucide-react";
 import { ldb, verseKey, type LexiconRow, type StoredCard } from "../../db/learningDb";
 import { formatSurahCardKey } from "../../config/surahConfig";
+import { formatQuranDisplay } from "../../utils/quranDisplay";
 import { newCard, review } from "../../learning/cardScheduler";
 import { skillLevel } from "../../learning/mastery";
 import { planMutedSession } from "../../learning/mutedAudio";
@@ -1203,7 +1204,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                                     : `hover:bg-black/[0.04] dark:hover:bg-white/[0.06] ${wordColorOrHeat}`
                                 }`}
                               >
-                                {w.ar}
+                                {formatQuranDisplay(w.ar)}
                               </span>
                             );
                           })}
@@ -1256,7 +1257,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                                 : `hover:bg-black/[0.04] dark:hover:bg-white/[0.06] ${wordColorOrHeat}`
                             }`}
                           >
-                            {w.ar}
+                            {formatQuranDisplay(w.ar)}
                           </span>
                         );
                       })}
@@ -1384,7 +1385,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                         style={{ fontFamily: activeFontStack, fontSize: "1.4rem" }}
                         className="text-slate-900 dark:text-white"
                       >
-                        {currentW.ar}
+                        {formatQuranDisplay(currentW.ar)}
                       </span>
                       {meaningFa && (
                         <span className="text-xs font-bold text-amber-900 dark:text-amber-300">

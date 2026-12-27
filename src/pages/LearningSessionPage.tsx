@@ -4,7 +4,8 @@ import confetti from "canvas-confetti";
 import { CheckCircle2, XCircle, ArrowRight, RotateCcw, Award, Sparkles, BookOpen, Volume2, VolumeX } from "lucide-react";
 import { isNoAudioToday, setNoAudioToday } from "../services/noAudioService";
 import QuestionRenderer, { type RenderableQuestion } from "../components/learning/QuestionRenderer";
-import { humanizeExplanationFa } from "../components/learning/questionPrompt";
+import { humanizeExplanationFa, hasQuranicMarks } from "../components/learning/questionPrompt";
+import { formatQuranDisplay } from "../utils/quranDisplay";
 import { ReciteBlockRunner } from "../components/learning/ReciteItemView";
 import VerseAudioPlayer from "../components/audio/VerseAudioPlayer";
 import { prefetchVersesAudio } from "../services/menshawiAudio";
@@ -33,23 +34,12 @@ function toFarsiNum(n: number | string): string {
   return String(n).replace(/[0-9]/g, (d) => farsiDigits[Number(d)]);
 }
 
-// تشخیص «عبارت قرآنی» برای فونت مصحف: صرفِ داشتن یک اعراب (مثل شدّه در «شرّ»)
-// کافی نیست؛ عبارت فارسیِ داخل «...» اگر با فونت قرآنی رندر شود، حروف فارسیِ
-// گ/چ/پ/ژ در آن فونت نیست و به‌صورت دایره (●) می‌افتد. عبارت قرآنیِ واقعی هم
-// حرف فارسی ندارد و هم تقریباً همه‌ی حروفش اعراب دارند.
-const hasQuranicMarks = (s: string) => {
-  if (/[گچپژ]/.test(s)) return false;
-  const letters = (s.match(/[\u0621-\u064A\u066E-\u06D3]/g) ?? []).length;
-  if (letters === 0) return false;
-  const marks = (s.match(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g) ?? []).length;
-  return marks / letters >= 0.15;
-};
 function renderRichFa(text: string | undefined) {
   if (!text) return null;
   return text.split(/(«[^»]+»)/g).map((part, idx) =>
     part.startsWith("«") && part.endsWith("»") && hasQuranicMarks(part) ? (
       <span key={idx} className="quran-text font-normal text-[1.15em] mx-0.5">
-        {part}
+        {formatQuranDisplay(part)}
       </span>
     ) : (
       <span key={idx}>{part}</span>
