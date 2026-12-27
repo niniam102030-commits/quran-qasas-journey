@@ -12,16 +12,22 @@ import {
   WifiOff,
   Loader2,
   Sparkles,
+  Globe,
+  ChevronDown,
+  RotateCcw,
 } from "lucide-react";
 import {
+  buildPackDownloadUrls,
   downloadSurahPackWithProgress,
   fetchPacksCatalog,
+  getCustomCatalogUrl,
   listInstalledSurahs,
+  parseSurahPackFileInput,
+  setCustomCatalogUrl,
   uninstallSurahPack,
   validateAndInstallSurahPack,
   type InstalledSurahInfo,
   type PacksCatalogEntry,
-  type SurahPackFile,
 } from "../services/surahPackService";
 import { getActiveProfile } from "../services/profileManager";
 import { usePreferencesStore } from "../store/usePreferencesStore";
@@ -49,6 +55,9 @@ export default function SurahsPage({ onBack }: Props) {
   } | null>(null);
   const [confirmDeleteSurah, setConfirmDeleteSurah] = useState<number | null>(null);
   const [notice, setNotice] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+  const [showSourceSettings, setShowSourceSettings] = useState(false);
+  const [savedCustomSource, setSavedCustomSource] = useState<string>(() => getCustomCatalogUrl());
+  const [sourceInput, setSourceInput] = useState<string>(() => getCustomCatalogUrl());
 
   const refreshInstalled = async () => {
     setLoadingInstalled(true);
@@ -60,24 +69,21 @@ export default function SurahsPage({ onBack }: Props) {
     }
   };
 
+  const loadCatalog = async () => {
+    setLoadingCatalog(true);
+    try {
+      const list = await fetchPacksCatalog();
+      setCatalog(list);
+    } catch {
+      setCatalog([]);
+    } finally {
+      setLoadingCatalog(false);
+    }
+  };
+
   useEffect(() => {
     void refreshInstalled();
-    let active = true;
-    setLoadingCatalog(true);
-    fetchPacksCatalog()
-      .then((list) => {
-        if (!active) return;
-        setCatalog(list);
-      })
-      .catch(() => {
-        if (active) setCatalog([]);
-      })
-      .finally(() => {
-        if (active) setLoadingCatalog(false);
-      });
-    return () => {
-      active = false;
-    };
+    void loadCatalog();
   }, []);
 
   const handleActivateSurah = (surahNumber: number) => {
@@ -97,14 +103,17 @@ export default function SurahsPage({ onBack }: Props) {
       stage: "downloading",
     });
     try {
-      const pack = await downloadSurahPackWithProgress(entry.url, (loadedBytes, totalBytes) => {
-        setDownloadState({
-          surah: entry.surah,
-          loadedBytes,
-          totalBytes: totalBytes || entry.sizeKb * 1024,
-          stage: "downloading",
-        });
-      });
+      const pack = await downloadSurahPackWithProgress(
+        buildPackDownloadUrls(entry),
+        (loadedBytes, totalBytes) => {
+          setDownloadState({
+            surah: entry.surah,
+            loadedBytes,
+            totalBytes: totalBytes || entry.sizeKb * 1024,
+            stage: "downloading",
+          });
+        },
+      );
       setDownloadState({
         surah: entry.surah,
         loadedBytes: entry.sizeKb * 1024,
@@ -132,8 +141,7 @@ export default function SurahsPage({ onBack }: Props) {
     if (!file) return;
     setNotice(null);
     try {
-      const text = await file.text();
-      const parsed = JSON.parse(text) as SurahPackFile;
+      const parsed = await parseSurahPackFileInput(file);
       const meta = await validateAndInstallSurahPack(parsed);
       await refreshInstalled();
       setNotice({
@@ -217,8 +225,8 @@ export default function SurahsPage({ onBack }: Props) {
             </h2>
             <label className="py-1.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
-              <span>بارگذاری فایل .pack.json</span>
-              <input type="file" accept=".json,.pack.json" onChange={handleImportLocalPack} className="hidden" />
+              <span>بارگذاری فایل بسته (.json / .gz)</span>
+              <input type="file" accept=".json,.gz,.pack.json,.pack.json.gz" onChange={handleImportLocalPack} className="hidden" />
             </label>
           </div>
 
@@ -405,6 +413,91 @@ export default function SurahsPage({ onBack }: Props) {
                   </div>
                 );
               })}
+            </div>
+          )}
+        </section>
+
+        {/* منبع دانلود بسته‌ها (گیت‌هاب / سرور سفارشی) */}
+        <section className="app-card overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setShowSourceSettings((v) => !v)}
+            className="w-full p-4 flex items-center justify-between gap-2 text-right hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <Globe className="w-4 h-4 text-[#028090] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-xs font-black text-slate-800 dark:text-slate-100">
+                  منبع دانلود بسته‌ها (گیت‌هاب / سرور سفارشی)
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  {savedCustomSource ? savedCustomSource : "گیت‌هاب (پیش‌فرض)"}
+                </div>
+              </div>
+            </div>
+            <ChevronDown
+              className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${showSourceSettings ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          {showSourceSettings && (
+            <div className="px-4 pb-4 pt-3 border-t border-termeh-border/50 dark:border-lapis-border/50 space-y-3 text-xs">
+              <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                به‌صورت پیش‌فرض بسته‌ها از گیت‌هاب دانلود می‌شوند. اگر بعداً آدرس کلادفلر یا سرور شخصی داشتید، آدرس فایل{" "}
+                <code dir="ltr" className="font-mono text-[10px]">packs-catalog.json</code> را اینجا وارد کنید.
+              </p>
+              <input
+                type="url"
+                dir="ltr"
+                value={sourceInput}
+                onChange={(e) => setSourceInput(e.target.value)}
+                placeholder="https://example.com/packs-catalog.json"
+                className="w-full px-3 py-2 rounded-xl bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 border border-termeh-border dark:border-lapis-border text-xs font-mono"
+              />
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNotice(null);
+                    try {
+                      setCustomCatalogUrl(sourceInput);
+                      const effective = getCustomCatalogUrl();
+                      setSavedCustomSource(effective);
+                      setNotice({
+                        kind: "ok",
+                        text: effective
+                          ? "منبع سفارشی ذخیره شد؛ فهرست بسته‌ها در حال بروزرسانی است."
+                          : "منبع دانلود به گیت‌هاب پیش‌فرض بازگشت.",
+                      });
+                      void loadCatalog();
+                    } catch (err) {
+                      setNotice({
+                        kind: "err",
+                        text: err instanceof Error ? err.message : "آدرس واردشده معتبر نیست.",
+                      });
+                    }
+                  }}
+                  className="flex-1 py-2 px-3 rounded-xl bg-[#00A896] hover:bg-[#028090] text-white font-black text-xs transition-colors"
+                >
+                  ذخیره و بروزرسانی فهرست
+                </button>
+                {savedCustomSource && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCustomCatalogUrl("");
+                      setSavedCustomSource("");
+                      setSourceInput("");
+                      setNotice({ kind: "ok", text: "منبع دانلود به گیت‌هاب پیش‌فرض بازگشت." });
+                      void loadCatalog();
+                    }}
+                    className="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center gap-1"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>بازگشت به گیت‌هاب پیش‌فرض</span>
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </section>

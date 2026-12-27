@@ -6,6 +6,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 import { fetchBaseDataForSurah } from "./fetch-base-data.mjs";
 import { syncQulForSurah } from "./sync-qul-data.mjs";
 
@@ -20,6 +21,9 @@ function parseArgs(argv) {
   let mergedDir = "";
   let outDir = path.join(ROOT_DIR, "release", "packs");
   let catalogBaseUrl = DEFAULT_CATALOG_BASE_URL;
+  let gzip = false;
+  let compact = false;
+  const mirrorBaseUrls = [];
 
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -30,8 +34,12 @@ function parseArgs(argv) {
     else if (a.startsWith("--out-dir=")) outDir = path.resolve(argv[i].slice("--out-dir=".length));
     else if (a === "--out-dir" && argv[i + 1]) outDir = path.resolve(argv[++i]);
     else if (a.startsWith("--catalog-base-url=")) catalogBaseUrl = a.slice("--catalog-base-url=".length);
+    else if (a === "--gzip") gzip = true;
+    else if (a === "--compact") compact = true;
+    else if (a.startsWith("--mirror-base-url=")) mirrorBaseUrls.push(a.slice("--mirror-base-url=".length));
+    else if (a === "--mirror-base-url" && argv[i + 1]) mirrorBaseUrls.push(argv[++i]);
   }
-  return { surah, mergedDir, outDir, catalogBaseUrl };
+  return { surah, mergedDir, outDir, catalogBaseUrl, gzip, compact, mirrorBaseUrls };
 }
 
 /** تبدیل قطعی و بازگشتی JSON مطابق canonicalJson در src/services/surahPackService.ts */
@@ -84,7 +92,15 @@ async function loadMergedParts(mergedDir) {
   return [...byUnit.values()];
 }
 
-export async function buildSurahPack({ surah, mergedDir = "", outDir, catalogBaseUrl = DEFAULT_CATALOG_BASE_URL }) {
+export async function buildSurahPack({
+  surah,
+  mergedDir = "",
+  outDir,
+  catalogBaseUrl = DEFAULT_CATALOG_BASE_URL,
+  gzip = false,
+  compact = false,
+  mirrorBaseUrls = [],
+}) {
   if (!Number.isInteger(surah) || surah < 1 || surah > 114) {
     throw new Error(`Invalid surah number: ${surah}`);
   }
@@ -130,10 +146,11 @@ export async function buildSurahPack({ surah, mergedDir = "", outDir, catalogBas
     };
 
     await fs.mkdir(outDir, { recursive: true });
-    const packFileName = `surah-${surah}.pack.json`;
+    const packFileName = gzip ? `surah-${surah}.pack.json.gz` : `surah-${surah}.pack.json`;
     const packPath = path.join(outDir, packFileName);
-    const packJson = JSON.stringify(fullPack, null, 2);
-    await fs.writeFile(packPath, packJson, "utf8");
+    const packJson = gzip || compact ? JSON.stringify(fullPack) : JSON.stringify(fullPack, null, 2);
+    const writtenBytes = gzip ? gzipSync(Buffer.from(packJson, "utf8"), { level: 9 }) : Buffer.from(packJson, "utf8");
+    await fs.writeFile(packPath, writtenBytes);
 
     const catalogPath = path.join(outDir, "packs-catalog.json");
     let catalog = [];
@@ -145,14 +162,20 @@ export async function buildSurahPack({ surah, mergedDir = "", outDir, catalogBas
     }
 
     const totalQuestions = mergedParts.reduce((s, p) => s + (p.questions?.length ?? 0), 0);
+    const cleanBase = catalogBaseUrl.replace(/\/+$/, "");
+    const mirrors = mirrorBaseUrls
+      .map((b) => `${b.replace(/\/+$/, "")}/${packFileName}`)
+      .filter((u) => u !== `${cleanBase}/${packFileName}`);
     const nextEntry = {
       surah,
       slug: baseData.slug,
       nameAr: baseData.nameAr,
       nameFa: baseData.nameFa,
       verses: baseData.verses,
-      sizeKb: Math.max(1, Math.round(Buffer.byteLength(packJson, "utf8") / 1024)),
-      url: `${catalogBaseUrl}/${packFileName}`,
+      sizeKb: Math.max(1, Math.round(writtenBytes.byteLength / 1024)),
+      url: `${cleanBase}/${packFileName}`,
+      ...(mirrors.length > 0 ? { mirrors } : {}),
+      ...(gzip ? { encoding: "gzip" } : {}),
       contentHash,
       hasMergedContent: totalQuestions > 0,
     };

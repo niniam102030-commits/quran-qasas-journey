@@ -18,6 +18,10 @@ import type { BaseVerse, UnitPlan } from "../types/learning";
 export const PACKS_CATALOG_URL =
   "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/packs-catalog.json";
 
+export const PACKS_CATALOG_MIRRORS: readonly string[] = [PACKS_CATALOG_URL];
+
+export const CUSTOM_CATALOG_URL_STORAGE_KEY = "surah_packs_custom_catalog_url";
+
 export const SURAH_PACK_SCHEMA = "qasas.surah-pack.v1" as const;
 
 export interface SurahPackMergedPart {
@@ -53,6 +57,8 @@ export interface PacksCatalogEntry {
   verses: number;
   sizeKb: number;
   url: string;
+  mirrors?: string[];
+  encoding?: "gzip" | "json";
   contentHash: string;
   hasMergedContent?: boolean;
 }
@@ -121,71 +127,247 @@ export async function computePackContentHash(
   return sha256Hex(bytes);
 }
 
-/** دریافت کاتالوگ آنلاین پک‌های سوره از GitHub Releases (در حالت آفلاین بدون خطا [] برمی‌گرداند) */
-export async function fetchPacksCatalog(
-  catalogUrl: string = PACKS_CATALOG_URL,
-  signal?: AbortSignal,
-): Promise<PacksCatalogEntry[]> {
+export function isValidHttpUrl(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed) return false;
   try {
-    const res = await fetch(catalogUrl, { signal, cache: "no-store" });
-    if (!res.ok) return [];
-    const data = (await res.json()) as unknown;
-    const list = Array.isArray(data)
-      ? data
-      : typeof data === "object" && data !== null && Array.isArray((data as { packs?: unknown }).packs)
-      ? (data as { packs: unknown[] }).packs
-      : [];
-    return list.filter(
-      (item): item is PacksCatalogEntry =>
-        typeof item === "object" &&
-        item !== null &&
-        typeof (item as PacksCatalogEntry).surah === "number" &&
-        typeof (item as PacksCatalogEntry).url === "string" &&
-        typeof (item as PacksCatalogEntry).contentHash === "string",
-    );
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
   } catch {
-    return [];
+    return false;
   }
 }
 
-/** دانلود پک سوره با گزارش پیشرفت بایتی/درصدی */
+export function getCustomCatalogUrl(): string {
+  try {
+    if (typeof localStorage === "undefined") return "";
+    const stored = localStorage.getItem(CUSTOM_CATALOG_URL_STORAGE_KEY) ?? "";
+    const trimmed = stored.trim();
+    return isValidHttpUrl(trimmed) ? trimmed : "";
+  } catch {
+    return "";
+  }
+}
+
+export function setCustomCatalogUrl(url: string): void {
+  const trimmed = url.trim();
+  if (trimmed && !isValidHttpUrl(trimmed)) {
+    throw new Error("آدرس واردشده معتبر نیست؛ باید با https:// یا http:// شروع شود.");
+  }
+  try {
+    if (typeof localStorage === "undefined") return;
+    if (!trimmed) {
+      localStorage.removeItem(CUSTOM_CATALOG_URL_STORAGE_KEY);
+      return;
+    }
+    localStorage.setItem(CUSTOM_CATALOG_URL_STORAGE_KEY, trimmed);
+  } catch {
+    // ignore storage quota/security errors
+  }
+}
+
+export function getEffectiveCatalogUrls(explicitUrl?: string | readonly string[]): string[] {
+  const rawList =
+    explicitUrl !== undefined
+      ? Array.isArray(explicitUrl)
+        ? explicitUrl
+        : [explicitUrl as string]
+      : [
+          ...(getCustomCatalogUrl() ? [getCustomCatalogUrl()] : []),
+          ...PACKS_CATALOG_MIRRORS,
+        ];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of rawList) {
+    const trimmed = typeof item === "string" ? item.trim() : "";
+    if (isValidHttpUrl(trimmed) && !seen.has(trimmed)) {
+      seen.add(trimmed);
+      out.push(trimmed);
+    }
+  }
+  return out;
+}
+
+export function buildPackDownloadUrls(entry: Pick<PacksCatalogEntry, "url" | "mirrors">): string[] {
+  const rawList = [entry.url, ...(Array.isArray(entry.mirrors) ? entry.mirrors : [])];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of rawList) {
+    const trimmed = typeof item === "string" ? item.trim() : "";
+    if (isValidHttpUrl(trimmed) && !seen.has(trimmed)) {
+      seen.add(trimmed);
+      out.push(trimmed);
+    }
+  }
+  return out;
+}
+
+function isGzipBytes(bytes: Uint8Array): boolean {
+  return bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+}
+
+export async function decodePackBytes(bytes: Uint8Array): Promise<SurahPackFile> {
+  if (isGzipBytes(bytes)) {
+    if (typeof DecompressionStream === "undefined") {
+      throw new Error("مرورگر یا دستگاه شما از بازکردن بسته‌های فشرده (gzip) پشتیبانی نمی‌کند.");
+    }
+    const copy = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+    const stream = new Blob([copy]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const text = await new Response(stream).text();
+    return JSON.parse(text) as SurahPackFile;
+  }
+  const text = new TextDecoder("utf-8").decode(bytes);
+  return JSON.parse(text) as SurahPackFile;
+}
+
+export async function parseSurahPackFileInput(file: {
+  arrayBuffer?: () => Promise<ArrayBuffer>;
+  text?: () => Promise<string>;
+}): Promise<SurahPackFile> {
+  if (typeof file.arrayBuffer === "function") {
+    const buf = await file.arrayBuffer();
+    return decodePackBytes(new Uint8Array(buf));
+  }
+  if (typeof file.text === "function") {
+    return JSON.parse(await file.text()) as SurahPackFile;
+  }
+  throw new Error("خواندن فایل بستهٔ سوره ممکن نشد.");
+}
+
+function extractPackFileName(url: string): string {
+  try {
+    const parsed = new URL(url);
+    const parts = parsed.pathname.split("/").filter(Boolean);
+    return parts[parts.length - 1] ?? "";
+  } catch {
+    const clean = url.split("?")[0].split("#")[0];
+    const parts = clean.split("/").filter(Boolean);
+    return parts[parts.length - 1] ?? "";
+  }
+}
+
+/** دریافت کاتالوگ آنلاین پک‌های سوره (پشتیبانی از آدرس سفارشی، آینه‌ها و حالت آفلاین) */
+export async function fetchPacksCatalog(
+  catalogUrl?: string | readonly string[],
+  signal?: AbortSignal,
+): Promise<PacksCatalogEntry[]> {
+  const urls = getEffectiveCatalogUrls(catalogUrl);
+  for (const url of urls) {
+    if (signal?.aborted) return [];
+    try {
+      const res = await fetch(url, { signal, cache: "no-store" });
+      if (!res.ok) continue;
+      const data = (await res.json()) as unknown;
+      const rawList = Array.isArray(data)
+        ? data
+        : typeof data === "object" && data !== null && Array.isArray((data as { packs?: unknown }).packs)
+        ? (data as { packs: unknown[] }).packs
+        : [];
+      const baseMirrors =
+        !Array.isArray(data) &&
+        typeof data === "object" &&
+        data !== null &&
+        Array.isArray((data as { baseMirrors?: unknown }).baseMirrors)
+          ? (data as { baseMirrors: unknown[] }).baseMirrors.filter(
+              (m): m is string => typeof m === "string" && isValidHttpUrl(m),
+            )
+          : [];
+
+      const valid = rawList.filter(
+        (item): item is PacksCatalogEntry =>
+          typeof item === "object" &&
+          item !== null &&
+          typeof (item as PacksCatalogEntry).surah === "number" &&
+          typeof (item as PacksCatalogEntry).url === "string" &&
+          typeof (item as PacksCatalogEntry).contentHash === "string",
+      );
+
+      return valid.map((entry) => {
+        const entryMirrors = Array.isArray(entry.mirrors)
+          ? entry.mirrors.filter((m) => typeof m === "string" && isValidHttpUrl(m))
+          : [];
+        const fileName = extractPackFileName(entry.url);
+        const derivedMirrors = fileName
+          ? baseMirrors.map((b) => `${b.trim().replace(/\/+$/, "")}/${fileName}`)
+          : [];
+        const combined = [...new Set([...entryMirrors, ...derivedMirrors])].filter(
+          (m) => m !== entry.url,
+        );
+        return combined.length > 0 ? { ...entry, mirrors: combined } : entry;
+      });
+    } catch {
+      // ادامه به آینهٔ بعدی
+    }
+  }
+  return [];
+}
+
+/** دانلود پک سوره با گزارش پیشرفت، پشتیبانی از فایل فشرده (.gz) و آینه‌های پشتیبان */
 export async function downloadSurahPackWithProgress(
-  url: string,
+  urlOrUrls: string | readonly string[],
   onProgress?: (loadedBytes: number, totalBytes: number) => void,
   signal?: AbortSignal,
 ): Promise<SurahPackFile> {
-  const res = await fetch(url, { signal });
-  if (!res.ok) {
-    throw new Error(`خطا در دانلود بستهٔ سوره (${res.status})`);
+  const rawUrls = Array.isArray(urlOrUrls) ? urlOrUrls : [urlOrUrls as string];
+  const urls = [...new Set(rawUrls.map((u) => u.trim()).filter(isValidHttpUrl))];
+  if (urls.length === 0) {
+    throw new Error("آدرس معتبری برای دانلود بستهٔ سوره وجود ندارد.");
   }
 
-  const totalBytes = Number(res.headers.get("content-length") || 0);
-  if (res.body && typeof res.body.getReader === "function") {
-    const reader = res.body.getReader();
-    const chunks: Uint8Array[] = [];
-    let loaded = 0;
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (value) {
-        chunks.push(value);
-        loaded += value.byteLength;
-        onProgress?.(loaded, totalBytes);
+  let lastError: unknown = null;
+  for (const url of urls) {
+    if (signal?.aborted) {
+      throw new DOMException("Aborted", "AbortError");
+    }
+    try {
+      const res = await fetch(url, { signal });
+      if (!res.ok) {
+        lastError = new Error(`خطا در دانلود بستهٔ سوره (${res.status})`);
+        continue;
       }
+
+      const totalBytes = Number(res.headers.get("content-length") || 0);
+      if (res.body && typeof res.body.getReader === "function") {
+        const reader = res.body.getReader();
+        const chunks: Uint8Array[] = [];
+        let loaded = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (value) {
+            chunks.push(value);
+            loaded += value.byteLength;
+            onProgress?.(loaded, totalBytes);
+          }
+        }
+        const merged = new Uint8Array(loaded);
+        let offset = 0;
+        for (const chunk of chunks) {
+          merged.set(chunk, offset);
+          offset += chunk.byteLength;
+        }
+        return await decodePackBytes(merged);
+      }
+
+      if (typeof res.arrayBuffer === "function") {
+        const buf = await res.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        onProgress?.(bytes.byteLength, totalBytes || bytes.byteLength);
+        return await decodePackBytes(bytes);
+      }
+
+      const text = await res.text();
+      onProgress?.(text.length, totalBytes || text.length);
+      return JSON.parse(text) as SurahPackFile;
+    } catch (err) {
+      if (signal?.aborted) throw err;
+      lastError = err;
     }
-    const merged = new Uint8Array(loaded);
-    let offset = 0;
-    for (const chunk of chunks) {
-      merged.set(chunk, offset);
-      offset += chunk.byteLength;
-    }
-    const text = new TextDecoder("utf-8").decode(merged);
-    return JSON.parse(text) as SurahPackFile;
   }
 
-  const text = await res.text();
-  onProgress?.(text.length, totalBytes || text.length);
-  return JSON.parse(text) as SurahPackFile;
+  throw lastError instanceof Error
+    ? lastError
+    : new Error("خطا در دانلود بستهٔ سوره از همهٔ آدرس‌های در دسترس.");
 }
 
 /**

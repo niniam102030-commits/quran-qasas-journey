@@ -1,12 +1,20 @@
 import "fake-indexeddb/auto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ldb, verseKey } from "../../db/learningDb";
 import {
+  CUSTOM_CATALOG_URL_STORAGE_KEY,
+  buildPackDownloadUrls,
   computePackContentHash,
+  decodePackBytes,
+  downloadSurahPackWithProgress,
   fetchPacksCatalog,
+  getCustomCatalogUrl,
   listInstalledSurahs,
+  parseSurahPackFileInput,
+  setCustomCatalogUrl,
   uninstallSurahPack,
   validateAndInstallSurahPack,
   type SurahPackFile,
@@ -64,6 +72,9 @@ describe("surahPackService", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    if (typeof localStorage !== "undefined") {
+      localStorage.removeItem(CUSTOM_CATALOG_URL_STORAGE_KEY);
+    }
   });
 
   it("rejects packs with mismatched SHA-256 hash before touching IndexedDB", async () => {
@@ -163,5 +174,108 @@ describe("surahPackService", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Network error")));
     const catalog = await fetchPacksCatalog();
     expect(catalog).toEqual([]);
+  });
+
+  it("decompresses gzipped packs transparently and passes SHA-256 verification", async () => {
+    const pack = await loadRealSurah1Pack();
+    const gzBytes = new Uint8Array(gzipSync(Buffer.from(JSON.stringify(pack), "utf8")));
+
+    const decoded = await decodePackBytes(gzBytes);
+    expect(decoded.surah).toBe(1);
+    expect(decoded.contentHash).toBe(pack.contentHash);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response(gzBytes, { status: 200 })),
+    );
+    const downloaded = await downloadSurahPackWithProgress(
+      "https://example.com/surah-1.pack.json.gz",
+    );
+    const meta = await validateAndInstallSurahPack(downloaded);
+    expect(meta.surah).toBe(1);
+    expect(meta.contentHash).toBe(pack.contentHash);
+  });
+
+  it("falls back to mirror URL when primary pack download fails", async () => {
+    const pack = await loadRealSurah1Pack();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("server error", { status: 500 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify(pack), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const urls = buildPackDownloadUrls({
+      url: "https://github.com/example/surah-1.pack.json",
+      mirrors: ["https://cdn.example.com/surah-1.pack.json"],
+    });
+    const downloaded = await downloadSurahPackWithProgress(urls);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(downloaded.surah).toBe(1);
+  });
+
+  it("falls back to mirror catalog URL and resolves baseMirrors object format", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("Primary blocked"))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            baseMirrors: ["https://r2.example.com/packs/"],
+            packs: [
+              {
+                surah: 1,
+                nameAr: "الفاتحة",
+                nameFa: "سوره حمد",
+                verses: 7,
+                sizeKb: 6,
+                url: "https://github.com/example/surah-1.pack.json.gz",
+                contentHash: "a".repeat(64),
+              },
+            ],
+          }),
+          { status: 200 },
+        ),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const catalog = await fetchPacksCatalog([
+      "https://github.com/example/packs-catalog.json",
+      "https://r2.example.com/packs-catalog.json",
+    ]);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(catalog).toHaveLength(1);
+    expect(catalog[0].mirrors).toEqual(["https://r2.example.com/packs/surah-1.pack.json.gz"]);
+  });
+
+  it("validates, stores, and clears custom catalog URLs safely", () => {
+    if (typeof localStorage === "undefined") {
+      const mem = new Map<string, string>();
+      vi.stubGlobal("localStorage", {
+        getItem: (k: string) => mem.get(k) ?? null,
+        setItem: (k: string, v: string) => { mem.set(k, v); },
+        removeItem: (k: string) => { mem.delete(k); },
+      });
+    }
+    expect(getCustomCatalogUrl()).toBe("");
+    expect(() => setCustomCatalogUrl("javascript:alert(1)")).toThrow();
+    setCustomCatalogUrl("https://my-cdn.example.com/packs-catalog.json");
+    expect(getCustomCatalogUrl()).toBe("https://my-cdn.example.com/packs-catalog.json");
+    setCustomCatalogUrl("");
+    expect(getCustomCatalogUrl()).toBe("");
+  });
+
+  it("parses both plain JSON and gzipped local pack files", async () => {
+    const pack = await loadRealSurah1Pack();
+    const jsonBytes = Buffer.from(JSON.stringify(pack), "utf8");
+    const gzBytes = gzipSync(jsonBytes);
+
+    const fromPlain = await parseSurahPackFileInput({
+      arrayBuffer: async () => jsonBytes.buffer.slice(jsonBytes.byteOffset, jsonBytes.byteOffset + jsonBytes.byteLength),
+    });
+    const fromGzip = await parseSurahPackFileInput({
+      arrayBuffer: async () => gzBytes.buffer.slice(gzBytes.byteOffset, gzBytes.byteOffset + gzBytes.byteLength),
+    });
+    expect(fromPlain.contentHash).toBe(pack.contentHash);
+    expect(fromGzip.contentHash).toBe(pack.contentHash);
   });
 });
