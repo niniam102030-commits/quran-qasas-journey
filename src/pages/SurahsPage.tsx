@@ -20,11 +20,13 @@ import {
   buildPackDownloadUrls,
   downloadSurahPackWithProgress,
   fetchPacksCatalog,
+  findMatchingDelta,
   getCustomCatalogUrl,
   listInstalledSurahs,
   parseSurahPackFileInput,
   setCustomCatalogUrl,
   uninstallSurahPack,
+  updateSurahPackSmart,
   validateAndInstallSurahPack,
   type InstalledSurahInfo,
   type PacksCatalogEntry,
@@ -175,7 +177,49 @@ export default function SurahsPage({ onBack }: Props) {
     }
   };
 
+  const handleUpdateSurah = async (entry: PacksCatalogEntry, installedHash: string | undefined) => {
+    if (downloadState) return;
+    setNotice(null);
+    const matchingDelta = findMatchingDelta(entry, installedHash);
+    const estKb = matchingDelta?.sizeKb ?? entry.sizeKb;
+    setDownloadState({
+      surah: entry.surah,
+      loadedBytes: 0,
+      totalBytes: estKb * 1024,
+      stage: "downloading",
+    });
+    try {
+      const { meta, usedDelta } = await updateSurahPackSmart(
+        entry,
+        installedHash,
+        (loadedBytes, totalBytes) => {
+          setDownloadState({
+            surah: entry.surah,
+            loadedBytes,
+            totalBytes: totalBytes || estKb * 1024,
+            stage: "downloading",
+          });
+        },
+      );
+      await refreshInstalled();
+      setNotice({
+        kind: "ok",
+        text: usedDelta
+          ? `بروزرسانی سبک «${meta.nameFa}» (نسخهٔ ${toFarsi(meta.version ?? 1)}) بدون دانلود مجدد کل بسته اعمال شد.`
+          : `بستهٔ «${meta.nameFa}» به نسخهٔ ${toFarsi(meta.version ?? 1)} بروزرسانی شد.`,
+      });
+    } catch (e) {
+      setNotice({
+        kind: "err",
+        text: e instanceof Error ? e.message : "خطا در بروزرسانی بستهٔ سوره.",
+      });
+    } finally {
+      setDownloadState(null);
+    }
+  };
+
   const installedSet = new Set(installed.map((s) => s.surahNumber));
+  const catalogBySurah = new Map(catalog.map((c) => [c.surah, c]));
   const downloadableCatalog = catalog.filter((c) => !installedSet.has(c.surah) && c.surah !== 28);
   const activeProfile = getActiveProfile();
 
@@ -240,6 +284,15 @@ export default function SurahsPage({ onBack }: Props) {
               {installed.map((s) => {
                 const isActive = activeSurah === s.surahNumber;
                 const confirming = confirmDeleteSurah === s.surahNumber;
+                const onlineEntry = !s.builtIn ? catalogBySurah.get(s.surahNumber) : undefined;
+                const hasUpdate = Boolean(
+                  onlineEntry &&
+                    s.contentHash &&
+                    onlineEntry.contentHash.toLowerCase() !== s.contentHash.toLowerCase(),
+                );
+                const matchingDelta =
+                  hasUpdate && onlineEntry ? findMatchingDelta(onlineEntry, s.contentHash) : null;
+                const isUpdating = downloadState?.surah === s.surahNumber;
                 return (
                   <div
                     key={s.surahNumber}
@@ -251,10 +304,15 @@ export default function SurahsPage({ onBack }: Props) {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-sm font-black text-slate-800 dark:text-white">
                             {s.nameFa} {s.nameAr ? `(${s.nameAr})` : ""}
                           </span>
+                          {s.version && s.version > 1 && (
+                            <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold">
+                              نسخه {toFarsi(s.version)}
+                            </span>
+                          )}
                           {isActive && (
                             <span className="px-2 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-black flex items-center gap-1">
                               <CheckCircle2 className="w-3 h-3" />
@@ -272,7 +330,24 @@ export default function SurahsPage({ onBack }: Props) {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        {hasUpdate && onlineEntry && (
+                          <button
+                            type="button"
+                            disabled={downloadState !== null}
+                            onClick={() => void handleUpdateSurah(onlineEntry, s.contentHash)}
+                            className="py-1.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-xs font-black flex items-center gap-1 transition-colors"
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            <span>
+                              {isUpdating
+                                ? "در حال بروزرسانی..."
+                                : matchingDelta
+                                ? `بروزرسانی سبک (${toFarsi(matchingDelta.sizeKb)} کیلوبایت)`
+                                : `بروزرسانی (${toFarsi(onlineEntry.sizeKb)} کیلوبایت)`}
+                            </span>
+                          </button>
+                        )}
                         {!isActive && (
                           <button
                             type="button"

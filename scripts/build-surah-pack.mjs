@@ -16,19 +16,38 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 const DEFAULT_CATALOG_BASE_URL =
   "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download";
 
+const STRUCTURAL_TYPES = new Set([
+  "ORDER_VERSES",
+  "NEXT_VERSE_CHOICE",
+  "PREV_VERSE_CHOICE",
+  "VERSE_TO_NUMBER",
+  "NUMBER_TO_VERSE_START",
+  "MATCH_NUMBER_OPENING",
+  "ENDING_CHOICE",
+  "BUILD_FROM_NUMBER",
+  "BUILD_NEXT_VERSE",
+  "BUILD_PREV_VERSE",
+  "CLOZE_AR",
+  "CLOZE_COMPLETE_REST",
+]);
+
 function parseArgs(argv) {
   let surah = 0;
+  let version = 1;
   let mergedDir = "";
   let outDir = path.join(ROOT_DIR, "release", "packs");
   let catalogBaseUrl = DEFAULT_CATALOG_BASE_URL;
   let gzip = false;
   let compact = false;
+  let stripStructural = false;
   const mirrorBaseUrls = [];
 
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith("--surah=")) surah = Number(a.slice("--surah=".length));
     else if (a === "--surah" && argv[i + 1]) surah = Number(argv[++i]);
+    else if (a.startsWith("--version=")) version = Math.max(1, Math.floor(Number(a.slice("--version=".length)) || 1));
+    else if (a === "--version" && argv[i + 1]) version = Math.max(1, Math.floor(Number(argv[++i]) || 1));
     else if (a.startsWith("--merged-dir=")) mergedDir = a.slice("--merged-dir=".length);
     else if (a === "--merged-dir" && argv[i + 1]) mergedDir = argv[++i];
     else if (a.startsWith("--out-dir=")) outDir = path.resolve(argv[i].slice("--out-dir=".length));
@@ -36,10 +55,11 @@ function parseArgs(argv) {
     else if (a.startsWith("--catalog-base-url=")) catalogBaseUrl = a.slice("--catalog-base-url=".length);
     else if (a === "--gzip") gzip = true;
     else if (a === "--compact") compact = true;
+    else if (a === "--strip-structural") stripStructural = true;
     else if (a.startsWith("--mirror-base-url=")) mirrorBaseUrls.push(a.slice("--mirror-base-url=".length));
     else if (a === "--mirror-base-url" && argv[i + 1]) mirrorBaseUrls.push(argv[++i]);
   }
-  return { surah, mergedDir, outDir, catalogBaseUrl, gzip, compact, mirrorBaseUrls };
+  return { surah, version, mergedDir, outDir, catalogBaseUrl, gzip, compact, stripStructural, mirrorBaseUrls };
 }
 
 /** تبدیل قطعی و بازگشتی JSON مطابق canonicalJson در src/services/surahPackService.ts */
@@ -94,11 +114,13 @@ async function loadMergedParts(mergedDir) {
 
 export async function buildSurahPack({
   surah,
+  version = 1,
   mergedDir = "",
   outDir,
   catalogBaseUrl = DEFAULT_CATALOG_BASE_URL,
   gzip = false,
   compact = false,
+  stripStructural = false,
   mirrorBaseUrls = [],
 }) {
   if (!Number.isInteger(surah) || surah < 1 || surah > 114) {
@@ -107,15 +129,34 @@ export async function buildSurahPack({
 
   const workDir = await fs.mkdtemp(path.join(os.tmpdir(), `qasas-pack-s${surah}-`));
   try {
-    const [baseData, qulData, mergedParts] = await Promise.all([
+    const [baseData, qulData, rawMergedParts] = await Promise.all([
       fetchBaseDataForSurah({ surah, outDir: workDir }),
       syncQulForSurah({ surah, outDir: workDir }),
       loadMergedParts(mergedDir),
     ]);
 
+    let strippedCount = 0;
+    const mergedParts = stripStructural
+      ? rawMergedParts.map((part) => {
+          const kept = (part.questions ?? []).filter((q) => {
+            if (STRUCTURAL_TYPES.has(String(q.type ?? ""))) {
+              strippedCount++;
+              return false;
+            }
+            return true;
+          });
+          return { ...part, questions: kept };
+        })
+      : rawMergedParts;
+
+    if (stripStructural && strippedCount > 0) {
+      console.log(`⚡ Stripped ${strippedCount} structural questions (generated locally on device).`);
+    }
+
     const unsignedPack = {
       schema: "qasas.surah-pack.v1",
       surah,
+      ...(version > 1 ? { version } : {}),
       slug: baseData.slug,
       nameAr: baseData.nameAr,
       nameFa: baseData.nameFa,
@@ -134,6 +175,7 @@ export async function buildSurahPack({
     const fullPack = {
       schema: unsignedPack.schema,
       surah: unsignedPack.surah,
+      ...(version > 1 ? { version } : {}),
       slug: unsignedPack.slug,
       nameAr: unsignedPack.nameAr,
       nameFa: unsignedPack.nameFa,
@@ -161,6 +203,10 @@ export async function buildSurahPack({
       // ignore missing/empty catalog
     }
 
+    const prevEntry = catalog.find((e) => e && e.surah === surah);
+    const preservedDeltas = Array.isArray(prevEntry?.deltas)
+      ? prevEntry.deltas.filter((d) => d.toContentHash === contentHash)
+      : [];
     const totalQuestions = mergedParts.reduce((s, p) => s + (p.questions?.length ?? 0), 0);
     const cleanBase = catalogBaseUrl.replace(/\/+$/, "");
     const mirrors = mirrorBaseUrls
@@ -168,6 +214,7 @@ export async function buildSurahPack({
       .filter((u) => u !== `${cleanBase}/${packFileName}`);
     const nextEntry = {
       surah,
+      ...(version > 1 ? { version } : {}),
       slug: baseData.slug,
       nameAr: baseData.nameAr,
       nameFa: baseData.nameFa,
@@ -178,6 +225,7 @@ export async function buildSurahPack({
       ...(gzip ? { encoding: "gzip" } : {}),
       contentHash,
       hasMergedContent: totalQuestions > 0,
+      ...(preservedDeltas.length > 0 ? { deltas: preservedDeltas } : {}),
     };
 
     catalog = catalog.filter((e) => e && e.surah !== surah);

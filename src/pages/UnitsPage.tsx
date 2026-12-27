@@ -786,11 +786,16 @@ export default function UnitsPage({
                 {isChapterOpen && (
                   <div className="space-y-2.5 pr-0 sm:pr-2">
                     {group.items.map(({ unit: u, globalIdx }) => {
-                      const passedCount = visibleStages.filter((s) => !!u.stagePassed[s]).length;
-                      const isComplete = visibleStages.length > 0 && passedCount === visibleStages.length;
                       const hasUnitQuestions = (unitQuestionCounts[u.unitId] ?? 0) > 0;
+                      const playableStages = hasUnitQuestions
+                        ? visibleStages
+                        : u.verseFrom && u.verseTo
+                        ? visibleStages.filter((s) => s >= 3)
+                        : [];
+                      const passedCount = playableStages.filter((s) => !!u.stagePassed[s]).length;
+                      const isComplete = playableStages.length > 0 && passedCount === playableStages.length;
                       const isExpanded = selectedUnitId === u.unitId;
-                      const activeStage = visibleStages.find((s) => !u.stagePassed[s]) ?? visibleStages[0] ?? 1;
+                      const activeStage = playableStages.find((s) => !u.stagePassed[s]) ?? playableStages[0] ?? 3;
 
                       return (
                         <div
@@ -837,7 +842,9 @@ export default function UnitsPage({
                                 </h3>
                                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
                                   آیات {toFarsiNum(u.verseFrom || 1)} تا {toFarsiNum(u.verseTo || 1)}
-                                  {hasUnitQuestions ? ` • ${toFarsiNum(passedCount)} از ${toFarsiNum(visibleStages.length)} مرحله` : " • متن قرآن و آزمون"}
+                                  {playableStages.length > 0
+                                    ? ` • ${toFarsiNum(passedCount)} از ${toFarsiNum(playableStages.length)} مرحله`
+                                    : " • متن قرآن و آزمون"}
                                 </p>
                               </div>
                             </button>
@@ -872,11 +879,12 @@ export default function UnitsPage({
                           {/* جزئیات واحد بازشده */}
                           {isExpanded && (
                             <div className="space-y-3.5 pt-1">
-                              {!hasUnitQuestions ? (
-                                <div className="p-3.5 rounded-2xl bg-amber-50/80 dark:bg-slate-800/70 border border-amber-200 dark:border-slate-700 text-xs font-bold text-amber-900 dark:text-amber-300 text-center">
-                                  محتوای تمرینی این سوره هنوز منتشر نشده — متن قرآن، صوت، ازبرخوانی، پیوستگی آیات و آزمون تخصصی آماده است.
+                              {!hasUnitQuestions && (
+                                <div className="p-3 rounded-2xl bg-amber-50/80 dark:bg-slate-800/70 border border-amber-200 dark:border-slate-700 text-[11px] font-bold text-amber-900 dark:text-amber-300 text-center">
+                                  مراحل حفظ و ساختار (۳ تا ۸) به‌صورت هوشمند از متن قرآن فعال هستند؛ مراحل واژگان و ترجمه پس از انتشار بستهٔ کامل این سوره اضافه می‌شوند.
                                 </div>
-                              ) : (
+                              )}
+                              {playableStages.length > 0 && (
                                 <>
                                   {/* دکمهٔ اصلی شروع مرحله جاری + مصحف */}
                                   <div className="flex items-center gap-2">
@@ -888,7 +896,7 @@ export default function UnitsPage({
                                       <Play className="w-4 h-4 fill-white" />
                                       <span>
                                         {isComplete
-                                          ? `مرور مرحله ${toFarsiNum(visibleStages[0] ?? 1)}: ${STAGE_SHORT_LABELS[visibleStages[0] ?? 1]}`
+                                          ? `مرور مرحله ${toFarsiNum(playableStages[0] ?? 1)}: ${STAGE_SHORT_LABELS[playableStages[0] ?? 1]}`
                                           : `شروع مرحله ${toFarsiNum(activeStage)}: ${STAGE_SHORT_LABELS[activeStage]}`}
                                       </span>
                                     </button>
@@ -904,7 +912,7 @@ export default function UnitsPage({
 
                                   {/* شبکهٔ تمیز مراحل فعال */}
                                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                                    {visibleStages.map((s) => {
+                                    {playableStages.map((s) => {
                                       const passed = !!u.stagePassed[s];
                                       const lessonsDone = passed ? LESSONS_PER_STAGE : (u.stageLessons?.[s] ?? 0);
                                       const inProgress = !passed && lessonsDone > 0;
@@ -998,10 +1006,10 @@ export default function UnitsPage({
                                         <span>واژه‌های بلدشده</span>
                                       </button>
                                     )}
-                                    {hasUnitQuestions && (!isComplete || devMode) && onStartTestOut && (
+                                    {playableStages.length >= 2 && (!isComplete || devMode) && onStartTestOut && (
                                       <button
                                         type="button"
-                                        disabled={(unitQuestionCounts[u.unitId] ?? 0) < TESTOUT_MIN_QUESTIONS}
+                                        disabled={hasUnitQuestions && (unitQuestionCounts[u.unitId] ?? 0) < TESTOUT_MIN_QUESTIONS}
                                         onClick={() => setTestOutModalUnitId(u.unitId)}
                                         className="p-2.5 rounded-xl bg-violet-50/80 hover:bg-violet-100 dark:bg-violet-950/40 border border-violet-200/80 dark:border-violet-800/60 text-violet-800 dark:text-violet-300 text-xs font-bold flex items-center gap-2 transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
                                       >

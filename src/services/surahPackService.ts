@@ -23,6 +23,34 @@ export const PACKS_CATALOG_MIRRORS: readonly string[] = [PACKS_CATALOG_URL];
 export const CUSTOM_CATALOG_URL_STORAGE_KEY = "surah_packs_custom_catalog_url";
 
 export const SURAH_PACK_SCHEMA = "qasas.surah-pack.v1" as const;
+export const SURAH_DELTA_SCHEMA = "qasas.surah-delta.v1" as const;
+
+export interface PackDeltaEntry {
+  fromVersion: number;
+  toVersion: number;
+  fromContentHash: string;
+  toContentHash: string;
+  url: string;
+  mirrors?: string[];
+  sizeKb: number;
+  encoding?: "gzip" | "json";
+}
+
+export interface SurahPackDeltaFile {
+  schema: typeof SURAH_DELTA_SCHEMA;
+  surah: number;
+  fromVersion: number;
+  toVersion: number;
+  fromContentHash: string;
+  toContentHash: string;
+  upsertVerses?: BaseVerse[];
+  unitsPlan?: UnitPlan[];
+  upsertQuestions?: Record<string, unknown>[];
+  deleteQuestionIds?: string[];
+  upsertLexicon?: Record<string, unknown>[];
+  deleteLexiconIds?: string[];
+  upsertChunks?: Record<string, unknown>[];
+}
 
 export interface SurahPackMergedPart {
   unitId: string;
@@ -34,6 +62,7 @@ export interface SurahPackMergedPart {
 export interface SurahPackFile {
   schema: typeof SURAH_PACK_SCHEMA;
   surah: number;
+  version?: number;
   slug?: string;
   nameAr: string;
   nameFa: string;
@@ -51,6 +80,7 @@ export interface SurahPackFile {
 
 export interface PacksCatalogEntry {
   surah: number;
+  version?: number;
   slug?: string;
   nameAr: string;
   nameFa: string;
@@ -61,10 +91,12 @@ export interface PacksCatalogEntry {
   encoding?: "gzip" | "json";
   contentHash: string;
   hasMergedContent?: boolean;
+  deltas?: PackDeltaEntry[];
 }
 
 export interface SurahPackMeta {
   surah: number;
+  version?: number;
   slug: string;
   nameAr: string;
   nameFa: string;
@@ -77,6 +109,7 @@ export interface SurahPackMeta {
 
 export interface InstalledSurahInfo {
   surahNumber: number;
+  version?: number;
   slug: string;
   nameAr: string;
   nameFa: string;
@@ -206,7 +239,7 @@ function isGzipBytes(bytes: Uint8Array): boolean {
   return bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
 }
 
-export async function decodePackBytes(bytes: Uint8Array): Promise<SurahPackFile> {
+export async function decodePackBytes<T = SurahPackFile>(bytes: Uint8Array): Promise<T> {
   if (isGzipBytes(bytes)) {
     if (typeof DecompressionStream === "undefined") {
       throw new Error("مرورگر یا دستگاه شما از بازکردن بسته‌های فشرده (gzip) پشتیبانی نمی‌کند.");
@@ -214,10 +247,10 @@ export async function decodePackBytes(bytes: Uint8Array): Promise<SurahPackFile>
     const copy = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
     const stream = new Blob([copy]).stream().pipeThrough(new DecompressionStream("gzip"));
     const text = await new Response(stream).text();
-    return JSON.parse(text) as SurahPackFile;
+    return JSON.parse(text) as T;
   }
   const text = new TextDecoder("utf-8").decode(bytes);
-  return JSON.parse(text) as SurahPackFile;
+  return JSON.parse(text) as T;
 }
 
 export async function parseSurahPackFileInput(file: {
@@ -293,7 +326,35 @@ export async function fetchPacksCatalog(
         const combined = [...new Set([...entryMirrors, ...derivedMirrors])].filter(
           (m) => m !== entry.url,
         );
-        return combined.length > 0 ? { ...entry, mirrors: combined } : entry;
+
+        const normalizedDeltas = Array.isArray(entry.deltas)
+          ? entry.deltas
+              .filter(
+                (d): d is PackDeltaEntry =>
+                  typeof d === "object" &&
+                  d !== null &&
+                  typeof d.url === "string" &&
+                  typeof d.fromContentHash === "string" &&
+                  typeof d.toContentHash === "string",
+              )
+              .map((d) => {
+                const dMirrors = Array.isArray(d.mirrors)
+                  ? d.mirrors.filter((m) => typeof m === "string" && isValidHttpUrl(m))
+                  : [];
+                const dFileName = extractPackFileName(d.url);
+                const dDerived = dFileName
+                  ? baseMirrors.map((b) => `${b.trim().replace(/\/+$/, "")}/${dFileName}`)
+                  : [];
+                const dCombined = [...new Set([...dMirrors, ...dDerived])].filter((m) => m !== d.url);
+                return dCombined.length > 0 ? { ...d, mirrors: dCombined } : d;
+              })
+          : undefined;
+
+        return {
+          ...entry,
+          ...(combined.length > 0 ? { mirrors: combined } : {}),
+          ...(normalizedDeltas && normalizedDeltas.length > 0 ? { deltas: normalizedDeltas } : {}),
+        };
       });
     } catch {
       // ادامه به آینهٔ بعدی
@@ -302,12 +363,11 @@ export async function fetchPacksCatalog(
   return [];
 }
 
-/** دانلود پک سوره با گزارش پیشرفت، پشتیبانی از فایل فشرده (.gz) و آینه‌های پشتیبان */
-export async function downloadSurahPackWithProgress(
+export async function downloadJsonOrGzipWithProgress<T>(
   urlOrUrls: string | readonly string[],
   onProgress?: (loadedBytes: number, totalBytes: number) => void,
   signal?: AbortSignal,
-): Promise<SurahPackFile> {
+): Promise<T> {
   const rawUrls = Array.isArray(urlOrUrls) ? urlOrUrls : [urlOrUrls as string];
   const urls = [...new Set(rawUrls.map((u) => u.trim()).filter(isValidHttpUrl))];
   if (urls.length === 0) {
@@ -346,19 +406,19 @@ export async function downloadSurahPackWithProgress(
           merged.set(chunk, offset);
           offset += chunk.byteLength;
         }
-        return await decodePackBytes(merged);
+        return await decodePackBytes<T>(merged);
       }
 
       if (typeof res.arrayBuffer === "function") {
         const buf = await res.arrayBuffer();
         const bytes = new Uint8Array(buf);
         onProgress?.(bytes.byteLength, totalBytes || bytes.byteLength);
-        return await decodePackBytes(bytes);
+        return await decodePackBytes<T>(bytes);
       }
 
       const text = await res.text();
       onProgress?.(text.length, totalBytes || text.length);
-      return JSON.parse(text) as SurahPackFile;
+      return JSON.parse(text) as T;
     } catch (err) {
       if (signal?.aborted) throw err;
       lastError = err;
@@ -368,6 +428,40 @@ export async function downloadSurahPackWithProgress(
   throw lastError instanceof Error
     ? lastError
     : new Error("خطا در دانلود بستهٔ سوره از همهٔ آدرس‌های در دسترس.");
+}
+
+/** دانلود پک سوره با گزارش پیشرفت، پشتیبانی از فایل فشرده (.gz) و آینه‌های پشتیبان */
+export async function downloadSurahPackWithProgress(
+  urlOrUrls: string | readonly string[],
+  onProgress?: (loadedBytes: number, totalBytes: number) => void,
+  signal?: AbortSignal,
+): Promise<SurahPackFile> {
+  return downloadJsonOrGzipWithProgress<SurahPackFile>(urlOrUrls, onProgress, signal);
+}
+
+/** دانلود بستهٔ به‌روزرسانی سبک (Delta) */
+export async function downloadSurahDeltaWithProgress(
+  urlOrUrls: string | readonly string[],
+  onProgress?: (loadedBytes: number, totalBytes: number) => void,
+  signal?: AbortSignal,
+): Promise<SurahPackDeltaFile> {
+  return downloadJsonOrGzipWithProgress<SurahPackDeltaFile>(urlOrUrls, onProgress, signal);
+}
+
+export function findMatchingDelta(
+  entry: Pick<PacksCatalogEntry, "contentHash" | "deltas">,
+  installedHash?: string,
+): PackDeltaEntry | null {
+  if (!installedHash || !Array.isArray(entry.deltas) || entry.deltas.length === 0) return null;
+  const fromNorm = installedHash.trim().toLowerCase();
+  const toNorm = entry.contentHash.trim().toLowerCase();
+  return (
+    entry.deltas.find(
+      (d) =>
+        d.fromContentHash.trim().toLowerCase() === fromNorm &&
+        d.toContentHash.trim().toLowerCase() === toNorm,
+    ) ?? null
+  );
 }
 
 /**
@@ -466,6 +560,7 @@ export async function validateAndInstallSurahPack(pack: SurahPackFile): Promise<
 
   const packMeta: SurahPackMeta = {
     surah: pack.surah,
+    version: pack.version ?? 1,
     slug,
     nameAr: pack.nameAr,
     nameFa: pack.nameFa,
@@ -534,6 +629,194 @@ export async function validateAndInstallSurahPack(pack: SurahPackFile): Promise<
 
   clearQulReferenceCache();
   return packMeta;
+}
+
+/** اعمال بستهٔ به‌روزرسانی سبک (Delta) روی سورهٔ نصب‌شده بدون پاک‌کردن پیشرفت و کارت‌ها */
+export async function applySurahPackDelta(delta: SurahPackDeltaFile): Promise<SurahPackMeta> {
+  if (!delta || delta.schema !== SURAH_DELTA_SCHEMA) {
+    throw new Error("قالب بستهٔ به‌روزرسانی نامعتبر است.");
+  }
+  if (!Number.isInteger(delta.surah) || delta.surah < 1 || delta.surah > 114 || delta.surah === 28) {
+    throw new Error("شماره سوره در بستهٔ به‌روزرسانی معتبر نیست.");
+  }
+  if (
+    typeof delta.fromContentHash !== "string" ||
+    !/^[0-9a-f]{64}$/i.test(delta.fromContentHash.trim()) ||
+    typeof delta.toContentHash !== "string" ||
+    !/^[0-9a-f]{64}$/i.test(delta.toContentHash.trim())
+  ) {
+    throw new Error("امضای SHA-256 بستهٔ به‌روزرسانی نامعتبر است.");
+  }
+
+  const unitPrefix = `s${delta.surah}_`;
+  const now = Date.now();
+  let nextMeta!: SurahPackMeta;
+
+  await ldb.transaction(
+    "rw",
+    [ldb.baseVerses, ldb.unitProgress, ldb.questions, ldb.lexicon, ldb.chunks, ldb.meta, ldb.surahPacks],
+    async () => {
+      const prevMeta = (await ldb.meta.get(`surahPackMeta:${delta.surah}`))?.value as SurahPackMeta | undefined;
+      const prevPackRow = await ldb.surahPacks.get(delta.surah);
+      const currentHash = (prevPackRow?.contentHash ?? prevMeta?.contentHash ?? "").trim().toLowerCase();
+      if (!prevMeta || !currentHash || currentHash !== delta.fromContentHash.trim().toLowerCase()) {
+        throw new Error("نسخهٔ فعلی سوره با بستهٔ به‌روزرسانی همخوانی ندارد؛ دانلود کامل انجام می‌شود.");
+      }
+
+      if (delta.upsertVerses?.length) {
+        const verseRows: BaseVerseRow[] = delta.upsertVerses.map((v) => {
+          const n = Number(v.n);
+          const prevId = typeof v.id === "string" ? v.id : undefined;
+          return {
+            ...(v as unknown as Record<string, unknown>),
+            n,
+            surah: delta.surah,
+            ...(prevId ? { verseId: prevId } : {}),
+            id: verseKey(delta.surah, n),
+          };
+        });
+        await ldb.baseVerses.bulkPut(verseRows);
+      }
+
+      if (delta.deleteQuestionIds?.length) {
+        const qDeleteKeys = delta.deleteQuestionIds.flatMap((id) =>
+          id.startsWith(unitPrefix) ? [id] : [id, `${unitPrefix}${id}`],
+        );
+        await ldb.questions.bulkDelete(qDeleteKeys);
+      }
+      if (delta.upsertQuestions?.length) {
+        const qRows = delta.upsertQuestions.map((q) => {
+          const qId = String(q.id ?? "");
+          const rawUid = String(q.unitId ?? "");
+          return {
+            ...q,
+            id: qId.startsWith(unitPrefix) ? qId : `${unitPrefix}${qId}`,
+            unitId: rawUid.startsWith(unitPrefix) ? rawUid : `${unitPrefix}${rawUid}`,
+          } as unknown as QuestionRow;
+        });
+        await ldb.questions.bulkPut(qRows);
+      }
+
+      if (delta.deleteLexiconIds?.length) {
+        const lDeleteKeys = delta.deleteLexiconIds.flatMap((id) =>
+          id.startsWith(unitPrefix) ? [id] : [id, `${unitPrefix}${id}`],
+        );
+        await ldb.lexicon.bulkDelete(lDeleteKeys);
+      }
+      if (delta.upsertLexicon?.length) {
+        const lRows = delta.upsertLexicon.map((l) => {
+          const wordId = String(l.wordId ?? "");
+          const rawUid = String(l.unitId ?? "");
+          return {
+            ...l,
+            wordId: wordId.startsWith(unitPrefix) ? wordId : `${unitPrefix}${wordId}`,
+            unitId: rawUid.startsWith(unitPrefix) ? rawUid : `${unitPrefix}${rawUid}`,
+          } as unknown as LexiconRow;
+        });
+        await ldb.lexicon.bulkPut(lRows);
+      }
+
+      if (delta.upsertChunks?.length) {
+        const cRows = delta.upsertChunks.map((c) => {
+          const rawUid = String(c.unitId ?? "");
+          const partUnitId = rawUid.startsWith(unitPrefix) ? rawUid : `${unitPrefix}${rawUid}`;
+          const verse = Number((c as { verse?: number }).verse ?? 0);
+          return {
+            ...c,
+            id: `${partUnitId}:${verse}`,
+            unitId: partUnitId,
+            verse,
+          } as unknown as ChunkRow;
+        });
+        await ldb.chunks.bulkPut(cRows);
+      }
+
+      let nextUnits = prevMeta.units ?? [];
+      if (delta.unitsPlan?.length) {
+        nextUnits = delta.unitsPlan.map((u, idx) => ({
+          ...u,
+          id: u.id.startsWith(unitPrefix) ? u.id : `${unitPrefix}${u.id}`,
+          order: Number.isFinite(u.order) ? u.order : idx + 1,
+        }));
+        for (const u of nextUnits) {
+          const existing = await ldb.unitProgress.get(u.id);
+          if (!existing) {
+            await ldb.unitProgress.put({
+              unitId: u.id,
+              unlocked: true,
+              stagePassed: {},
+              stageLessons: {},
+              currentStage: 1,
+              mastered: false,
+              updatedAt: now,
+            });
+          }
+        }
+      }
+
+      const unitIds = new Set<string>(nextUnits.map((u) => u.id));
+      const questionCount = await ldb.questions
+        .filter((q) => q.unitId.startsWith(unitPrefix) || unitIds.has(q.unitId))
+        .count();
+
+      nextMeta = {
+        ...prevMeta,
+        version: delta.toVersion,
+        contentHash: delta.toContentHash.trim().toLowerCase(),
+        units: nextUnits,
+        questionCount,
+        hasMergedContent: questionCount > 0,
+      };
+
+      await ldb.meta.put({ key: `surahPackMeta:${delta.surah}`, value: nextMeta });
+      await ldb.surahPacks.put({
+        surahNumber: delta.surah,
+        slug: prevPackRow?.slug ?? prevMeta.slug,
+        nameFa: prevPackRow?.nameFa ?? prevMeta.nameFa,
+        installed: true,
+        contentHash: nextMeta.contentHash,
+        updatedAt: now,
+      });
+    },
+  );
+
+  clearQulReferenceCache();
+  return nextMeta;
+}
+
+/**
+ * به‌روزرسانی هوشمند سوره: ابتدا در صورت وجود Delta سازگار همان را اعمال می‌کند،
+ * وگرنه بستهٔ کامل را دانلود و جایگزین می‌کند.
+ */
+export async function updateSurahPackSmart(
+  entry: PacksCatalogEntry,
+  installedHash: string | undefined,
+  onProgress?: (loadedBytes: number, totalBytes: number) => void,
+  signal?: AbortSignal,
+): Promise<{ meta: SurahPackMeta; usedDelta: boolean }> {
+  const deltaEntry = findMatchingDelta(entry, installedHash);
+  if (deltaEntry) {
+    try {
+      const deltaFile = await downloadSurahDeltaWithProgress(
+        buildPackDownloadUrls(deltaEntry),
+        onProgress,
+        signal,
+      );
+      const meta = await applySurahPackDelta(deltaFile);
+      return { meta, usedDelta: true };
+    } catch (err) {
+      if (signal?.aborted) throw err;
+      // بازگشت خودکار به دانلود کامل در صورت خطا در پچ
+    }
+  }
+
+  const fullPack = await downloadSurahPackWithProgress(
+    buildPackDownloadUrls(entry),
+    onProgress,
+    signal,
+  );
+  const meta = await validateAndInstallSurahPack(fullPack);
+  return { meta, usedDelta: false };
 }
 
 /** حذف کامل داده‌های یک پک سورهٔ نصب‌شده بدون دست‌زدن به سورهٔ قصص یا سایر سوره‌ها */
@@ -611,6 +894,7 @@ export async function listInstalledSurahs(): Promise<InstalledSurahInfo[]> {
     const meta = (await ldb.meta.get(`surahPackMeta:${row.surahNumber}`))?.value as SurahPackMeta | undefined;
     result.push({
       surahNumber: row.surahNumber,
+      version: meta?.version ?? 1,
       slug: row.slug,
       nameAr: meta?.nameAr ?? "",
       nameFa: meta?.nameFa ?? row.nameFa,

@@ -6,17 +6,23 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ldb, verseKey } from "../../db/learningDb";
 import {
   CUSTOM_CATALOG_URL_STORAGE_KEY,
+  SURAH_DELTA_SCHEMA,
+  applySurahPackDelta,
   buildPackDownloadUrls,
   computePackContentHash,
   decodePackBytes,
   downloadSurahPackWithProgress,
   fetchPacksCatalog,
+  findMatchingDelta,
   getCustomCatalogUrl,
   listInstalledSurahs,
   parseSurahPackFileInput,
   setCustomCatalogUrl,
   uninstallSurahPack,
+  updateSurahPackSmart,
   validateAndInstallSurahPack,
+  type PacksCatalogEntry,
+  type SurahPackDeltaFile,
   type SurahPackFile,
 } from "../surahPackService";
 import { genConjunctionQuestion, genIrabQuestion, genWaqfQuestion, buildStandaloneWordSet } from "../../learning/precisionGen";
@@ -277,5 +283,144 @@ describe("surahPackService", () => {
     });
     expect(fromPlain.contentHash).toBe(pack.contentHash);
     expect(fromGzip.contentHash).toBe(pack.contentHash);
+  });
+
+  it("matches, applies, and validates versioned delta patches while preserving user progress", async () => {
+    const pack = await loadRealSurah1Pack();
+    await validateAndInstallSurahPack(pack);
+
+    // ثبت پیشرفت و کارت کاربر روی سوره ۱ تا مطمئن شویم پچ به آن آسیب نمی‌زند
+    const installedUnits = await ldb.unitProgress.toArray();
+    const s1Unit = installedUnits.find((u) => u.unitId.startsWith("s1_"))!;
+    await ldb.unitProgress.put({
+      ...s1Unit,
+      stagePassed: { 3: true },
+      currentStage: 4,
+    });
+    await ldb.cards.put({
+      ...newCard("vr:1:2"),
+      stability: 9,
+      reps: 3,
+      state: 2,
+    });
+
+    const newHash = "b".repeat(64);
+    const catalogEntry: PacksCatalogEntry = {
+      surah: 1,
+      version: 2,
+      nameAr: "الفاتحة",
+      nameFa: "سوره حمد (فاتحه)",
+      verses: 7,
+      sizeKb: 22,
+      url: "https://github.com/example/surah-1.pack.json.gz",
+      contentHash: newHash,
+      deltas: [
+        {
+          fromVersion: 1,
+          toVersion: 2,
+          fromContentHash: pack.contentHash,
+          toContentHash: newHash,
+          url: "https://github.com/example/surah-1.delta.v1-to-v2.json.gz",
+          sizeKb: 2,
+          encoding: "gzip",
+        },
+      ],
+    };
+
+    expect(findMatchingDelta(catalogEntry, pack.contentHash)?.toVersion).toBe(2);
+    expect(findMatchingDelta(catalogEntry, "c".repeat(64))).toBeNull();
+
+    const delta: SurahPackDeltaFile = {
+      schema: SURAH_DELTA_SCHEMA,
+      surah: 1,
+      fromVersion: 1,
+      toVersion: 2,
+      fromContentHash: pack.contentHash,
+      toContentHash: newHash,
+      upsertQuestions: [
+        {
+          id: "q_delta_1",
+          unitId: s1Unit.unitId,
+          part: "A",
+          type: "WORD_AR_TO_FA",
+          shape: "choice",
+          stage: 1,
+          difficulty: 1,
+          skill: "word",
+          verse: 1,
+          targets: ["w:s1_w1_001_001"],
+          promptFa: "معنای این کلمه چیست؟",
+          stem: { ar: "بِسْمِ" },
+          options: [{ id: "o1", fa: "به نام" }],
+          answer: "o1",
+          explanationFa: "به نام",
+        },
+      ],
+    };
+
+    const gzDelta = new Uint8Array(gzipSync(Buffer.from(JSON.stringify(delta), "utf8")));
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(gzDelta, { status: 200 })));
+
+    const res = await updateSurahPackSmart(catalogEntry, pack.contentHash);
+    expect(res.usedDelta).toBe(true);
+    expect(res.meta.version).toBe(2);
+    expect(res.meta.contentHash).toBe(newHash);
+    expect(res.meta.questionCount).toBe(1);
+
+    // پیشرفت و کارت‌های کاربر کاملاً دست‌نخورده مانده‌اند
+    expect((await ldb.unitProgress.get(s1Unit.unitId))?.stagePassed?.[3]).toBe(true);
+    expect((await ldb.cards.get("vr:1:2"))?.stability).toBe(9);
+
+    // رد شدن پچ با هش ناسازگار
+    await expect(
+      applySurahPackDelta({ ...delta, fromContentHash: "d".repeat(64) }),
+    ).rejects.toThrow();
+  });
+
+  it("falls back to full pack when delta download fails in updateSurahPackSmart", async () => {
+    const pack = await loadRealSurah1Pack();
+    await validateAndInstallSurahPack(pack);
+
+    const newPack: SurahPackFile = {
+      ...pack,
+      version: 2,
+      base: {
+        ...pack.base,
+        verses: pack.base.verses.map((v, idx) => (idx === 0 ? { ...v, fa: "به‌روزرسانی ترجمه" } : v)),
+      },
+    };
+    newPack.contentHash = await computePackContentHash(newPack);
+
+    const catalogEntry: PacksCatalogEntry = {
+      surah: 1,
+      version: 2,
+      nameAr: "الفاتحة",
+      nameFa: "سوره حمد (فاتحه)",
+      verses: 7,
+      sizeKb: 22,
+      url: "https://github.com/example/surah-1.pack.json",
+      contentHash: newPack.contentHash,
+      deltas: [
+        {
+          fromVersion: 1,
+          toVersion: 2,
+          fromContentHash: pack.contentHash,
+          toContentHash: newPack.contentHash,
+          url: "https://github.com/example/missing-delta.json.gz",
+          sizeKb: 1,
+        },
+      ],
+    };
+
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("not found", { status: 404 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify(newPack), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const res = await updateSurahPackSmart(catalogEntry, pack.contentHash);
+    expect(res.usedDelta).toBe(false);
+    expect(res.meta.version).toBe(2);
+    expect(res.meta.contentHash).toBe(newPack.contentHash);
   });
 });

@@ -2,7 +2,7 @@
 // موتور جلسه‌ی یادگیری: صف سوال → تصحیح → ثبت FSRS برای هر هدف → تلاش/اشتباه → صف مجدد → تسلط/گشایش.
 import { create } from "zustand";
 import { ldb, verseKey, type QuestionRow } from "../db/learningDb";
-import { getActiveSurahNumber } from "../config/surahConfig";
+import { getActiveSurahNumber, parseSurahCardKey } from "../config/surahConfig";
 import { gradeQuestion } from "../services/grading";
 import { hasRealFsrsHistory, newCard, seedKnownCard, review, ratingFor, reviewDebt, isDueForDailyReview, dailyReviewDebt, type StoredCard } from "../learning/cardScheduler";
 import { planStage, requeue, shuffle, rng, adaptRemainingQueue, type PlannerQuestion, type SessionType } from "../learning/sessionPlanner";
@@ -40,6 +40,12 @@ import {
   type ExamScoreResult,
 } from "../learning/examEngine";
 import { loadQulMorphology } from "../services/qulReferenceService";
+import {
+  generateStructuralReviewQuestionForCard,
+  generateStructuralStageQuestions,
+  generateStructuralUnitQuestions,
+  type SimilarityMap,
+} from "../learning/structuralGen";
 import { getMeta, setMeta } from "../services/metaStore";
 import { usePreferencesStore } from "./usePreferencesStore";
 import {
@@ -197,6 +203,37 @@ const verseOf = (q: VerseRef): number | undefined => {
   return typeof n === "number" ? n : undefined;
 };
 
+async function loadSurahStructuralContext(surah: number): Promise<{
+  allVerses: BaseVerse[];
+  units: UnitPlan[];
+  similarity: SimilarityMap | null;
+}> {
+  const allVerses = (await ldb.baseVerses.where("surah").equals(surah).sortBy("n")) as unknown as BaseVerse[];
+  let units: UnitPlan[] = [];
+  let similarity: SimilarityMap | null = null;
+  if (surah === 28) {
+    const base = import.meta.env.BASE_URL || "/";
+    try {
+      const [uRes, sRes] = await Promise.all([
+        fetch(`${base}content/base/units-plan.json`),
+        fetch(`${base}content/base/similarity.json`),
+      ]);
+      if (uRes.ok) units = (await uRes.json()) as UnitPlan[];
+      if (sRes.ok) similarity = (await sRes.json()) as SimilarityMap;
+    } catch {
+      // ignore offline fetch fallback
+    }
+  } else {
+    const [packMeta, simMeta] = await Promise.all([
+      getMeta<{ units?: UnitPlan[] } | null>(`surahPackMeta:${surah}`, null),
+      getMeta<SimilarityMap | null>(`surahSimilarity:${surah}`, null),
+    ]);
+    units = packMeta?.units ?? [];
+    similarity = simMeta;
+  }
+  return { allVerses, units, similarity };
+}
+
 /** نگاشت شماره‌ی آیه ← ترجمه‌ی پایه، فقط برای آیه‌هایی که سؤال‌ها ارجاع می‌دهند. */
 async function loadBaseFaMap(qs: VerseRef[]): Promise<Map<number, string>> {
   const surah = getActiveSurahNumber();
@@ -222,6 +259,7 @@ export async function buildDailyReviewQueue(reviewLimit: number, now: Date = new
   // کش ترجمهٔ پایه بین تکرارهای حلقه؛ بدون آن به‌ازای هر کارت سررسید
   // دهها خواندن تکراری از baseVerses انجام می‌شد (N+1).
   const baseFaCache = new Map<number, string>();
+  const structuralCache = new Map<number, Awaited<ReturnType<typeof loadSurahStructuralContext>>>();
   for (const k of dueKeys) {
     if (picked.size >= reviewLimit) break;
     const qs = await ldb.questions.where("targets").equals(k).toArray();
@@ -242,7 +280,28 @@ export async function buildDailyReviewQueue(reviewLimit: number, now: Date = new
     // چندهدفه‌ی مراحل پایین است)، از هر سؤالِ خودِ کارت استفاده کن تا
     // کارت برای همیشه از چرخه‌ی مرور بیرون نماند و بدهی صفرشدنی بماند.
     if (!cand.length) cand = [...goalQs].sort((a, b) => a.targets.length - b.targets.length || a.stage - b.stage);
-    const q = cand[Math.floor(Math.random() * Math.min(3, cand.length))];
+    let q = cand[Math.floor(Math.random() * Math.min(3, cand.length))];
+    if (!q) {
+      const parsed = parseSurahCardKey(k);
+      if (parsed && (parsed.kind === "vr" || parsed.kind === "sq" || parsed.kind === "vn")) {
+        let ctx = structuralCache.get(parsed.surahNumber);
+        if (!ctx) {
+          ctx = await loadSurahStructuralContext(parsed.surahNumber);
+          structuralCache.set(parsed.surahNumber, ctx);
+        }
+        const genQ = generateStructuralReviewQuestionForCard({
+          cardKey: k,
+          surah: parsed.surahNumber,
+          allVerses: ctx.allVerses,
+          units: ctx.units,
+          similarity: ctx.similarity,
+          seed: now.getDate() * 31 + picked.size,
+        });
+        if (genQ && questionAllowedByGoals(genQ, goals)) {
+          q = genQ;
+        }
+      }
+    }
     if (q) picked.set(q.id, q);
   }
   return [...picked.values()];
@@ -301,6 +360,32 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     const goals = usePreferencesStore.getState().goals;
     const rawStageQs = await ldb.questions.where("[unitId+stage]").equals([unitId, stage]).toArray();
     let stageQs = rawStageQs.filter((q) => questionAllowedByGoals(q, goals));
+
+    // تکمیل خودکار سؤال‌های ساختاری (مراحل ۳ تا ۸) از متن قرآن فقط وقتی بانکِ این مرحله خالی یا ناقص است
+    if (stage >= 3 && stage <= 8 && stageQs.length < 4) {
+      const surah = getActiveSurahNumber();
+      const ctx = await loadSurahStructuralContext(surah);
+      const unitInfo = ctx.units.find((u) => u.id === unitId);
+      const unitVerses = unitInfo
+        ? ctx.allVerses.filter((v) => v.n >= unitInfo.verseFrom && v.n <= unitInfo.verseTo)
+        : ctx.allVerses;
+      const generated = generateStructuralStageQuestions({
+        surah,
+        unitId,
+        stage: stage as 3 | 4 | 5 | 6 | 7 | 8,
+        unitVerses,
+        allVerses: ctx.allVerses,
+        similarity: ctx.similarity,
+        seed: Date.now() & 0xffff,
+      }).filter((q) => questionAllowedByGoals(q, goals));
+      const seenIds = new Set(stageQs.map((q) => q.id));
+      for (const gq of generated) {
+        if (!seenIds.has(gq.id)) {
+          seenIds.add(gq.id);
+          stageQs.push(gq);
+        }
+      }
+    }
     // مرور درهم: سوال‌های مرحله ۸ و ۷ واحدهای قبلی
     const prog = await ldb.unitProgress.toArray();
     const done = new Set(prog.filter((p) => p.stagePassed[8]).map((p) => p.unitId));
@@ -440,6 +525,29 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     const rawUnitQs = await ldb.questions.where("unitId").equals(unitId).toArray();
     const goalFilteredQs = rawUnitQs.filter((q) => questionAllowedByGoals(q, goals));
     const unitQs = dropUnservableClozeFa(goalFilteredQs, await loadBaseFaMap(goalFilteredQs));
+    if (unitQs.length < 15) {
+      const surah = getActiveSurahNumber();
+      const ctx = await loadSurahStructuralContext(surah);
+      const unitInfo = ctx.units.find((u) => u.id === unitId);
+      const unitVerses = unitInfo
+        ? ctx.allVerses.filter((v) => v.n >= unitInfo.verseFrom && v.n <= unitInfo.verseTo)
+        : ctx.allVerses;
+      const generated = generateStructuralUnitQuestions({
+        surah,
+        unitId,
+        unitVerses,
+        allVerses: ctx.allVerses,
+        similarity: ctx.similarity,
+        seed: Date.now() & 0xffff,
+      }).filter((q) => questionAllowedByGoals(q, goals));
+      const seenIds = new Set(unitQs.map((q) => q.id));
+      for (const gq of generated) {
+        if (!seenIds.has(gq.id)) {
+          seenIds.add(gq.id);
+          unitQs.push(gq);
+        }
+      }
+    }
     const weekAgo = Date.now() - 7 * 86400_000;
     const recentAttempts = await ldb.attempts.where("unitId").equals(unitId).toArray();
     const recentIds = new Set(recentAttempts.filter((a) => a.at >= weekAgo).map((a) => a.qid));
