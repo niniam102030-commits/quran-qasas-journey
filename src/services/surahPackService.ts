@@ -471,6 +471,14 @@ export function findMatchingDelta(
  * اعتبارسنجی ساختار و امضای SHA-256 پک سوره و نصب ایزوله در دیتابیس.
  * در صورت عدم تطابق هش، پیش از هرگونه نوشتن در دیتابیس خطا می‌دهد.
  */
+function normalizePackWordId(wordId: string, surah: number, unitPrefix: string): string {
+  if (!wordId) return wordId;
+  if (wordId.startsWith(unitPrefix) || new RegExp(`^w0*${surah}_`).test(wordId)) {
+    return wordId;
+  }
+  return `${unitPrefix}${wordId}`;
+}
+
 export async function validateAndInstallSurahPack(pack: SurahPackFile): Promise<SurahPackMeta> {
   if (!pack || pack.schema !== SURAH_PACK_SCHEMA) {
     throw new Error("قالب فایل بستهٔ سوره نامعتبر است.");
@@ -546,7 +554,7 @@ export async function validateAndInstallSurahPack(pack: SurahPackFile): Promise<
       const wordId = String(l.wordId ?? "");
       lexiconRows.push({
         ...l,
-        wordId: wordId.startsWith(unitPrefix) ? wordId : `${unitPrefix}${wordId}`,
+        wordId: normalizePackWordId(wordId, pack.surah, unitPrefix),
         unitId: partUnitId,
       } as unknown as LexiconRow);
     }
@@ -571,7 +579,7 @@ export async function validateAndInstallSurahPack(pack: SurahPackFile): Promise<
     contentHash: actualHash,
     units: rawUnits,
     questionCount: questionRows.length,
-    hasMergedContent: questionRows.length > 0,
+    hasMergedContent: questionRows.length > 0 || lexiconRows.length > 0 || chunkRows.length > 0,
   };
 
   await ldb.transaction(
@@ -712,7 +720,7 @@ export async function applySurahPackDelta(delta: SurahPackDeltaFile): Promise<Su
           const rawUid = String(l.unitId ?? "");
           return {
             ...l,
-            wordId: wordId.startsWith(unitPrefix) ? wordId : `${unitPrefix}${wordId}`,
+            wordId: normalizePackWordId(wordId, delta.surah, unitPrefix),
             unitId: rawUid.startsWith(unitPrefix) ? rawUid : `${unitPrefix}${rawUid}`,
           } as unknown as LexiconRow;
         });
@@ -761,6 +769,12 @@ export async function applySurahPackDelta(delta: SurahPackDeltaFile): Promise<Su
       const questionCount = await ldb.questions
         .filter((q) => q.unitId.startsWith(unitPrefix) || unitIds.has(q.unitId))
         .count();
+      const lexiconCount = await ldb.lexicon
+        .filter((l) => l.unitId.startsWith(unitPrefix) || unitIds.has(l.unitId))
+        .count();
+      const chunkCount = await ldb.chunks
+        .filter((c) => c.unitId.startsWith(unitPrefix) || unitIds.has(c.unitId))
+        .count();
 
       nextMeta = {
         ...prevMeta,
@@ -768,7 +782,7 @@ export async function applySurahPackDelta(delta: SurahPackDeltaFile): Promise<Su
         contentHash: delta.toContentHash.trim().toLowerCase(),
         units: nextUnits,
         questionCount,
-        hasMergedContent: questionCount > 0,
+        hasMergedContent: questionCount > 0 || lexiconCount > 0 || chunkCount > 0,
       };
 
       await ldb.meta.put({ key: `surahPackMeta:${delta.surah}`, value: nextMeta });

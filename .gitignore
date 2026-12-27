@@ -38,6 +38,7 @@ release-apk
 # Knowledge graph & AI export packs (generated locally)
 graphify-out/
 pack/
+content-golden/work/
 
 # Python artifacts & local content-generation pipelines (contain personal browser profile paths)
 __pycache__/

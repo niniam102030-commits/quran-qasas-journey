@@ -114,6 +114,7 @@ export default function UnitsPage({
 }: Props) {
   const [units, setUnits] = useState<UnitInfo[]>([]);
   const [unitQuestionCounts, setUnitQuestionCounts] = useState<Record<string, number>>({});
+  const [unitSemanticReady, setUnitSemanticReady] = useState<Record<string, boolean>>({});
   const [testOutModalUnitId, setTestOutModalUnitId] = useState<string | null>(null);
   const [prescreenUnitId, setPrescreenUnitId] = useState<string | null>(null);
   const [tasmiUnit, setTasmiUnit] = useState<UnitInfo | null>(null);
@@ -159,6 +160,8 @@ export default function UnitsPage({
         prog,
         prof,
         allQs,
+        allLex,
+        allChunks,
         allAttempts,
         allConfusions,
         tasmiLog,
@@ -170,6 +173,8 @@ export default function UnitsPage({
         ldb.unitProgress.toArray(),
         ldb.profile.get("main"),
         ldb.questions.toArray(),
+        ldb.lexicon.toArray(),
+        ldb.chunks.toArray(),
         ldb.attempts.toArray(),
         ldb.confusions.toArray(),
         getMeta<{ dateIso: string; at: number; unitId: string }[]>("tasmiiLog", []),
@@ -185,6 +190,10 @@ export default function UnitsPage({
         qCounts[q.unitId] = (qCounts[q.unitId] ?? 0) + 1;
       }
       setUnitQuestionCounts(qCounts);
+      const semReady: Record<string, boolean> = {};
+      for (const l of allLex) semReady[l.unitId] = true;
+      for (const c of allChunks) semReady[c.unitId] = true;
+      setUnitSemanticReady(semReady);
       if (prof) setProfile(prof);
 
       let info = new Map<string, { verseFrom: number; verseTo: number; page: number; half: string }>();
@@ -787,7 +796,8 @@ export default function UnitsPage({
                   <div className="space-y-2.5 pr-0 sm:pr-2">
                     {group.items.map(({ unit: u, globalIdx }) => {
                       const hasUnitQuestions = (unitQuestionCounts[u.unitId] ?? 0) > 0;
-                      const playableStages = hasUnitQuestions
+                      const hasSemanticContent = hasUnitQuestions || !!unitSemanticReady[u.unitId];
+                      const playableStages = hasSemanticContent
                         ? visibleStages
                         : u.verseFrom && u.verseTo
                         ? visibleStages.filter((s) => s >= 3)
@@ -879,7 +889,7 @@ export default function UnitsPage({
                           {/* جزئیات واحد بازشده */}
                           {isExpanded && (
                             <div className="space-y-3.5 pt-1">
-                              {!hasUnitQuestions && (
+                              {!hasSemanticContent && (
                                 <div className="p-3 rounded-2xl bg-amber-50/80 dark:bg-slate-800/70 border border-amber-200 dark:border-slate-700 text-[11px] font-bold text-amber-900 dark:text-amber-300 text-center">
                                   مراحل حفظ و ساختار (۳ تا ۸) به‌صورت هوشمند از متن قرآن فعال هستند؛ مراحل واژگان و ترجمه پس از انتشار بستهٔ کامل این سوره اضافه می‌شوند.
                                 </div>
@@ -996,7 +1006,7 @@ export default function UnitsPage({
                                         <span>اتصال آیات</span>
                                       </button>
                                     )}
-                                    {goals.vocab && hasUnitQuestions && (!u.stagePassed[1] || devMode) && (
+                                    {goals.vocab && hasSemanticContent && (!u.stagePassed[1] || devMode) && (
                                       <button
                                         type="button"
                                         onClick={() => setPrescreenUnitId(u.unitId)}

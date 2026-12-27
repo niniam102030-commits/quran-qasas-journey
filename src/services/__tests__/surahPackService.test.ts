@@ -33,6 +33,9 @@ import {
   generateStructuralUnitQuestions,
   type SimilarityMap,
 } from "../../learning/structuralGen";
+import { generateSemanticStageQuestions } from "../../learning/semanticGen";
+import { useLearningStore } from "../../store/useLearningStore";
+import { usePreferencesStore } from "../../store/usePreferencesStore";
 import { newCard } from "../../learning/cardScheduler";
 import type { BaseVerse, UnitPlan } from "../../types/learning";
 
@@ -443,6 +446,7 @@ describe("surahPackService", () => {
     const meta = await validateAndInstallSurahPack(pack);
     expect(meta.surah).toBe(29);
     expect(meta.units.length).toBe(16);
+    expect(meta.hasMergedContent).toBe(true);
 
     // اطمینان از مصون ماندن داده‌های سوره ۲۸
     expect(await ldb.baseVerses.get(verseKey(28, 1))).toBeTruthy();
@@ -450,6 +454,11 @@ describe("surahPackService", () => {
     const storedVerses = await ldb.baseVerses.where("surah").equals(29).toArray();
     expect(storedVerses.length).toBe(69);
     const verses = storedVerses.sort((a, b) => a.n - b.n) as unknown as BaseVerse[];
+    const allLexicon = await ldb.lexicon.filter((l) => l.unitId.startsWith("s29_")).toArray();
+    const allChunks = await ldb.chunks.filter((c) => c.unitId.startsWith("s29_")).toArray();
+    expect(allLexicon.length).toBe(976);
+    expect(allChunks.length).toBe(69);
+
     const simMeta = await ldb.meta.get("surahSimilarity:29");
     const similarity = (simMeta?.value ?? {}) as SimilarityMap;
 
@@ -457,6 +466,29 @@ describe("surahPackService", () => {
     const minByUnit: Array<{ unitId: string; stage: number; count: number }> = [];
     for (const u of meta.units) {
       const unitVerses = verses.filter((v) => v.n >= u.verseFrom && v.n <= u.verseTo);
+      const unitLexicon = allLexicon.filter((l) => l.unitId === u.id);
+      const unitChunks = allChunks.filter((c) => c.unitId === u.id);
+
+      for (const stage of [1, 2] as const) {
+        const semQs = generateSemanticStageQuestions({
+          surah: 29,
+          unitId: u.id,
+          stage,
+          unitVerses,
+          allVerses: verses,
+          unitLexicon,
+          allLexicon,
+          unitChunks,
+          allChunks,
+          similarity,
+        });
+        totalGenerated += semQs.length;
+        if (semQs.length < 4) {
+          minByUnit.push({ unitId: u.id, stage, count: semQs.length });
+        }
+        expect(semQs.length).toBeGreaterThan(0);
+      }
+
       for (const stage of [3, 4, 5, 6, 7, 8] as const) {
         const qs = generateStructuralStageQuestions({
           surah: 29,
@@ -474,7 +506,30 @@ describe("surahPackService", () => {
       }
     }
     expect(minByUnit).toEqual([]);
-    expect(totalGenerated).toBeGreaterThan(500);
+    expect(totalGenerated).toBeGreaterThan(900);
+
+    // اجرای زندهٔ مراحل ۱ و ۲ در استور برای سوره ۲۹
+    const memStorage = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => memStorage.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        memStorage.set(k, String(v));
+      },
+      removeItem: (k: string) => {
+        memStorage.delete(k);
+      },
+    });
+    const prevSurah = usePreferencesStore.getState().activeSurah;
+    localStorage.setItem("active_surah", "29");
+    usePreferencesStore.getState().setActiveSurah(29);
+    try {
+      await useLearningStore.getState().startStage(meta.units[0].id, 1);
+      expect(useLearningStore.getState().queue.length).toBeGreaterThan(0);
+      await useLearningStore.getState().startStage(meta.units[0].id, 2);
+      expect(useLearningStore.getState().queue.length).toBeGreaterThan(0);
+    } finally {
+      usePreferencesStore.getState().setActiveSurah(prevSurah);
+    }
 
     const firstUnit = meta.units[0];
     const lastUnit = meta.units[meta.units.length - 1];

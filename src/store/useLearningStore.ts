@@ -46,6 +46,11 @@ import {
   generateStructuralUnitQuestions,
   type SimilarityMap,
 } from "../learning/structuralGen";
+import {
+  generateSemanticReviewQuestionForCard,
+  generateSemanticStageQuestions,
+  generateSemanticUnitQuestions,
+} from "../learning/semanticGen";
 import { getMeta, setMeta } from "../services/metaStore";
 import { usePreferencesStore } from "./usePreferencesStore";
 import {
@@ -234,6 +239,30 @@ async function loadSurahStructuralContext(surah: number): Promise<{
   return { allVerses, units, similarity };
 }
 
+async function loadSurahSemanticContext(surah: number, unitId?: string) {
+  const [structCtx, morphology, rawLexicon, rawChunks] = await Promise.all([
+    loadSurahStructuralContext(surah),
+    loadQulMorphology(surah === 28 ? "qasas" : `s${String(surah).padStart(3, "0")}`, surah),
+    ldb.lexicon.toArray(),
+    ldb.chunks.toArray(),
+  ]);
+  const unitSet = new Set(structCtx.units.map((u) => u.id));
+  const prefix = surah === 28 ? "u_" : `s${surah}_`;
+  const scopeMatch = (uid: string) => unitSet.has(uid) || uid.startsWith(prefix);
+  const allLexicon = rawLexicon.filter((l) => scopeMatch(l.unitId));
+  const allChunks = rawChunks.filter((c) => scopeMatch(c.unitId));
+  const unitLexicon = unitId ? allLexicon.filter((l) => l.unitId === unitId) : allLexicon;
+  const unitChunks = unitId ? allChunks.filter((c) => c.unitId === unitId) : allChunks;
+  return {
+    ...structCtx,
+    morphology,
+    allLexicon,
+    unitLexicon,
+    allChunks,
+    unitChunks,
+  };
+}
+
 /** نگاشت شماره‌ی آیه ← ترجمه‌ی پایه، فقط برای آیه‌هایی که سؤال‌ها ارجاع می‌دهند. */
 async function loadBaseFaMap(qs: VerseRef[]): Promise<Map<number, string>> {
   const surah = getActiveSurahNumber();
@@ -260,6 +289,7 @@ export async function buildDailyReviewQueue(reviewLimit: number, now: Date = new
   // دهها خواندن تکراری از baseVerses انجام می‌شد (N+1).
   const baseFaCache = new Map<number, string>();
   const structuralCache = new Map<number, Awaited<ReturnType<typeof loadSurahStructuralContext>>>();
+  const semanticCache = new Map<number, Awaited<ReturnType<typeof loadSurahSemanticContext>>>();
   for (const k of dueKeys) {
     if (picked.size >= reviewLimit) break;
     const qs = await ldb.questions.where("targets").equals(k).toArray();
@@ -299,6 +329,28 @@ export async function buildDailyReviewQueue(reviewLimit: number, now: Date = new
         });
         if (genQ && questionAllowedByGoals(genQ, goals)) {
           q = genQ;
+        }
+      } else if (parsed && (parsed.kind === "w" || parsed.kind === "vt")) {
+        let sctx = semanticCache.get(parsed.surahNumber);
+        if (!sctx) {
+          sctx = await loadSurahSemanticContext(parsed.surahNumber);
+          semanticCache.set(parsed.surahNumber, sctx);
+        }
+        if (sctx.allLexicon.length > 0 || sctx.allChunks.length > 0) {
+          const genQ = generateSemanticReviewQuestionForCard({
+            cardKey: k,
+            surah: parsed.surahNumber,
+            allVerses: sctx.allVerses,
+            units: sctx.units,
+            allLexicon: sctx.allLexicon,
+            allChunks: sctx.allChunks,
+            morphology: sctx.morphology,
+            similarity: sctx.similarity,
+            seed: now.getDate() * 31 + picked.size,
+          });
+          if (genQ && questionAllowedByGoals(genQ, goals)) {
+            q = genQ;
+          }
         }
       }
     }
@@ -360,6 +412,39 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     const goals = usePreferencesStore.getState().goals;
     const rawStageQs = await ldb.questions.where("[unitId+stage]").equals([unitId, stage]).toArray();
     let stageQs = rawStageQs.filter((q) => questionAllowedByGoals(q, goals));
+
+    // تکمیل خودکار سؤال‌های معنایی (مراحل ۱ و ۲) از دادهٔ طلایی وقتی بانکِ این مرحله خالی یا ناقص است
+    if ((stage === 1 || stage === 2) && stageQs.length < 4) {
+      const surah = getActiveSurahNumber();
+      const sctx = await loadSurahSemanticContext(surah, unitId);
+      if (sctx.unitLexicon.length > 0 || sctx.unitChunks.length > 0) {
+        const unitInfo = sctx.units.find((u) => u.id === unitId);
+        const unitVerses = unitInfo
+          ? sctx.allVerses.filter((v) => v.n >= unitInfo.verseFrom && v.n <= unitInfo.verseTo)
+          : sctx.allVerses;
+        const generated = generateSemanticStageQuestions({
+          surah,
+          unitId,
+          stage: stage as 1 | 2,
+          unitVerses,
+          allVerses: sctx.allVerses,
+          unitLexicon: sctx.unitLexicon,
+          allLexicon: sctx.allLexicon,
+          unitChunks: sctx.unitChunks,
+          allChunks: sctx.allChunks,
+          morphology: sctx.morphology,
+          similarity: sctx.similarity,
+          seed: Date.now() & 0xffff,
+        }).filter((q) => questionAllowedByGoals(q, goals));
+        const seenIds = new Set(stageQs.map((q) => q.id));
+        for (const gq of generated) {
+          if (!seenIds.has(gq.id)) {
+            seenIds.add(gq.id);
+            stageQs.push(gq);
+          }
+        }
+      }
+    }
 
     // تکمیل خودکار سؤال‌های ساختاری (مراحل ۳ تا ۸) از متن قرآن فقط وقتی بانکِ این مرحله خالی یا ناقص است
     if (stage >= 3 && stage <= 8 && stageQs.length < 4) {
@@ -527,19 +612,36 @@ export const useLearningStore = create<LearningState>((set, get) => ({
     const unitQs = dropUnservableClozeFa(goalFilteredQs, await loadBaseFaMap(goalFilteredQs));
     if (unitQs.length < 15) {
       const surah = getActiveSurahNumber();
-      const ctx = await loadSurahStructuralContext(surah);
-      const unitInfo = ctx.units.find((u) => u.id === unitId);
+      const sctx = await loadSurahSemanticContext(surah, unitId);
+      const unitInfo = sctx.units.find((u) => u.id === unitId);
       const unitVerses = unitInfo
-        ? ctx.allVerses.filter((v) => v.n >= unitInfo.verseFrom && v.n <= unitInfo.verseTo)
-        : ctx.allVerses;
-      const generated = generateStructuralUnitQuestions({
+        ? sctx.allVerses.filter((v) => v.n >= unitInfo.verseFrom && v.n <= unitInfo.verseTo)
+        : sctx.allVerses;
+      const semGenerated =
+        sctx.unitLexicon.length > 0 || sctx.unitChunks.length > 0
+          ? generateSemanticUnitQuestions({
+              surah,
+              unitId,
+              unitVerses,
+              allVerses: sctx.allVerses,
+              unitLexicon: sctx.unitLexicon,
+              allLexicon: sctx.allLexicon,
+              unitChunks: sctx.unitChunks,
+              allChunks: sctx.allChunks,
+              morphology: sctx.morphology,
+              similarity: sctx.similarity,
+              seed: Date.now() & 0xffff,
+            })
+          : [];
+      const structGenerated = generateStructuralUnitQuestions({
         surah,
         unitId,
         unitVerses,
-        allVerses: ctx.allVerses,
-        similarity: ctx.similarity,
+        allVerses: sctx.allVerses,
+        similarity: sctx.similarity,
         seed: Date.now() & 0xffff,
-      }).filter((q) => questionAllowedByGoals(q, goals));
+      });
+      const generated = [...semGenerated, ...structGenerated].filter((q) => questionAllowedByGoals(q, goals));
       const seenIds = new Set(unitQs.map((q) => q.id));
       for (const gq of generated) {
         if (!seenIds.has(gq.id)) {

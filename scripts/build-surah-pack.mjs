@@ -35,6 +35,7 @@ function parseArgs(argv) {
   let surah = 0;
   let version = 1;
   let mergedDir = "";
+  let goldenPath = "";
   let outDir = path.join(ROOT_DIR, "release", "packs");
   let catalogBaseUrl = DEFAULT_CATALOG_BASE_URL;
   let gzip = false;
@@ -50,6 +51,8 @@ function parseArgs(argv) {
     else if (a === "--version" && argv[i + 1]) version = Math.max(1, Math.floor(Number(argv[++i]) || 1));
     else if (a.startsWith("--merged-dir=")) mergedDir = a.slice("--merged-dir=".length);
     else if (a === "--merged-dir" && argv[i + 1]) mergedDir = argv[++i];
+    else if (a.startsWith("--golden=")) goldenPath = path.resolve(a.slice("--golden=".length));
+    else if (a === "--golden" && argv[i + 1]) goldenPath = path.resolve(argv[++i]);
     else if (a.startsWith("--out-dir=")) outDir = path.resolve(argv[i].slice("--out-dir=".length));
     else if (a === "--out-dir" && argv[i + 1]) outDir = path.resolve(argv[++i]);
     else if (a.startsWith("--catalog-base-url=")) catalogBaseUrl = a.slice("--catalog-base-url=".length);
@@ -59,7 +62,7 @@ function parseArgs(argv) {
     else if (a.startsWith("--mirror-base-url=")) mirrorBaseUrls.push(a.slice("--mirror-base-url=".length));
     else if (a === "--mirror-base-url" && argv[i + 1]) mirrorBaseUrls.push(argv[++i]);
   }
-  return { surah, version, mergedDir, outDir, catalogBaseUrl, gzip, compact, stripStructural, mirrorBaseUrls };
+  return { surah, version, mergedDir, goldenPath, outDir, catalogBaseUrl, gzip, compact, stripStructural, mirrorBaseUrls };
 }
 
 /** تبدیل قطعی و بازگشتی JSON مطابق canonicalJson در src/services/surahPackService.ts */
@@ -116,6 +119,7 @@ export async function buildSurahPack({
   surah,
   version = 1,
   mergedDir = "",
+  goldenPath = "",
   outDir,
   catalogBaseUrl = DEFAULT_CATALOG_BASE_URL,
   gzip = false,
@@ -136,7 +140,7 @@ export async function buildSurahPack({
     ]);
 
     let strippedCount = 0;
-    const mergedParts = stripStructural
+    let mergedParts = stripStructural
       ? rawMergedParts.map((part) => {
           const kept = (part.questions ?? []).filter((q) => {
             if (STRUCTURAL_TYPES.has(String(q.type ?? ""))) {
@@ -148,6 +152,57 @@ export async function buildSurahPack({
           return { ...part, questions: kept };
         })
       : rawMergedParts;
+
+    if (goldenPath) {
+      const golden = JSON.parse(await fs.readFile(goldenPath, "utf8"));
+      if (golden.schema !== "qasas.golden.v1" || golden.surah !== surah) {
+        throw new Error(`Golden file ${goldenPath} does not match Surah ${surah}`);
+      }
+      if (!Array.isArray(golden.verses) || golden.verses.length !== baseData.baseVerses.length) {
+        throw new Error(`Golden verse count mismatch for Surah ${surah}`);
+      }
+      const goldenByN = new Map(golden.verses.map((v) => [v.n, v]));
+      for (const bv of baseData.baseVerses) {
+        const gv = goldenByN.get(bv.n);
+        if (gv?.fa) bv.fa = gv.fa;
+        if (Array.isArray(gv?.distractorsFa) && gv.distractorsFa.length > 0) {
+          bv.distractorsFa = gv.distractorsFa;
+        }
+      }
+
+      const byUnit = new Map(mergedParts.map((p) => [p.unitId, { ...p }]));
+      const ensurePart = (uid) => {
+        let p = byUnit.get(uid);
+        if (!p) {
+          p = { unitId: uid, questions: [], lexicon: [], chunks: [] };
+          byUnit.set(uid, p);
+        }
+        return p;
+      };
+      for (const gv of golden.verses) {
+        if (!gv.unitId) continue;
+        const part = ensurePart(gv.unitId);
+        part.chunks.push({ verse: gv.n, chunks: gv.chunks });
+      }
+      for (const lex of golden.lexicon ?? []) {
+        if (!lex.unitId) continue;
+        const part = ensurePart(lex.unitId);
+        part.lexicon.push({
+          wordId: lex.wordId,
+          gloss: lex.gloss,
+          meaningFa: lex.meaningFa,
+          hard: Boolean(lex.hard),
+          rootAr: lex.rootAr || "-",
+          ...(lex.trapFa ? { trapFa: lex.trapFa } : {}),
+          ...(lex.tipFa ? { tipFa: lex.tipFa } : {}),
+          ...(Array.isArray(lex.distractorsFa) && lex.distractorsFa.length > 0
+            ? { distractorsFa: lex.distractorsFa }
+            : {}),
+        });
+      }
+      mergedParts = [...byUnit.values()];
+      console.log(`✨ Merged Golden Data (${golden.verses.length} verses, ${(golden.lexicon ?? []).length} lexicon) into pack.`);
+    }
 
     if (stripStructural && strippedCount > 0) {
       console.log(`⚡ Stripped ${strippedCount} structural questions (generated locally on device).`);
@@ -208,6 +263,8 @@ export async function buildSurahPack({
       ? prevEntry.deltas.filter((d) => d.toContentHash === contentHash)
       : [];
     const totalQuestions = mergedParts.reduce((s, p) => s + (p.questions?.length ?? 0), 0);
+    const totalLexicon = mergedParts.reduce((s, p) => s + (p.lexicon?.length ?? 0), 0);
+    const totalChunks = mergedParts.reduce((s, p) => s + (p.chunks?.length ?? 0), 0);
     const cleanBase = catalogBaseUrl.replace(/\/+$/, "");
     const mirrors = mirrorBaseUrls
       .map((b) => `${b.replace(/\/+$/, "")}/${packFileName}`)
@@ -224,7 +281,7 @@ export async function buildSurahPack({
       ...(mirrors.length > 0 ? { mirrors } : {}),
       ...(gzip ? { encoding: "gzip" } : {}),
       contentHash,
-      hasMergedContent: totalQuestions > 0,
+      hasMergedContent: totalQuestions > 0 || totalLexicon > 0 || totalChunks > 0,
       ...(preservedDeltas.length > 0 ? { deltas: preservedDeltas } : {}),
     };
 
