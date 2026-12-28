@@ -46,13 +46,13 @@
     "nameAr": "لقمان",
     "nameFa": "سوره لقمان",
     "verses": 34,
-    "sizeKb": 42,
+    "sizeKb": 43,
     "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-31.pack.json.gz",
     "mirrors": [
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-31.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "4a3bd33a2939d2a66881fa66d9dfd4ad8013ca2eb47428f0e575472d7776afbb",
+    "contentHash": "b7dd6973b0b67b4e3fd9d13aab80ea6baebbeeed7d760f859fc19920b343e124",
     "hasMergedContent": true
   },
   {
@@ -67,7 +67,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-32.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "b3b83cf1dc72ded627b6d469a5e96a735ebc0009dc10671e05eff504696db0b9",
+    "contentHash": "9226bff12ebc96ef40e732f125c220bc6c097a3b9f62f6a14b0165d8f7c527a3",
     "hasMergedContent": true
   }
 ]
