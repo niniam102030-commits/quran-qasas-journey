@@ -1,9 +1,11 @@
 // src/pages/LearningSessionPage.tsx
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import confetti from "canvas-confetti";
 import { CheckCircle2, XCircle, ArrowRight, RotateCcw, Award, Sparkles, BookOpen, Volume2, VolumeX } from "lucide-react";
 import { isNoAudioToday, setNoAudioToday } from "../services/noAudioService";
 import QuestionRenderer, { type RenderableQuestion } from "../components/learning/QuestionRenderer";
+import { SequenceFeedbackPanel } from "../components/learning/SequenceFeedbackPanel";
+import { alignQuestionResponse, isSequenceQuestion } from "../learning/sequenceAlignment";
 import { humanizeExplanationFa, hasQuranicMarks } from "../components/learning/questionPrompt";
 import { formatQuranDisplay } from "../utils/quranDisplay";
 import { ReciteBlockRunner } from "../components/learning/ReciteItemView";
@@ -75,13 +77,33 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
   const startDrill = useLearningStore((state) => state.startDrill);
   const startReciteDrill = useLearningStore((state) => state.startReciteDrill);
   const goals = usePreferencesStore((state) => state.goals);
+  const arabicFontSize = usePreferencesStore((state) => state.arabicFontSize);
   const visibleStages = visibleStagesForGoals(goals);
   const nextVisibleStage = stage > 0 ? visibleStages.find((st) => st > stage) ?? null : null;
   const { playSfx } = useHapticsAndSfx();
   const q = s.current() as RenderableQuestion | null;
   const [showExitConfirm, setShowExitConfirm] = useState(false);
   const [correctAnswerText, setCorrectAnswerText] = useState("");
+  const [lastResponse, setLastResponse] = useState<unknown>(null);
+  const [bankLabels, setBankLabels] = useState<Record<string, string>>({});
   const [noAudio, setNoAudio] = useState<boolean>(() => isNoAudioToday());
+
+  const sequenceAlignment = useMemo(() => {
+    if (!q || !s.lastResult || s.lastResult.correct) return null;
+    if (!isSequenceQuestion(q) || lastResponse == null) return null;
+    return alignQuestionResponse(q, lastResponse, bankLabels);
+  }, [q, s.lastResult, lastResponse, bankLabels]);
+
+  const feedbackArStyle = useMemo(
+    () => ({
+      fontFamily: "'KFGQPC-Hafs', 'UthmanTaha', serif",
+      fontFeatureSettings: "normal",
+      direction: "rtl" as const,
+      fontSize: `${arabicFontSize}px`,
+      lineHeight: 1.9,
+    }),
+    [arabicFontSize],
+  );
 
   useEffect(() => {
     const state = useLearningStore.getState();
@@ -162,6 +184,8 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
     window.scrollTo({ top: 0, left: 0 });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
+    setLastResponse(null);
+    setBankLabels({});
   }, [s.index, q?.id]);
 
   // Enter key advances only when feedback drawer is visible (locked) and ignores key repeat.
@@ -220,6 +244,15 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
 
     const resolve = async () => {
       if (!q || !s.lastResult || s.lastResult.correct) return "";
+      if (isSequenceQuestion(q) && Array.isArray(q.bank) && q.bank.length > 0) {
+        const entries = await Promise.all(
+          q.bank.map(async (b) => [b.id, await resolveItem(b)] as const),
+        );
+        if (active) {
+          setBankLabels(Object.fromEntries(entries.filter(([, text]) => Boolean(text))));
+        }
+        return "";
+      }
       if (q.shape === "choice") {
         const opt = q.options?.find((item) => item.id === q.answer);
         return resolveItem(opt);
@@ -588,6 +621,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
           key={q.id + ":" + s.index}
           q={q}
           locked={locked}
+          revealFeedback={locked}
           feedback={
             s.lastResult && !s.lastResult.correct
               ? {
@@ -598,6 +632,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
           }
           disableHint={s.sessionType === "TESTOUT"}
           onSubmit={(r, m) => {
+            setLastResponse(r);
             void s.submit(r, m).then((res) => {
               if (!res) return;
               playSfx(res.correct ? "correct-chime" : "error-thud");
@@ -635,14 +670,14 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
       {/* Bottom Feedback Drawer (Duolingo Style) */}
       {s.lastResult && (
         <div
-          className={`fixed bottom-0 inset-x-0 z-30 p-4 sm:p-5 border-t-2 shadow-2xl transition-all animate-in slide-in-from-bottom duration-200 ${
+          className={`fixed bottom-0 inset-x-0 z-30 p-4 sm:p-5 border-t-2 shadow-2xl max-h-[65vh] overflow-y-auto transition-all animate-in slide-in-from-bottom duration-200 ${
             s.lastResult.correct
               ? "bg-[#edf8f1] dark:bg-[#10271d] border-emerald-400 text-emerald-950 dark:text-emerald-100"
               : "bg-[#fdf2f2] dark:bg-[#2b1418] border-rose-400 text-rose-950 dark:text-rose-100"
           }`}
         >
           <div className="max-w-xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="space-y-1.5 flex-1">
+            <div className="space-y-1.5 flex-1 min-w-0">
               <div className="flex items-center gap-2">
                 {s.lastResult.correct ? (
                   <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -654,11 +689,16 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
                 </span>
               </div>
 
-              {!s.lastResult.correct && getFormattedCorrectAnswer() && (
-                <div className="text-xs sm:text-sm font-bold text-rose-900 dark:text-rose-200 bg-rose-100/70 dark:bg-rose-900/40 p-2.5 rounded-xl">
-                  <span>پاسخ درست: </span>
-                  <span className="font-normal">{getFormattedCorrectAnswer()}</span>
-                </div>
+              {!s.lastResult.correct && sequenceAlignment ? (
+                <SequenceFeedbackPanel alignment={sequenceAlignment} arStyle={feedbackArStyle} />
+              ) : (
+                !s.lastResult.correct &&
+                getFormattedCorrectAnswer() && (
+                  <div className="text-xs sm:text-sm font-bold text-rose-900 dark:text-rose-200 bg-rose-100/70 dark:bg-rose-900/40 p-2.5 rounded-xl">
+                    <span>پاسخ درست: </span>
+                    <span className="font-normal">{getFormattedCorrectAnswer()}</span>
+                  </div>
+                )
               )}
 
               {q.explanationFa && (

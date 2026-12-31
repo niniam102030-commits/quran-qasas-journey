@@ -9,6 +9,7 @@ import type {
   GradeResult,
   CardKey,
 } from "../types/learning";
+import { arePiecesEquivalent } from "../learning/sequenceAlignment";
 
 /**
  * تصحیح قطعی و کامپیوترپایه هر سوال بدون مقایسه رشته‌ای متن عربی
@@ -98,11 +99,12 @@ function gradeOrder(q: OrderQuestion, userBankIds: string[] = []): GradeResult {
     };
   }
 
+  const byId = new Map((q.bank ?? []).map((b) => [b.id, b]));
   let matchCount = 0;
   const wrongOptionIds: string[] = [];
 
   for (let i = 0; i < q.answer.length; i++) {
-    if (userBankIds[i] === q.answer[i]) {
+    if (arePiecesEquivalent(byId, userBankIds[i], q.answer[i])) {
       matchCount++;
     } else if (userBankIds[i]) {
       wrongOptionIds.push(userBankIds[i]);
@@ -111,7 +113,7 @@ function gradeOrder(q: OrderQuestion, userBankIds: string[] = []): GradeResult {
 
   const isExact =
     userBankIds.length === q.answer.length &&
-    userBankIds.every((id, idx) => id === q.answer[idx]);
+    userBankIds.every((id, idx) => arePiecesEquivalent(byId, id, q.answer[idx]));
 
   const score = isExact ? 1 : matchCount / q.answer.length;
 
@@ -138,11 +140,12 @@ function gradeCloze(
     };
   }
 
+  const byId = new Map((q.bank ?? []).map((b) => [b.id, b]));
   let correctCount = 0;
   const wrongOptionIds: string[] = [];
 
   for (const k of keys) {
-    if (userMap[k] === q.answer[k]) {
+    if (arePiecesEquivalent(byId, userMap[k], q.answer[k])) {
       correctCount++;
     } else if (userMap[k]) {
       wrongOptionIds.push(`${k}:${userMap[k]}`);

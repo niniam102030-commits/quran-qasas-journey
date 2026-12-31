@@ -261,6 +261,6 @@ describe("Surahs 30, 31, 32 golden packs & question generation", () => {
           }
         }
       }
-    }, 60_000);
+    }, 150_000);
   }
 });

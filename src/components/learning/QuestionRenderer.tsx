@@ -24,6 +24,10 @@ import {
   type MatchSide,
   type MatchTargetFlash,
 } from "./matchSelection";
+import {
+  alignQuestionResponse,
+  arePiecesEquivalent,
+} from "../../learning/sequenceAlignment";
 
 interface Item {
   id: string;
@@ -83,6 +87,7 @@ interface Props {
   noHintNoticeFa?: string;
   /** بازخورد پس از تصحیح: شناسه‌های گزینه‌های غلط کاربر و (در سؤال انتخابی) شناسهٔ پاسخ درست */
   feedback?: { wrongIds: string[]; correctId?: string } | null;
+  revealFeedback?: boolean;
   onSubmit: (response: unknown, meta: { usedHint: boolean; changedAnswer: boolean; responseMs: number; matchMistakes?: number; matchWrongPairs?: string[] }) => void;
 }
 
@@ -189,7 +194,7 @@ const label = (o: Item, rangeLabels: Record<string, string>, arStyle: React.CSSP
   return <span className="text-sm font-semibold">{text}</span>;
 };
 
-export default function QuestionRenderer({ q, locked, disableHint = false, noHintNoticeFa, feedback = null, onSubmit }: Props) {
+export default function QuestionRenderer({ q, locked, disableHint = false, noHintNoticeFa, feedback = null, revealFeedback = false, onSubmit }: Props) {
   const t0 = useRef(Date.now());
   const changed = useRef(false);
   const [hint, setHint] = useState(false);
@@ -571,6 +576,7 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
         <OrderView
           q={q}
           locked={locked}
+          revealFeedback={revealFeedback}
           hintActive={hint}
           rangeLabels={resolvedLabels}
           arStyle={arStyle}
@@ -584,6 +590,7 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
         <ClozeView
           q={q}
           locked={locked}
+          revealFeedback={revealFeedback}
           hintActive={hint}
           rangeLabels={resolvedLabels}
           arStyle={arStyle}
@@ -866,6 +873,7 @@ function MatchView({
 function OrderView({
   q,
   locked,
+  revealFeedback = false,
   hintActive,
   onDone,
   markChanged,
@@ -875,6 +883,7 @@ function OrderView({
 }: {
   q: RenderableQuestion;
   locked: boolean;
+  revealFeedback?: boolean;
   hintActive: boolean;
   rangeLabels: Record<string, string>;
   arStyle: React.CSSProperties;
@@ -896,13 +905,21 @@ function OrderView({
     setPicked([]);
   }, [q.id]);
 
-  // راهنمای هوشمند: فقط قطعه بعدی درست را (اگر در بانک باقی مانده باشد) هایلایت می‌کند
+  // راهنمای هوشمند: قطعهٔ بعدیِ درست (یا هم‌متنِ آن) را اگر در بانک باقی مانده باشد هایلایت می‌کند
   const hintedNextId = useMemo(() => {
     if (!hintActive || !answerArr.length) return null;
-    const nextId = answerArr[picked.length];
-    if (!nextId || picked.includes(nextId)) return null;
-    return nextId;
-  }, [hintActive, answerArr, picked]);
+    const expectedNextId = answerArr[picked.length];
+    if (!expectedNextId) return null;
+    const nextAvailable = bank.find(
+      (b) => !picked.includes(b.id) && arePiecesEquivalent(byId, b.id, expectedNextId, rangeLabels),
+    );
+    return nextAvailable?.id ?? null;
+  }, [hintActive, answerArr, picked, bank, byId, rangeLabels]);
+
+  const orderAlignment = useMemo(() => {
+    if (!locked || !revealFeedback) return null;
+    return alignQuestionResponse(q, picked, rangeLabels);
+  }, [locked, revealFeedback, q, picked, rangeLabels]);
 
   const removePicked = (id: string) => {
     if (locked) return;
@@ -933,11 +950,42 @@ function OrderView({
   return (
     <div className="space-y-4">
       {/* Answer Slots Box */}
-      <div className="min-h-[5.5rem] p-3 rounded-3xl bg-[#f7f2e4]/70 dark:bg-slate-900/60 border-2 border-dashed border-[#d9ccb2] dark:border-slate-700 flex flex-wrap gap-2 items-center justify-start">
-        {picked.length === 0 ? (
+      <div dir="rtl" className="min-h-[5.5rem] p-3 rounded-3xl bg-[#f7f2e4]/70 dark:bg-slate-900/60 border-2 border-dashed border-[#d9ccb2] dark:border-slate-700 flex flex-wrap gap-2 items-center justify-start">
+        {picked.length === 0 && !(locked && revealFeedback && orderAlignment) ? (
           <span className="text-xs text-slate-400 mx-auto">
             بخش‌ها را به ترتیب درست از پایین لمس کن ({toFarsiNum(expectedCount)} بخش)
           </span>
+        ) : locked && revealFeedback && orderAlignment ? (
+          orderAlignment.alignedUserSlots.map((slot, idx) => {
+            const item = byId.get(slot.item.id);
+            if (!item) return null;
+            if (slot.kind === "missing") {
+              return (
+                <div
+                  key={`miss-${slot.expectedIndex}-${idx}`}
+                  className="inline-flex items-center gap-1.5 py-1.5 px-2.5 rounded-2xl bg-rose-50/40 dark:bg-rose-950/20 border-2 border-dashed border-rose-400 dark:border-rose-500 text-rose-800 dark:text-rose-200"
+                >
+                  <span className="text-[10px] font-sans font-bold px-1.5 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/70 text-rose-700 dark:text-rose-200">
+                    جاافتاده
+                  </span>
+                  {label(item, rangeLabels, arStyle)}
+                </div>
+              );
+            }
+            const isMatched = slot.kind === "matched";
+            return (
+              <div
+                key={`slot-${slot.actualIndex}-${idx}`}
+                className={`inline-flex items-center gap-1 py-1.5 px-2.5 rounded-2xl border-2 shadow-sm ${
+                  isMatched
+                    ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-950 dark:text-emerald-100"
+                    : "bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-950 dark:text-rose-100 ring-1 ring-rose-300 dark:ring-rose-800"
+                }`}
+              >
+                {label(item, rangeLabels, arStyle)}
+              </div>
+            );
+          })
         ) : (
           picked.map((id, idx) => {
             const item = byId.get(id);
@@ -1037,6 +1085,7 @@ function OrderView({
 function ClozeView({
   q,
   locked,
+  revealFeedback = false,
   hintActive,
   onDone,
   markChanged,
@@ -1046,6 +1095,7 @@ function ClozeView({
 }: {
   q: RenderableQuestion;
   locked: boolean;
+  revealFeedback?: boolean;
   hintActive: boolean;
   rangeLabels: Record<string, string>;
   arStyle: React.CSSProperties;
@@ -1125,16 +1175,28 @@ function ClozeView({
 
   const used = useMemo(() => new Set(Object.values(filled)), [filled]);
 
-  // راهنمای هوشمند جای‌خالی: دو کاندیدا (یکی درست + یکی غلط) برای جای خالی فعال هایلایت می‌شوند
+  // راهنمای هوشمند جای‌خالی: دو کاندیدا (یکی درست/هم‌متن + یکی غلط) برای جای خالی فعال هایلایت می‌شوند
   const hintedCandidateIds = useMemo(() => {
     const set = new Set<string>();
     if (!hintActive || !activeGap) return set;
     const correctId = answerMap[activeGap];
-    if (correctId) set.add(correctId);
-    const distractor = shuffledBank.find((b) => b.id !== correctId && !used.has(b.id));
+    if (correctId) {
+      const candidate = shuffledBank.find(
+        (b) => !used.has(b.id) && arePiecesEquivalent(byId, b.id, correctId, rangeLabels),
+      );
+      if (candidate) set.add(candidate.id);
+    }
+    const distractor = shuffledBank.find(
+      (b) => !used.has(b.id) && (!correctId || !arePiecesEquivalent(byId, b.id, correctId, rangeLabels)),
+    );
     if (distractor) set.add(distractor.id);
     return set;
-  }, [hintActive, activeGap, answerMap, shuffledBank, used]);
+  }, [hintActive, activeGap, answerMap, shuffledBank, used, byId, rangeLabels]);
+
+  const clozeSeqAlignment = useMemo(() => {
+    if (!locked || !revealFeedback || q.type !== "CLOZE_COMPLETE_REST") return null;
+    return alignQuestionResponse(q, filled, rangeLabels);
+  }, [locked, revealFeedback, q, filled, rangeLabels]);
 
   const place = (bid: string) => {
     if (!activeGap || locked) return;
@@ -1170,18 +1232,32 @@ function ClozeView({
     const filledId = filled[g];
     const item = filledId ? byId.get(filledId) : null;
     const isActive = activeGap === g;
+    let gapTone = item
+      ? "bg-amber-100 border-amber-400 text-amber-900 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-200"
+      : isActive
+      ? "border-amber-500 bg-white dark:bg-slate-800 ring-2 ring-amber-300 dark:ring-amber-900"
+      : "border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-800/50";
+    if (locked && revealFeedback && item) {
+      if (clozeSeqAlignment) {
+        const canonicalIdx = canonicalGaps.indexOf(g);
+        const st = canonicalIdx !== -1 ? clozeSeqAlignment.actualStatusByIndex[canonicalIdx] : undefined;
+        gapTone =
+          st === "matched"
+            ? "bg-emerald-50 border-emerald-500 text-emerald-950 dark:bg-emerald-950/60 dark:border-emerald-500 dark:text-emerald-100"
+            : "bg-rose-50 border-rose-500 text-rose-950 dark:bg-rose-950/60 dark:border-rose-500 dark:text-rose-100 ring-1 ring-rose-300 dark:ring-rose-800";
+      } else {
+        const ok = arePiecesEquivalent(byId, filledId, answerMap[g], rangeLabels);
+        gapTone = ok
+          ? "bg-emerald-50 border-emerald-500 text-emerald-950 dark:bg-emerald-950/60 dark:border-emerald-500 dark:text-emerald-100"
+          : "bg-rose-50 border-rose-500 text-rose-950 dark:bg-rose-950/60 dark:border-rose-500 dark:text-rose-100 ring-1 ring-rose-300 dark:ring-rose-800";
+      }
+    }
     return (
       <button
         key={g}
         disabled={locked}
         onClick={() => (filledId ? clearGap(g) : setActiveGap(g))}
-        className={`${inline ? "inline-flex mx-1 align-middle" : "flex"} min-w-[4.5rem] py-1.5 px-3 rounded-2xl border-2 transition-all items-center justify-center ${
-          item
-            ? "bg-amber-100 border-amber-400 text-amber-900 dark:bg-amber-950 dark:border-amber-700 dark:text-amber-200"
-            : isActive
-            ? "border-amber-500 bg-white dark:bg-slate-800 ring-2 ring-amber-300 dark:ring-amber-900"
-            : "border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-800/50"
-        }`}
+        className={`${inline ? "inline-flex mx-1 align-middle" : "flex"} min-w-[4.5rem] py-1.5 px-3 rounded-2xl border-2 transition-all items-center justify-center ${gapTone}`}
       >
         {item ? (
           label(item, rangeLabels, arStyle)
@@ -1231,6 +1307,22 @@ function ClozeView({
                 </span>
               );
             })}
+            {clozeSeqAlignment &&
+              clozeSeqAlignment.missingItems.map((m, idx) => {
+                const missItem = byId.get(m.item.id);
+                if (!missItem) return null;
+                return (
+                  <span
+                    key={`cloze-miss-${m.expectedIndex}-${idx}`}
+                    className="inline-flex mx-1 align-middle items-center gap-1 py-1 px-2.5 rounded-2xl border-2 border-dashed border-rose-400 dark:border-rose-500 bg-rose-50/40 dark:bg-rose-950/20 text-rose-800 dark:text-rose-200"
+                  >
+                    <span className="text-[10px] font-sans font-bold px-1.5 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/70 text-rose-700 dark:text-rose-200">
+                      جاافتاده
+                    </span>
+                    {label(missItem, rangeLabels, arStyle)}
+                  </span>
+                );
+              })}
           </div>
         ) : canRenderInlineFa && faParts ? (
           <div className="text-sm sm:text-base leading-loose text-slate-800 dark:text-slate-100 font-medium">
