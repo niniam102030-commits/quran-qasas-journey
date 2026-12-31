@@ -1101,6 +1101,28 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                 </div>
               )}
 
+              {/* جایگاه نیمهٔ بالایی صفحهٔ ۴۳۴ (سطرهای ۱ تا ۷ پایان سوره سبأ) در نمای صفحهٔ کامل سوره فاطر */}
+              {isFullPageEffective && activeSurah === 35 && renderedLayout.pageNumber === 434 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 3.2)}px` }}
+                >
+                  <span className="font-bold">پایان سورهٔ سبأ</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۱ تا ۷ صفحهٔ ۴۳۴</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ بالایی صفحهٔ ۴۴۰ (سطرهای ۱ تا ۳ پایان سوره فاطر) در نمای صفحهٔ کامل سوره یس */}
+              {isFullPageEffective && activeSurah === 36 && renderedLayout.pageNumber === 440 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 2.4)}px` }}
+                >
+                  <span className="font-bold">پایان سورهٔ فاطر</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۱ تا ۳ صفحهٔ ۴۴۰</span>
+                </div>
+              )}
+
               {/* کادر سرسوره (سطر ۸) و بسم‌الله (سطر ۹) در ابتدای سوره */}
               {renderedLayout.showSurahHeaderAboveLine !== null && (
                 <div className="space-y-1 pb-1">
@@ -1299,6 +1321,28 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                 >
                   <span className="font-bold">آغاز سورهٔ روم</span>
                   <span className="text-[10px] opacity-80">سطرهای ۱۰ تا ۱۵ صفحهٔ ۴۰۴</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ پایینی صفحهٔ ۴۳۴ (سطرهای ۸ تا ۱۵ آغاز سوره فاطر) در نمای صفحهٔ کامل سوره سبأ */}
+              {isFullPageEffective && activeSurah === 34 && renderedLayout.pageNumber === 434 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 3.5)}px` }}
+                >
+                  <span className="font-bold">آغاز سورهٔ فاطر</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۸ تا ۱۵ صفحهٔ ۴۳۴</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ پایینی صفحهٔ ۴۴۰ (سطرهای ۴ تا ۱۵ آغاز سوره یس) در نمای صفحهٔ کامل سوره فاطر */}
+              {isFullPageEffective && activeSurah === 35 && renderedLayout.pageNumber === 440 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 4.2)}px` }}
+                >
+                  <span className="font-bold">آغاز سورهٔ یس</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۴ تا ۱۵ صفحهٔ ۴۴۰</span>
                 </div>
               )}
 

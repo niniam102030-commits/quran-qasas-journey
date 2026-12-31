@@ -69,5 +69,80 @@
     "encoding": "gzip",
     "contentHash": "b3b83cf1dc72ded627b6d469a5e96a735ebc0009dc10671e05eff504696db0b9",
     "hasMergedContent": true
+  },
+  {
+    "surah": 33,
+    "slug": "s033",
+    "nameAr": "الأحزاب",
+    "nameFa": "سوره احزاب",
+    "verses": 73,
+    "sizeKb": 89,
+    "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-33.pack.json.gz",
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-33.pack.json.gz"
+    ],
+    "encoding": "gzip",
+    "contentHash": "16d12d7acf4fd6ae4ff4e8e8d3796db57272296631d496e2a4c7a3e3fdb3692a",
+    "hasMergedContent": true
+  },
+  {
+    "surah": 34,
+    "slug": "s034",
+    "nameAr": "سبإ",
+    "nameFa": "سوره سبأ",
+    "verses": 54,
+    "sizeKb": 63,
+    "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-34.pack.json.gz",
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-34.pack.json.gz"
+    ],
+    "encoding": "gzip",
+    "contentHash": "17e4d8a500d83646e138effa569b80f853abf9a76b5edf06b632e36314fb66d3",
+    "hasMergedContent": true
+  },
+  {
+    "surah": 35,
+    "slug": "s035",
+    "nameAr": "فاطر",
+    "nameFa": "سوره فاطر",
+    "verses": 45,
+    "sizeKb": 58,
+    "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-35.pack.json.gz",
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-35.pack.json.gz"
+    ],
+    "encoding": "gzip",
+    "contentHash": "f1675815d0568e15bf889e19f52b2a851c851abb7a1c8afe4fa35d478cc1b2d3",
+    "hasMergedContent": true
+  },
+  {
+    "surah": 36,
+    "slug": "s036",
+    "nameAr": "يس",
+    "nameFa": "سوره یس",
+    "verses": 83,
+    "sizeKb": 55,
+    "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-36.pack.json.gz",
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-36.pack.json.gz"
+    ],
+    "encoding": "gzip",
+    "contentHash": "df42a48f9b6b1710a040b29b98058f86fd2ccafffde1c5c213fa0daff2d7b9a3",
+    "hasMergedContent": true
+  },
+  {
+    "surah": 37,
+    "slug": "s037",
+    "nameAr": "الصافات",
+    "nameFa": "سوره صافات",
+    "verses": 182,
+    "sizeKb": 66,
+    "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-37.pack.json.gz",
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-37.pack.json.gz"
+    ],
+    "encoding": "gzip",
+    "contentHash": "af9b82618c3756b0d60c4745bd040a238c4d8ff6ce5d8dbeed3fe18971cf4b1b",
+    "hasMergedContent": true
   }
 ]
