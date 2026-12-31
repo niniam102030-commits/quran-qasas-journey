@@ -5017,8 +5017,8 @@
       "unitId": "s36_u_p443a",
       "ar": "إِلَىٰ",
       "arNorm": "الی",
-      "gloss": "تا",
-      "meaningFa": "به‌سوی / تا",
+      "gloss": "به‌سویِ",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -5691,8 +5691,8 @@
       "unitId": "s36_u_p443b",
       "ar": "إِلَىٰٓ",
       "arNorm": "الی",
-      "gloss": "تا",
-      "meaningFa": "به‌سوی / تا",
+      "gloss": "به‌سوی (این)",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -5793,8 +5793,8 @@
       "unitId": "s36_u_p443b",
       "ar": "إِلَىٰ",
       "arNorm": "الی",
-      "gloss": "تا",
-      "meaningFa": "به‌سوی / تا",
+      "gloss": "به‌سویِ",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -8165,8 +8165,8 @@
       "unitId": "s36_u_p445b",
       "ar": "خَلْقٍ",
       "arNorm": "خلق",
-      "gloss": "آفرید",
-      "meaningFa": "پدید آورد",
+      "gloss": "آفرینشی",
+      "meaningFa": "نوع آفرینش",
       "hard": false,
       "rootAr": "خ ل ق"
     },

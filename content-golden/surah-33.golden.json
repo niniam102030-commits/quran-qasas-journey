@@ -2519,7 +2519,7 @@
       "unitId": "s33_u_p418b",
       "ar": "إِلَىٰٓ",
       "arNorm": "الی",
-      "gloss": "به‌سوی",
+      "gloss": "به‌سوی (این)",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -4976,7 +4976,7 @@
       "unitId": "s33_u_p420b",
       "ar": "عَنْ",
       "arNorm": "عن",
-      "gloss": "از / دربارهٔ",
+      "gloss": "از (خبرهای)",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -11132,7 +11132,7 @@
       "unitId": "s33_u_p425b",
       "ar": "إِلَىٰ",
       "arNorm": "الی",
-      "gloss": "به‌سوی",
+      "gloss": "به‌سویِ",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -13124,8 +13124,8 @@
       "unitId": "s33_u_p427a",
       "ar": "عَنِ",
       "arNorm": "عن",
-      "gloss": "از / دربارهٔ",
-      "meaningFa": "حرف جر",
+      "gloss": "دربارهٔ",
+      "meaningFa": "حرف جر با کسرهٔ التقاء ساکنین",
       "hard": false,
       "rootAr": "-"
     },
