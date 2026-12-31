@@ -58,6 +58,14 @@ function cleanOptionalText(val) {
   return s;
 }
 
+const LEGACY_SURAH29_HOMOGRAPHS = new Set(["الم", "کان", "عن", "خلق", "تعملون", "الی", "علیه", "ولو"]);
+
+function isStrictHomographForSurah(normW, surah) {
+  if (!STRICT_EXACT_HOMOGRAPHS.has(normW)) return false;
+  if (surah <= 29 && LEGACY_SURAH29_HOMOGRAPHS.has(normW)) return false;
+  return true;
+}
+
 export async function compileGoldenFromObjects(input, sourceObjects, options = {}) {
   const surah = Number(options.surah ?? input?.surah ?? 29);
   const slug = options.slug ?? (surah === 28 ? "qasas" : `s${String(surah).padStart(3, "0")}`);
@@ -88,7 +96,7 @@ export async function compileGoldenFromObjects(input, sourceObjects, options = {
     if (raw.wordLexicon && typeof raw.wordLexicon === "object") {
       for (const [k, val] of Object.entries(raw.wordLexicon)) {
         const normW = normalizeArWord(k);
-        if (STRICT_EXACT_HOMOGRAPHS.has(normW)) {
+        if (isStrictHomographForSurah(normW, surah)) {
           throw new Error(
             `Forbidden ambiguous fallback in wordLexicon for homograph '${k}' (normalized: '${normW}') in ${f}. Use wordLexiconExact or wordOverrides instead.`,
           );
@@ -132,7 +140,7 @@ export async function compileGoldenFromObjects(input, sourceObjects, options = {
 
       const baseEntry = exactHit
         ? wordLexiconExact[arExact]
-        : STRICT_EXACT_HOMOGRAPHS.has(w.arNorm)
+        : isStrictHomographForSurah(w.arNorm, surah)
         ? null
         : wordLexicon[w.arNorm] || null;
       const override = overrideHit ? wordOverrides[w.id] : null;

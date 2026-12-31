@@ -482,11 +482,59 @@ export async function validateGoldenData(golden, input, options = {}) {
         errors.push(`${w.id} (${w.ar}): وَلِيّ means سرپرست/یاور, got '${gloss}'`);
       }
 
-      // لَوْ در لَوْ كَانُوا يَعْلَمُونَ
+      // لَوْ در لَوْ كَانُوا يَعْلَمُونَ و وَلَوْ شِئْنَا
       if (arNorm === "لو" && nextWordNorm === "کانوا") {
         if (glossN === "ای کاش" && trapFa && normFa(trapFa) === "اگر") {
           errors.push(`${w.id} (${w.ar}): لَوْ in لَوْ كَانُوا يَعْلَمُونَ should not trap 'اگر' as wrong`);
         }
+      }
+      if (arNorm === "ولو" && nextWordNorm === "شئنا") {
+        if (hasAny(gloss, ["کاش"]) || hasAny(meaningFa, ["کاش"])) {
+          errors.push(`${w.id} (${w.ar}): وَلَوْ شِئْنَا is conditional ('و اگر'), not wishful ('کاش')`);
+        }
+      }
+
+      // الٓمٓ (حروف مقطعه) vs أَلَمْ (استفهام و نفی)
+      if (arNorm === "الم") {
+        const isMuqatta = arExact.includes("\u0653") && !arExact.includes("أ");
+        if (isMuqatta && (glossN === "آیا نه" || hasAny(gloss, ["آیا"]))) {
+          errors.push(`${w.id} (${w.ar}): muqatta'at الٓمٓ cannot have interrogative gloss '${gloss}'`);
+        }
+        if (!isMuqatta && hasAny(gloss, ["الف", "لام", "میم"])) {
+          errors.push(`${w.id} (${w.ar}): أَلَمْ cannot have muqatta'at gloss '${gloss}'`);
+        }
+      }
+
+      // خَلْقُ (اسم) vs خَلَقَ (فعل)
+      if (arNorm === "خلق") {
+        if (w.pos === "N" && (glossN === "آفرید" || gloss.includes("/"))) {
+          errors.push(`${w.id} (${w.ar}): noun خَلْقُ (QUL pos=N) cannot have verb/mixed gloss '${gloss}'`);
+        }
+        if (w.pos === "V" && (glossN === "آفرینش" || gloss.includes("/"))) {
+          errors.push(`${w.id} (${w.ar}): verb خَلَقَ (QUL pos=V) cannot have noun/mixed gloss '${gloss}'`);
+        }
+      }
+
+      // كَانَ (فعل) vs كَأَن / كَأَنَّ (حرف)
+      if (arNorm === "کان") {
+        if (w.pos === "V" && hasAny(gloss, ["گویی"])) {
+          errors.push(`${w.id} (${w.ar}): verb كَانَ (QUL pos=V) cannot have كَأَنَّ gloss '${gloss}'`);
+        }
+        if (w.pos === "P" && (glossN === "بود" || glossN === "باشد")) {
+          errors.push(`${w.id} (${w.ar}): particle كَأَن/كَأَنَّ (QUL pos=P) cannot have verb gloss '${gloss}'`);
+        }
+      }
+
+      // إِلَىَّ (متکلم وحده) باید ضمیر «من» را نشان دهد (از سورهٔ ۳۰ به بعد؛ سورهٔ ۲۹ فریز است)
+      if (surah >= 30 && (arExact === "إِلَىَّ" || arExact === "إِلَيَّ")) {
+        if (!hasAny(gloss, ["من"])) {
+          errors.push(`${w.id} (${w.ar}): إِلَىَّ (1st-person suffix) must include 'من', got '${gloss}'`);
+        }
+      }
+
+      // لَا نفی جنس vs لَا نفی فعل
+      if (arNorm === "لا" && wordsArr[idx + 1]?.pos === "V" && glossN === "هیچ نیست") {
+        errors.push(`${w.id} (${w.ar}): لَا before verb cannot have existential negation gloss 'هیچ نیست'`);
       }
 
       // لَمَّا با فعل ماضی (ظرف زمان)
@@ -562,9 +610,17 @@ export async function validateGoldenData(golden, input, options = {}) {
     }
   }
 
+  // هم‌معنایی واقعی برخی حروف (مانند «مِن» و «عَن» که هر دو صادقانه «از» معنا می‌شوند)
+  // نباید با چرخش مصنوعی معنا پنهان شود؛ تولیدکنندهٔ سؤال رقیب هم‌base را حذف می‌کند.
+  const isAllowedSharedGloss = (glossKey, arSet) => {
+    if (glossKey === "از" && [...arSet].every((w) => w === "من" || w === "عن")) return true;
+    return false;
+  };
+
   for (const [uk, arSet] of unitGlossMap.entries()) {
     if (arSet.size > 1) {
       const [unitId, glossN] = uk.split("||");
+      if (isAllowedSharedGloss(glossN, arSet)) continue;
       errors.push(
         `Ambiguous WORD_FA_TO_AR gloss '${glossN}' in unit ${unitId} shared by distinct words: ${[...arSet].join(", ")}`,
       );
@@ -573,6 +629,7 @@ export async function validateGoldenData(golden, input, options = {}) {
   for (const [bk, arSet] of unitBaseGlossMap.entries()) {
     if (arSet.size > 1) {
       const [unitId, baseN] = bk.split("||");
+      if (isAllowedSharedGloss(baseN, arSet)) continue;
       const msg = `Base-gloss overlap '${baseN}' in unit ${unitId} shared by: ${[...arSet].join(", ")}`;
       if (options.strictBaseGloss) errors.push(msg);
       else warnings.push(msg);
