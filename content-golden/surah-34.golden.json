@@ -1052,7 +1052,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "از آنِ اوست",
-      "meaningFa": "ملک اوست",
+      "meaningFa": "از آنِ خداست (آسمان و زمین)",
       "hard": false,
       "rootAr": "-"
     },
@@ -1518,7 +1518,7 @@
       "ar": "عَنْهُ",
       "arNorm": "عنه",
       "gloss": "از او",
-      "meaningFa": "از علم او",
+      "meaningFa": "از علم پروردگار (پنهان نمی‌ماند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -1758,7 +1758,7 @@
       "ar": "لَهُم",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "دارند",
+      "meaningFa": "برای مؤمنان (آمرزش و روزی)",
       "hard": false,
       "rootAr": "-"
     },
@@ -1860,7 +1860,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "دارند",
+      "meaningFa": "برای کوشندگان ضدآیات (عذاب)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2285,8 +2285,8 @@
       "unitId": "s34_u_p429a",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "در اوست",
-      "meaningFa": "گریبانگیرش است",
+      "gloss": "در او",
+      "meaningFa": "در او (آیا دیوانگی دارد)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2578,7 +2578,7 @@
       "ar": "عَلَيْهِمْ",
       "arNorm": "علیهم",
       "gloss": "بر آنان",
-      "meaningFa": "بر سرشان",
+      "meaningFa": "بر سر آنان (پاره‌سنگی فرو افکنیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2791,8 +2791,8 @@
       "unitId": "s34_u_p429a",
       "ar": "لَهُ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "ملک اوست",
+      "gloss": "برای او",
+      "meaningFa": "برای داوود (آهن را نرم کردیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3007,8 +3007,8 @@
       "unitId": "s34_u_p429b",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "ملک اوست",
+      "gloss": "برای او",
+      "meaningFa": "برای سلیمان (چشمهٔ مس روان کردیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3142,7 +3142,7 @@
       "ar": "مِنْهُمْ",
       "arNorm": "منهم",
       "gloss": "از آنان",
-      "meaningFa": "از جنیان",
+      "meaningFa": "از جنیان (سرپیچی کند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3221,8 +3221,8 @@
       "unitId": "s34_u_p429b",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "ملک اوست",
+      "gloss": "برای او",
+      "meaningFa": "برای سلیمان (می‌ساختند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3831,8 +3831,8 @@
       "unitId": "s34_u_p430a",
       "ar": "لَهُۥ ۚ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "ملک اوست",
+      "gloss": "برای او",
+      "meaningFa": "برای خدا (شکر گزارید)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3902,7 +3902,7 @@
       "ar": "عَلَيْهِمْ",
       "arNorm": "علیهم",
       "gloss": "بر آنان",
-      "meaningFa": "بر سرشان",
+      "meaningFa": "بر دیارشان (سیل فرستادیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4506,7 +4506,7 @@
       "ar": "عَلَيْهِمْ",
       "arNorm": "علیهم",
       "gloss": "بر آنان",
-      "meaningFa": "بر سرشان",
+      "meaningFa": "دربارهٔ آنان (گمانش راست شد)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4605,8 +4605,8 @@
       "unitId": "s34_u_p430b",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "ملک اوست",
+      "gloss": "برای او",
+      "meaningFa": "برای ابلیس (تسلطی نبود)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4616,7 +4616,7 @@
       "ar": "عَلَيْهِم",
       "arNorm": "علیهم",
       "gloss": "بر آنان",
-      "meaningFa": "بر سرشان",
+      "meaningFa": "بر آنان (تسلطی نداشت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4966,7 +4966,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "دارند",
+      "meaningFa": "برای معبودان (سهمی ندارند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5015,8 +5015,8 @@
       "unitId": "s34_u_p430b",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "ملک اوست",
+      "gloss": "برای او",
+      "meaningFa": "برای خدا (همکاری ندارند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5026,7 +5026,7 @@
       "ar": "مِنْهُم",
       "arNorm": "منهم",
       "gloss": "از آنان",
-      "meaningFa": "از جنیان",
+      "meaningFa": "از معبودان (پشتیبانی ندارد)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5127,8 +5127,8 @@
       "unitId": "s34_u_p431a",
       "ar": "لَهُۥ ۚ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "ملک اوست",
+      "gloss": "برای او",
+      "meaningFa": "به کسی که اجازه دهد",
       "hard": false,
       "rootAr": "-"
     },
@@ -5691,8 +5691,8 @@
       "unitId": "s34_u_p431a",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "در اوست",
-      "meaningFa": "گریبانگیرش است",
+      "gloss": "با او",
+      "meaningFa": "به خدا (شریک پیوسته‌اید)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5973,8 +5973,8 @@
       "unitId": "s34_u_p431b",
       "ar": "لَّكُم",
       "arNorm": "لکم",
-      "gloss": "از آنِ شما",
-      "meaningFa": "برای خودتان",
+      "gloss": "برای شما",
+      "meaningFa": "برای شما (وعده‌گاهتان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6023,8 +6023,8 @@
       "unitId": "s34_u_p431b",
       "ar": "عَنْهُ",
       "arNorm": "عنه",
-      "gloss": "از او",
-      "meaningFa": "از علم او",
+      "gloss": "از آن",
+      "meaningFa": "از آن وعده (پس نمی‌مانید)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6683,8 +6683,8 @@
       "unitId": "s34_u_p432a",
       "ar": "لَهُۥٓ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "ملک اوست",
+      "gloss": "برای او",
+      "meaningFa": "برای خدا (همتایانی بسازیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6997,8 +6997,8 @@
       "unitId": "s34_u_p432a",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "در اوست",
-      "meaningFa": "گریبانگیرش است",
+      "gloss": "به آن",
+      "meaningFa": "به آنچه فرستاده شده",
       "hard": false,
       "rootAr": "-"
     },
@@ -7370,7 +7370,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "دارند",
+      "meaningFa": "برای مؤمنان صالح (پاداش دوچندان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7653,8 +7653,8 @@
       "unitId": "s34_u_p432b",
       "ar": "لَهُۥ ۚ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "ملک اوست",
+      "gloss": "برای او",
+      "meaningFa": "برای آن بنده (تنگ می‌گیرد)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7704,7 +7704,7 @@
       "ar": "فَهُوَ",
       "arNorm": "فهو",
       "gloss": "پس او",
-      "meaningFa": "خداوند",
+      "meaningFa": "پس خدا (جایگزین می‌کند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -8184,7 +8184,7 @@
       "ar": "عَلَيْهِمْ",
       "arNorm": "علیهم",
       "gloss": "بر آنان",
-      "meaningFa": "بر سرشان",
+      "meaningFa": "بر آنان (آیات خوانده شود)",
       "hard": false,
       "rootAr": "-"
     },
@@ -8945,8 +8945,8 @@
       "unitId": "s34_u_p433b",
       "ar": "لَّكُم",
       "arNorm": "لکم",
-      "gloss": "از آنِ شما",
-      "meaningFa": "برای خودتان",
+      "gloss": "برای شما",
+      "meaningFa": "برای شما (هشداردهنده)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9006,7 +9006,7 @@
       "ar": "مَا",
       "arNorm": "ما",
       "gloss": "نه (نفی)",
-      "meaningFa": "مای نافیه پیش از «سَأَلْتُكُم»",
+      "meaningFa": "مای نافیه/شرطیه (در قرائت تفسیری: هر مزدی که خواستم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9046,7 +9046,7 @@
       "ar": "فَهُوَ",
       "arNorm": "فهو",
       "gloss": "پس او",
-      "meaningFa": "خداوند",
+      "meaningFa": "پس آن مزد",
       "hard": false,
       "rootAr": "-"
     },
@@ -9056,7 +9056,7 @@
       "ar": "لَكُمْ ۖ",
       "arNorm": "لکم",
       "gloss": "از آنِ شما",
-      "meaningFa": "برای خودتان",
+      "meaningFa": "از آنِ خودتان باد",
       "hard": false,
       "rootAr": "-"
     },
@@ -9599,8 +9599,8 @@
       "unitId": "s34_u_p434a",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "در اوست",
-      "meaningFa": "گریبانگیرش است",
+      "gloss": "به او",
+      "meaningFa": "به حق/خدا (ایمان آوردیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9620,7 +9620,7 @@
       "ar": "لَهُمُ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "دارند",
+      "meaningFa": "برای آنان (چگونه دست یابند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9691,8 +9691,8 @@
       "unitId": "s34_u_p434a",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "در اوست",
-      "meaningFa": "گریبانگیرش است",
+      "gloss": "به او",
+      "meaningFa": "به حق/خدا (کفر ورزیدند)",
       "hard": false,
       "rootAr": "-"
     },

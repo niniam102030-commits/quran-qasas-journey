@@ -1659,7 +1659,7 @@
       "ar": "مِّنْهُمْ ۖ",
       "arNorm": "منهم",
       "gloss": "از آنان",
-      "meaningFa": "از میان خودشان",
+      "meaningFa": "از میان خودشان (هشداردهنده)",
       "hard": false,
       "rootAr": "-"
     },
@@ -1819,7 +1819,7 @@
       "ar": "مِنْهُمْ",
       "arNorm": "منهم",
       "gloss": "از آنان",
-      "meaningFa": "از میان خودشان",
+      "meaningFa": "از میان آنان (سران)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2803,7 +2803,7 @@
       "ar": "لَّنَا",
       "arNorm": "لنا",
       "gloss": "برای ما",
-      "meaningFa": "به ما",
+      "meaningFa": "برای ما (زودتر برسان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3983,7 +3983,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "برای او (داوود)",
+      "meaningFa": "برای داوود (بخشیدیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4013,7 +4013,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "برای او (داوود)",
+      "meaningFa": "برای داوود (تقرب و مقام)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4305,7 +4305,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برای ایشان",
+      "meaningFa": "برای گمراهان (عذاب سخت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6471,7 +6471,7 @@
       "ar": "لَّهُمُ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برای ایشان",
+      "meaningFa": "به روی پرهیزگاران (درها گشوده)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7101,7 +7101,7 @@
       "ar": "لَنَا ۖ",
       "arNorm": "لنا",
       "gloss": "برای ما",
-      "meaningFa": "به ما",
+      "meaningFa": "برای ما (پیش آوردید)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7171,7 +7171,7 @@
       "ar": "لَنَا",
       "arNorm": "لنا",
       "gloss": "برای ما",
-      "meaningFa": "به ما",
+      "meaningFa": "برای ما (سبب عذاب شد)",
       "hard": false,
       "rootAr": "-"
     },

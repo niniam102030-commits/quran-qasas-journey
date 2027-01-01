@@ -691,7 +691,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                   }
                 }}
                 title={continuous.status === "idle" ? "پخش پیوستهٔ واحد" : "توقف/ادامه پخش پیوسته"}
-                className={`py-1.5 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+                className={`min-h-[44px] py-1.5 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                   continuous.status !== "idle"
                     ? "bg-emerald-600 text-white shadow-sm"
                     : "bg-brand-primary text-white shadow-sm hover:brightness-105"
@@ -713,7 +713,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               onClick={() => setShowTools((t) => !t)}
               title="ابزارها و تنظیمات صفحهٔ قرآن"
               aria-expanded={showTools}
-              className={`p-2 rounded-xl transition-colors ${
+              className={`min-h-[44px] min-w-[44px] p-2 rounded-xl transition-colors ${
                 showTools
                   ? "bg-brand-primary/15 text-brand-primaryDark dark:text-brand-primary"
                   : "bg-black/[0.04] dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-black/10"
@@ -726,7 +726,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               type="button"
               onClick={() => setFocusMode(true)}
               title="حالت تمرکز تمام‌صفحه"
-              className="p-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-black/10 transition-colors"
+              className="min-h-[44px] min-w-[44px] p-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-black/10 transition-colors"
             >
               <Maximize2 className="w-4 h-4" />
             </button>
@@ -739,7 +739,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
           type="button"
           onClick={() => setFocusMode(false)}
           title="خروج از حالت تمرکز"
-          className="fixed top-3 left-3 z-50 px-3 py-1.5 rounded-xl bg-black/65 text-white text-xs font-bold backdrop-blur flex items-center gap-1.5 shadow-lg hover:bg-black/80 transition-colors"
+          className="min-h-[44px] fixed top-3 left-3 z-50 px-3 py-1.5 rounded-xl bg-black/65 text-white text-xs font-bold backdrop-blur flex items-center gap-1.5 shadow-lg hover:bg-black/80 transition-colors"
         >
           <Minimize2 className="w-3.5 h-3.5" />
           <span>خروج از تمرکز</span>
@@ -764,7 +764,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                   key={tab.id}
                   type="button"
                   onClick={() => handleChangeMode(tab.id)}
-                  className={`segmented-pill ${
+                  className={`min-h-[44px] segmented-pill ${
                     mode === tab.id
                       ? "bg-termeh-card dark:bg-lapis-card text-brand-primaryDark dark:text-brand-primary shadow-sm"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -781,7 +781,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                   <button
                     type="button"
                     onClick={() => setMushafViewMode("half")}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all ${
+                    className={`min-h-[44px] px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all ${
                       mushafViewMode === "half"
                         ? "bg-termeh-card dark:bg-lapis-card text-brand-primaryDark dark:text-brand-primary shadow-sm"
                         : "text-slate-600 dark:text-slate-400"
@@ -793,7 +793,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                   <button
                     type="button"
                     onClick={() => setMushafViewMode("full")}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all ${
+                    className={`min-h-[44px] px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-all ${
                       mushafViewMode === "full"
                         ? "bg-termeh-card dark:bg-lapis-card text-brand-primaryDark dark:text-brand-primary shadow-sm"
                         : "text-slate-600 dark:text-slate-400"
@@ -821,7 +821,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               <button
                 type="button"
                 onClick={toggleTajweedColorsEnabled}
-                className={`py-1.5 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-colors ${
+                className={`min-h-[44px] py-1.5 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-colors ${
                   tajweedColorsEnabled
                     ? "bg-brand-primary/12 border-brand-primary/50 text-brand-primaryDark dark:text-brand-primary"
                     : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border dark:border-lapis-border text-slate-600 dark:text-slate-300"
@@ -834,7 +834,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               <button
                 type="button"
                 onClick={() => setShowHeatmap((h) => !h)}
-                className={`py-1.5 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-colors ${
+                className={`min-h-[44px] py-1.5 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-colors ${
                   showHeatmap
                     ? "bg-amber-100/80 dark:bg-amber-950/60 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300"
                     : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border dark:border-lapis-border text-slate-600 dark:text-slate-300"
@@ -847,7 +847,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               <button
                 type="button"
                 onClick={() => setShowTasmi(true)}
-                className="py-1.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-300 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                className="min-h-[44px] py-1.5 px-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-300 text-xs font-bold flex items-center gap-1.5 transition-colors"
               >
                 <Mic className="w-3.5 h-3.5" />
                 <span>ازبرخوانی نیم‌صفحه</span>
@@ -862,7 +862,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                     ? "پخش تلاوت با سکوت روی کلمهٔ هدف"
                     : "دادهٔ زمان‌بندی این نیم‌صفحه موجود نیست"
                 }
-                className="py-1.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
+                className="min-h-[44px] py-1.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 <VolumeX className="w-3.5 h-3.5" />
                 <span>جای‌خالی صوتی</span>
@@ -882,7 +882,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                       key={opt.id}
                       type="button"
                       onClick={() => setMushafTheme(opt.id)}
-                      className={`p-2 rounded-xl border text-center transition-all flex flex-col items-center gap-1.5 ${
+                      className={`min-h-[44px] min-w-[44px] p-2 rounded-xl border text-center transition-all flex flex-col items-center gap-1.5 ${
                         active
                           ? "border-brand-primary bg-brand-primary/10"
                           : "border-termeh-border/70 dark:border-lapis-border/70 bg-termeh-bg/40 dark:bg-lapis-bg/40"
@@ -932,7 +932,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                         type="button"
                         onClick={() => void handleSelectFont(f.id)}
                         disabled={isBusy}
-                        className="flex-1 text-right min-w-0"
+                        className="min-h-[44px] flex-1 text-right min-w-0"
                       >
                         <div className="font-bold text-slate-800 dark:text-slate-100 truncate flex items-center gap-1.5">
                           {isSelected && <Check className="w-3.5 h-3.5 text-brand-primary shrink-0" />}
@@ -954,7 +954,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                                 type="button"
                                 onClick={() => void handleDeleteFont(f.id)}
                                 title="حذف فونت دانلودشده"
-                                className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-500/10"
+                                className="min-h-[44px] min-w-[44px] p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-500/10"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -965,7 +965,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                             type="button"
                             onClick={() => void handleSelectFont(f.id)}
                             disabled={isBusy}
-                            className="px-2.5 py-1 rounded-lg bg-brand-primary text-white text-[10px] font-bold flex items-center gap-1 hover:brightness-105 disabled:opacity-50"
+                            className="min-h-[44px] px-2.5 py-1 rounded-lg bg-brand-primary text-white text-[10px] font-bold flex items-center gap-1 hover:brightness-105 disabled:opacity-50"
                           >
                             {isBusy ? (
                               <Loader2 className="w-3 h-3 animate-spin" />
@@ -1006,7 +1006,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               <button
                 type="button"
                 onClick={revealAllWords}
-                className="py-1.5 px-3 rounded-xl text-xs font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 hover:bg-amber-200 transition-colors flex items-center gap-1.5"
+                className="min-h-[44px] py-1.5 px-3 rounded-xl text-xs font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 hover:bg-amber-200 transition-colors flex items-center gap-1.5"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>نمایش همه</span>
@@ -1014,7 +1014,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               <button
                 type="button"
                 onClick={hideAllWords}
-                className="py-1.5 px-3 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition-colors flex items-center gap-1.5"
+                className="min-h-[44px] py-1.5 px-3 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition-colors flex items-center gap-1.5"
               >
                 <EyeOff className="w-3.5 h-3.5" />
                 <span>پنهان همه</span>
@@ -1026,7 +1026,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                 type="button"
                 onClick={revealNextStepWord}
                 disabled={stepCursor >= allWordIds.length}
-                className="py-1.5 px-4 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white shadow-sm active:scale-95 transition-all flex items-center gap-1.5"
+                className="min-h-[44px] py-1.5 px-4 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white shadow-sm active:scale-95 transition-all flex items-center gap-1.5"
               >
                 <Footprints className="w-3.5 h-3.5" />
                 <span>
@@ -1453,7 +1453,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                       <button
                         type="button"
                         onClick={onOpenTajweedLessons}
-                        className="px-3 py-1 rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-[#028090] dark:text-teal-300 font-bold text-[11px]"
+                        className="min-h-[44px] px-3 py-1 rounded-xl bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-[#028090] dark:text-teal-300 font-bold text-[11px]"
                       >
                         درس‌های کوتاه تجوید
                       </button>
@@ -1507,7 +1507,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               <span>جزئیات واژه و ترجمه دقیق</span>
               <button
                 onClick={() => setSelectedWord(null)}
-                className="text-slate-400 hover:text-slate-600 text-xs"
+                className="min-h-[44px] text-slate-400 hover:text-slate-600 text-xs"
               >
                 بستن
               </button>
@@ -1539,7 +1539,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                     <button
                       type="button"
                       onClick={() => void handlePinRecitationMistake(currentW.id, currentV.n)}
-                      className="py-1 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[11px] font-bold flex items-center gap-1 transition-colors"
+                      className="min-h-[44px] py-1 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[11px] font-bold flex items-center gap-1 transition-colors"
                     >
                       <AlertCircle className="w-3.5 h-3.5" />
                       <span>ثبت خطا در تلاوت (مرور هوشمند)</span>
@@ -1640,7 +1640,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
             <button
               type="button"
               onClick={toggleAutoFollowMushaf}
-              className={`px-2 py-1 rounded-lg text-[11px] font-bold border ${
+              className={`min-h-[44px] px-2 py-1 rounded-lg text-[11px] font-bold border ${
                 autoFollowMushaf
                   ? "bg-teal-600 border-teal-400 text-white"
                   : "bg-slate-700 border-slate-600 text-slate-300"
@@ -1665,7 +1665,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
         <div className="fixed bottom-0 inset-x-0 p-3 sm:p-4 bg-termeh-card/95 dark:bg-lapis-card/95 backdrop-blur border-t border-termeh-border dark:border-lapis-border flex items-center justify-center">
           <button
             onClick={onStartPractice}
-            className="w-full max-w-md py-3.5 px-6 rounded-2xl font-bold text-white bg-[#b37e3d] hover:bg-[#9d6b2f] active:scale-[0.98] shadow-lg shadow-amber-800/20 transition-all flex items-center justify-center gap-2"
+            className="min-h-[44px] w-full max-w-md py-3.5 px-6 rounded-2xl font-bold text-white bg-[#b37e3d] hover:bg-[#9d6b2f] active:scale-[0.98] shadow-lg shadow-amber-800/20 transition-all flex items-center justify-center gap-2"
           >
             <Sparkles className="w-5 h-5" />
             <span>شروع آزمون و تمرین این واحد</span>

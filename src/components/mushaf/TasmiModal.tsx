@@ -243,7 +243,7 @@ export default function TasmiModal({
                     key={v.n}
                     type="button"
                     onClick={() => toggleSlipped(v.n)}
-                    className={`w-full p-4 rounded-2xl border-2 text-right transition-all space-y-2 ${
+                    className={`min-h-[44px] w-full p-4 rounded-2xl border-2 text-right transition-all space-y-2 ${
                       isSlipped
                         ? "bg-rose-50 dark:bg-rose-950/40 border-rose-400 dark:border-rose-700"
                         : "bg-termeh-card dark:bg-lapis-card border-emerald-300/80 dark:border-emerald-800/70 hover:border-amber-400"

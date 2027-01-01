@@ -2759,7 +2759,7 @@
       "ar": "وَلَهُمْ",
       "arNorm": "ولهم",
       "gloss": "و برای آنان",
-      "meaningFa": "واو + برای ایشان",
+      "meaningFa": "و برای شیاطین (عذاب دائم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3465,7 +3465,7 @@
       "ar": "بِهِۦ",
       "arNorm": "به",
       "gloss": "به آن",
-      "meaningFa": "با آن / آن را",
+      "meaningFa": "روز داوری (تکذیب می‌کردید)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3667,7 +3667,7 @@
       "ar": "لَكُمْ",
       "arNorm": "لکم",
       "gloss": "برای شما",
-      "meaningFa": "شما را",
+      "meaningFa": "شما را چه شده است",
       "hard": false,
       "rootAr": "-"
     },
@@ -4235,7 +4235,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "به آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "به آنان (گفته می‌شد)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4555,7 +4555,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "به آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای پاکدلان (روزی معین)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4687,7 +4687,7 @@
       "ar": "عَلَيْهِم",
       "arNorm": "علیهم",
       "gloss": "بر گرد آنان",
-      "meaningFa": "نزد ایشان",
+      "meaningFa": "بر بهشتیان (جام گردانده شود)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5753,7 +5753,7 @@
       "ar": "مِنْهَا",
       "arNorm": "منها",
       "gloss": "از آن",
-      "meaningFa": "از میوهٔ آن",
+      "meaningFa": "از درخت زقّوم (می‌خورند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5775,7 +5775,7 @@
       "ar": "مِنْهَا",
       "arNorm": "منها",
       "gloss": "از آن",
-      "meaningFa": "از میوهٔ آن",
+      "meaningFa": "از آن میوه (شکم پر کنند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5815,7 +5815,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "به آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای دوزخیان (آمیختهٔ جوشان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6939,7 +6939,7 @@
       "ar": "لَكُمْ",
       "arNorm": "لکم",
       "gloss": "برای شما",
-      "meaningFa": "شما را",
+      "meaningFa": "شما بت‌ها را چه شده",
       "hard": false,
       "rootAr": "-"
     },
@@ -6981,7 +6981,7 @@
       "ar": "عَلَيْهِمْ",
       "arNorm": "علیهم",
       "gloss": "بر گرد آنان",
-      "meaningFa": "نزد ایشان",
+      "meaningFa": "بر بت‌ها (ضربت فرود آورد)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7145,7 +7145,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "بر ضدش / برای وی",
+      "meaningFa": "برای آن پیامبر (کوره بسازید)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7204,8 +7204,8 @@
       "unitId": "s37_u_p449b",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "به آن",
-      "meaningFa": "با آن / آن را",
+      "gloss": "بر ضد او",
+      "meaningFa": "بر ضد آن پیامبر (نیرنگ)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9105,7 +9105,7 @@
       "ar": "عَلَيْهِم",
       "arNorm": "علیهم",
       "gloss": "بر گرد آنان",
-      "meaningFa": "نزد ایشان",
+      "meaningFa": "بر ویرانه‌های آن قوم",
       "hard": false,
       "rootAr": "-"
     },
@@ -9675,7 +9675,7 @@
       "ar": "وَلَهُمُ",
       "arNorm": "ولهم",
       "gloss": "و برای آنان",
-      "meaningFa": "واو + برای ایشان",
+      "meaningFa": "و برای آنان (پسران)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9897,7 +9897,7 @@
       "ar": "لَكُمْ",
       "arNorm": "لکم",
       "gloss": "برای شما",
-      "meaningFa": "شما را",
+      "meaningFa": "شما را چه شده (چگونه داوری)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9957,7 +9957,7 @@
       "ar": "لَكُمْ",
       "arNorm": "لکم",
       "gloss": "برای شما",
-      "meaningFa": "شما را",
+      "meaningFa": "آیا دلیلی روشن دارید",
       "hard": false,
       "rootAr": "-"
     },
@@ -10371,7 +10371,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "بر ضدش / برای وی",
+      "meaningFa": "برای هر فرشته (جایگاه معین)",
       "hard": false,
       "rootAr": "-"
     },
@@ -10601,7 +10601,7 @@
       "ar": "بِهِۦ ۖ",
       "arNorm": "به",
       "gloss": "به آن",
-      "meaningFa": "با آن / آن را",
+      "meaningFa": "به قرآن (کفر ورزیدند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -10690,8 +10690,8 @@
       "unitId": "s37_u_p452b",
       "ar": "لَهُمُ",
       "arNorm": "لهم",
-      "gloss": "به آنان",
-      "meaningFa": "برایشان",
+      "gloss": "قطعاً آنانند",
+      "meaningFa": "لام تأکید (مُزحلقه) + ضمیر هُمُ",
       "hard": false,
       "rootAr": "-"
     },
@@ -10730,8 +10730,8 @@
       "unitId": "s37_u_p452b",
       "ar": "لَهُمُ",
       "arNorm": "لهم",
-      "gloss": "به آنان",
-      "meaningFa": "برایشان",
+      "gloss": "قطعاً آنانند",
+      "meaningFa": "لام تأکید (مُزحلقه) + ضمیر هُمُ",
       "hard": false,
       "rootAr": "-"
     },
@@ -10761,7 +10761,7 @@
       "ar": "عَنْهُمْ",
       "arNorm": "عنهم",
       "gloss": "از آنان",
-      "meaningFa": "از ایشان",
+      "meaningFa": "از کافران (روی بگردان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -10913,7 +10913,7 @@
       "ar": "عَنْهُمْ",
       "arNorm": "عنهم",
       "gloss": "از آنان",
-      "meaningFa": "از ایشان",
+      "meaningFa": "از آنان (تا مدتی روی بگردان)",
       "hard": false,
       "rootAr": "-"
     },

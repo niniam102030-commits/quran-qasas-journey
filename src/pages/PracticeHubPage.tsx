@@ -379,7 +379,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={() => onStartReciteDrill("hunt")}
-                className="recite-surface p-3 hover:brightness-[1.03] active:scale-[0.98] text-right transition-all cursor-pointer"
+                className="min-h-[44px] recite-surface p-3 hover:brightness-[1.03] active:scale-[0.98] text-right transition-all cursor-pointer"
               >
                 <div className="text-[11px] font-black text-brand-recite">رفع اشتباهات تلاوت</div>
                 <div className="text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-1">آیاتی که لغزیدی، دوباره بخوان</div>
@@ -387,7 +387,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={() => onStartReciteDrill("exam")}
-                className="recite-surface p-3 hover:brightness-[1.03] active:scale-[0.98] text-right transition-all cursor-pointer"
+                className="min-h-[44px] recite-surface p-3 hover:brightness-[1.03] active:scale-[0.98] text-right transition-all cursor-pointer"
               >
                 <div className="text-[11px] font-black text-brand-recite">آزمون تلاوت</div>
                 <div className="text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-1">با متن، پیوستگی و از حفظ</div>
@@ -395,7 +395,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={() => onStartReciteDrill("witness")}
-                className="recite-surface p-3 hover:brightness-[1.03] active:scale-[0.98] text-right transition-all cursor-pointer"
+                className="min-h-[44px] recite-surface p-3 hover:brightness-[1.03] active:scale-[0.98] text-right transition-all cursor-pointer"
               >
                 <div className="text-[11px] font-black text-brand-recite">تمرین آزاد تلاوت</div>
                 <div className="text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-1">فقط بخوان؛ بدون ثبت خطا</div>
@@ -407,7 +407,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={onOpenRecitation}
-                className="recite-surface p-3.5 hover:brightness-[1.03] active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all relative cursor-pointer"
+                className="min-h-[44px] recite-surface p-3.5 hover:brightness-[1.03] active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all relative cursor-pointer"
               >
                 <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-brand-recite/15 text-brand-recite text-[10px] font-black">
                   تلاوت
@@ -428,7 +428,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={onOpenVocabBook}
-                className="app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
+                className="min-h-[44px] app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
               >
                 <div className="w-10 h-10 rounded-xl bg-teal-500/12 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
                   <BookOpenText className="w-5 h-5" />
@@ -445,7 +445,7 @@ export default function PracticeHubPage({
             <button
               type="button"
               onClick={onOpenAudioLesson}
-              className="app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
+              className="min-h-[44px] app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
             >
               <div className="w-10 h-10 rounded-xl bg-amber-500/12 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                 <Headphones className="w-5 h-5" />
@@ -462,7 +462,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={onStartAudioQuiz}
-                className="app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
+                className="min-h-[44px] app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
               >
                 <div className="w-10 h-10 rounded-xl bg-orange-500/12 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
                   <Headphones className="w-5 h-5" />
@@ -480,7 +480,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={() => onStartDrill(null)}
-                className="app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
+                className="min-h-[44px] app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
               >
                 <div className="w-10 h-10 rounded-xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <Zap className="w-5 h-5" />
@@ -498,7 +498,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={() => onStartExam(null)}
-                className="app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
+                className="min-h-[44px] app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
               >
                 <div className="w-10 h-10 rounded-xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
@@ -516,7 +516,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={onOpenTajweedLessons}
-                className="app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
+                className="min-h-[44px] app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
               >
                 <div className="w-10 h-10 rounded-xl bg-amber-600/12 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
                   <Palette className="w-5 h-5" />
@@ -534,7 +534,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={onOpenMutashabihat}
-                className="app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
+                className="min-h-[44px] app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all"
               >
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/12 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
                   <GitCompare className="w-5 h-5" />
@@ -556,7 +556,7 @@ export default function PracticeHubPage({
             <button
               type="button"
               onClick={() => setShowMissions((v) => !v)}
-              className="w-full p-4 flex items-center justify-between gap-2 text-right hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+              className="min-h-[44px] w-full p-4 flex items-center justify-between gap-2 text-right hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
             >
               <div className="flex items-center gap-2 text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">
                 <Gift className="w-4 h-4 text-rose-500" />
@@ -619,7 +619,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={() => setShowForecast((v) => !v)}
-                className="w-full p-4 flex items-center justify-between gap-2 text-right hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+                className="min-h-[44px] w-full p-4 flex items-center justify-between gap-2 text-right hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
               >
                 <div className="flex items-center gap-2 text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">
                   <Gauge className="w-4 h-4 text-brand-primary" />
@@ -639,7 +639,7 @@ export default function PracticeHubPage({
                         key={m.id}
                         type="button"
                         onClick={() => setPaceMode(m.id)}
-                        className={`segmented-pill ${
+                        className={`min-h-[44px] segmented-pill ${
                           paceMode === m.id
                             ? "bg-termeh-card dark:bg-lapis-card text-brand-primaryDark dark:text-brand-primary shadow-sm"
                             : "text-slate-600 dark:text-slate-300"

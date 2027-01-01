@@ -381,7 +381,7 @@ export default function VerseAudioPlayer({
             onClick={cycleSpeed}
             title="سرعت پخش"
             aria-label={`سرعت پخش ${SPEEDS[speedIdx]} برابر`}
-            className="px-2 py-1 rounded-xl text-[11px] font-bold bg-white dark:bg-slate-900 border border-amber-200 dark:border-slate-700 text-amber-900 dark:text-amber-300 hover:bg-amber-100/50 transition-colors"
+            className="min-h-[44px] px-2 py-1 rounded-xl text-[11px] font-bold bg-white dark:bg-slate-900 border border-amber-200 dark:border-slate-700 text-amber-900 dark:text-amber-300 hover:bg-amber-100/50 transition-colors"
           >
             {SPEEDS[speedIdx]}x
           </button>
@@ -392,7 +392,7 @@ export default function VerseAudioPlayer({
             title={repeatRange ? "تکرار حلقه فعال" : "تکرار حلقه غیرفعال"}
             aria-label="تکرار حلقه"
             aria-pressed={repeatRange}
-            className={`p-1.5 rounded-xl border transition-colors ${
+            className={`min-h-[44px] min-w-[44px] p-1.5 rounded-xl border transition-colors ${
               repeatRange
                 ? "bg-amber-600 text-white border-amber-600"
                 : "bg-white dark:bg-slate-900 text-slate-500 border-amber-200 dark:border-slate-700 hover:text-amber-700"
@@ -408,7 +408,7 @@ export default function VerseAudioPlayer({
               title="تنظیمات حلقه حفظ و وقفه تکرار"
               aria-label="تنظیمات حلقه حفظ"
               aria-expanded={showHifzSettings}
-              className={`p-1.5 rounded-xl border transition-colors ${
+              className={`min-h-[44px] min-w-[44px] p-1.5 rounded-xl border transition-colors ${
                 showHifzSettings || perVerseRepeat > 1 || pauseMode !== "none"
                   ? "bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-400"
                   : "bg-white dark:bg-slate-900 text-slate-500 border-amber-200 dark:border-slate-700 hover:text-amber-700"
@@ -475,7 +475,7 @@ export default function VerseAudioPlayer({
                   key={cnt}
                   type="button"
                   onClick={() => setPerVerseRepeat(cnt)}
-                  className={`flex-1 py-1.5 rounded-xl font-bold border transition-colors ${
+                  className={`min-h-[44px] flex-1 py-1.5 rounded-xl font-bold border transition-colors ${
                     perVerseRepeat === cnt
                       ? "bg-amber-600 text-white border-amber-600"
                       : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
@@ -502,7 +502,7 @@ export default function VerseAudioPlayer({
                   key={opt.id}
                   type="button"
                   onClick={() => setPauseMode(opt.id)}
-                  className={`py-1.5 px-1 rounded-xl font-bold border text-[11px] transition-colors ${
+                  className={`min-h-[44px] py-1.5 px-1 rounded-xl font-bold border text-[11px] transition-colors ${
                     pauseMode === opt.id
                       ? "bg-emerald-600 text-white border-emerald-600"
                       : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"

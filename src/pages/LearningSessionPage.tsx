@@ -474,7 +474,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             {isPassed && !isEmpty && stage > 0 && !m?.stageCompleted && (
               <button
                 onClick={() => void startStage(unitId, stage)}
-                className="w-full py-3.5 px-6 rounded-2xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-900/15 active:scale-[0.98] transition-all"
+                className="min-h-[44px] w-full py-3.5 px-6 rounded-2xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-900/15 active:scale-[0.98] transition-all"
               >
                 {m?.lessonNumber && m?.lessonsRequired
                   ? `شروع درس ${toFarsiNum(m.lessonNumber + 1)} از ${toFarsiNum(m.lessonsRequired)}`
@@ -484,7 +484,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             {isPassed && !isEmpty && m?.stageCompleted && stage > 0 && nextVisibleStage !== null && onStartNext && (
               <button
                 onClick={() => onStartNext(unitId, nextVisibleStage)}
-                className="w-full py-3.5 px-6 rounded-2xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-900/15 active:scale-[0.98] transition-all"
+                className="min-h-[44px] w-full py-3.5 px-6 rounded-2xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-900/15 active:scale-[0.98] transition-all"
               >
                 شروع مرحله {toFarsiNum(nextVisibleStage)}
               </button>
@@ -492,7 +492,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             {!isPassed && !isEmpty && stage > 0 && (
               <button
                 onClick={() => void startStage(unitId, stage)}
-                className="w-full py-3.5 px-6 rounded-2xl font-bold text-amber-900 dark:text-amber-200 bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 border border-amber-300 dark:border-amber-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                className="min-h-[44px] w-full py-3.5 px-6 rounded-2xl font-bold text-amber-900 dark:text-amber-200 bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 border border-amber-300 dark:border-amber-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>تلاش مجدد این درس</span>
@@ -500,7 +500,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             )}
             <button
               onClick={onExit}
-              className="w-full py-3.5 px-6 rounded-2xl font-bold text-white bg-[#b37e3d] hover:bg-[#9d6b2f] shadow-lg shadow-amber-900/10 active:scale-[0.98] transition-all"
+              className="min-h-[44px] w-full py-3.5 px-6 rounded-2xl font-bold text-white bg-[#b37e3d] hover:bg-[#9d6b2f] shadow-lg shadow-amber-900/10 active:scale-[0.98] transition-all"
             >
               ادامه و بازگشت به نقشه
             </button>

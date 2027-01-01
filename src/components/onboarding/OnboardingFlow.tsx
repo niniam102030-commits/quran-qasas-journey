@@ -196,7 +196,7 @@ export default function OnboardingFlow({ onFinished }: Props) {
             <button
               type="button"
               onClick={handleSkipToEnd}
-              className="text-xs font-bold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline underline-offset-4"
+              className="min-h-[44px] text-xs font-bold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline underline-offset-4"
             >
               رد کردن
             </button>
@@ -225,21 +225,21 @@ export default function OnboardingFlow({ onFinished }: Props) {
                   void loadUnit1Words(firstUnitId);
                   setStep(2);
                 }}
-                className="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm transition-all"
+                className="min-h-[44px] w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm transition-all"
               >
                 شروع تعیین سطح
               </button>
               <button
                 type="button"
                 onClick={handleSkipToEnd}
-                className="w-full py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all"
+                className="min-h-[44px] w-full py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all"
               >
                 رد کردن — از صفر شروع می‌کنم
               </button>
               <button
                 type="button"
                 onClick={() => void handleDevQuickEnter()}
-                className="w-full py-2.5 px-5 rounded-2xl bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/50 dark:hover:bg-violet-900/50 border border-violet-200 dark:border-violet-800 text-violet-800 dark:text-violet-300 font-extrabold text-xs transition-all"
+                className="min-h-[44px] w-full py-2.5 px-5 rounded-2xl bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/50 dark:hover:bg-violet-900/50 border border-violet-200 dark:border-violet-800 text-violet-800 dark:text-violet-300 font-extrabold text-xs transition-all"
               >
                 ورود سریع (حالت توسعه‌دهنده و تست)
               </button>
@@ -265,7 +265,7 @@ export default function OnboardingFlow({ onFinished }: Props) {
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="w-full py-3 rounded-2xl bg-emerald-600 text-white font-bold text-xs"
+                  className="min-h-[44px] w-full py-3 rounded-2xl bg-emerald-600 text-white font-bold text-xs"
                 >
                   ادامه
                 </button>
@@ -305,14 +305,14 @@ export default function OnboardingFlow({ onFinished }: Props) {
                     <button
                       type="button"
                       onClick={() => setCardPhase("confirm")}
-                      className="py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs"
+                      className="min-h-[44px] py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs"
                     >
                       بلدم (نمایش معنی)
                     </button>
                     <button
                       type="button"
                       onClick={() => void handleRecordPrescreen(false)}
-                      className="py-3 px-4 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 font-black text-xs"
+                      className="min-h-[44px] py-3 px-4 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 font-black text-xs"
                     >
                       بلد نیستم
                     </button>
@@ -322,7 +322,7 @@ export default function OnboardingFlow({ onFinished }: Props) {
                     <button
                       type="button"
                       onClick={() => void handleRecordPrescreen(true)}
-                      className="py-3 px-4 rounded-2xl bg-emerald-600 text-white font-black text-xs flex items-center justify-center gap-1.5"
+                      className="min-h-[44px] py-3 px-4 rounded-2xl bg-emerald-600 text-white font-black text-xs flex items-center justify-center gap-1.5"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>درست گفتم</span>
@@ -330,7 +330,7 @@ export default function OnboardingFlow({ onFinished }: Props) {
                     <button
                       type="button"
                       onClick={() => void handleRecordPrescreen(false)}
-                      className="py-3 px-4 rounded-2xl bg-rose-600 text-white font-black text-xs flex items-center justify-center gap-1.5"
+                      className="min-h-[44px] py-3 px-4 rounded-2xl bg-rose-600 text-white font-black text-xs flex items-center justify-center gap-1.5"
                     >
                       <XCircle className="w-4 h-4" />
                       <span>اشتباه گفتم</span>
@@ -358,14 +358,14 @@ export default function OnboardingFlow({ onFinished }: Props) {
               <button
                 type="button"
                 onClick={() => setRunningTestOut(true)}
-                className="w-full py-3 px-5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-black text-xs"
+                className="min-h-[44px] w-full py-3 px-5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-black text-xs"
               >
                 آزمون می‌دهم
               </button>
               <button
                 type="button"
                 onClick={() => setStep(4)}
-                className="w-full py-3 px-5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs"
+                className="min-h-[44px] w-full py-3 px-5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs"
               >
                 لازم نیست
               </button>
@@ -389,7 +389,7 @@ export default function OnboardingFlow({ onFinished }: Props) {
                   key={m.id}
                   type="button"
                   onClick={() => setPaceMode(m.id)}
-                  className={`w-full p-3.5 rounded-2xl border-2 text-right transition-all ${
+                  className={`min-h-[44px] w-full p-3.5 rounded-2xl border-2 text-right transition-all ${
                     paceMode === m.id
                       ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500"
                       : "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700"
@@ -408,7 +408,7 @@ export default function OnboardingFlow({ onFinished }: Props) {
             <button
               type="button"
               onClick={() => setStep(5)}
-              className="w-full py-3 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs"
+              className="min-h-[44px] w-full py-3 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs"
             >
               ادامه
             </button>
@@ -433,7 +433,7 @@ export default function OnboardingFlow({ onFinished }: Props) {
                 await completeOnboarding();
                 onFinished();
               }}
-              className="w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm transition-all"
+              className="min-h-[44px] w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm transition-all"
             >
               شروع سفر
             </button>

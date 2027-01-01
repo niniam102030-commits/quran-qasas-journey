@@ -133,7 +133,7 @@ export default function DevModeModal({
             type="button"
             onClick={onClose}
             aria-label="بستن پنل توسعه‌دهنده"
-            className="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition-colors"
+            className="min-h-[44px] min-w-[44px] p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -153,7 +153,7 @@ export default function DevModeModal({
             <button
               type="button"
               onClick={toggleDevMode}
-              className={`w-12 h-7 rounded-full transition-colors flex items-center px-1 shrink-0 ${
+              className={`min-h-[44px] w-12 h-7 rounded-full transition-colors flex items-center px-1 shrink-0 ${
                 devMode ? "bg-violet-600 justify-start" : "bg-slate-300 dark:bg-slate-600 justify-end"
               }`}
               aria-label="تغییر وضعیت حالت توسعه‌دهنده"
@@ -176,7 +176,7 @@ export default function DevModeModal({
               type="button"
               disabled={busy}
               onClick={() => void handleSeedAll()}
-              className="w-full py-3 px-4 rounded-2xl bg-violet-600 hover:bg-violet-700 disabled:opacity-60 text-white font-black flex items-center justify-center gap-2 shadow-sm transition-colors"
+              className="min-h-[44px] w-full py-3 px-4 rounded-2xl bg-violet-600 hover:bg-violet-700 disabled:opacity-60 text-white font-black flex items-center justify-center gap-2 shadow-sm transition-colors"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               <span>فعال‌سازی + ساخت دادهٔ تست کامل (۱۰۰۰ عقیق، نقاط کور، سبق/سبقی/منزل)</span>
@@ -187,7 +187,7 @@ export default function DevModeModal({
                 type="button"
                 disabled={busy}
                 onClick={() => void handlePassAllStages()}
-                className="py-2.5 px-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-extrabold flex items-center justify-center gap-1.5 transition-colors"
+                className="min-h-[44px] py-2.5 px-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-extrabold flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Award className="w-4 h-4" />
                 <span>پاس کردن کامل همه مراحل و مدال‌ها</span>
@@ -197,7 +197,7 @@ export default function DevModeModal({
                 type="button"
                 disabled={busy}
                 onClick={() => void handleReopenOnboarding()}
-                className="py-2.5 px-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-extrabold flex items-center justify-center gap-1.5 transition-colors"
+                className="min-h-[44px] py-2.5 px-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-extrabold flex items-center justify-center gap-1.5 transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>اجرای مجدد صفحهٔ آنبوردینگ</span>
@@ -223,7 +223,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(onOpenMushafUnit1)}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <Eye className="w-4 h-4 text-amber-600 shrink-0" />
                 <span className="truncate">مصحف واحد ۱ (تجوید/صوت)</span>
@@ -231,7 +231,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(onStartExam)}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0" />
                 <span className="truncate">آزمون تخصصی (A2)</span>
@@ -239,7 +239,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(onStartDrill)}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <GitCompare className="w-4 h-4 text-teal-600 shrink-0" />
                 <span className="truncate">دریل اتصال (A3)</span>
@@ -247,7 +247,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(() => onNavigateView("audioQuiz"))}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <Headphones className="w-4 h-4 text-amber-600 shrink-0" />
                 <span className="truncate">آزمون صوتی حفظ</span>
@@ -255,7 +255,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(onOpenMutashabihat)}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <GitCompare className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span className="truncate">مقایسه متشابهات</span>
@@ -263,7 +263,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(() => onNavigateView("tajweed"))}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <Palette className="w-4 h-4 text-orange-600 shrink-0" />
                 <span className="truncate">مینی‌درس تجوید (B2)</span>
@@ -271,7 +271,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(() => onNavigateView("profiles"))}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <Users className="w-4 h-4 text-teal-600 shrink-0" />
                 <span className="truncate">پروفایل‌ها (C2)</span>
@@ -279,7 +279,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(() => onNavigateView("surahs"))}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <BookOpen className="w-4 h-4 text-amber-700 shrink-0" />
                 <span className="truncate">پک‌های سوره (D)</span>
@@ -287,7 +287,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(() => onNavigateView("mastery"))}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <Award className="w-4 h-4 text-amber-500 shrink-0" />
                 <span className="truncate">تسلط، باغ و FSRS</span>
@@ -295,7 +295,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(() => onNavigateView("profile"))}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <Flame className="w-4 h-4 text-rose-500 shrink-0" />
                 <span className="truncate">چله، فروشگاه و کش صوت</span>
@@ -303,7 +303,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(onStartDailyReview)}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <Play className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span className="truncate">مرور هوشمند روزانه</span>
@@ -311,7 +311,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(onStartBlindSpots)}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <Target className="w-4 h-4 text-amber-600 shrink-0" />
                 <span className="truncate">بستهٔ نقاط کور</span>
@@ -319,7 +319,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(onStartRemedial)}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <Wrench className="w-4 h-4 text-rose-600 shrink-0" />
                 <span className="truncate">تمرین ترمیمی</span>
@@ -327,7 +327,7 @@ export default function DevModeModal({
               <button
                 type="button"
                 onClick={() => quickLaunch(() => onNavigateView("settings"))}
-                className="p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-white dark:bg-[#1a2332] border border-[#e6dbc5] dark:border-slate-700 hover:border-violet-400 font-bold flex items-center gap-1.5"
               >
                 <Settings className="w-4 h-4 text-slate-600 shrink-0" />
                 <span className="truncate">تنظیمات و ASR آفلاین</span>

@@ -202,7 +202,7 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
               <button
                 type="button"
                 onClick={onClose}
-                className="py-2.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs"
+                className="min-h-[44px] py-2.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs"
               >
                 بستن
               </button>
@@ -216,7 +216,7 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs"
+              className="min-h-[44px] w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs"
             >
               بازگشت
             </button>
@@ -258,14 +258,14 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
                   <button
                     type="button"
                     onClick={() => setStep("confirm")}
-                    className="py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 border-b-4 border-emerald-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-xs transition-all"
+                    className="min-h-[44px] py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 border-b-4 border-emerald-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-xs transition-all"
                   >
                     بلدم (نمایش معنی)
                   </button>
                   <button
                     type="button"
                     onClick={() => recordOutcome(false)}
-                    className="py-3 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 border-2 border-b-4 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-black text-xs transition-all"
+                    className="min-h-[44px] py-3 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 border-2 border-b-4 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-black text-xs transition-all"
                   >
                     بلد نیستم
                   </button>
@@ -280,7 +280,7 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
                   <button
                     type="button"
                     onClick={() => recordOutcome(true)}
-                    className="py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 border-b-4 border-emerald-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-xs flex items-center justify-center gap-1.5 transition-all"
+                    className="min-h-[44px] py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 border-b-4 border-emerald-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-xs flex items-center justify-center gap-1.5 transition-all"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>درست گفتم</span>
@@ -288,7 +288,7 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
                   <button
                     type="button"
                     onClick={() => recordOutcome(false)}
-                    className="py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 border-b-4 border-rose-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-xs flex items-center justify-center gap-1.5 transition-all"
+                    className="min-h-[44px] py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 border-b-4 border-rose-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-xs flex items-center justify-center gap-1.5 transition-all"
                   >
                     <XCircle className="w-4 h-4" />
                     <span>اشتباه گفتم</span>

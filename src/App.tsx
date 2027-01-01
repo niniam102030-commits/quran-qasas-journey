@@ -365,7 +365,7 @@ export default function App() {
       {syncError && (
         <div role="alert" dir="rtl" className="bg-rose-50 text-rose-900 border-b border-rose-200 p-3 text-center text-sm">
           <p className="font-bold">بارگذاری محتوای آموزشی انجام نشد: {syncError}</p>
-          <button type="button" onClick={() => void runContentSync()} disabled={syncing} className="mt-2 rounded-md bg-rose-700 px-4 py-2 font-bold text-white disabled:opacity-60">
+          <button type="button" onClick={() => void runContentSync()} disabled={syncing} className="min-h-[44px] mt-2 rounded-md bg-rose-700 px-4 py-2 font-bold text-white disabled:opacity-60">
             تلاش دوباره
           </button>
         </div>

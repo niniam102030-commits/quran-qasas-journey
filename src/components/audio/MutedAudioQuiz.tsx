@@ -247,7 +247,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs"
+              className="min-h-[44px] w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs"
             >
               بازگشت به متن قرآن
             </button>
@@ -266,7 +266,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                 <button
                   type="button"
                   onClick={() => handleToggleHardMode(false)}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-bold ${
+                  className={`min-h-[44px] px-2 py-1 rounded-lg text-[11px] font-bold ${
                     !hardMode ? "bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm" : "text-slate-500"
                   }`}
                 >
@@ -275,7 +275,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                 <button
                   type="button"
                   onClick={() => handleToggleHardMode(true)}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-bold ${
+                  className={`min-h-[44px] px-2 py-1 rounded-lg text-[11px] font-bold ${
                     hardMode ? "bg-white dark:bg-slate-700 text-amber-700 dark:text-amber-300 shadow-sm" : "text-slate-500"
                   }`}
                 >
@@ -293,7 +293,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                 type="button"
                 onClick={() => void playMutedVerse()}
                 disabled={phase === "playing"}
-                className="mx-auto py-2.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-black text-xs flex items-center gap-2 transition-all"
+                className="min-h-[44px] mx-auto py-2.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-black text-xs flex items-center gap-2 transition-all"
               >
                 {phase === "ready" ? <Play className="w-4 h-4 fill-white" /> : <RotateCcw className="w-4 h-4" />}
                 <span>{phase === "playing" ? "در حال پخش آیه..." : phase === "ready" ? "پخش آیه" : "پخش دوباره"}</span>
@@ -315,7 +315,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                       disabled={phase === "feedback" || busySubmit}
                       onClick={() => void submitAnswer(isCorrectOpt, opt)}
                       style={{ fontFamily: fontStack, fontSize: `${Math.min(28, fontSize)}px` }}
-                      className={`p-3 rounded-2xl border-2 text-center transition-all ${
+                      className={`min-h-[44px] p-3 rounded-2xl border-2 text-center transition-all ${
                         phase === "feedback" && isCorrectOpt
                           ? "bg-emerald-100 dark:bg-emerald-950/60 border-emerald-500 text-emerald-900 dark:text-emerald-200"
                           : isWrongSelected
@@ -337,7 +337,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                 <button
                   type="button"
                   onClick={() => setPhase("revealHard")}
-                  className="w-full py-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs"
+                  className="min-h-[44px] w-full py-3 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-black text-xs"
                 >
                   نمایش کلمهٔ درست
                 </button>
@@ -357,7 +357,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                     type="button"
                     disabled={busySubmit}
                     onClick={() => void submitAnswer(true)}
-                    className="py-2.5 rounded-2xl bg-emerald-600 text-white font-black text-xs flex items-center justify-center gap-1 disabled:opacity-60"
+                    className="min-h-[44px] py-2.5 rounded-2xl bg-emerald-600 text-white font-black text-xs flex items-center justify-center gap-1 disabled:opacity-60"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>درست گفتم</span>
@@ -366,7 +366,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                     type="button"
                     disabled={busySubmit}
                     onClick={() => void submitAnswer(false)}
-                    className="py-2.5 rounded-2xl bg-rose-600 text-white font-black text-xs flex items-center justify-center gap-1 disabled:opacity-60"
+                    className="min-h-[44px] py-2.5 rounded-2xl bg-rose-600 text-white font-black text-xs flex items-center justify-center gap-1 disabled:opacity-60"
                   >
                     <XCircle className="w-4 h-4" />
                     <span>اشتباه گفتم</span>
@@ -390,7 +390,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
                   type="button"
                   disabled={busySubmit}
                   onClick={() => void handleNext()}
-                  className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-black text-xs"
+                  className="min-h-[44px] w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white font-black text-xs"
                 >
                   ادامه
                 </button>

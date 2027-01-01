@@ -578,7 +578,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
                     type="button"
                     disabled={locked || spec.mode === "witness" || isBusy || !w.evaluated}
                     onClick={() => handleWordTap(idx)}
-                    className={`relative px-2 py-1 rounded-xl border-2 text-base quran-text transition-all inline-flex items-center gap-1 ${chipClass(w, idx)} ${
+                    className={`min-h-[44px] relative px-2 py-1 rounded-xl border-2 text-base quran-text transition-all inline-flex items-center gap-1 ${chipClass(w, idx)} ${
                       !locked && spec.mode !== "witness" && !isBusy && w.evaluated ? "cursor-pointer" : "cursor-default"
                     }`}
                   >

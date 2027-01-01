@@ -559,7 +559,7 @@ export default function UnitsPage({
         {error && (
           <div role="alert" className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-sm">
             <p className="font-bold">خطا در بارگذاری داده‌ها: {error}</p>
-            <button type="button" onClick={() => void loadData()} className="mt-2 rounded-xl bg-rose-600 px-4 py-2 text-xs text-white font-bold">تلاش دوباره</button>
+            <button type="button" onClick={() => void loadData()} className="min-h-[44px] mt-2 rounded-xl bg-rose-600 px-4 py-2 text-xs text-white font-bold">تلاش دوباره</button>
           </div>
         )}
 
@@ -589,7 +589,7 @@ export default function UnitsPage({
                   <button
                     type="button"
                     onClick={() => onStartStage("", 0)}
-                    className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-amber/15 text-amber-800 dark:text-brand-amber hover:brightness-95 active:scale-95 transition-all cursor-pointer"
+                    className="min-h-[44px] text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-amber/15 text-amber-800 dark:text-brand-amber hover:brightness-95 active:scale-95 transition-all cursor-pointer"
                   >
                     {toFarsiNum(debt)} مرور آماده
                   </button>
@@ -622,7 +622,7 @@ export default function UnitsPage({
               <button
                 type="button"
                 onClick={() => setShowTodayList((v) => !v)}
-                className="w-full flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-brand-primaryDark dark:hover:text-brand-primary py-1 transition-colors"
+                className="min-h-[44px] w-full flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-brand-primaryDark dark:hover:text-brand-primary py-1 transition-colors"
               >
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-brand-success" />
@@ -640,7 +640,7 @@ export default function UnitsPage({
                         key={`${task.kind}-${idx}`}
                         type="button"
                         onClick={() => launchTodayTask(task)}
-                        className={`w-full text-right p-2.5 rounded-2xl border flex items-center justify-between gap-2 transition-colors ${
+                        className={`min-h-[44px] min-w-[44px] w-full text-right p-2.5 rounded-2xl border flex items-center justify-between gap-2 transition-colors ${
                           done
                             ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300"
                             : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border/70 dark:border-lapis-border/60 hover:border-brand-primary/60"
@@ -731,7 +731,7 @@ export default function UnitsPage({
                       onClick={() =>
                         setOpenChapters((prev) => ({ ...prev, [chapter.id]: !isChapterOpen }))
                       }
-                      className="w-full p-3.5 sm:p-4 flex items-center justify-between gap-3 text-right hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+                      className="min-h-[44px] w-full p-3.5 sm:p-4 flex items-center justify-between gap-3 text-right hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span className="px-2.5 py-1 rounded-xl bg-brand-primary/12 text-brand-primaryDark dark:text-brand-primary text-[11px] font-black shrink-0">
@@ -770,7 +770,7 @@ export default function UnitsPage({
                                   labelFa: `فصل ${toFarsiNum(chapter.order)}: ${chapter.titleFa}`,
                                 })
                               }
-                              className="py-1.5 px-3 rounded-xl bg-brand-primary/12 hover:bg-brand-primary/20 text-brand-primaryDark dark:text-brand-primary font-bold text-xs flex items-center gap-1 transition-colors"
+                              className="min-h-[44px] py-1.5 px-3 rounded-xl bg-brand-primary/12 hover:bg-brand-primary/20 text-brand-primaryDark dark:text-brand-primary font-bold text-xs flex items-center gap-1 transition-colors"
                             >
                               <ShieldCheck className="w-3.5 h-3.5" />
                               <span>آزمون فصل</span>
@@ -834,7 +834,7 @@ export default function UnitsPage({
                                 setSelectedUnitId(isExpanded ? null : u.unitId);
                                 setShowUnitTools(false);
                               }}
-                              className="flex items-center gap-3 text-right min-w-0 flex-1"
+                              className="min-h-[44px] flex items-center gap-3 text-right min-w-0 flex-1"
                             >
                               <div
                                 className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-xs shrink-0 transition-colors ${
@@ -941,7 +941,7 @@ export default function UnitsPage({
                                           key={s}
                                           type="button"
                                           onClick={() => onStartStage(u.unitId, s)}
-                                          className={`p-2.5 rounded-2xl border text-right flex items-center gap-2 transition-all active:scale-[0.98] ${
+                                          className={`min-h-[44px] min-w-[44px] p-2.5 rounded-2xl border text-right flex items-center gap-2 transition-all active:scale-[0.98] ${
                                             passed
                                               ? "bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70 text-emerald-800 dark:text-emerald-300"
                                               : isActive
@@ -988,7 +988,7 @@ export default function UnitsPage({
                                 <button
                                   type="button"
                                   onClick={() => setShowUnitTools((v) => !v)}
-                                  className="w-full flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 py-1 transition-colors"
+                                  className="min-h-[44px] w-full flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 py-1 transition-colors"
                                 >
                                   <span>ابزارهای بیشتر این واحد</span>
                                   <ChevronDown className={`w-4 h-4 transition-transform ${showUnitTools ? "rotate-180" : ""}`} />
@@ -999,7 +999,7 @@ export default function UnitsPage({
                                     <button
                                       type="button"
                                       onClick={() => setTasmiUnit(u)}
-                                      className="p-2.5 rounded-xl bg-sky-50/80 hover:bg-sky-100 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-800/60 text-sky-800 dark:text-sky-300 text-xs font-bold flex items-center gap-2 transition-colors"
+                                      className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-sky-50/80 hover:bg-sky-100 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-800/60 text-sky-800 dark:text-sky-300 text-xs font-bold flex items-center gap-2 transition-colors"
                                     >
                                       <Mic className="w-3.5 h-3.5 shrink-0" />
                                       <span>ازبرخوانی از حفظ</span>
@@ -1008,7 +1008,7 @@ export default function UnitsPage({
                                       <button
                                         type="button"
                                         onClick={() => onStartDrill(u.unitId)}
-                                        className="p-2.5 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-800 dark:text-indigo-300 text-xs font-bold flex items-center gap-2 transition-colors"
+                                        className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-800 dark:text-indigo-300 text-xs font-bold flex items-center gap-2 transition-colors"
                                       >
                                         <GitCompare className="w-3.5 h-3.5 shrink-0" />
                                         <span>اتصال آیات</span>
@@ -1018,7 +1018,7 @@ export default function UnitsPage({
                                       <button
                                         type="button"
                                         onClick={() => setPrescreenUnitId(u.unitId)}
-                                        className="p-2.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 transition-colors"
+                                        className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 transition-colors"
                                       >
                                         <Layers className="w-3.5 h-3.5 shrink-0" />
                                         <span>واژه‌های بلدشده</span>
@@ -1029,7 +1029,7 @@ export default function UnitsPage({
                                         type="button"
                                         disabled={hasUnitQuestions && (unitQuestionCounts[u.unitId] ?? 0) < TESTOUT_MIN_QUESTIONS}
                                         onClick={() => setTestOutModalUnitId(u.unitId)}
-                                        className="p-2.5 rounded-xl bg-violet-50/80 hover:bg-violet-100 dark:bg-violet-950/40 border border-violet-200/80 dark:border-violet-800/60 text-violet-800 dark:text-violet-300 text-xs font-bold flex items-center gap-2 transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
+                                        className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-violet-50/80 hover:bg-violet-100 dark:bg-violet-950/40 border border-violet-200/80 dark:border-violet-800/60 text-violet-800 dark:text-violet-300 text-xs font-bold flex items-center gap-2 transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
                                       >
                                         <Zap className="w-3.5 h-3.5 shrink-0" />
                                         <span>آزمون میانبر</span>
@@ -1112,14 +1112,14 @@ export default function UnitsPage({
                   setTestOutModalUnitId(null);
                   onStartTestOut(uid);
                 }}
-                className="flex-1 py-2.5 px-3 rounded-2xl bg-violet-600 hover:bg-violet-700 border-b-4 border-violet-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-xs transition-all"
+                className="min-h-[44px] flex-1 py-2.5 px-3 rounded-2xl bg-violet-600 hover:bg-violet-700 border-b-4 border-violet-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-xs transition-all"
               >
                 شروع آزمون میانبر
               </button>
               <button
                 type="button"
                 onClick={() => setTestOutModalUnitId(null)}
-                className="flex-1 py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs"
+                className="min-h-[44px] flex-1 py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs"
               >
                 انصراف
               </button>

@@ -157,7 +157,7 @@ export default function StoryOrderGame({ chapter, onClose }: Props) {
                       type="button"
                       onClick={() => toggleItem(ev)}
                       disabled={result !== null}
-                      className={`w-full text-right p-3.5 rounded-2xl border-2 transition-all flex items-start gap-3 ${
+                      className={`min-h-[44px] w-full text-right p-3.5 rounded-2xl border-2 transition-all flex items-start gap-3 ${
                         isRightPos
                           ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40"
                           : isWrongPos
@@ -219,7 +219,7 @@ export default function StoryOrderGame({ chapter, onClose }: Props) {
                     type="button"
                     disabled={submitting || selected.length !== correctEvents.length || correctEvents.length === 0}
                     onClick={() => void handleCheck()}
-                    className="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm disabled:opacity-40 hover:bg-emerald-700 transition-colors"
+                    className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm disabled:opacity-40 hover:bg-emerald-700 transition-colors"
                   >
                     {submitting ? "در حال بررسی..." : "بررسی"}
                   </button>
@@ -227,7 +227,7 @@ export default function StoryOrderGame({ chapter, onClose }: Props) {
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition-colors"
+                    className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition-colors"
                   >
                     بستن
                   </button>

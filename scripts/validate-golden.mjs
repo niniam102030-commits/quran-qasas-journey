@@ -598,7 +598,7 @@ export async function validateGoldenData(golden, input, options = {}) {
           "الی", "والی",
         ]);
         const RE_FORBIDDEN_PLAIN_ROT =
-          /(?:از پسِ|پس ازِ|از جنسِ|از جانبِ|در موردِ|از مسیرِ|از درونِ|از میانِ|از میان\b|از جمله|در نهی از|به پیشگاه|از خودشان|برایشان است|و برایشان است|پیشاپیش|از سوی خود)/;
+          /(?:از پسِ|پس ازِ|از جنسِ|از جانبِ|در موردِ|از مسیرِ|از درونِ|از میانِ|از میان|از جمله|در نهی از|به پیشگاه|از خودشان|برایشان است|و برایشان است|پیشاپیش|از سوی خود)/;
         if (PREPOSITION_PRON_ROT_WORDS.has(arNorm) && RE_FORBIDDEN_PLAIN_ROT.test(gloss)) {
           errors.push(`${w.id} (${w.ar}): forbidden non-parenthetical rotation in gloss '${gloss}'`);
         }

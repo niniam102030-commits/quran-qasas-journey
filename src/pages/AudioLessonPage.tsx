@@ -298,7 +298,7 @@ export default function AudioLessonPage({ onExit }: Props) {
         <button
           type="button"
           onClick={handleExit}
-          className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10"
+          className="min-h-[44px] min-w-[44px] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10"
           title="بازگشت"
         >
           <ArrowRight className="w-5 h-5" />
@@ -321,7 +321,7 @@ export default function AudioLessonPage({ onExit }: Props) {
               <button
                 type="button"
                 onClick={() => setMode("verses")}
-                className={`py-2 rounded-xl border-2 text-xs font-black transition-all ${
+                className={`min-h-[44px] py-2 rounded-xl border-2 text-xs font-black transition-all ${
                   mode === "verses"
                     ? "bg-brand-primary border-brand-primaryDark text-white"
                     : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border dark:border-lapis-border"
@@ -333,7 +333,7 @@ export default function AudioLessonPage({ onExit }: Props) {
                 type="button"
                 disabled={halfUnits.length === 0}
                 onClick={() => setMode("halves")}
-                className={`py-2 rounded-xl border-2 text-xs font-black transition-all disabled:opacity-45 disabled:cursor-not-allowed ${
+                className={`min-h-[44px] py-2 rounded-xl border-2 text-xs font-black transition-all disabled:opacity-45 disabled:cursor-not-allowed ${
                   mode === "halves"
                     ? "bg-brand-primary border-brand-primaryDark text-white"
                     : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border dark:border-lapis-border"
@@ -371,7 +371,7 @@ export default function AudioLessonPage({ onExit }: Props) {
                     key={n}
                     type="button"
                     onClick={() => setCount(n)}
-                    className={`py-2 rounded-xl border-2 text-xs font-black transition-all ${
+                    className={`min-h-[44px] py-2 rounded-xl border-2 text-xs font-black transition-all ${
                       count === n
                         ? "bg-brand-primary border-brand-primaryDark text-white"
                         : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border dark:border-lapis-border"
@@ -453,7 +453,7 @@ export default function AudioLessonPage({ onExit }: Props) {
                     key={opt.val}
                     type="button"
                     onClick={() => setPauseScale(opt.val)}
-                    className={`py-2 px-1 rounded-xl border-2 text-[11px] font-bold transition-all ${
+                    className={`min-h-[44px] py-2 px-1 rounded-xl border-2 text-[11px] font-bold transition-all ${
                       pauseScale === opt.val
                         ? "bg-brand-primary border-brand-primaryDark text-white"
                         : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border dark:border-lapis-border"
@@ -469,7 +469,7 @@ export default function AudioLessonPage({ onExit }: Props) {
               type="button"
               disabled={!verseNums.length || (mode === "halves" && !halfUnits.length)}
               onClick={() => void handleStart()}
-              className="w-full py-3.5 rounded-2xl bg-brand-primary hover:brightness-105 text-white font-black text-sm shadow-md disabled:opacity-40"
+              className="min-h-[44px] w-full py-3.5 rounded-2xl bg-brand-primary hover:brightness-105 text-white font-black text-sm shadow-md disabled:opacity-40"
             >
               شروع درس شنیداری
             </button>
@@ -489,7 +489,7 @@ export default function AudioLessonPage({ onExit }: Props) {
             <button
               type="button"
               onClick={handleTogglePause}
-              className="w-28 h-28 mx-auto rounded-full bg-brand-primary text-white shadow-xl flex items-center justify-center active:scale-95 transition-transform"
+              className="min-h-[44px] w-28 h-28 mx-auto rounded-full bg-brand-primary text-white shadow-xl flex items-center justify-center active:scale-95 transition-transform"
               aria-label={isPaused ? "ادامه" : "توقف"}
             >
               {isPaused ? <Play className="w-12 h-12 fill-white" /> : <Pause className="w-12 h-12 fill-white" />}
@@ -500,7 +500,7 @@ export default function AudioLessonPage({ onExit }: Props) {
                 type="button"
                 disabled={currentIdx === 0}
                 onClick={() => void playAt(Math.max(0, currentIdx - 1), versesRef.current)}
-                className="flex-1 py-3 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border dark:border-lapis-border text-xs font-bold flex items-center justify-center gap-1 disabled:opacity-40"
+                className="min-h-[44px] flex-1 py-3 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border dark:border-lapis-border text-xs font-bold flex items-center justify-center gap-1 disabled:opacity-40"
               >
                 <ChevronRight className="w-4 h-4" />
                 <span>آیهٔ قبل</span>
@@ -508,7 +508,7 @@ export default function AudioLessonPage({ onExit }: Props) {
               <button
                 type="button"
                 onClick={() => void playAt(currentIdx + 1, versesRef.current)}
-                className="flex-1 py-3 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border dark:border-lapis-border text-xs font-bold flex items-center justify-center gap-1"
+                className="min-h-[44px] flex-1 py-3 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border dark:border-lapis-border text-xs font-bold flex items-center justify-center gap-1"
               >
                 <span>آیهٔ بعد</span>
                 <ChevronLeft className="w-4 h-4" />
@@ -518,7 +518,7 @@ export default function AudioLessonPage({ onExit }: Props) {
             <button
               type="button"
               onClick={handleExit}
-              className="w-full py-2.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-bold"
+              className="min-h-[44px] w-full py-2.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-bold"
             >
               پایان جلسه
             </button>
@@ -539,7 +539,7 @@ export default function AudioLessonPage({ onExit }: Props) {
                   setPhase("idle");
                   setStatusMsg("");
                 }}
-                className="flex-1 py-3 rounded-2xl bg-brand-primary text-white font-bold text-xs flex items-center justify-center gap-1"
+                className="min-h-[44px] flex-1 py-3 rounded-2xl bg-brand-primary text-white font-bold text-xs flex items-center justify-center gap-1"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>شروع دوباره</span>
@@ -547,7 +547,7 @@ export default function AudioLessonPage({ onExit }: Props) {
               <button
                 type="button"
                 onClick={handleExit}
-                className="flex-1 py-3 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border dark:border-lapis-border font-bold text-xs"
+                className="min-h-[44px] flex-1 py-3 rounded-2xl bg-termeh-bg dark:bg-lapis-bg border border-termeh-border dark:border-lapis-border font-bold text-xs"
               >
                 بازگشت
               </button>

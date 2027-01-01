@@ -153,7 +153,7 @@ export default function RecitationJudgePanel() {
             key={name}
             type="button"
             onClick={() => void update({ ...settings, profile: name, useCustom: false })}
-            className={`py-1.5 px-1 rounded-xl border font-black text-[11px] transition-colors ${
+            className={`min-h-[44px] py-1.5 px-1 rounded-xl border font-black text-[11px] transition-colors ${
               !settings.useCustom && settings.profile === name
                 ? "bg-rose-600 text-white border-rose-600"
                 : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200"
@@ -217,7 +217,7 @@ export default function RecitationJudgePanel() {
           <button
             type="button"
             onClick={() => void reload()}
-            className="text-[11px] font-bold text-violet-700 dark:text-violet-300 underline"
+            className="min-h-[44px] text-[11px] font-bold text-violet-700 dark:text-violet-300 underline"
           >
             تازه‌سازی
           </button>
@@ -260,7 +260,7 @@ export default function RecitationJudgePanel() {
         <button
           type="button"
           onClick={() => void handleExportCopy()}
-          className="py-2 px-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black text-[11px] flex items-center justify-center gap-1"
+          className="min-h-[44px] py-2 px-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black text-[11px] flex items-center justify-center gap-1"
         >
           <ClipboardCopy className="w-3.5 h-3.5" />
           <span>کپی خروجی تست</span>
@@ -268,7 +268,7 @@ export default function RecitationJudgePanel() {
         <button
           type="button"
           onClick={() => void handleExportDownload()}
-          className="py-2 px-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-black text-[11px] flex items-center justify-center gap-1"
+          className="min-h-[44px] py-2 px-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-black text-[11px] flex items-center justify-center gap-1"
         >
           <Download className="w-3.5 h-3.5" />
           <span>دانلود فایل تست</span>
@@ -276,7 +276,7 @@ export default function RecitationJudgePanel() {
         <button
           type="button"
           onClick={() => void handleExportShare()}
-          className="py-2 px-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-[11px] flex items-center justify-center gap-1"
+          className="min-h-[44px] py-2 px-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-[11px] flex items-center justify-center gap-1"
         >
           <Share2 className="w-3.5 h-3.5" />
           <span>ارسال فایل تست</span>
@@ -284,7 +284,7 @@ export default function RecitationJudgePanel() {
         <button
           type="button"
           onClick={() => void handleClear()}
-          className="py-2 px-2 rounded-xl bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-black text-[11px] flex items-center justify-center gap-1"
+          className="min-h-[44px] py-2 px-2 rounded-xl bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-black text-[11px] flex items-center justify-center gap-1"
         >
           <Trash2 className="w-3.5 h-3.5" />
           <span>پاک‌کردن دفتر</span>

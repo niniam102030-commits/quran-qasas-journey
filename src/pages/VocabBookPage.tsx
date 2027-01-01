@@ -199,7 +199,7 @@ export default function VocabBookPage({ onBack }: Props) {
           <button
             type="button"
             onClick={() => setFlashRevealed((r) => !r)}
-            className="w-full min-h-[16rem] p-6 rounded-3xl bg-termeh-card dark:bg-lapis-card border-2 border-termeh-border dark:border-lapis-border shadow-md flex flex-col items-center justify-center text-center gap-4 transition-all active:scale-[0.99]"
+            className="min-h-[44px] w-full min-h-[16rem] p-6 rounded-3xl bg-termeh-card dark:bg-lapis-card border-2 border-termeh-border dark:border-lapis-border shadow-md flex flex-col items-center justify-center text-center gap-4 transition-all active:scale-[0.99]"
           >
             <span className="quran-text text-3xl sm:text-4xl text-slate-900 dark:text-white">
               {formatQuranDisplay(card.ar)}
@@ -230,7 +230,7 @@ export default function VocabBookPage({ onBack }: Props) {
                 setFlashIdx((i) => Math.max(0, i - 1));
                 setFlashRevealed(false);
               }}
-              className="flex-1 py-3 rounded-2xl bg-termeh-card dark:bg-lapis-card border-2 border-termeh-border dark:border-lapis-border font-bold text-xs flex items-center justify-center gap-1 disabled:opacity-40"
+              className="min-h-[44px] flex-1 py-3 rounded-2xl bg-termeh-card dark:bg-lapis-card border-2 border-termeh-border dark:border-lapis-border font-bold text-xs flex items-center justify-center gap-1 disabled:opacity-40"
             >
               <ChevronRight className="w-4 h-4" />
               <span>قبلی</span>
@@ -242,7 +242,7 @@ export default function VocabBookPage({ onBack }: Props) {
                 setFlashIdx((i) => Math.min(filtered.length - 1, i + 1));
                 setFlashRevealed(false);
               }}
-              className="flex-1 py-3 rounded-2xl bg-brand-primary text-white font-bold text-xs flex items-center justify-center gap-1 disabled:opacity-40"
+              className="min-h-[44px] flex-1 py-3 rounded-2xl bg-brand-primary text-white font-bold text-xs flex items-center justify-center gap-1 disabled:opacity-40"
             >
               <span>بعدی</span>
               <ChevronLeft className="w-4 h-4" />
@@ -364,7 +364,7 @@ export default function VocabBookPage({ onBack }: Props) {
                           onClick={() => {
                             if (e.tipFa || e.trapFa) setExpandedId(isOpen ? null : e.wordId);
                           }}
-                          className={`w-full p-3 flex items-center justify-between gap-2 text-right ${
+                          className={`min-h-[44px] w-full p-3 flex items-center justify-between gap-2 text-right ${
                             e.tipFa || e.trapFa ? "cursor-pointer" : "cursor-default"
                           }`}
                         >

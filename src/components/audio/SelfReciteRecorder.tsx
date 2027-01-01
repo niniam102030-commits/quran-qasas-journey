@@ -1014,7 +1014,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
                         ? "خطا — این کلمه خوانده نشد یا آن ناحیه با متن همخوانی نداشت — اگر درست خواندید بزنید: درست خواندم"
                         : "نامشخص — اگر درست خواندید بزنید: درست خواندم"
                     }
-                    className={`px-2 py-0.5 rounded-xl border transition-all inline-flex items-center gap-1 ${colorClass} ${ringClass} ${
+                    className={`min-h-[44px] px-2 py-0.5 rounded-xl border transition-all inline-flex items-center gap-1 ${colorClass} ${ringClass} ${
                       canConfirm ? "cursor-pointer hover:brightness-95 active:scale-95" : "cursor-default"
                     }`}
                   >

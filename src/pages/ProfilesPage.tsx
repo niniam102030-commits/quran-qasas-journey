@@ -167,7 +167,7 @@ export default function ProfilesPage({ onBack }: Props) {
                           <button
                             type="button"
                             onClick={() => setDeleteStep({ id: p.id, step: 2 })}
-                            className="flex-1 py-2 px-3 rounded-xl bg-rose-600 text-white font-bold"
+                            className="min-h-[44px] flex-1 py-2 px-3 rounded-xl bg-rose-600 text-white font-bold"
                           >
                             ادامه حذف
                           </button>
@@ -175,7 +175,7 @@ export default function ProfilesPage({ onBack }: Props) {
                           <button
                             type="button"
                             onClick={() => void handleConfirmDelete(p.id)}
-                            className="flex-1 py-2 px-3 rounded-xl bg-rose-700 text-white font-black"
+                            className="min-h-[44px] flex-1 py-2 px-3 rounded-xl bg-rose-700 text-white font-black"
                           >
                             بله، برای همیشه حذف شود
                           </button>
@@ -183,7 +183,7 @@ export default function ProfilesPage({ onBack }: Props) {
                         <button
                           type="button"
                           onClick={() => setDeleteStep(null)}
-                          className="flex-1 py-2 px-3 rounded-xl bg-slate-200 dark:bg-slate-700 font-bold"
+                          className="min-h-[44px] flex-1 py-2 px-3 rounded-xl bg-slate-200 dark:bg-slate-700 font-bold"
                         >
                           انصراف
                         </button>

@@ -286,7 +286,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`segmented-pill ${
+                className={`min-h-[44px] segmented-pill ${
                   active
                     ? "bg-termeh-card dark:bg-lapis-card text-brand-primaryDark dark:text-brand-primary shadow-sm"
                     : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
@@ -332,7 +332,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                       key={vNum}
                       type="button"
                       onClick={() => setSelectedVerse(selectedVerse === vNum ? null : vNum)}
-                      className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-xl font-bold text-xs transition-all active:scale-95 ${
+                      className={`min-h-[44px] relative flex flex-col items-center justify-center py-2 px-1 rounded-xl font-bold text-xs transition-all active:scale-95 ${
                         selectedVerse === vNum ? "ring-2 ring-brand-primary" : ""
                       } ${
                         golden
@@ -363,7 +363,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                         <button
                           type="button"
                           onClick={() => onOpenMutashabihat(selectedVerse)}
-                          className="px-2.5 py-1 rounded-xl bg-amber-200/70 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 flex items-center gap-1 hover:bg-amber-200 transition-colors"
+                          className="min-h-[44px] px-2.5 py-1 rounded-xl bg-amber-200/70 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 flex items-center gap-1 hover:bg-amber-200 transition-colors"
                         >
                           <GitCompare className="w-3 h-3" />
                           <span>آیات مشابه</span>
@@ -372,7 +372,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                       <button
                         type="button"
                         onClick={() => setSelectedVerse(null)}
-                        className="text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 px-1"
+                        className="min-h-[44px] text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 px-1"
                       >
                         بستن
                       </button>
@@ -503,7 +503,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                           key={plant.unitId}
                           type="button"
                           onClick={() => onSelectUnit?.(plant.unitId)}
-                          className={`p-2 rounded-2xl border flex flex-col items-center justify-center gap-1 transition-all hover:scale-105 ${stageStyle} ${
+                          className={`min-h-[44px] min-w-[44px] p-2 rounded-2xl border flex flex-col items-center justify-center gap-1 transition-all hover:scale-105 ${stageStyle} ${
                             !plant.wilted && plant.stage >= 1 ? "garden-plant-active" : ""
                           }`}
                           title={`نیم‌صفحه ${toFarsiNum(idx + 1)} — مرحله رشد ${toFarsiNum(plant.stage)}${plant.wilted ? " (تشنهٔ مرور)" : ""}`}
@@ -699,7 +699,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                           setSelectedVerse(ng.verse);
                           setActiveTab("verses");
                         }}
-                        className="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-[11px] font-bold text-amber-900 dark:text-amber-200 hover:bg-amber-100 transition-colors"
+                        className="min-h-[44px] px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-[11px] font-bold text-amber-900 dark:text-amber-200 hover:bg-amber-100 transition-colors"
                       >
                         آیه {toFarsiNum(ng.verse)} ({toFarsiNum(ng.level3Count)}/۴)
                       </button>
@@ -749,7 +749,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                           <button
                             type="button"
                             onClick={() => onStartRemedial(c.tag)}
-                            className="px-2.5 py-1 rounded-xl bg-termeh-card dark:bg-lapis-card border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-bold hover:bg-rose-100/60 transition-colors"
+                            className="min-h-[44px] px-2.5 py-1 rounded-xl bg-termeh-card dark:bg-lapis-card border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-bold hover:bg-rose-100/60 transition-colors"
                           >
                             تمرین
                           </button>

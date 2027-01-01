@@ -211,7 +211,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
               useLearningStore.setState({ status: "idle", sessionType: "STAGE", examState: null, queue: [], lastResult: null });
               onExit();
             }}
-            className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-slate-500"
+            className="min-h-[44px] min-w-[44px] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-slate-500"
             title="انصراف و خروج"
           >
             <ChevronRight className="w-5 h-5" />
@@ -368,7 +368,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
                   useLearningStore.setState({ status: "idle", sessionType: "STAGE", examState: null });
                   onStartRemedial(tags.join(","));
                 }}
-                className="w-full py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center justify-center gap-2 transition-colors"
+                className="min-h-[44px] w-full py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs flex items-center justify-center gap-2 transition-colors"
               >
                 <Wrench className="w-4 h-4" />
                 <span>ساختن تمرین تقویتی از اشتباهات این آزمون</span>
@@ -416,7 +416,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
               onClick={() => {
                 useLearningStore.setState({ status: "idle", sessionType: "STAGE", examState: null, queue: [] });
               }}
-              className="flex-1 py-3 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 font-black text-xs"
+              className="min-h-[44px] flex-1 py-3 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 font-black text-xs"
             >
               فهرست کارنامه‌ها
             </button>
@@ -426,7 +426,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
                 useLearningStore.setState({ status: "idle", sessionType: "STAGE", examState: null, queue: [] });
                 onExit();
               }}
-              className="flex-1 py-3 px-4 rounded-2xl bg-[#b37e3d] hover:bg-[#9d6b2f] text-white font-black text-xs"
+              className="min-h-[44px] flex-1 py-3 px-4 rounded-2xl bg-[#b37e3d] hover:bg-[#9d6b2f] text-white font-black text-xs"
             >
               بازگشت به نقشه
             </button>
@@ -444,7 +444,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
           <button
             type="button"
             onClick={onExit}
-            className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5"
+            className="min-h-[44px] min-w-[44px] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5"
             title="بازگشت"
           >
             <ChevronRight className="w-6 h-6" />
@@ -485,7 +485,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
                 key={opt.id}
                 type="button"
                 onClick={() => setScopeType(opt.id)}
-                className={`p-3 rounded-2xl border-2 font-black transition-all ${
+                className={`min-h-[44px] p-3 rounded-2xl border-2 font-black transition-all ${
                   scopeType === opt.id
                     ? "bg-teal-50 dark:bg-teal-950/50 border-[#00A896] text-[#028090] dark:text-teal-300"
                     : "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
@@ -533,7 +533,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
             type="button"
             onClick={() => void handleLaunch()}
             disabled={scopeType === "unit" && units.length === 0}
-            className="w-full py-3.5 px-5 rounded-2xl bg-[#00A896] hover:bg-[#028090] text-white font-black text-sm flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-50"
+            className="min-h-[44px] w-full py-3.5 px-5 rounded-2xl bg-[#00A896] hover:bg-[#028090] text-white font-black text-sm flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-50"
           >
             <Play className="w-4 h-4 fill-white" />
             <span>شروع آزمون تخصصی</span>
@@ -625,7 +625,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
                         <button
                           type="button"
                           onClick={() => onStartRemedial(tags.join(","))}
-                          className="py-1.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-bold text-[11px] inline-flex items-center gap-1.5"
+                          className="min-h-[44px] py-1.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-bold text-[11px] inline-flex items-center gap-1.5"
                         >
                           <Wrench className="w-3.5 h-3.5" />
                           <span>ساختن تمرین تقویتی از اشتباهات این آزمون</span>

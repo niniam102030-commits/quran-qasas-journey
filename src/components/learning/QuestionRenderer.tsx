@@ -533,7 +533,7 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
                   playSfx("snap-click");
                   handleChoiceSelect(o.id);
                 }}
-                className={`w-full rounded-2xl p-4 text-right transition-all duration-150 border-2 border-b-[3px] active:border-b-2 active:translate-y-[1px] active:scale-[0.985] flex items-center justify-between gap-3 min-h-[3.75rem] ${
+                className={`min-h-[44px] w-full rounded-2xl p-4 text-right transition-all duration-150 border-2 border-b-[3px] active:border-b-2 active:translate-y-[1px] active:scale-[0.985] flex items-center justify-between gap-3 min-h-[3.75rem] ${
                   isEliminated
                     ? "opacity-35 line-through border-dashed border-b-2 border-slate-300 dark:border-slate-700 bg-slate-100/50 dark:bg-slate-900/40 cursor-not-allowed"
                     : isWrong
@@ -621,7 +621,7 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
               }}
               disabled={hint}
               aria-expanded={hint}
-              className="text-xs flex items-center gap-1.5 py-1.5 px-3 rounded-xl text-amber-800 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-950/30 hover:bg-amber-100/80 dark:hover:bg-amber-950/50 disabled:opacity-60 transition-colors"
+              className="min-h-[44px] text-xs flex items-center gap-1.5 py-1.5 px-3 rounded-xl text-amber-800 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-950/30 hover:bg-amber-100/80 dark:hover:bg-amber-950/50 disabled:opacity-60 transition-colors"
             >
               <HelpCircle className="w-4 h-4" />
               <span>{hint ? "راهنما فعال شد" : "راهنمای هوشمند"}</span>
@@ -786,7 +786,7 @@ function MatchView({
                 aria-pressed={isSelected}
                 disabled={locked || isUsed}
                 onClick={() => pickItem("left", l.id)}
-                className={`w-full h-full flex items-center justify-center p-3 rounded-2xl border-2 text-center transition-all ${
+                className={`min-h-[44px] w-full h-full flex items-center justify-center p-3 rounded-2xl border-2 text-center transition-all ${
                   isWrongFlashL
                     ? "border-rose-500 bg-rose-100 dark:bg-rose-950/50 ring-2 ring-rose-400 animate-pulse"
                     : isMatchedFlashL
@@ -831,7 +831,7 @@ function MatchView({
                 aria-pressed={isSelected}
                 disabled={locked || isUsed}
                 onClick={() => pickItem("right", r.id)}
-                className={`w-full h-full flex items-center justify-center p-3 rounded-2xl border-2 text-center transition-all ${
+                className={`min-h-[44px] w-full h-full flex items-center justify-center p-3 rounded-2xl border-2 text-center transition-all ${
                   isWrongFlashR
                     ? "border-rose-500 bg-rose-100 dark:bg-rose-950/50 ring-2 ring-rose-400 animate-pulse"
                     : isMatchedFlashR
@@ -870,7 +870,7 @@ function MatchView({
               if (matchedFlashTimerRef.current) window.clearTimeout(matchedFlashTimerRef.current);
               markChanged();
             }}
-            className="text-xs text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 flex items-center gap-1 py-1 px-3 rounded-lg hover:bg-black/5"
+            className="min-h-[44px] text-xs text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 flex items-center gap-1 py-1 px-3 rounded-lg hover:bg-black/5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>پاک‌کردن جفت‌ها و چیدن دوباره</span>
@@ -1021,7 +1021,7 @@ function OrderView({
                   disabled={locked}
                   onClick={() => removePicked(id)}
                   title="حذف از ترتیب"
-                  className="px-1 active:scale-95 transition-transform"
+                  className="min-h-[44px] px-1 active:scale-95 transition-transform"
                 >
                   {label(item, rangeLabels, arStyle)}
                 </button>
@@ -1052,7 +1052,7 @@ function OrderView({
                 key={b.id}
                 disabled={locked}
                 onClick={() => addPicked(b.id)}
-                className={`py-2.5 px-3.5 rounded-2xl border-2 shadow-sm active:scale-95 transition-all ${
+                className={`min-h-[44px] py-2.5 px-3.5 rounded-2xl border-2 shadow-sm active:scale-95 transition-all ${
                   isHinted
                     ? "bg-amber-50 dark:bg-amber-950/50 border-amber-500 ring-2 ring-amber-300 dark:ring-amber-700"
                     : "bg-white dark:bg-[#1e2738] border-slate-200 dark:border-slate-700 hover:border-amber-400"
@@ -1071,7 +1071,7 @@ function OrderView({
               setPicked([]);
               markChanged();
             }}
-            className="text-xs text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 flex items-center gap-1 py-1 px-3 rounded-lg hover:bg-black/5"
+            className="min-h-[44px] text-xs text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 flex items-center gap-1 py-1 px-3 rounded-lg hover:bg-black/5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>پاک‌کردن و چیدن دوباره</span>
@@ -1083,7 +1083,7 @@ function OrderView({
       <button
         disabled={!canSubmit}
         onClick={() => onDone(picked)}
-        className="w-full py-3.5 px-6 rounded-2xl font-bold text-white bg-[#b37e3d] hover:bg-[#9d6b2f] disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-amber-900/10 active:scale-[0.99] transition-all"
+        className="min-h-[44px] w-full py-3.5 px-6 rounded-2xl font-bold text-white bg-[#b37e3d] hover:bg-[#9d6b2f] disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-amber-900/10 active:scale-[0.99] transition-all"
       >
         {expectedCount > 0 && picked.length < expectedCount
           ? `بررسی ترتیب (${toFarsiNum(picked.length)} از ${toFarsiNum(expectedCount)} بخش)`
@@ -1268,7 +1268,7 @@ function ClozeView({
         key={g}
         disabled={locked}
         onClick={() => (filledId ? clearGap(g) : setActiveGap(g))}
-        className={`${inline ? "inline-flex mx-1 align-middle" : "flex"} min-w-[4.5rem] py-1.5 px-3 rounded-2xl border-2 transition-all items-center justify-center ${gapTone}`}
+        className={`min-h-[44px] ${inline ? "inline-flex mx-1 align-middle" : "flex"} min-w-[4.5rem] py-1.5 px-3 rounded-2xl border-2 transition-all items-center justify-center ${gapTone}`}
       >
         {item ? (
           label(item, rangeLabels, arStyle)
@@ -1362,7 +1362,7 @@ function ClozeView({
                 key={b.id}
                 disabled={locked || !activeGap}
                 onClick={() => place(b.id)}
-                className={`py-2.5 px-3.5 rounded-2xl border-2 shadow-sm active:scale-95 transition-all ${
+                className={`min-h-[44px] py-2.5 px-3.5 rounded-2xl border-2 shadow-sm active:scale-95 transition-all ${
                   isHinted
                     ? "bg-amber-50 dark:bg-amber-950/50 border-amber-500 ring-2 ring-amber-300 dark:ring-amber-700"
                     : "bg-white dark:bg-[#1e2738] border-slate-200 dark:border-slate-700 hover:border-amber-400"

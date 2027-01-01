@@ -2152,7 +2152,7 @@
       "ar": "لَهُم",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای آنان (مثَل بزن)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2314,7 +2314,7 @@
       "ar": "إِلَيْكُم",
       "arNorm": "الیکم",
       "gloss": "به‌سوی شما",
-      "meaningFa": "برای شما",
+      "meaningFa": "به سوی شما (فرستاده شده‌ایم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2524,7 +2524,7 @@
       "ar": "إِلَيْكُمْ",
       "arNorm": "الیکم",
       "gloss": "به‌سوی شما",
-      "meaningFa": "برای شما",
+      "meaningFa": "به سوی شما (بی‌گمان مرسلیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2688,7 +2688,7 @@
       "ar": "مِّنَّا",
       "arNorm": "منا",
       "gloss": "از ما",
-      "meaningFa": "از سوی ما",
+      "meaningFa": "از جانب ما (عذاب)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3946,7 +3946,7 @@
       "ar": "لَّهُمُ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای آنان (نشانهٔ زمین مرده)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4358,7 +4358,7 @@
       "ar": "لَّهُمُ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای آنان (نشانهٔ شب)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4390,7 +4390,7 @@
       "ar": "مِنْهُ",
       "arNorm": "منه",
       "gloss": "از آن",
-      "meaningFa": "از شب",
+      "meaningFa": "از آن شب (روز را برمی‌کنیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4470,7 +4470,7 @@
       "ar": "لَّهَا ۚ",
       "arNorm": "لها",
       "gloss": "برایش",
-      "meaningFa": "مختص به آن",
+      "meaningFa": "برای خورشید (قرارگاه)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4622,7 +4622,7 @@
       "ar": "لَهَآ",
       "arNorm": "لها",
       "gloss": "برایش",
-      "meaningFa": "مختص به آن",
+      "meaningFa": "برای خورشید (سزاوار نیست)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4754,7 +4754,7 @@
       "ar": "لَّهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای آنان (نشانهٔ کشتی)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4836,7 +4836,7 @@
       "ar": "لَهُم",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای آنان (مرکب‌هایی آفریدیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4938,7 +4938,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای آنان (فریادرسی نیست)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4998,7 +4998,7 @@
       "ar": "مِّنَّا",
       "arNorm": "منا",
       "gloss": "از ما",
-      "meaningFa": "از سوی ما",
+      "meaningFa": "از جانب ما (رحمت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5058,7 +5058,7 @@
       "ar": "لَهُمُ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "به آنان (گفته شود)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5278,7 +5278,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "به آنان (گفته شود انفاق کنید)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6302,7 +6302,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای بهشتیان (میوه هست)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6332,7 +6332,7 @@
       "ar": "وَلَهُم",
       "arNorm": "ولهم",
       "gloss": "و برای آنان",
-      "meaningFa": "واو + برای ایشان",
+      "meaningFa": "و برای بهشتیان (هر چه بخواهند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6474,7 +6474,7 @@
       "ar": "إِلَيْكُمْ",
       "arNorm": "الیکم",
       "gloss": "به‌سوی شما",
-      "meaningFa": "برای شما",
+      "meaningFa": "با شما (پیمان نبستم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6554,7 +6554,7 @@
       "ar": "لَكُمْ",
       "arNorm": "لکم",
       "gloss": "برای شما",
-      "meaningFa": "نسبت به شما",
+      "meaningFa": "برای شما (دشمنی آشکار)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7242,7 +7242,7 @@
       "ar": "لَهُۥٓ ۚ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "سزاوار او",
+      "meaningFa": "برای پیامبر (سزاوار نیست)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7432,7 +7432,7 @@
       "ar": "لَهُم",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای آنان (چهارپایان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7492,7 +7492,7 @@
       "ar": "لَهَا",
       "arNorm": "لها",
       "gloss": "برایش",
-      "meaningFa": "مختص به آن",
+      "meaningFa": "بر آن چهارپایان (مالکند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7524,7 +7524,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای آنان (رامشان کردیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7574,7 +7574,7 @@
       "ar": "وَلَهُمْ",
       "arNorm": "ولهم",
       "gloss": "و برای آنان",
-      "meaningFa": "واو + برای ایشان",
+      "meaningFa": "و برای آنان (سودهایی هست)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7744,7 +7744,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "برایشان",
+      "meaningFa": "برای بت‌ها (سپاهی حاضر)",
       "hard": false,
       "rootAr": "-"
     },
@@ -8206,7 +8206,7 @@
       "ar": "لَكُم",
       "arNorm": "لکم",
       "gloss": "برای شما",
-      "meaningFa": "نسبت به شما",
+      "meaningFa": "برای شما (آتش پدید آورد)",
       "hard": false,
       "rootAr": "-"
     },
@@ -8276,7 +8276,7 @@
       "ar": "مِّنْهُ",
       "arNorm": "منه",
       "gloss": "از آن",
-      "meaningFa": "از شب",
+      "meaningFa": "از آن درخت سبز (آتش می‌افروزید)",
       "hard": false,
       "rootAr": "-"
     },
@@ -8506,7 +8506,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "سزاوار او",
+      "meaningFa": "به آن چیز (بگوید باش)",
       "hard": false,
       "rootAr": "-"
     },

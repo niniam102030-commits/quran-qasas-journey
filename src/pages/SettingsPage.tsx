@@ -373,7 +373,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 <button
                   type="button"
                   onClick={() => handleAppThemeChange("default")}
-                  className={`p-3 rounded-2xl border text-right transition-all flex flex-col gap-2 ${
+                  className={`min-h-[44px] p-3 rounded-2xl border text-right transition-all flex flex-col gap-2 ${
                     appTheme === "default"
                       ? "border-brand-primary bg-brand-primary/10"
                       : "border-termeh-border/80 dark:border-lapis-border/70 bg-termeh-bg/60 dark:bg-lapis-bg/60 hover:border-brand-primary/50"
@@ -401,7 +401,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 <button
                   type="button"
                   onClick={() => handleAppThemeChange("rose")}
-                  className={`p-3 rounded-2xl border text-right transition-all flex flex-col gap-2 ${
+                  className={`min-h-[44px] p-3 rounded-2xl border text-right transition-all flex flex-col gap-2 ${
                     appTheme === "rose"
                       ? "border-brand-primary bg-brand-primary/10"
                       : "border-termeh-border/80 dark:border-lapis-border/70 bg-termeh-bg/60 dark:bg-lapis-bg/60 hover:border-brand-primary/50"
@@ -512,7 +512,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                       key={opt.id}
                       type="button"
                       onClick={() => setMushafTheme(opt.id)}
-                      className={`p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 ${
+                      className={`min-h-[44px] min-w-[44px] p-2.5 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 ${
                         active
                           ? "border-brand-primary bg-brand-primary/10"
                           : "border-termeh-border/80 dark:border-lapis-border/70 bg-termeh-bg/60 dark:bg-lapis-bg/60"
@@ -562,7 +562,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                         type="button"
                         onClick={() => void handleSelectMushafFont(f.id)}
                         disabled={isBusy}
-                        className="flex-1 text-right min-w-0"
+                        className="min-h-[44px] flex-1 text-right min-w-0"
                       >
                         <div className="font-bold text-slate-800 dark:text-slate-100 truncate flex items-center gap-1.5">
                           {isSelected && <Check className="w-3.5 h-3.5 text-brand-primary shrink-0" />}
@@ -595,7 +595,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                             type="button"
                             onClick={() => void handleSelectMushafFont(f.id)}
                             disabled={isBusy}
-                            className="px-2.5 py-1 rounded-xl bg-brand-primary text-white text-[10px] font-bold flex items-center gap-1 hover:brightness-105 disabled:opacity-50"
+                            className="min-h-[44px] px-2.5 py-1 rounded-xl bg-brand-primary text-white text-[10px] font-bold flex items-center gap-1 hover:brightness-105 disabled:opacity-50"
                           >
                             {isBusy ? (
                               <Loader2 className="w-3 h-3 animate-spin" />
@@ -638,7 +638,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 <button
                   type="button"
                   onClick={onOpenSurahs}
-                  className="py-1.5 px-3 rounded-xl bg-amber-500/12 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold text-xs shrink-0 transition-colors"
+                  className="min-h-[44px] py-1.5 px-3 rounded-xl bg-amber-500/12 hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold text-xs shrink-0 transition-colors"
                 >
                   تغییر سوره
                 </button>
@@ -665,7 +665,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                         next[g.id] = !active;
                         if (hasAnyCoreGoal(next)) setGoals(next);
                       }}
-                      className={`w-full p-2.5 rounded-2xl border transition-all flex items-center gap-3 ${
+                      className={`min-h-[44px] min-w-[44px] w-full p-2.5 rounded-2xl border transition-all flex items-center gap-3 ${
                         active
                           ? "bg-brand-primary/10 border-brand-primary/60"
                           : "bg-termeh-bg/60 dark:bg-lapis-bg/60 border-termeh-border/70 dark:border-lapis-border/60"
@@ -701,7 +701,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                       key={mode.id}
                       type="button"
                       onClick={() => handlePaceModeChange(mode.id)}
-                      className={`segmented-pill ${
+                      className={`min-h-[44px] segmented-pill ${
                         active
                           ? "bg-termeh-card dark:bg-lapis-card text-brand-primaryDark dark:text-brand-primary shadow-sm"
                           : "text-slate-600 dark:text-slate-300"
@@ -904,7 +904,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 <button
                   type="button"
                   onClick={onOpenProfiles}
-                  className="py-1.5 px-3 rounded-xl bg-brand-primary/12 hover:bg-brand-primary/20 text-brand-primaryDark dark:text-brand-primary font-bold text-xs flex items-center gap-1.5 shrink-0 transition-colors"
+                  className="min-h-[44px] py-1.5 px-3 rounded-xl bg-brand-primary/12 hover:bg-brand-primary/20 text-brand-primaryDark dark:text-brand-primary font-bold text-xs flex items-center gap-1.5 shrink-0 transition-colors"
                 >
                   <Users className="w-3.5 h-3.5" />
                   <span>تغییر</span>
@@ -923,7 +923,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 <button
                   type="button"
                   onClick={handleExportBackup}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 text-amber-900 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+                  className="min-h-[44px] flex-1 py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 text-amber-900 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
                 >
                   <Download className="w-4 h-4" />
                   <span>خروجی پشتیبان</span>
@@ -949,7 +949,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 <button
                   type="button"
                   onClick={() => setShowResetConfirm(true)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+                  className="min-h-[44px] w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>ریست کردن کل پیشرفت یادگیری</span>
@@ -964,14 +964,14 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                     <button
                       type="button"
                       onClick={handleResetProgress}
-                      className="flex-1 py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition-colors"
+                      className="min-h-[44px] flex-1 py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition-colors"
                     >
                       بله، پاک شود
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowResetConfirm(false)}
-                      className="flex-1 py-2 px-3 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold transition-colors"
+                      className="min-h-[44px] flex-1 py-2 px-3 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold transition-colors"
                     >
                       انصراف
                     </button>
@@ -993,7 +993,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
           <button
             type="button"
             onClick={() => setShowAdvanced((v) => !v)}
-            className="w-full p-4 flex items-center justify-between gap-2 text-right hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+            className="min-h-[44px] w-full p-4 flex items-center justify-between gap-2 text-right hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
           >
             <div className="flex items-center gap-2 text-xs font-black text-slate-700 dark:text-slate-200">
               <Wrench className="w-4 h-4 text-slate-500" />
@@ -1025,7 +1025,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                     setFsrsResetNotice("زمان‌بندی مرور هوشمند به حالت پیش‌فرض بازگشت.");
                     setTimeout(() => setFsrsResetNotice(null), 3000);
                   }}
-                  className="w-full py-2 px-4 rounded-xl bg-termeh-bg hover:bg-black/5 dark:bg-lapis-bg dark:hover:bg-white/5 text-slate-800 dark:text-slate-200 border border-termeh-border dark:border-lapis-border font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+                  className="min-h-[44px] w-full py-2 px-4 rounded-xl bg-termeh-bg hover:bg-black/5 dark:bg-lapis-bg dark:hover:bg-white/5 text-slate-800 dark:text-slate-200 border border-termeh-border dark:border-lapis-border font-bold text-xs flex items-center justify-center gap-2 transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>بازگشت زمان‌بندی مرور به پیش‌فرض</span>
@@ -1127,7 +1127,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                               setSherpaProgress(null);
                             }
                           }}
-                          className="flex-1 py-2 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-bold flex items-center justify-center gap-2"
+                          className="min-h-[44px] flex-1 py-2 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-bold flex items-center justify-center gap-2"
                         >
                           <Download className="w-4 h-4" />
                           <span>دانلود بستهٔ تشخیص صدای آفلاین ({toFarsi(MODEL_SIZE_MB)} مگابایت)</span>
@@ -1141,7 +1141,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                             void appendEventLog("model_deleted");
                             setSherpaNotice("بستهٔ تشخیص صدای آفلاین از حافظه برنامه حذف شد.");
                           }}
-                          className="flex-1 py-2 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-bold flex items-center justify-center gap-2"
+                          className="min-h-[44px] flex-1 py-2 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-bold flex items-center justify-center gap-2"
                         >
                           <Trash2 className="w-4 h-4" />
                           <span>حذف بستهٔ تشخیص صدای آفلاین</span>
@@ -1167,7 +1167,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                   <button
                     type="button"
                     onClick={() => void handleJudgeLogCopy()}
-                    className="py-2 px-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs flex items-center justify-center gap-1"
+                    className="min-h-[44px] py-2 px-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs flex items-center justify-center gap-1"
                   >
                     <ClipboardCopy className="w-3.5 h-3.5" />
                     <span>کپی</span>
@@ -1175,7 +1175,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                   <button
                     type="button"
                     onClick={() => void handleJudgeLogDownload()}
-                    className="py-2 px-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1"
+                    className="min-h-[44px] py-2 px-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>دانلود</span>
@@ -1183,7 +1183,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                   <button
                     type="button"
                     onClick={() => void handleJudgeLogShare()}
-                    className="py-2 px-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs flex items-center justify-center gap-1"
+                    className="min-h-[44px] py-2 px-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs flex items-center justify-center gap-1"
                   >
                     <Share2 className="w-3.5 h-3.5" />
                     <span>ارسال</span>
@@ -1249,7 +1249,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                     <button
                       type="button"
                       onClick={onOpenDevTools}
-                      className="py-1.5 px-3 rounded-xl bg-violet-100 dark:bg-violet-950/60 text-violet-800 dark:text-violet-300 font-bold text-xs"
+                      className="min-h-[44px] py-1.5 px-3 rounded-xl bg-violet-100 dark:bg-violet-950/60 text-violet-800 dark:text-violet-300 font-bold text-xs"
                     >
                       پنل تست
                     </button>

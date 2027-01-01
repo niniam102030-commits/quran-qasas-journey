@@ -181,14 +181,14 @@ export default function AudioQuizPage({ onExit }: Props) {
                 setNoAudioToday(false);
                 setNoAudio(false);
               }}
-              className="flex-1 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-black text-sm"
+              className="min-h-[44px] flex-1 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-black text-sm"
             >
               الان می‌توانم گوش بدهم — شروع آزمون
             </button>
             <button
               type="button"
               onClick={onExit}
-              className="flex-1 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-sm"
+              className="min-h-[44px] flex-1 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-black text-sm"
             >
               بازگشت
             </button>
@@ -224,7 +224,7 @@ export default function AudioQuizPage({ onExit }: Props) {
             <button
               type="button"
               onClick={() => startNewQuiz(verses, mode)}
-              className="w-full py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 font-bold text-sm flex items-center justify-center gap-2"
+              className="min-h-[44px] w-full py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 font-bold text-sm flex items-center justify-center gap-2"
             >
               <RotateCcw className="w-4 h-4" />
               <span>آزمون صوتی جدید</span>
@@ -232,7 +232,7 @@ export default function AudioQuizPage({ onExit }: Props) {
             <button
               type="button"
               onClick={onExit}
-              className="w-full py-3 rounded-2xl bg-[#b37e3d] hover:bg-[#9d6b2f] text-white font-bold text-sm"
+              className="min-h-[44px] w-full py-3 rounded-2xl bg-[#b37e3d] hover:bg-[#9d6b2f] text-white font-bold text-sm"
             >
               بازگشت به برنامه
             </button>
@@ -254,7 +254,7 @@ export default function AudioQuizPage({ onExit }: Props) {
           <button
             type="button"
             onClick={onExit}
-            className="w-full py-3 rounded-2xl bg-brand-primary text-white font-bold text-sm"
+            className="min-h-[44px] w-full py-3 rounded-2xl bg-brand-primary text-white font-bold text-sm"
           >
             بازگشت
           </button>
@@ -273,7 +273,7 @@ export default function AudioQuizPage({ onExit }: Props) {
             <button
               type="button"
               onClick={onExit}
-              className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 shrink-0"
+              className="min-h-[44px] min-w-[44px] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 shrink-0"
               title="بازگشت"
             >
               <ArrowRight className="w-5 h-5" />
@@ -291,7 +291,7 @@ export default function AudioQuizPage({ onExit }: Props) {
               void addDeferredAudio("audioQuiz");
               onExit();
             }}
-            className="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-[11px] font-bold shrink-0"
+            className="min-h-[44px] px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-[11px] font-bold shrink-0"
           >
             بدون صوت
           </button>
@@ -301,7 +301,7 @@ export default function AudioQuizPage({ onExit }: Props) {
           <button
             type="button"
             onClick={() => handleModeSwitch("next_ayah")}
-            className={`flex-1 px-2.5 py-1.5 rounded-lg transition-colors ${
+            className={`min-h-[44px] flex-1 px-2.5 py-1.5 rounded-lg transition-colors ${
               mode === "next_ayah" ? "bg-termeh-card dark:bg-lapis-card text-amber-800 dark:text-amber-300 shadow-sm" : "text-slate-500"
             }`}
           >
@@ -311,7 +311,7 @@ export default function AudioQuizPage({ onExit }: Props) {
             <button
               type="button"
               onClick={() => handleModeSwitch("verse_number")}
-              className={`flex-1 px-2.5 py-1.5 rounded-lg transition-colors ${
+              className={`min-h-[44px] flex-1 px-2.5 py-1.5 rounded-lg transition-colors ${
                 mode === "verse_number" ? "bg-termeh-card dark:bg-lapis-card text-amber-800 dark:text-amber-300 shadow-sm" : "text-slate-500"
               }`}
             >
@@ -340,7 +340,7 @@ export default function AudioQuizPage({ onExit }: Props) {
             <button
               type="button"
               onClick={() => setShowText(true)}
-              className="text-xs text-amber-700 dark:text-amber-400 flex items-center gap-1 hover:underline"
+              className="min-h-[44px] text-xs text-amber-700 dark:text-amber-400 flex items-center gap-1 hover:underline"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>نمایش متن آیه پخش‌شده (کمکی)</span>
@@ -369,7 +369,7 @@ export default function AudioQuizPage({ onExit }: Props) {
                 type="button"
                 disabled={locked}
                 onClick={() => void handleSelectOption(opt.n)}
-                className={`w-full p-4 rounded-2xl border-2 text-right transition-all ${
+                className={`min-h-[44px] w-full p-4 rounded-2xl border-2 text-right transition-all ${
                   locked && isRight
                     ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500"
                     : locked && isChosen && !isRight
@@ -420,7 +420,7 @@ export default function AudioQuizPage({ onExit }: Props) {
             <button
               type="button"
               onClick={() => void handleNext()}
-              className={`py-2.5 px-6 rounded-2xl font-bold text-white text-sm ${
+              className={`min-h-[44px] py-2.5 px-6 rounded-2xl font-bold text-white text-sm ${
                 isCorrect ? "bg-emerald-600 hover:bg-emerald-700" : "bg-rose-600 hover:bg-rose-700"
               }`}
             >

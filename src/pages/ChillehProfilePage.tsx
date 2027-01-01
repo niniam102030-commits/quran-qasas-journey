@@ -245,7 +245,7 @@ export const ChillehProfilePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setStatusBanner(null)}
-              className="text-slate-500 hover:text-slate-800 dark:hover:text-white px-2"
+              className="min-h-[44px] text-slate-500 hover:text-slate-800 dark:hover:text-white px-2"
             >
               ✕
             </button>
@@ -348,7 +348,7 @@ export const ChillehProfilePage: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`segmented-pill ${
+                className={`min-h-[44px] segmented-pill ${
                   active
                     ? "bg-termeh-card dark:bg-lapis-card text-brand-primaryDark dark:text-brand-primary shadow-sm"
                     : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
@@ -589,7 +589,7 @@ export const ChillehProfilePage: React.FC = () => {
                       type="button"
                       onClick={() => void handleItemAction()}
                       disabled={item.id === "shield" && profile.chillehShieldActive}
-                      className={`shrink-0 py-2 px-3.5 rounded-xl text-xs font-extrabold transition-all ${
+                      className={`min-h-[44px] shrink-0 py-2 px-3.5 rounded-xl text-xs font-extrabold transition-all ${
                         isActive
                           ? "bg-emerald-600 text-white"
                           : isOwned
@@ -627,14 +627,14 @@ export const ChillehProfilePage: React.FC = () => {
                       setStatusBanner(res.message);
                       await loadProfileData();
                     }}
-                    className="flex-1 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold"
+                    className="min-h-[44px] flex-1 py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold"
                   >
                     تأیید و فعال‌سازی استراحت یک‌روزه
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmFreeze(false)}
-                    className="flex-1 py-2 px-3 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold"
+                    className="min-h-[44px] flex-1 py-2 px-3 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold"
                   >
                     انصراف
                   </button>
@@ -686,7 +686,7 @@ export const ChillehProfilePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void handleDownloadAllMenshawi()}
-                    className="flex-1 py-2.5 px-4 rounded-2xl bg-brand-primary hover:brightness-105 active:scale-[0.98] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                    className="min-h-[44px] flex-1 py-2.5 px-4 rounded-2xl bg-brand-primary hover:brightness-105 active:scale-[0.98] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
                   >
                     <Download className="w-4 h-4" />
                     <span>{audioStats.count === surahMeta.verseCount && surahMeta.verseCount > 0 ? `بررسی مجدد ${toFarsi(surahMeta.verseCount)} آیه` : `دانلود آفلاین کل ${toFarsi(surahMeta.verseCount)} آیه`}</span>
@@ -695,7 +695,7 @@ export const ChillehProfilePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCancelDownload}
-                    className="flex-1 py-2.5 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center justify-center gap-1.5"
+                    className="min-h-[44px] flex-1 py-2.5 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center justify-center gap-1.5"
                   >
                     <XCircle className="w-4 h-4" />
                     <span>توقف دانلود</span>
@@ -706,7 +706,7 @@ export const ChillehProfilePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void handleClearAudioCache()}
-                    className="py-2.5 px-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 font-bold text-xs flex items-center gap-1.5"
+                    className="min-h-[44px] py-2.5 px-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 font-bold text-xs flex items-center gap-1.5"
                   >
                     <Trash2 className="w-4 h-4" />
                     <span>حذف کش</span>

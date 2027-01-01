@@ -1844,7 +1844,7 @@
       "ar": "لَكُمْ",
       "arNorm": "لکم",
       "gloss": "برای شما",
-      "meaningFa": "دشمنِ شما",
+      "meaningFa": "برای شما (شیطان دشمن است)",
       "hard": false,
       "rootAr": "-"
     },
@@ -1976,7 +1976,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "دارند",
+      "meaningFa": "برای کافران (عذاب سخت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2046,7 +2046,7 @@
       "ar": "لَهُم",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "دارند",
+      "meaningFa": "برای مؤمنان صالح (آمرزش)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2268,7 +2268,7 @@
       "ar": "عَلَيْهِمْ",
       "arNorm": "علیهم",
       "gloss": "بر آنان",
-      "meaningFa": "برای ایشان",
+      "meaningFa": "بر آنان (از حسرت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2452,7 +2452,7 @@
       "ar": "بِهِ",
       "arNorm": "به",
       "gloss": "بدان",
-      "meaningFa": "به وسیلهٔ آن",
+      "meaningFa": "به وسیلهٔ آن باران (سرزمین)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2684,7 +2684,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "دارند",
+      "meaningFa": "برای بدکاران (عذاب سخت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3760,7 +3760,7 @@
       "ar": "لَكُمْ ۖ",
       "arNorm": "لکم",
       "gloss": "برای شما",
-      "meaningFa": "دشمنِ شما",
+      "meaningFa": "به شما (پاسخ نمی‌دهند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4182,7 +4182,7 @@
       "ar": "مِنْهُ",
       "arNorm": "منه",
       "gloss": "از آن",
-      "meaningFa": "از آن بار",
+      "meaningFa": "از آن بار گناه",
       "hard": false,
       "rootAr": "-"
     },
@@ -5138,7 +5138,7 @@
       "ar": "بِهِۦ",
       "arNorm": "به",
       "gloss": "بدان",
-      "meaningFa": "به وسیلهٔ آن",
+      "meaningFa": "به وسیلهٔ آن آب (میوه‌ها)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5946,7 +5946,7 @@
       "ar": "وَمِنْهُم",
       "arNorm": "ومنهم",
       "gloss": "و برخی از آنان",
-      "meaningFa": "و دسته‌ای از ایشان",
+      "meaningFa": "و گروهی میانه‌رو",
       "hard": false,
       "rootAr": "-"
     },
@@ -5968,7 +5968,7 @@
       "ar": "وَمِنْهُمْ",
       "arNorm": "ومنهم",
       "gloss": "و برخی از آنان",
-      "meaningFa": "و دسته‌ای از ایشان",
+      "meaningFa": "و گروهی پیشگام در نیکی",
       "hard": false,
       "rootAr": "-"
     },
@@ -6464,7 +6464,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "دارند",
+      "meaningFa": "برای کافران (آتش دوزخ)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6514,7 +6514,7 @@
       "ar": "عَلَيْهِمْ",
       "arNorm": "علیهم",
       "gloss": "بر آنان",
-      "meaningFa": "برای ایشان",
+      "meaningFa": "بر دوزخیان (حکم مرگ نمی‌شود)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6554,7 +6554,7 @@
       "ar": "عَنْهُم",
       "arNorm": "عنهم",
       "gloss": "از آنان",
-      "meaningFa": "برای ایشان",
+      "meaningFa": "از دوزخیان (کاسته نمی‌شود)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7360,7 +7360,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برای آنان",
-      "meaningFa": "دارند",
+      "meaningFa": "آیا برای شریکان سهمی هست",
       "hard": false,
       "rootAr": "-"
     },
@@ -7462,7 +7462,7 @@
       "ar": "مِّنْهُ ۚ",
       "arNorm": "منه",
       "gloss": "از آن",
-      "meaningFa": "از آن بار",
+      "meaningFa": "از آن کتاب (دلیلی روشن)",
       "hard": false,
       "rootAr": "-"
     },
