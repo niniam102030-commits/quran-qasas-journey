@@ -82,7 +82,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-33.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "9eb28ed72037bd43bfab735abc2479815ab2225da8a7ab4de3150bebfcb7b5ab",
+    "contentHash": "edc0eba237eae965773d2ab33eb89e5b3a911651a9f962c538d121d1efa70d45",
     "hasMergedContent": true
   },
   {
@@ -97,7 +97,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-34.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "ae2fcfda768bbd4e27a9271b4d02fb0831a594edc0e5dd17dd1c2292a3fb22b2",
+    "contentHash": "6dfa3930dd54ca4884df65618c924a4ad78f0328eba41fb42b98f385dc64f8dc",
     "hasMergedContent": true
   },
   {
@@ -112,7 +112,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-35.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "f3030d1bbc03a65979ad46c5d721c40eca4cc94aedff49e79c374bf4f796b247",
+    "contentHash": "5078999881e61638bbf65ab7544e97f2c1c138022e3f17d0f585839c9d41a171",
     "hasMergedContent": true
   },
   {
@@ -127,7 +127,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-36.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "31bedd771d843b9cf692bd3ea15652302410cc7a505fca0900c61f9ceb0a5928",
+    "contentHash": "1c0187cf23eba0f89ac8a54c1062bbe50c894be841a58ee68e214e096c60021a",
     "hasMergedContent": true
   },
   {
@@ -172,7 +172,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-39.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "7846fcde2ffb9a7d41368c16e9e31cd230f9eca4d9451d5f0544a87d899a380a",
+    "contentHash": "0b0ff2e8ac2dbd5c70ec0e3096bb004fd7a8d6cea90358c1aef387ed7b495785",
     "hasMergedContent": true
   },
   {
@@ -187,7 +187,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-40.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "c4721e3b7ba4b2c556c1a91f7604d02241340a949b5b8a96f7a39b7a4961805e",
+    "contentHash": "79ad68fdb2caa67efebb325610f1941d779ed0af7689c7e9a0442105c4d18495",
     "hasMergedContent": true
   },
   {
@@ -202,7 +202,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-41.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "d4b4105100bb58a8f351354eaa88a7cea41b9c0737fed3bc790a0e0fc6026a5b",
+    "contentHash": "7718bf4406c5974a95ec48136cd930117012198be9ec80f9a0666ada3757186b",
     "hasMergedContent": true
   },
   {
@@ -217,7 +217,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-42.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "78487573ffa57157fd375111a318aecfb5bd7c37d9063a919b32e696f5b0cf43",
+    "contentHash": "8056dd8c63a9c32ffbf1bb453e4fd206a9bec62bf545982580484dde021c5047",
     "hasMergedContent": true
   },
   {
@@ -247,7 +247,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-44.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "e8eee3803dcee67fb7f76186d7013f254694ee43c99fd874b64276fa99d572cf",
+    "contentHash": "b295092f83d1e9222ea61acd50ec7e1e9c2bc234974e626d9be49250d2134d32",
     "hasMergedContent": true
   },
   {
@@ -277,7 +277,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-46.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "9756a5c46499f24835cfd473b3b9bab07a371f98a68683b5aff9f51c9d019a2e",
+    "contentHash": "382c6ea4b5b6b36462396277364bda3dc0588dcf7302fe28677e21ab4004b957",
     "hasMergedContent": true
   },
   {
@@ -292,7 +292,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-47.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "1fc0d6b6642f6ac0a00630e8195e0e32052f1294cdbbcb5a6cd66f1b6479414b",
+    "contentHash": "e8b1108398b75d0cef995773ac407a5e9649347c35064a0347654dc61e00f076",
     "hasMergedContent": true
   }
 ]
