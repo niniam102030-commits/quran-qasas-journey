@@ -591,6 +591,17 @@ export async function validateGoldenData(golden, input, options = {}) {
         if (RE_FORBIDDEN_PAREN_ROT.test(gloss)) {
           errors.push(`${w.id} (${w.ar}): forbidden parenthetical rotation/label in gloss '${gloss}'`);
         }
+        const PREPOSITION_PRON_ROT_WORDS = new Set([
+          "من", "ومن", "فمن", "منا", "منه", "منها", "منهم", "منک", "منکم",
+          "عن", "عنه", "عنها", "عنهم", "عنک", "عنکم",
+          "له", "وله", "فله", "لها", "ولها", "لهم", "ولهم", "فلهم", "لک", "لکم", "لنا", "لی",
+          "الی", "والی",
+        ]);
+        const RE_FORBIDDEN_PLAIN_ROT =
+          /(?:از پسِ|پس ازِ|از جنسِ|از جانبِ|در موردِ|از مسیرِ|از درونِ|از میانِ|از میان\b|از جمله|در نهی از|به پیشگاه|از خودشان|برایشان است|و برایشان است|پیشاپیش|از سوی خود)/;
+        if (PREPOSITION_PRON_ROT_WORDS.has(arNorm) && RE_FORBIDDEN_PLAIN_ROT.test(gloss)) {
+          errors.push(`${w.id} (${w.ar}): forbidden non-parenthetical rotation in gloss '${gloss}'`);
+        }
         if (gloss.includes("تشدید")) {
           errors.push(`${w.id} (${w.ar}): forbidden 'تشدید' label in gloss '${gloss}'`);
         }
@@ -604,6 +615,11 @@ export async function validateGoldenData(golden, input, options = {}) {
           ["فی", "في", "من", "الی", "الي", "علی", "علي", "عن", "عند"].includes(prevNorm)
         ) {
           errors.push(`${w.id} (${w.ar}): noun after preposition '${wordsArr[idx - 1].ar}' cannot have object marker 'را' in '${gloss}'`);
+        }
+        const RE_BI_LI_PREP_WORD =
+          /^(?:وَ|فَ)?(?:بِ(?:هِ|هَا|هِم|هُم|هِمَا|كَ|كُم|نَا|ى|ٱل|هَ|ذَ|عِبَاد|ـَٔابَ)|لِ(?:ى|ىَ|هُ|هَا|هِم|هُم|كَ|كُم|نَا|رَبّ|ٱل|ـَٔ|لّ|أَ)|لَ(?:هُ|هَا|هُم|هِم|كَ|كُم|نَا))/;
+        if (w.pos !== "V" && /(\s|^)را(\s|$)/.test(gloss) && RE_BI_LI_PREP_WORD.test(arExact)) {
+          errors.push(`${w.id} (${w.ar}): word with بِـ/لِـ preposition cannot have object marker 'را' in '${gloss}'`);
         }
         if ((arNorm === "لو" || arNorm === "ولو" || arNorm === "فلو") && hasAny(gloss, ["ای کاش", "کاش"])) {
           errors.push(`${w.id} (${w.ar}): لَوْ/وَلَوْ/فَلَوْ cannot have wish gloss '${gloss}' (use 'اگر')`);
@@ -695,7 +711,21 @@ export async function validateGoldenData(golden, input, options = {}) {
   // هم‌معنایی واقعی برخی حروف (مانند «مِن» و «عَن» که هر دو صادقانه «از» معنا می‌شوند)
   // نباید با چرخش مصنوعی معنا پنهان شود؛ تولیدکنندهٔ سؤال رقیب هم‌base را حذف می‌کند.
   const isAllowedSharedGloss = (glossKey, arSet) => {
-    if (glossKey === "از" && [...arSet].every((w) => w === "من" || w === "عن")) return true;
+    const words = [...arSet];
+    if (glossKey === "از" && words.every((w) => w === "من" || w === "عن")) return true;
+    if (
+      (glossKey === "نه" || glossKey === "نه نفی" || glossKey === "نیست" || glossKey === "نیست نفی") &&
+      words.every((w) => w === "ما" || w === "لا" || w === "ان" || w === "لم")
+    ) {
+      return true;
+    }
+    if (
+      (glossKey === "و نه" || glossKey === "و نه نفی") &&
+      words.every((w) => w === "وما" || w === "ولا" || w === "ولم" || w === "وان")
+    ) {
+      return true;
+    }
+    if (glossKey === "اگر" && words.every((w) => w === "ان" || w === "لو")) return true;
     return false;
   };
 

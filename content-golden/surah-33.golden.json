@@ -3369,7 +3369,7 @@
       "unitId": "s33_u_p419b",
       "ar": "مَّا",
       "arNorm": "ما",
-      "gloss": "نبود جز",
+      "gloss": "نه (نفی)",
       "meaningFa": "مای نافیه همراه با «إِلَّا»",
       "hard": false,
       "rootAr": "-"
@@ -3985,8 +3985,8 @@
       "unitId": "s33_u_p420a",
       "ar": "يَنفَعَكُمُ",
       "arNorm": "ینفعکم",
-      "gloss": "سودتان نمی‌دهد",
-      "meaningFa": "بهره‌ای نمی‌رساند",
+      "gloss": "سودتان می‌دهد",
+      "meaningFa": "بهره‌ای می‌رساند (با لَن نفی می‌شود)",
       "hard": false,
       "rootAr": "ن ف ع"
     },
@@ -4187,7 +4187,7 @@
       "unitId": "s33_u_p420a",
       "ar": "إِنْ",
       "arNorm": "ان",
-      "gloss": "اگر (بخواهد)",
+      "gloss": "اگر",
       "meaningFa": "حرف شرط (اگر)",
       "hard": false,
       "rootAr": "-"
@@ -4287,8 +4287,8 @@
       "unitId": "s33_u_p420a",
       "ar": "لَهُم",
       "arNorm": "لهم",
-      "gloss": "برای خود",
-      "meaningFa": "برایشان",
+      "gloss": "برای آنان",
+      "meaningFa": "برای ایشان",
       "hard": false,
       "rootAr": "-"
     },
@@ -4951,8 +4951,8 @@
       "unitId": "s33_u_p420b",
       "ar": "لَوْ",
       "arNorm": "لو",
-      "gloss": "اگر (می‌شد)",
-      "meaningFa": "حرف تمنّی/امتناع",
+      "gloss": "اگر",
+      "meaningFa": "حرف شرط امتناعی (اگر باشند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6915,7 +6915,7 @@
       "unitId": "s33_u_p422a",
       "ar": "إِنِ",
       "arNorm": "ان",
-      "gloss": "اگر (تقوا)",
+      "gloss": "اگر",
       "meaningFa": "حرف شرط با کسرهٔ التقاء ساکنین",
       "hard": false,
       "rootAr": "-"
@@ -7705,8 +7705,8 @@
       "unitId": "s33_u_p422b",
       "ar": "لَهُم",
       "arNorm": "لهم",
-      "gloss": "برای خود",
-      "meaningFa": "برایشان",
+      "gloss": "برای آنان",
+      "meaningFa": "برای ایشان",
       "hard": false,
       "rootAr": "-"
     },
@@ -7865,8 +7865,8 @@
       "unitId": "s33_u_p423a",
       "ar": "لَهُمُ",
       "arNorm": "لهم",
-      "gloss": "برای خود",
-      "meaningFa": "برایشان",
+      "gloss": "برای آنان",
+      "meaningFa": "برای ایشان",
       "hard": false,
       "rootAr": "-"
     },
@@ -9283,8 +9283,8 @@
       "unitId": "s33_u_p424a",
       "ar": "لَهُمْ",
       "arNorm": "لهم",
-      "gloss": "برای خود",
-      "meaningFa": "برایشان",
+      "gloss": "برای آنان",
+      "meaningFa": "برای ایشان",
       "hard": false,
       "rootAr": "-"
     },
@@ -9475,8 +9475,8 @@
       "unitId": "s33_u_p424a",
       "ar": "لَهُم",
       "arNorm": "لهم",
-      "gloss": "برای خود",
-      "meaningFa": "برایشان",
+      "gloss": "برای آنان",
+      "meaningFa": "برای ایشان",
       "hard": false,
       "rootAr": "-"
     },
@@ -10203,7 +10203,7 @@
       "unitId": "s33_u_p424b",
       "ar": "إِنْ",
       "arNorm": "ان",
-      "gloss": "اگر (بخواهد)",
+      "gloss": "اگر",
       "meaningFa": "حرف شرط (اگر)",
       "hard": false,
       "rootAr": "-"
@@ -12443,8 +12443,8 @@
       "unitId": "s33_u_p426a",
       "ar": "لَهُمْ",
       "arNorm": "لهم",
-      "gloss": "برای خود",
-      "meaningFa": "برایشان",
+      "gloss": "برای آنان",
+      "meaningFa": "برای ایشان",
       "hard": false,
       "rootAr": "-"
     },
@@ -13279,7 +13279,7 @@
       "unitId": "s33_u_p427a",
       "ar": "وَمَا",
       "arNorm": "وما",
-      "gloss": "و چه (دانی)",
+      "gloss": "و چه",
       "meaningFa": "واو + مای استفهامیه در «وَمَا يُدْرِيكَ»",
       "hard": false,
       "rootAr": "-"
@@ -13389,8 +13389,8 @@
       "unitId": "s33_u_p427a",
       "ar": "لَهُمْ",
       "arNorm": "لهم",
-      "gloss": "برای خود",
-      "meaningFa": "برایشان",
+      "gloss": "برای آنان",
+      "meaningFa": "برای ایشان",
       "hard": false,
       "rootAr": "-"
     },

@@ -240,7 +240,7 @@ export default function PracticeHubPage({
             <button
               type="button"
               onClick={onBack}
-              className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform flex items-center justify-center"
               title="بازگشت"
             >
               <ArrowRight className="w-5 h-5" />
@@ -334,7 +334,7 @@ export default function PracticeHubPage({
                       <button
                         type="button"
                         onClick={() => onStartCycleReview(row.kind)}
-                        className="w-full py-1.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition-colors"
+                        className="w-full min-h-[44px] py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors"
                       >
                         مرور
                       </button>
@@ -593,7 +593,7 @@ export default function PracticeHubPage({
                         <button
                           type="button"
                           onClick={() => void handleClaimMission(mission)}
-                          className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] shrink-0 transition-colors"
+                          className="min-h-[44px] px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shrink-0 transition-colors"
                         >
                           دریافت (+{toFarsiNum(mission.rewardGems)})
                         </button>

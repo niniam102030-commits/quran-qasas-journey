@@ -1,6 +1,6 @@
 // src/App.tsx
 import { useState, useEffect, useRef, useCallback } from "react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { PageTransition } from "./components/common/MotionPrimitives";
 import { Capacitor } from "@capacitor/core";
 import { App as CapApp } from "@capacitor/app";
@@ -295,51 +295,72 @@ export default function App() {
   // جلسه‌ی یادگیری فعال (تمام‌صفحه برای تمرکز حداکثری کاربر)
   if (currentView === "session" && session) {
     return (
-      <LearningSessionPage
-        unitId={session.unitId}
-        stage={session.stage}
-        remedialTag={session.remedialTag ?? null}
-        cycleKind={session.cycleKind ?? null}
-        reciteKind={session.reciteKind ?? null}
-        onStartNext={handleStartStage}
-        onExit={handleExitSession}
-      />
+      <MotionConfig reducedMotion="user">
+        <LearningSessionPage
+          unitId={session.unitId}
+          stage={session.stage}
+          remedialTag={session.remedialTag ?? null}
+          cycleKind={session.cycleKind ?? null}
+          reciteKind={session.reciteKind ?? null}
+          onStartNext={handleStartStage}
+          onExit={handleExitSession}
+        />
+      </MotionConfig>
     );
   }
 
   if (currentView === "audioQuiz") {
-    return <AudioQuizPage onExit={() => goBackFromSubView("units")} />;
+    return (
+      <MotionConfig reducedMotion="user">
+        <AudioQuizPage onExit={() => goBackFromSubView("units")} />
+      </MotionConfig>
+    );
   }
 
   if (currentView === "tajweed") {
-    return <TajweedLessonsPage onBack={() => goBackFromSubView("units")} />;
+    return (
+      <MotionConfig reducedMotion="user">
+        <TajweedLessonsPage onBack={() => goBackFromSubView("units")} />
+      </MotionConfig>
+    );
   }
 
   if (currentView === "profiles") {
-    return <ProfilesPage onBack={() => goBackFromSubView("units")} />;
+    return (
+      <MotionConfig reducedMotion="user">
+        <ProfilesPage onBack={() => goBackFromSubView("units")} />
+      </MotionConfig>
+    );
   }
 
   if (currentView === "surahs") {
-    return <SurahsPage onBack={() => goBackFromSubView("units")} />;
+    return (
+      <MotionConfig reducedMotion="user">
+        <SurahsPage onBack={() => goBackFromSubView("units")} />
+      </MotionConfig>
+    );
   }
 
   if (currentView === "exam") {
     return (
-      <ExamPage
-        initialScope={examInitialScope}
-        onExit={() => {
-          setExamInitialScope(null);
-          setCurrentView("units");
-        }}
-        onStartRemedial={(tag) => {
-          setExamInitialScope(null);
-          handleStartRemedial(tag);
-        }}
-      />
+      <MotionConfig reducedMotion="user">
+        <ExamPage
+          initialScope={examInitialScope}
+          onExit={() => {
+            setExamInitialScope(null);
+            setCurrentView("units");
+          }}
+          onStartRemedial={(tag) => {
+            setExamInitialScope(null);
+            handleStartRemedial(tag);
+          }}
+        />
+      </MotionConfig>
     );
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 transition-colors">
       {syncError && (
         <div role="alert" dir="rtl" className="bg-rose-50 text-rose-900 border-b border-rose-200 p-3 text-center text-sm">
@@ -510,5 +531,6 @@ export default function App() {
         onSelectTab={handleSelectNavTab}
       />}
     </div>
+    </MotionConfig>
   );
 }

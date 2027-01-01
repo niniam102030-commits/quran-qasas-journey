@@ -154,9 +154,9 @@ export default function TasmiModal({
     <div dir="rtl" className="fixed inset-0 z-50 bg-termeh-bg dark:bg-lapis-bg overflow-y-auto">
       <div className="max-w-2xl mx-auto p-4 sm:p-5 space-y-4 pb-16">
         {/* Header */}
-        <header className="flex items-center justify-between gap-2 pb-2 border-b border-termeh-border dark:border-lapis-border">
+        <header className="flex items-center justify-between gap-2 pb-3 border-b border-brand-recite/25">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-brand-primary text-white flex items-center justify-center shadow-sm">
+            <div className="w-11 h-11 rounded-2xl bg-brand-recite text-white flex items-center justify-center shadow-sm shrink-0">
               <Mic className="w-5 h-5" />
             </div>
             <div>
@@ -176,7 +176,7 @@ export default function TasmiModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-2xl bg-termeh-card dark:bg-lapis-card border border-termeh-border dark:border-lapis-border text-slate-600 dark:text-slate-300"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-2xl bg-termeh-card dark:bg-lapis-card border border-termeh-border dark:border-lapis-border text-slate-600 dark:text-slate-300 flex items-center justify-center"
             title="بستن"
           >
             <X className="w-5 h-5" />
@@ -194,22 +194,22 @@ export default function TasmiModal({
         {loading ? (
           <div className="py-16 text-center text-sm font-bold text-slate-500">در حال بارگذاری آیات...</div>
         ) : verses.length === 0 ? (
-          <div className="p-6 rounded-3xl bg-termeh-card dark:bg-lapis-card border border-termeh-border dark:border-lapis-border text-center space-y-3">
+          <div className="recite-surface p-6 text-center space-y-3">
             <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
               آیه‌ای برای این نیم‌صفحه پیدا نشد.
             </p>
             <button
               type="button"
               onClick={onClose}
-              className="py-2.5 px-5 rounded-2xl bg-brand-primary text-white font-bold text-xs"
+              className="btn-3d-recite min-h-[44px] py-2.5 px-5 text-xs"
             >
               بازگشت
             </button>
           </div>
         ) : step === "recite" ? (
           <div className="space-y-4">
-            <div className="p-6 rounded-3xl bg-termeh-card dark:bg-lapis-card border-2 border-dashed border-[#d4af37]/70 dark:border-lapis-border text-center space-y-2.5">
-              <EyeOff className="w-8 h-8 mx-auto text-amber-600 dark:text-amber-400" />
+            <div className="recite-surface p-6 border-dashed border-brand-recite/45 text-center space-y-2.5">
+              <EyeOff className="w-8 h-8 mx-auto text-brand-recite" />
               <h3 className="font-black text-sm sm:text-base text-slate-800 dark:text-slate-100">
                 متن نیم‌صفحه پنهان است
               </h3>
@@ -223,7 +223,7 @@ export default function TasmiModal({
             <button
               type="button"
               onClick={() => setStep("evaluate")}
-              className="w-full py-3.5 px-6 rounded-2xl bg-[#00A896] hover:bg-[#028090] border-b-4 border-[#016470] active:border-b-0 active:translate-y-0.5 text-white font-black text-sm flex items-center justify-center gap-2 transition-all"
+              className="btn-3d-recite w-full min-h-[48px] py-3.5 px-6 text-sm flex items-center justify-center gap-2"
             >
               <Eye className="w-4 h-4" />
               <span>نمایش متن و بررسی حفظ خودت</span>
@@ -282,21 +282,21 @@ export default function TasmiModal({
                 type="button"
                 disabled={saving}
                 onClick={() => void handleSave()}
-                className="flex-1 py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 border-b-4 border-emerald-800 active:border-b-0 active:translate-y-0.5 text-white font-black text-sm transition-all"
+                className="btn-3d-success flex-1 min-h-[48px] py-3.5 px-5 disabled:opacity-60 text-sm"
               >
                 {saving ? "در حال ثبت..." : `ثبت نتیجهٔ ازبرخوانی (${toFarsi(slipped.size)} آیه لغزیده)`}
               </button>
               <button
                 type="button"
                 onClick={() => setStep("recite")}
-                className="py-3.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs"
+                className="min-h-[48px] py-3.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs"
               >
                 بازگشت
               </button>
             </div>
           </div>
         ) : (
-          <div className="p-6 rounded-3xl bg-termeh-card dark:bg-lapis-card border-2 border-emerald-300 dark:border-emerald-800 text-center space-y-4 shadow-lg">
+          <div className="recite-surface p-6 text-center space-y-4 shadow-lg">
             <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -317,7 +317,7 @@ export default function TasmiModal({
                     onClose();
                     onStartReview();
                   }}
-                  className="flex-1 py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 border-b-4 border-amber-700 text-white font-black text-xs flex items-center justify-center gap-1.5 transition-all"
+                  className="btn-3d-amber flex-1 min-h-[44px] py-3 px-4 text-xs flex items-center justify-center gap-1.5"
                 >
                   <Play className="w-3.5 h-3.5 fill-white" />
                   <span>مرور آیه‌های لغزیده</span>
@@ -326,7 +326,7 @@ export default function TasmiModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 py-3 px-4 rounded-2xl bg-[#b37e3d] hover:bg-[#9d6b2f] text-white font-black text-xs transition-all"
+                className="btn-3d-recite flex-1 min-h-[44px] py-3 px-4 text-xs"
               >
                 بازگشت به نقشه
               </button>

@@ -767,23 +767,23 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
   const anyWordEvaluated = wordStates.some((w) => w.evaluated || w.userConfirmed) || sessionCompleted;
 
   return (
-    <div dir="rtl" className="rounded-2xl border border-emerald-200/80 dark:border-slate-700 bg-emerald-50/60 dark:bg-slate-800/70 px-3.5 py-2.5 space-y-2">
+    <div dir="rtl" className="recite-surface px-4 py-3 space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {!recording ? (
             <button
               type="button"
               onClick={() => void startRecording()}
-              className="py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all"
+              className="btn-3d-recite min-h-[44px] py-2 px-4 text-xs flex items-center gap-1.5"
             >
-              <Mic className="w-3.5 h-3.5" />
+              <Mic className="w-4 h-4" />
               <span>{audioUrl ? "ضبط مجدد تلاوت خود" : "ضبط صدای خود (آفلاین)"}</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={stopRecording}
-              className="py-1.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm animate-pulse"
+              className="min-h-[44px] py-2 px-4 rounded-2xl bg-brand-ruby hover:brightness-105 active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm animate-pulse"
             >
               <Square className="w-3.5 h-3.5 fill-white" />
               <span>توقف ضبط ({formatSeconds(elapsed)})</span>
@@ -794,10 +794,10 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
             <button
               type="button"
               onClick={() => setShowVerifier((s) => !s)}
-              className={`py-1.5 px-3 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition-colors ${
+              className={`min-h-[44px] py-2 px-3.5 rounded-2xl text-xs font-bold border flex items-center gap-1.5 transition-colors ${
                 showVerifier
-                  ? "bg-amber-600 text-white border-amber-600"
-                  : "bg-white dark:bg-slate-900 border-amber-300 dark:border-slate-600 text-amber-800 dark:text-amber-300 hover:bg-amber-50"
+                  ? "bg-brand-recite text-white border-brand-reciteDark"
+                  : "bg-termeh-card dark:bg-lapis-card border-brand-recite/40 text-brand-recite hover:bg-brand-recite/10"
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -811,7 +811,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
             <button
               type="button"
               onClick={() => void togglePlay()}
-              className="py-1.5 px-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-slate-600 text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center gap-1.5 hover:bg-emerald-100/60 transition-colors"
+              className="min-h-[44px] py-2 px-3.5 rounded-2xl bg-termeh-card dark:bg-lapis-card border border-brand-recite/40 text-brand-recite font-bold text-xs flex items-center gap-1.5 hover:bg-brand-recite/10 transition-colors"
             >
               {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               <span>{playing ? "توقف" : `شنیدن تلاوت خود (${formatSeconds(elapsed)})`}</span>
@@ -820,9 +820,9 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
               type="button"
               onClick={clearRecording}
               title="حذف صدای ضبط‌شده"
-              className="p-1.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-slate-700 text-rose-600 hover:bg-rose-50 transition-colors"
+              className="min-h-[44px] min-w-[44px] p-2 rounded-2xl bg-termeh-card dark:bg-lapis-card border border-rose-200 dark:border-rose-900/70 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center justify-center transition-colors"
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 className="w-4 h-4" />
             </button>
           </div>
         )}

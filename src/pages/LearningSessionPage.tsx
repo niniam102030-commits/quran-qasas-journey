@@ -530,7 +530,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             </h2>
             <button
               onClick={onExit}
-              className="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-black/5 dark:hover:bg-white/5"
+              className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold text-slate-500 hover:bg-black/5 dark:hover:bg-white/5"
             >
               خروج
             </button>
@@ -573,10 +573,10 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
   return (
     <div dir="rtl" className="min-h-screen flex flex-col islamic-bg bg-termeh-bg dark:bg-lapis-bg text-slate-800 dark:text-slate-100 select-none pb-32">
       {/* Top Navigation & Progress Bar */}
-      <header className="app-header flex items-center gap-3 px-4 py-3">
+      <header className="app-header flex items-center gap-3 px-4 py-2.5">
         <button
           onClick={() => setShowExitConfirm(true)}
-          className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-transform text-slate-500"
+          className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 transition-transform text-slate-500 flex items-center justify-center"
           title="خروج از جلسه"
         >
           <ArrowRight className="w-5 h-5" />
@@ -610,13 +610,13 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             setNoAudio(nextVal);
           }}
           title={noAudio ? "حالت بدون صوت روشن است" : "الان نمی‌توانم گوش بدهم"}
-          className={`py-1.5 px-2.5 rounded-xl border font-extrabold text-[11px] flex items-center gap-1 transition-all active:scale-95 shrink-0 cursor-pointer ${
+          className={`min-h-[44px] py-2 px-3 rounded-xl border font-extrabold text-xs flex items-center gap-1.5 transition-all active:scale-95 shrink-0 cursor-pointer ${
             noAudio
               ? "bg-brand-amber border-brand-amberDark text-white"
               : "bg-termeh-card dark:bg-lapis-card border-termeh-border dark:border-lapis-border text-slate-600 dark:text-slate-300"
           }`}
         >
-          {noAudio ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+          {noAudio ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           <span>{noAudio ? "بدون صوت" : "با صوت"}</span>
         </button>
 

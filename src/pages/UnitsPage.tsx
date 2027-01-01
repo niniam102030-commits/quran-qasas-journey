@@ -489,7 +489,7 @@ export default function UnitsPage({
               <button
                 type="button"
                 onClick={onBack}
-                className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform flex items-center justify-center"
                 title="بازگشت"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -500,7 +500,7 @@ export default function UnitsPage({
                 type="button"
                 onClick={onOpenSurahs}
                 title="تغییر سوره یا مدیریت بسته‌های سوره"
-                className="py-1.5 px-3 rounded-full bg-brand-primary/10 hover:bg-brand-primary/15 text-brand-primaryDark dark:text-brand-primary font-extrabold text-xs flex items-center gap-1.5 transition-colors"
+                className="min-h-[44px] py-2 px-3.5 rounded-full bg-brand-primary/10 hover:bg-brand-primary/15 text-brand-primaryDark dark:text-brand-primary font-extrabold text-xs flex items-center gap-1.5 transition-colors"
               >
                 <BookOpen className="w-3.5 h-3.5 shrink-0" />
                 <span className="max-w-[8rem] truncate">{activeSurahName}</span>
@@ -532,9 +532,9 @@ export default function UnitsPage({
                 type="button"
                 onClick={onOpenDevTools}
                 title="ابزار توسعه‌دهنده"
-                className="w-8 h-8 rounded-full bg-violet-600 text-white flex items-center justify-center shadow-sm hover:brightness-105 transition-all"
+                className="w-11 h-11 rounded-full bg-violet-600 text-white flex items-center justify-center shadow-sm hover:brightness-105 transition-all"
               >
-                <Wrench className="w-3.5 h-3.5" />
+                <Wrench className="w-4 h-4" />
               </button>
             )}
 
@@ -545,7 +545,7 @@ export default function UnitsPage({
                   type="button"
                   onClick={onOpenProfiles}
                   title={`پروفایل فعال: ${activeProf.name}`}
-                  className="w-8 h-8 rounded-full bg-brand-primary text-white font-black text-xs flex items-center justify-center shadow-sm hover:brightness-105 transition-all"
+                  className="w-11 h-11 rounded-full bg-brand-primary text-white font-black text-sm flex items-center justify-center shadow-sm hover:brightness-105 transition-all"
                 >
                   {profileAvatarLetter(activeProf.name)}
                 </button>
@@ -695,7 +695,7 @@ export default function UnitsPage({
             <button
               type="button"
               onClick={() => setCelebratedChapter(null)}
-              className="p-1 rounded-xl text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 flex items-center justify-center"
               aria-label="بستن اعلان"
             >
               <X className="w-4 h-4" />
@@ -867,7 +867,7 @@ export default function UnitsPage({
                               </div>
                             </button>
 
-                            <div className="flex items-center gap-1.5 shrink-0">
+                            <div className="flex items-center gap-1 shrink-0">
                               <button
                                 type="button"
                                 onClick={(e) => {
@@ -875,7 +875,7 @@ export default function UnitsPage({
                                   setMushafUnitId(u.unitId);
                                 }}
                                 title="نمایش متن قرآن و تلاوت این نیم‌صفحه"
-                                className="p-2 rounded-xl bg-brand-recite/10 text-brand-recite hover:bg-brand-recite/20 active:scale-95 transition-all cursor-pointer"
+                                className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-brand-recite/10 text-brand-recite hover:bg-brand-recite/20 active:scale-95 transition-all cursor-pointer flex items-center justify-center"
                               >
                                 <Eye className="w-4 h-4" />
                               </button>
@@ -887,7 +887,7 @@ export default function UnitsPage({
                                   setShowUnitTools(false);
                                 }}
                                 aria-label={isExpanded ? "بستن واحد" : "باز کردن واحد"}
-                                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                                className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors flex items-center justify-center"
                               >
                                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
                               </button>
