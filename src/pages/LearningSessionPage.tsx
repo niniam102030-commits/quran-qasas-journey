@@ -673,13 +673,13 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             <div className="flex gap-2">
               <button
                 onClick={onExit}
-                className="flex-1 btn-3d-ruby py-2.5 px-3 text-xs"
+                className="flex-1 btn-3d-ruby py-2.5 px-3 text-xs min-h-[44px]"
               >
                 خروج
               </button>
               <button
                 onClick={() => setShowExitConfirm(false)}
-                className="flex-1 btn-3d-neutral py-2.5 px-3 text-xs"
+                className="flex-1 btn-3d-neutral py-2.5 px-3 text-xs min-h-[44px]"
               >
                 ادامه جلسه
               </button>

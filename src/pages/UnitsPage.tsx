@@ -909,7 +909,7 @@ export default function UnitsPage({
                                     <button
                                       type="button"
                                       onClick={() => onStartStage(u.unitId, activeStage)}
-                                      className="flex-1 btn-3d-primary py-2.5 px-4 text-xs sm:text-sm flex items-center justify-center gap-2"
+                                      className="flex-1 btn-3d-primary py-2.5 px-4 text-xs sm:text-sm flex items-center justify-center gap-2 min-h-[44px]"
                                     >
                                       <Play className="w-4 h-4 fill-white" />
                                       <span>
@@ -921,7 +921,7 @@ export default function UnitsPage({
                                     <button
                                       type="button"
                                       onClick={() => setMushafUnitId(u.unitId)}
-                                      className="btn-3d-recite py-2.5 px-3.5 text-xs flex items-center gap-1.5"
+                                      className="btn-3d-recite py-2.5 px-3.5 text-xs flex items-center gap-1.5 min-h-[44px]"
                                     >
                                       <Eye className="w-4 h-4" />
                                       <span>متن قرآن</span>
