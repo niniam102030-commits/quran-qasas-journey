@@ -1309,7 +1309,7 @@
       "ar": "إِلَيْهِ",
       "arNorm": "الیه",
       "gloss": "به سوی آن",
-      "meaningFa": "به جانب او",
+      "meaningFa": "به سوی آن (دعوت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4871,7 +4871,7 @@
       "ar": "ٱلَّذَيْنِ",
       "arNorm": "الذین",
       "gloss": "آن دو کس که",
-      "meaningFa": "اسم موصول مثنى",
+      "meaningFa": "آن دو کس که (جن و انس)",
       "hard": false,
       "rootAr": "-"
     },
@@ -8008,7 +8008,7 @@
       "unitId": "s41_u_p482a",
       "ar": "شَهِيدٍۢ",
       "arNorm": "شهید",
-      "gloss": "گواهی",
+      "gloss": "گواه",
       "meaningFa": "شاهد و گواه‌دهنده",
       "hard": false,
       "rootAr": "ش ه د"
