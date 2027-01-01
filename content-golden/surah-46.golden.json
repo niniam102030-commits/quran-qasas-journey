@@ -1103,7 +1103,7 @@
       "unitId": "s46_u_p502b",
       "ar": "أَمْ",
       "arNorm": "ام",
-      "gloss": "آیا",
+      "gloss": "یا",
       "meaningFa": "حرف عطف استفهامی",
       "hard": false,
       "rootAr": "-"
@@ -1689,7 +1689,7 @@
       "unitId": "s46_u_p503a",
       "ar": "أَمْ",
       "arNorm": "ام",
-      "gloss": "آیا",
+      "gloss": "یا",
       "meaningFa": "حرف عطف استفهامی",
       "hard": false,
       "rootAr": "-"
@@ -2227,7 +2227,7 @@
       "unitId": "s46_u_p503b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "باشد",
       "meaningFa": "فعل ماضی ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -2497,7 +2497,7 @@
       "unitId": "s46_u_p503b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "می‌بود",
       "meaningFa": "فعل ماضی ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -3649,7 +3649,7 @@
       "unitId": "s46_u_p504a",
       "ar": "ٱلَّذِى",
       "arNorm": "الذی",
-      "gloss": "آن که",
+      "gloss": "وعده‌ای که",
       "meaningFa": "اسم موصول مفرد",
       "hard": false,
       "rootAr": "-"
@@ -5402,7 +5402,7 @@
       "ar": "فِيهِ",
       "arNorm": "فیه",
       "gloss": "در آن",
-      "meaningFa": "دربارهٔ آن",
+      "meaningFa": "در آن‌ها",
       "hard": false,
       "rootAr": "-"
     },
@@ -5542,7 +5542,7 @@
       "ar": "مِّن",
       "arNorm": "من",
       "gloss": "هیچ",
-      "meaningFa": "حرف جر پیش از اسم",
+      "meaningFa": "حرف جر زائده در نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -5968,7 +5968,7 @@
       "ar": "إِلَيْكَ",
       "arNorm": "الیک",
       "gloss": "به سوی تو",
-      "meaningFa": "به درگاه تو",
+      "meaningFa": "نزد تو",
       "hard": false,
       "rootAr": "-"
     },
@@ -6253,8 +6253,8 @@
       "unitId": "s46_u_p506a",
       "ar": "يَدَيْهِ",
       "arNorm": "یدیه",
-      "gloss": "رویش",
-      "meaningFa": "پیشاپیش او",
+      "gloss": "پیش از آن",
+      "meaningFa": "پیشاپیش آن",
       "hard": false,
       "rootAr": "ي د ي"
     },
@@ -6373,7 +6373,7 @@
       "unitId": "s46_u_p506a",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "به آن",
+      "gloss": "به او",
       "meaningFa": "حرف جر + ضمیر غایب",
       "hard": false,
       "rootAr": "-"
@@ -6569,7 +6569,7 @@
       "unitId": "s46_u_p506a",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "به او",
+      "gloss": "برای او",
       "meaningFa": "برای او (هیچ یاوری نیست)",
       "hard": false,
       "rootAr": "-"
@@ -6785,7 +6785,7 @@
       "unitId": "s46_u_p506b",
       "ar": "أَن",
       "arNorm": "ان",
-      "gloss": "بر اینکه",
+      "gloss": "اینکه",
       "meaningFa": "حرف مصدریه",
       "hard": false,
       "rootAr": "-"

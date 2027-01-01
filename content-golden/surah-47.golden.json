@@ -1375,7 +1375,7 @@
       "ar": "مِنْهُمْ",
       "arNorm": "منهم",
       "gloss": "از آنان",
-      "meaningFa": "بر ایشان",
+      "meaningFa": "از ایشان",
       "hard": false,
       "rootAr": "-"
     },
@@ -2328,7 +2328,7 @@
       "unitId": "s47_u_p508a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "چه بسیار",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2468,7 +2468,7 @@
       "unitId": "s47_u_p508a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "است",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -3661,7 +3661,7 @@
       "ar": "وَيَقُولُ",
       "arNorm": "ویقول",
       "gloss": "و می‌گویند",
-      "meaningFa": "می‌گوید",
+      "meaningFa": "می‌گویند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -4026,7 +4026,7 @@
       "unitId": "s47_u_p509a",
       "ar": "لَكَانَ",
       "arNorm": "لکان",
-      "gloss": "حتماً بود",
+      "gloss": "حتماً می‌بود",
       "meaningFa": "بی‌تردید می‌شد",
       "hard": false,
       "rootAr": "ك و ن"
@@ -4372,8 +4372,8 @@
       "unitId": "s47_u_p509b",
       "ar": "مَا",
       "arNorm": "ما",
-      "gloss": "آنچه",
-      "meaningFa": "اسم موصول",
+      "gloss": "آنکه",
+      "meaningFa": "مای مصدریه ظرفیه پس از «بعد»",
       "hard": false,
       "rootAr": "-"
     },
@@ -5244,8 +5244,8 @@
       "unitId": "s47_u_p510a",
       "ar": "مَا",
       "arNorm": "ما",
-      "gloss": "آنچه",
-      "meaningFa": "اسم موصول",
+      "gloss": "آنکه",
+      "meaningFa": "مای مصدریه ظرفیه پس از «بعد»",
       "hard": false,
       "rootAr": "-"
     },
@@ -6062,8 +6062,8 @@
       "unitId": "s47_u_p510b",
       "ar": "عَن",
       "arNorm": "عن",
-      "gloss": "از",
-      "meaningFa": "حرف جر (از راهِ)",
+      "gloss": "به زیان",
+      "meaningFa": "حرف جر (به زیان خود)",
       "hard": false,
       "rootAr": "-"
     },

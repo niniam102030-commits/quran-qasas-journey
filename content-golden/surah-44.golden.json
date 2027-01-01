@@ -946,7 +946,7 @@
       "unitId": "s44_u_p496a",
       "ar": "كُنَّا",
       "arNorm": "کنا",
-      "gloss": "بودیم",
+      "gloss": "بوده‌ایم",
       "meaningFa": "همواره بوده‌ایم",
       "hard": false,
       "rootAr": "ك و ن"
@@ -1062,7 +1062,7 @@
       "unitId": "s44_u_p496a",
       "ar": "كُنَّا",
       "arNorm": "کنا",
-      "gloss": "بودیم",
+      "gloss": "بوده‌ایم",
       "meaningFa": "همواره بوده‌ایم",
       "hard": false,
       "rootAr": "ك و ن"
@@ -1630,8 +1630,8 @@
       "unitId": "s44_u_p496b",
       "ar": "مُّبِينٌۭ",
       "arNorm": "مبین",
-      "gloss": "آشکار",
-      "meaningFa": "واضح و نمایان",
+      "gloss": "روشنگر",
+      "meaningFa": "روشن‌بیان",
       "hard": false,
       "rootAr": "ب ي ن"
     },
@@ -3477,7 +3477,7 @@
       "ar": "شَيْـًۭٔا",
       "arNorm": "شیا",
       "gloss": "هیچ چیز",
-      "meaningFa": "اندکی سود",
+      "meaningFa": "هیچ سودی",
       "hard": false,
       "rootAr": "ش ي أ"
     },
@@ -3944,8 +3944,8 @@
       "unitId": "s44_u_p498a",
       "ar": "تَمْتَرُونَ",
       "arNorm": "تمترون",
-      "gloss": "تردید می‌کنید",
-      "meaningFa": "شک و جدال می‌کنید",
+      "gloss": "تردید می‌کردید",
+      "meaningFa": "شک و جدال می‌کردید",
       "hard": true,
       "rootAr": "م ر ي",
       "trapFa": "یقین دارید",

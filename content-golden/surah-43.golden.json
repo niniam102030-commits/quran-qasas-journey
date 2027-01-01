@@ -1483,7 +1483,7 @@
       "unitId": "s43_u_p489b",
       "ar": "مِن",
       "arNorm": "من",
-      "gloss": "چه بسیار",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -3343,7 +3343,7 @@
       "unitId": "s43_u_p491a",
       "ar": "قَالَ",
       "arNorm": "قال",
-      "gloss": "گفت",
+      "gloss": "اظهار کردند",
       "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
@@ -3971,8 +3971,8 @@
       "unitId": "s43_u_p491a",
       "ar": "مُّبِينٌۭ",
       "arNorm": "مبین",
-      "gloss": "آشکار",
-      "meaningFa": "هویدا",
+      "gloss": "روشنگر",
+      "meaningFa": "روشن‌بیان",
       "hard": false,
       "rootAr": "ب ي ن"
     },
@@ -5247,7 +5247,7 @@
       "unitId": "s43_u_p492a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "است",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -5367,7 +5367,7 @@
       "unitId": "s43_u_p492b",
       "ar": "ٱلَّذِى",
       "arNorm": "الذی",
-      "gloss": "آن کس که",
+      "gloss": "آنچه",
       "meaningFa": "اسم موصول مفرد",
       "hard": false,
       "rootAr": "-"
@@ -5718,7 +5718,7 @@
       "ar": "بِـَٔايَـٰتِنَآ",
       "arNorm": "بایتنا",
       "gloss": "با نشانه‌هایمان",
-      "meaningFa": "با معجزات خود",
+      "meaningFa": "با آیات ما",
       "hard": false,
       "rootAr": "أ ي ي"
     },
@@ -5828,7 +5828,7 @@
       "ar": "بِـَٔايَـٰتِنَآ",
       "arNorm": "بایتنا",
       "gloss": "با نشانه‌هایمان",
-      "meaningFa": "با معجزات خود",
+      "meaningFa": "با آیات ما",
       "hard": false,
       "rootAr": "أ ي ي"
     },
@@ -7481,7 +7481,7 @@
       "unitId": "s43_u_p494a",
       "ar": "بَعْضَ",
       "arNorm": "بعض",
-      "gloss": "برخی دیگر",
+      "gloss": "برخی از",
       "meaningFa": "برخی از آنچه",
       "hard": false,
       "rootAr": "ب ع ض"
@@ -7491,7 +7491,7 @@
       "unitId": "s43_u_p494a",
       "ar": "ٱلَّذِى",
       "arNorm": "الذی",
-      "gloss": "آن کس که",
+      "gloss": "آنچه که",
       "meaningFa": "اسم موصول مفرد",
       "hard": false,
       "rootAr": "-"
@@ -8027,7 +8027,7 @@
       "unitId": "s43_u_p494b",
       "ar": "بِـَٔايَـٰتِنَا",
       "arNorm": "بایتنا",
-      "gloss": "با نشانه‌هایمان",
+      "gloss": "به نشانه‌هایمان",
       "meaningFa": "به آیات ما",
       "hard": false,
       "rootAr": "أ ي ي"
@@ -8927,7 +8927,7 @@
       "unitId": "s43_u_p495a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "باشد",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -9127,7 +9127,7 @@
       "unitId": "s43_u_p495b",
       "ar": "ٱلَّذِى",
       "arNorm": "الذی",
-      "gloss": "آن کس که",
+      "gloss": "آن روز که",
       "meaningFa": "اسم موصول مفرد",
       "hard": false,
       "rootAr": "-"
