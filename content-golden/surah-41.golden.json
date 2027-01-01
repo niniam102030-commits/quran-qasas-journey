@@ -3056,8 +3056,8 @@
       "unitId": "s41_u_p478b",
       "ar": "أَيَّامٍۢ",
       "arNorm": "ایام",
-      "gloss": "روز",
-      "meaningFa": "دوره‌ها",
+      "gloss": "روزهایی",
+      "meaningFa": "روزها",
       "hard": false,
       "rootAr": "ي و م"
     },
@@ -3132,8 +3132,8 @@
       "unitId": "s41_u_p478b",
       "ar": "ٱلدُّنْيَا ۖ",
       "arNorm": "الدنیا",
-      "gloss": "نزدیک‌تر (دنیا)",
-      "meaningFa": "آسمان نخستین",
+      "gloss": "دنیا",
+      "meaningFa": "زندگی دنیا",
       "hard": false,
       "rootAr": "د ن و"
     },
@@ -3530,8 +3530,8 @@
       "unitId": "s41_u_p478b",
       "ar": "شَهِدَ",
       "arNorm": "شهد",
-      "gloss": "گواهی دهد",
-      "meaningFa": "شهادت دهد",
+      "gloss": "گواهی داد",
+      "meaningFa": "شهادت داد",
       "hard": false,
       "rootAr": "ش ه د"
     },
@@ -5001,7 +5001,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "پاسخ دادند",
+      "meaningFa": "اقرار کردند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -5210,8 +5210,8 @@
       "unitId": "s41_u_p480a",
       "ar": "ٱلدُّنْيَا",
       "arNorm": "الدنیا",
-      "gloss": "نزدیک‌تر (دنیا)",
-      "meaningFa": "آسمان نخستین",
+      "gloss": "دنیا",
+      "meaningFa": "زندگی دنیا",
       "hard": false,
       "rootAr": "د ن و"
     },
@@ -5466,8 +5466,8 @@
       "unitId": "s41_u_p480a",
       "ar": "وَقَالَ",
       "arNorm": "وقال",
-      "gloss": "و گفتند",
-      "meaningFa": "سخن گفتند",
+      "gloss": "و گفت",
+      "meaningFa": "سخن گفت",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -5682,7 +5682,7 @@
       "unitId": "s41_u_p480b",
       "ar": "وَمَا",
       "arNorm": "وما",
-      "gloss": "و نیست (نفی)",
+      "gloss": "و نه (نفی)",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -5732,7 +5732,7 @@
       "unitId": "s41_u_p480b",
       "ar": "وَمَا",
       "arNorm": "وما",
-      "gloss": "و نیست (نفی)",
+      "gloss": "و نه (نفی)",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -6532,8 +6532,8 @@
       "unitId": "s41_u_p481a",
       "ar": "عَلَيْنَآ ۗ",
       "arNorm": "علینا",
-      "gloss": "بر ضد ما",
-      "meaningFa": "علیه ما",
+      "gloss": "بر ما",
+      "meaningFa": "علی + ضمیر: بر ما پوشیده نیست",
       "hard": false,
       "rootAr": "-"
     },
@@ -6692,7 +6692,7 @@
       "unitId": "s41_u_p481a",
       "ar": "بِمَا",
       "arNorm": "بما",
-      "gloss": "به سبب آنچه",
+      "gloss": "به آنچه",
       "meaningFa": "حرف جر «بِـ» + مای موصوله",
       "hard": false,
       "rootAr": "-"
@@ -7480,8 +7480,8 @@
       "unitId": "s41_u_p481b",
       "ar": "فِيهِ ۗ",
       "arNorm": "فیه",
-      "gloss": "در میان آن",
-      "meaningFa": "هنگام خواندن آن",
+      "gloss": "در آن",
+      "meaningFa": "در آن کتاب (تورات)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7766,7 +7766,7 @@
       "unitId": "s41_u_p482a",
       "ar": "وَمَا",
       "arNorm": "وما",
-      "gloss": "و نیست (نفی)",
+      "gloss": "و نه (نفی)",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -7786,8 +7786,8 @@
       "unitId": "s41_u_p482a",
       "ar": "مِن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر بیانگر آغاز یا منبع",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده در سیاق نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -7832,7 +7832,7 @@
       "unitId": "s41_u_p482a",
       "ar": "وَمَا",
       "arNorm": "وما",
-      "gloss": "و نیست (نفی)",
+      "gloss": "و نه (نفی)",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -7852,8 +7852,8 @@
       "unitId": "s41_u_p482a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده در سیاق نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -7998,8 +7998,8 @@
       "unitId": "s41_u_p482a",
       "ar": "مِن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر بیانگر آغاز یا منبع",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده در سیاق نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -8520,7 +8520,7 @@
       "unitId": "s41_u_p482b",
       "ar": "بِمَا",
       "arNorm": "بما",
-      "gloss": "به سبب آنچه",
+      "gloss": "از آنچه",
       "meaningFa": "حرف جر «بِـ» + مای موصوله",
       "hard": false,
       "rootAr": "-"
@@ -9072,8 +9072,8 @@
       "unitId": "s41_u_p482b",
       "ar": "شَهِيدٌ",
       "arNorm": "شهید",
-      "gloss": "گواهی",
-      "meaningFa": "شاهد و گواه‌دهنده",
+      "gloss": "گواه",
+      "meaningFa": "گواه و شاهد بر همه‌چیز",
       "hard": false,
       "rootAr": "ش ه د"
     },
@@ -9128,7 +9128,7 @@
       "unitId": "s41_u_p482b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "هیچ",
+      "gloss": "از",
       "meaningFa": "حرف جر (دربارهٔ دیدار پروردگار)",
       "hard": false,
       "rootAr": "-"
