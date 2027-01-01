@@ -1423,7 +1423,7 @@
       "unitId": "s43_u_p489b",
       "ar": "أَن",
       "arNorm": "ان",
-      "gloss": "که",
+      "gloss": "چون",
       "meaningFa": "حرف مصدری یا تعلیلی",
       "hard": false,
       "rootAr": "-"
@@ -1433,8 +1433,8 @@
       "unitId": "s43_u_p489b",
       "ar": "كُنتُمْ",
       "arNorm": "کنتم",
-      "gloss": "بودید",
-      "meaningFa": "هستید",
+      "gloss": "هستید",
+      "meaningFa": "فعل ناقصه جمع مخاطب: شما هستید",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -1483,7 +1483,7 @@
       "unitId": "s43_u_p489b",
       "ar": "مِن",
       "arNorm": "من",
-      "gloss": "از",
+      "gloss": "چه بسیار",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -1543,7 +1543,7 @@
       "unitId": "s43_u_p489b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "از",
+      "gloss": "هیچ",
       "meaningFa": "حرف جر استغراق در نفی",
       "hard": false,
       "rootAr": "-"
@@ -2378,7 +2378,7 @@
       "ar": "وَجَعَلُوا۟",
       "arNorm": "وجعلوا",
       "gloss": "و قرار دادند",
-      "meaningFa": "پنداشتند",
+      "meaningFa": "واو + فعل ماضی جمع: قرار دادند",
       "hard": false,
       "rootAr": "ج ع ل"
     },
@@ -2761,8 +2761,8 @@
       "unitId": "s43_u_p490b",
       "ar": "مُبِينٍۢ",
       "arNorm": "مبین",
-      "gloss": "آشکار",
-      "meaningFa": "هویدا",
+      "gloss": "روشن‌سخن",
+      "meaningFa": "روشن‌بیان",
       "hard": false,
       "rootAr": "ب ي ن"
     },
@@ -2981,7 +2981,7 @@
       "unitId": "s43_u_p490b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از",
+      "gloss": "هیچ",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -3047,7 +3047,7 @@
       "unitId": "s43_u_p490b",
       "ar": "أَمْ",
       "arNorm": "ام",
-      "gloss": "یا",
+      "gloss": "آیا",
       "meaningFa": "أم منقطعه در استفهام",
       "hard": false,
       "rootAr": "-"
@@ -3313,7 +3313,7 @@
       "unitId": "s43_u_p491a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "از",
+      "gloss": "هیچ",
       "meaningFa": "حرف جر استغراق در نفی",
       "hard": false,
       "rootAr": "-"
@@ -3344,7 +3344,7 @@
       "ar": "قَالَ",
       "arNorm": "قال",
       "gloss": "گفت",
-      "meaningFa": "سخن گفت",
+      "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -3486,7 +3486,7 @@
       "ar": "جِئْتُكُم",
       "arNorm": "جئتکم",
       "gloss": "برایتان آورده باشم",
-      "meaningFa": "نزدتان آوردم",
+      "meaningFa": "آورده باشم",
       "hard": false,
       "rootAr": "ج ي أ"
     },
@@ -3861,8 +3861,8 @@
       "unitId": "s43_u_p491a",
       "ar": "عَقِبِهِۦ",
       "arNorm": "عقبه",
-      "gloss": "فرجامِ",
-      "meaningFa": "عاقبت",
+      "gloss": "نسلش",
+      "meaningFa": "فرزندان و نسل او",
       "hard": false,
       "rootAr": "ع ق ب"
     },
@@ -4091,8 +4091,8 @@
       "unitId": "s43_u_p491b",
       "ar": "نُزِّلَ",
       "arNorm": "نزل",
-      "gloss": "فرو فرستاد",
-      "meaningFa": "نازل کرد",
+      "gloss": "نازل شد",
+      "meaningFa": "فروفرستاده شد",
       "hard": false,
       "rootAr": "ن ز ل"
     },
@@ -4342,7 +4342,7 @@
       "ar": "بَعْضُهُم",
       "arNorm": "بعضهم",
       "gloss": "برخی از آنان",
-      "meaningFa": "بعضیشان را",
+      "meaningFa": "بعض + ضمیر: گروهی از آنان",
       "hard": false,
       "rootAr": "ب ع ض"
     },
@@ -4468,7 +4468,7 @@
       "ar": "أُمَّةًۭ",
       "arNorm": "امه",
       "gloss": "آیینی",
-      "meaningFa": "روش و مرام",
+      "meaningFa": "امتی واحد",
       "hard": true,
       "rootAr": "أ م م",
       "trapFa": "سرزمینی",
@@ -4640,7 +4640,7 @@
       "ar": "عَلَيْهَا",
       "arNorm": "علیها",
       "gloss": "بر آن‌ها",
-      "meaningFa": "بر نردبان‌ها",
+      "meaningFa": "بر تخت‌ها",
       "hard": false,
       "rootAr": "-"
     },
@@ -5868,7 +5868,7 @@
       "ar": "يَضْحَكُونَ",
       "arNorm": "یضحکون",
       "gloss": "می‌خندیدند",
-      "meaningFa": "مسخره می‌کردند",
+      "meaningFa": "فعل مضارع جمع: به آیات می‌خندیدند",
       "hard": false,
       "rootAr": "ض ح ك"
     },
@@ -5897,7 +5897,7 @@
       "unitId": "s43_u_p493a",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "از",
+      "gloss": "هیچ",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -6799,8 +6799,8 @@
       "unitId": "s43_u_p493b",
       "ar": "ضُرِبَ",
       "arNorm": "ضرب",
-      "gloss": "مثل زد",
-      "meaningFa": "نسبت داد",
+      "gloss": "مَثَل زده شد",
+      "meaningFa": "به عنوان مَثَل یاد شد",
       "hard": false,
       "rootAr": "ض ر ب"
     },
@@ -7062,7 +7062,7 @@
       "ar": "عَبْدٌ",
       "arNorm": "عبد",
       "gloss": "بندگانِ",
-      "meaningFa": "جمع «عبد»",
+      "meaningFa": "بنده",
       "hard": false,
       "rootAr": "ع ب د"
     },
@@ -7441,7 +7441,7 @@
       "unitId": "s43_u_p494a",
       "ar": "جِئْتُكُم",
       "arNorm": "جئتکم",
-      "gloss": "برایتان آورده باشم",
+      "gloss": "آمده‌ام",
       "meaningFa": "نزدتان آوردم",
       "hard": false,
       "rootAr": "ج ي أ"
@@ -7482,7 +7482,7 @@
       "ar": "بَعْضَ",
       "arNorm": "بعض",
       "gloss": "برخی دیگر",
-      "meaningFa": "گروهی دیگر",
+      "meaningFa": "برخی از آنچه",
       "hard": false,
       "rootAr": "ب ع ض"
     },
@@ -7878,7 +7878,7 @@
       "ar": "بَعْضُهُمْ",
       "arNorm": "بعضهم",
       "gloss": "برخی از آنان",
-      "meaningFa": "بعضیشان را",
+      "meaningFa": "بعض + ضمیر: گروهی از آنان",
       "hard": false,
       "rootAr": "ب ع ض"
     },
@@ -8028,7 +8028,7 @@
       "ar": "بِـَٔايَـٰتِنَا",
       "arNorm": "بایتنا",
       "gloss": "با نشانه‌هایمان",
-      "meaningFa": "با معجزات خود",
+      "meaningFa": "به آیات ما",
       "hard": false,
       "rootAr": "أ ي ي"
     },
@@ -8299,7 +8299,7 @@
       "unitId": "s43_u_p494b",
       "ar": "أُورِثْتُمُوهَا",
       "arNorm": "اورثتموها",
-      "gloss": "آن را به میراث بردید",
+      "gloss": "به میراث داده شدید",
       "meaningFa": "مالک آن شدید",
       "hard": false,
       "rootAr": "و ر ث"
@@ -8320,7 +8320,7 @@
       "ar": "كُنتُمْ",
       "arNorm": "کنتم",
       "gloss": "بودید",
-      "meaningFa": "هستید",
+      "meaningFa": "فعل ناقصه جمع مخاطب: شما بودید",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -8506,7 +8506,7 @@
       "ar": "فِيهِ",
       "arNorm": "فیه",
       "gloss": "در آن",
-      "meaningFa": "دربارهٔ آن",
+      "meaningFa": "در عذاب دوزخ",
       "hard": false,
       "rootAr": "-"
     },
@@ -9148,7 +9148,7 @@
       "ar": "وَهُوَ",
       "arNorm": "وهو",
       "gloss": "و او",
-      "meaningFa": "در حالی که او",
+      "meaningFa": "و اوست",
       "hard": false,
       "rootAr": "-"
     },
@@ -9228,7 +9228,7 @@
       "ar": "وَهُوَ",
       "arNorm": "وهو",
       "gloss": "و او",
-      "meaningFa": "در حالی که او",
+      "meaningFa": "و اوست",
       "hard": false,
       "rootAr": "-"
     },
@@ -9723,8 +9723,8 @@
       "unitId": "s43_u_p495b",
       "ar": "يَعْلَمُونَ",
       "arNorm": "یعلمون",
-      "gloss": "می‌دانند",
-      "meaningFa": "آگاهند",
+      "gloss": "خواهند دانست",
+      "meaningFa": "فعل مضارع جمع: به‌زودی خواهند دانست",
       "hard": false,
       "rootAr": "ع ل م"
     }

@@ -1139,7 +1139,7 @@
       "unitId": "s45_u_p499a",
       "ar": "ءَايَـٰتُ",
       "arNorm": "ءایت",
-      "gloss": "نشانه‌هایی",
+      "gloss": "آیاتِ",
       "meaningFa": "آیات و نشانه‌های الهی",
       "hard": false,
       "rootAr": "أ ي ي"
@@ -1305,7 +1305,7 @@
       "unitId": "s45_u_p499a",
       "ar": "ءَايَـٰتِ",
       "arNorm": "ءایت",
-      "gloss": "نشانه‌هایی",
+      "gloss": "آیاتِ",
       "meaningFa": "آیات و نشانه‌های الهی",
       "hard": false,
       "rootAr": "أ ي ي"
@@ -1643,8 +1643,8 @@
       "unitId": "s45_u_p499b",
       "ar": "شَيْـًۭٔا",
       "arNorm": "شیا",
-      "gloss": "چیزی",
-      "meaningFa": "اندکی از آیات",
+      "gloss": "هیچ",
+      "meaningFa": "هیچ چیز",
       "hard": false,
       "rootAr": "ش ي أ"
     },
@@ -2092,7 +2092,7 @@
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
       "gloss": "زمین",
-      "meaningFa": "زمین خشک را",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -2983,7 +2983,7 @@
       "unitId": "s45_u_p500b",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "از",
+      "gloss": "در برابر",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -3003,8 +3003,8 @@
       "unitId": "s45_u_p500b",
       "ar": "شَيْـًۭٔا ۚ",
       "arNorm": "شیا",
-      "gloss": "چیزی",
-      "meaningFa": "اندکی از آیات",
+      "gloss": "هیچ",
+      "meaningFa": "هیچ چیز",
       "hard": false,
       "rootAr": "ش ي أ"
     },
@@ -4218,7 +4218,7 @@
       "ar": "فِيهِ",
       "arNorm": "فیه",
       "gloss": "در آن",
-      "meaningFa": "درون آن",
+      "meaningFa": "در آن (روز قیامت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4398,7 +4398,7 @@
       "ar": "أُمَّةٍۢ",
       "arNorm": "امه",
       "gloss": "امتی",
-      "meaningFa": "گروهی را",
+      "meaningFa": "گروه و امت مردم",
       "hard": false,
       "rootAr": "أ م م"
     },
@@ -4434,7 +4434,7 @@
       "ar": "أُمَّةٍۢ",
       "arNorm": "امه",
       "gloss": "امتی",
-      "meaningFa": "گروهی را",
+      "meaningFa": "گروه و امت مردم",
       "hard": false,
       "rootAr": "أ م م"
     },
@@ -4829,8 +4829,8 @@
       "unitId": "s45_u_p501b",
       "ar": "تُتْلَىٰ",
       "arNorm": "تتلی",
-      "gloss": "خوانده می‌شود",
-      "meaningFa": "تلاوت می‌گردد",
+      "gloss": "خوانده می‌شد",
+      "meaningFa": "تلاوت می‌شد",
       "hard": false,
       "rootAr": "ت ل و"
     },
@@ -4839,8 +4839,8 @@
       "unitId": "s45_u_p501b",
       "ar": "عَلَيْكُمْ",
       "arNorm": "علیکم",
-      "gloss": "علیه شما",
-      "meaningFa": "بر شما",
+      "gloss": "بر شما",
+      "meaningFa": "علی + ضمیر: بر شما خوانده شد",
       "hard": false,
       "rootAr": "-"
     },
@@ -4870,7 +4870,7 @@
       "ar": "قَوْمًۭا",
       "arNorm": "قوما",
       "gloss": "قومی",
-      "meaningFa": "گروهی را",
+      "meaningFa": "گروهی از مردم گناهکار",
       "hard": false,
       "rootAr": "ق و م"
     },
@@ -4980,7 +4980,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "دربارهٔ آن",
+      "meaningFa": "در آن (قیامت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5395,7 +5395,7 @@
       "unitId": "s45_u_p502a",
       "ar": "ءَايَـٰتِ",
       "arNorm": "ءایت",
-      "gloss": "نشانه‌هایی",
+      "gloss": "آیاتِ",
       "meaningFa": "آیات و نشانه‌های الهی",
       "hard": false,
       "rootAr": "أ ي ي"
@@ -5588,7 +5588,7 @@
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
       "gloss": "زمین",
-      "meaningFa": "زمین خشک را",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -5608,7 +5608,7 @@
       "ar": "ٱلْعَـٰلَمِينَ",
       "arNorm": "العلمین",
       "gloss": "جهانیان",
-      "meaningFa": "مردمان زمانه",
+      "meaningFa": "همهٔ جهانیان",
       "hard": false,
       "rootAr": "ع ل م"
     },

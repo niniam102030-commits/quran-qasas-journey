@@ -2429,7 +2429,7 @@
       "ar": "مِن",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "meaningFa": "حرف جر بیان جنس (باغ‌ها و چشمه‌سارها)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2478,8 +2478,8 @@
       "unitId": "s44_u_p497a",
       "ar": "كَرِيمٍۢ",
       "arNorm": "کریم",
-      "gloss": "بزرگوار",
-      "meaningFa": "گرامی و ارجمند",
+      "gloss": "پرشکوه",
+      "meaningFa": "جایگاه پرشکوه",
       "hard": false,
       "rootAr": "ك ر م"
     },
@@ -2509,7 +2509,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در آن شب",
+      "meaningFa": "در آن نعمت‌ها",
       "hard": false,
       "rootAr": "-"
     },
@@ -2820,8 +2820,8 @@
       "unitId": "s44_u_p497b",
       "ar": "عَلَىٰ",
       "arNorm": "علی",
-      "gloss": "بر",
-      "meaningFa": "حرف جر (در برابر)",
+      "gloss": "آگاهانه",
+      "meaningFa": "حرف جر (با آگاهی)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2841,7 +2841,7 @@
       "ar": "عَلَى",
       "arNorm": "علی",
       "gloss": "بر",
-      "meaningFa": "حرف جر (در برابر)",
+      "meaningFa": "حرف جر (بر)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3915,7 +3915,7 @@
       "ar": "مَا",
       "arNorm": "ما",
       "gloss": "آنچه",
-      "meaningFa": "اسم موصول (آنچه در آن آزمایش است)",
+      "meaningFa": "اسم موصول (آنچه در آن تردید می‌کردید)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4000,8 +4000,8 @@
       "unitId": "s44_u_p498a",
       "ar": "أَمِينٍۢ",
       "arNorm": "امین",
-      "gloss": "امانت‌دار",
-      "meaningFa": "مورد اعتماد",
+      "gloss": "امن",
+      "meaningFa": "جایگاه امن و بی‌خطر",
       "hard": false,
       "rootAr": "أ م ن"
     },
@@ -4153,7 +4153,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در آن شب",
+      "meaningFa": "در بهشت",
       "hard": false,
       "rootAr": "-"
     },
@@ -4213,7 +4213,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در آن شب",
+      "meaningFa": "در بهشت",
       "hard": false,
       "rootAr": "-"
     },

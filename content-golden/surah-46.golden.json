@@ -1103,7 +1103,7 @@
       "unitId": "s46_u_p502b",
       "ar": "أَمْ",
       "arNorm": "ام",
-      "gloss": "یا",
+      "gloss": "آیا",
       "meaningFa": "حرف عطف استفهامی",
       "hard": false,
       "rootAr": "-"
@@ -1599,8 +1599,8 @@
       "unitId": "s46_u_p503a",
       "ar": "قَالَ",
       "arNorm": "قال",
-      "gloss": "گفت",
-      "meaningFa": "بیان کرد",
+      "gloss": "گفتند",
+      "meaningFa": "فعل ماضی جمع (کافران گفتند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -1689,7 +1689,7 @@
       "unitId": "s46_u_p503a",
       "ar": "أَمْ",
       "arNorm": "ام",
-      "gloss": "یا",
+      "gloss": "آیا",
       "meaningFa": "حرف عطف استفهامی",
       "hard": false,
       "rootAr": "-"
@@ -1785,7 +1785,7 @@
       "unitId": "s46_u_p503a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "از",
+      "gloss": "در برابر",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -3926,7 +3926,7 @@
       "ar": "هَـٰذَآ",
       "arNorm": "هذا",
       "gloss": "این",
-      "meaningFa": "این قرآن",
+      "meaningFa": "این وعده",
       "hard": false,
       "rootAr": "-"
     },
@@ -4241,8 +4241,8 @@
       "unitId": "s46_u_p504b",
       "ar": "يُعْرَضُ",
       "arNorm": "یعرض",
-      "gloss": "عرضه شوند",
-      "meaningFa": "نزدیک برده شوند",
+      "gloss": "عرضه می‌شوند",
+      "meaningFa": "فعل مضارع مجهول: بر آتش عرضه می‌شوند",
       "hard": false,
       "rootAr": "ع ر ض"
     },
@@ -4764,7 +4764,7 @@
       "ar": "قَالُوٓا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "اقرار کردند",
+      "meaningFa": "فعل ماضی جمع (قوم هود گفتند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -5076,7 +5076,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "اقرار کردند",
+      "meaningFa": "فعل ماضی جمع (قوم هود گفتند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -5541,7 +5541,7 @@
       "unitId": "s46_u_p505b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "از",
+      "gloss": "هیچ",
       "meaningFa": "حرف جر پیش از اسم",
       "hard": false,
       "rootAr": "-"
@@ -5551,8 +5551,8 @@
       "unitId": "s46_u_p505b",
       "ar": "شَىْءٍ",
       "arNorm": "شیء",
-      "gloss": "چیز",
-      "meaningFa": "چیزی",
+      "gloss": "هیچ چیز",
+      "meaningFa": "هیچ سودی",
       "hard": false,
       "rootAr": "ش ي أ"
     },
@@ -6048,7 +6048,7 @@
       "ar": "قَالُوٓا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "اقرار کردند",
+      "meaningFa": "فعل ماضی جمع (جنیان گفتند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -6134,7 +6134,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "اقرار کردند",
+      "meaningFa": "فعل ماضی جمع (جنیان گفتند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -6885,8 +6885,8 @@
       "unitId": "s46_u_p506b",
       "ar": "يُعْرَضُ",
       "arNorm": "یعرض",
-      "gloss": "عرضه شوند",
-      "meaningFa": "نزدیک برده شوند",
+      "gloss": "عرضه می‌شوند",
+      "meaningFa": "فعل مضارع مجهول: بر آتش عرضه می‌شوند",
       "hard": false,
       "rootAr": "ع ر ض"
     },
@@ -6966,7 +6966,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "اقرار کردند",
+      "meaningFa": "فعل ماضی جمع (کافران گویند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -7201,8 +7201,8 @@
       "unitId": "s46_u_p506b",
       "ar": "يُوعَدُونَ",
       "arNorm": "یوعدون",
-      "gloss": "وعده داده می‌شدند",
-      "meaningFa": "نوید داده می‌شدند",
+      "gloss": "وعده داده می‌شوند",
+      "meaningFa": "نوید داده می‌شوند",
       "hard": false,
       "rootAr": "و ع د"
     },

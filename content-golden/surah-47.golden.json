@@ -921,7 +921,7 @@
       "ar": "ذَٰلِكَ",
       "arNorm": "ذلک",
       "gloss": "این",
-      "meaningFa": "این حکم",
+      "meaningFa": "این امر",
       "hard": false,
       "rootAr": "-"
     },
@@ -1325,7 +1325,7 @@
       "ar": "ذَٰلِكَ",
       "arNorm": "ذلک",
       "gloss": "این",
-      "meaningFa": "این حکم",
+      "meaningFa": "این است (حکم اسیران)",
       "hard": false,
       "rootAr": "-"
     },
@@ -1743,7 +1743,7 @@
       "ar": "ذَٰلِكَ",
       "arNorm": "ذلک",
       "gloss": "این",
-      "meaningFa": "این حکم",
+      "meaningFa": "این امر",
       "hard": false,
       "rootAr": "-"
     },
@@ -1989,7 +1989,7 @@
       "ar": "ذَٰلِكَ",
       "arNorm": "ذلک",
       "gloss": "این",
-      "meaningFa": "این حکم",
+      "meaningFa": "این امر",
       "hard": false,
       "rootAr": "-"
     },
@@ -2328,7 +2328,7 @@
       "unitId": "s47_u_p508a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "از",
+      "gloss": "چه بسیار",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -3840,8 +3840,8 @@
       "unitId": "s47_u_p509a",
       "ar": "يَنظُرُونَ",
       "arNorm": "ینظرون",
-      "gloss": "انتظار می‌کشند",
-      "meaningFa": "منتظرند",
+      "gloss": "می‌نگرند",
+      "meaningFa": "فعل مضارع جمع: به تو می‌نگرند",
       "hard": false,
       "rootAr": "ن ظ ر"
     },
@@ -3851,7 +3851,7 @@
       "ar": "إِلَيْكَ",
       "arNorm": "الیک",
       "gloss": "به تو",
-      "meaningFa": "به سخن تو",
+      "meaningFa": "إلی + ضمیر: به‌سوی تو",
       "hard": false,
       "rootAr": "-"
     },
@@ -4256,7 +4256,7 @@
       "unitId": "s47_u_p509a",
       "ar": "أَمْ",
       "arNorm": "ام",
-      "gloss": "یا",
+      "gloss": "بلکه",
       "meaningFa": "حرف عطف استفهامی",
       "hard": false,
       "rootAr": "-"
@@ -4475,7 +4475,7 @@
       "ar": "ذَٰلِكَ",
       "arNorm": "ذلک",
       "gloss": "این",
-      "meaningFa": "این حکم",
+      "meaningFa": "این امر",
       "hard": false,
       "rootAr": "-"
     },
@@ -4494,8 +4494,8 @@
       "unitId": "s47_u_p509b",
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
-      "gloss": "می‌گویند",
-      "meaningFa": "به استهزا گویند",
+      "gloss": "گفتند",
+      "meaningFa": "فعل ماضی جمع (منافقان گفتند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -4534,8 +4534,8 @@
       "unitId": "s47_u_p509b",
       "ar": "نَزَّلَ",
       "arNorm": "نزل",
-      "gloss": "نازل شد",
-      "meaningFa": "فرو فرستاده شد",
+      "gloss": "نازل کرد",
+      "meaningFa": "فرو فرستاد",
       "hard": false,
       "rootAr": "ن ز ل"
     },
@@ -4585,7 +4585,7 @@
       "ar": "ٱلْأَمْرِ ۖ",
       "arNorm": "الامر",
       "gloss": "کار",
-      "meaningFa": "فرمان جهاد",
+      "meaningFa": "کار (امر)",
       "hard": false,
       "rootAr": "أ م ر"
     },
@@ -4695,7 +4695,7 @@
       "ar": "ذَٰلِكَ",
       "arNorm": "ذلک",
       "gloss": "این",
-      "meaningFa": "این حکم",
+      "meaningFa": "این امر",
       "hard": false,
       "rootAr": "-"
     },
@@ -4800,7 +4800,7 @@
       "unitId": "s47_u_p509b",
       "ar": "أَمْ",
       "arNorm": "ام",
-      "gloss": "یا",
+      "gloss": "آیا",
       "meaningFa": "حرف عطف استفهامی",
       "hard": false,
       "rootAr": "-"
@@ -4880,7 +4880,7 @@
       "unitId": "s47_u_p509b",
       "ar": "يُخْرِجَ",
       "arNorm": "یخرج",
-      "gloss": "بیرون می‌آورد",
+      "gloss": "آشکار کند",
       "meaningFa": "آشکار می‌سازد",
       "hard": false,
       "rootAr": "خ ر ج"
@@ -6102,8 +6102,8 @@
       "unitId": "s47_u_p510b",
       "ar": "وَأَنتُمُ",
       "arNorm": "وانتم",
-      "gloss": "در حالی که شما",
-      "meaningFa": "و شما",
+      "gloss": "شما",
+      "meaningFa": "واو حالیه + ضمیر: و شما",
       "hard": false,
       "rootAr": "-"
     },
