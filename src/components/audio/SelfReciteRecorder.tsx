@@ -849,7 +849,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
                   void stopActiveListening();
                   setTargetVerseNum(Number(e.target.value));
                 }}
-                className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-2 py-1 text-xs font-bold"
+                className="min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-2 py-1 text-xs font-bold"
               >
                 {verses?.map((v) => (
                   <option key={v.n} value={v.n}>

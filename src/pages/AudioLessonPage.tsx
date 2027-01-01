@@ -353,7 +353,7 @@ export default function AudioLessonPage({ onExit }: Props) {
                 id="audio-start-verse"
                 value={startVerse}
                 onChange={(e) => setStartVerse(Number(e.target.value))}
-                className="w-full rounded-2xl border border-termeh-border dark:border-lapis-border bg-termeh-bg dark:bg-lapis-bg px-3 py-2.5 text-sm font-bold"
+                className="min-h-[44px] w-full rounded-2xl border border-termeh-border dark:border-lapis-border bg-termeh-bg dark:bg-lapis-bg px-3 py-2.5 text-sm font-bold"
               >
                 {verseNums.map((n) => (
                   <option key={n} value={n}>
@@ -389,7 +389,7 @@ export default function AudioLessonPage({ onExit }: Props) {
                   max={verseNums.length || 88}
                   value={count || ""}
                   onChange={(e) => setCount(Number(e.target.value) || 0)}
-                  className="w-20 rounded-xl border border-termeh-border dark:border-lapis-border bg-termeh-bg dark:bg-lapis-bg px-2 py-1.5 text-center text-sm font-bold"
+                  className="min-h-[44px] w-20 rounded-xl border border-termeh-border dark:border-lapis-border bg-termeh-bg dark:bg-lapis-bg px-2 py-1.5 text-center text-sm font-bold"
                 />
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">آیه</span>
               </div>
@@ -407,7 +407,7 @@ export default function AudioLessonPage({ onExit }: Props) {
                     id="audio-from-half"
                     value={fromHalfId}
                     onChange={(e) => setFromHalfId(e.target.value)}
-                    className="w-full rounded-2xl border border-termeh-border dark:border-lapis-border bg-termeh-bg dark:bg-lapis-bg px-3 py-2.5 text-sm font-bold"
+                    className="min-h-[44px] w-full rounded-2xl border border-termeh-border dark:border-lapis-border bg-termeh-bg dark:bg-lapis-bg px-3 py-2.5 text-sm font-bold"
                   >
                     {halfUnits.map((u) => (
                       <option key={u.id} value={u.id}>
@@ -424,7 +424,7 @@ export default function AudioLessonPage({ onExit }: Props) {
                     id="audio-to-half"
                     value={toHalfId}
                     onChange={(e) => setToHalfId(e.target.value)}
-                    className="w-full rounded-2xl border border-termeh-border dark:border-lapis-border bg-termeh-bg dark:bg-lapis-bg px-3 py-2.5 text-sm font-bold"
+                    className="min-h-[44px] w-full rounded-2xl border border-termeh-border dark:border-lapis-border bg-termeh-bg dark:bg-lapis-bg px-3 py-2.5 text-sm font-bold"
                   >
                     {halfUnits.map((u) => (
                       <option key={u.id} value={u.id}>

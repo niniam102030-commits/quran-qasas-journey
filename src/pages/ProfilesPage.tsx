@@ -206,7 +206,7 @@ export default function ProfilesPage({ onBack }: Props) {
               onChange={(e) => setNewName(e.target.value)}
               placeholder="نام پروفایل (مثلاً: سارا، علی...)"
               maxLength={32}
-              className="flex-1 min-w-0 rounded-2xl border border-termeh-border dark:border-lapis-border bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 px-3.5 py-2.5 text-xs font-bold"
+              className="min-h-[44px] flex-1 min-w-0 rounded-2xl border border-termeh-border dark:border-lapis-border bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 px-3.5 py-2.5 text-xs font-bold"
             />
             <button
               type="submit"

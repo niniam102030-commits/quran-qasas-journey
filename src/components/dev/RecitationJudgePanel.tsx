@@ -116,7 +116,7 @@ export default function RecitationJudgePanel() {
     step: number,
     onChange: (v: number) => void,
   ) => (
-    <label className="flex items-center justify-between gap-2">
+    <label className="min-h-[44px] flex items-center justify-between gap-2 cursor-pointer">
       <span className="font-bold text-slate-600 dark:text-slate-300">{label}</span>
       <span className="flex items-center gap-2">
         <input
@@ -127,7 +127,7 @@ export default function RecitationJudgePanel() {
           value={value}
           disabled={!settings.useCustom}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="w-28 accent-violet-600 disabled:opacity-40"
+          className="min-h-[44px] w-28 accent-violet-600 disabled:opacity-40"
         />
         <span className="w-10 text-center font-black">{toFarsi(value)}</span>
       </span>
@@ -166,7 +166,7 @@ export default function RecitationJudgePanel() {
 
       {/* تنظیم دستی */}
       <div className="space-y-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
-        <label className="flex items-center justify-between gap-2">
+        <label className="min-h-[44px] flex items-center justify-between gap-2 cursor-pointer">
           <span className="font-bold text-slate-600 dark:text-slate-300">تنظیم دستی پارامترها (به‌جای پروفایل)</span>
           <input
             type="checkbox"
@@ -184,7 +184,7 @@ export default function RecitationJudgePanel() {
         {numRow("سقف جزیرهٔ نامشخص", settings.custom.islandCap, 1, 5, 1, (v) =>
           void update({ ...settings, custom: { ...settings.custom, islandCap: Math.round(v) } }),
         )}
-        <label className="flex items-center justify-between gap-2">
+        <label className="min-h-[44px] flex items-center justify-between gap-2 cursor-pointer">
           <span className="font-bold text-slate-600 dark:text-slate-300">دروازهٔ پوشش فعال باشد</span>
           <input
             type="checkbox"
@@ -196,7 +196,7 @@ export default function RecitationJudgePanel() {
         </label>
       </div>
 
-      <label className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+      <label className="min-h-[44px] flex items-center justify-between gap-2 p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
         <span className="font-bold text-amber-900 dark:text-amber-200">
           نادیده‌گرفتن کالیبراسیون شخصی در تست (مصونیت «درست خواندم» نتیجه را آلوده نکند)
         </span>

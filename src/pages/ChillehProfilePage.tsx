@@ -293,7 +293,7 @@ export const ChillehProfilePage: React.FC = () => {
               type="button"
               disabled={alreadyCheckedInToday}
               onClick={() => void handleManualDailyCheckIn()}
-              className={`py-2.5 px-4 text-xs font-black transition-all ${
+              className={`min-h-[44px] py-2.5 px-4 text-xs font-black transition-all ${
                 alreadyCheckedInToday
                   ? "rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-brand-success border border-brand-success/40 cursor-default"
                   : "btn-3d-primary"

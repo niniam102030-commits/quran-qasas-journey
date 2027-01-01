@@ -101,7 +101,7 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
               value={filterVerse}
               onChange={(e) => setFilterVerse(e.target.value)}
               placeholder={`فیلتر بر اساس شماره آیه (۱ تا ${toFarsi(maxVerse)})...`}
-              className="w-full pr-9 pl-3 py-2 rounded-2xl bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 border border-termeh-border dark:border-lapis-border text-xs"
+              className="min-h-[44px] w-full pr-9 pl-3 py-2 rounded-2xl bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 border border-termeh-border dark:border-lapis-border text-xs"
             />
           </div>
           <div className="text-xs font-bold text-slate-500 dark:text-slate-400">

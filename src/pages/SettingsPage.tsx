@@ -473,7 +473,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                   step={2}
                   value={fontSize}
                   onChange={(e) => handleFontSizeChange(Number(e.target.value))}
-                  className="flex-1 accent-brand-primary cursor-pointer"
+                  className="min-h-[44px] flex-1 accent-brand-primary cursor-pointer"
                 />
                 <span className="text-[11px] text-slate-400">بزرگ</span>
               </div>
@@ -764,7 +764,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                       setReminderHourOverride(val);
                       void syncDailyReminder({ requestPermission: false });
                     }}
-                    className="rounded-lg border border-termeh-border dark:border-lapis-border bg-termeh-card dark:bg-lapis-card px-2.5 py-1 font-bold text-xs"
+                    className="min-h-[44px] rounded-lg border border-termeh-border dark:border-lapis-border bg-termeh-card dark:bg-lapis-card px-2.5 py-1 font-bold text-xs"
                   >
                     <option value="auto">خودکار ({toFarsi(autoReminderHour)}:۰۰)</option>
                     {Array.from({ length: 24 }, (_, h) => h).map((h) => (
@@ -929,7 +929,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                   <span>خروجی پشتیبان</span>
                 </button>
 
-                <label className="flex-1 py-2.5 px-4 rounded-xl bg-termeh-bg hover:bg-black/5 dark:bg-lapis-bg dark:hover:bg-white/5 text-slate-800 dark:text-slate-200 border border-termeh-border dark:border-lapis-border font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                <label className="min-h-[44px] flex-1 py-2.5 px-4 rounded-xl bg-termeh-bg hover:bg-black/5 dark:bg-lapis-bg dark:hover:bg-white/5 text-slate-800 dark:text-slate-200 border border-termeh-border dark:border-lapis-border font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer">
                   <Upload className="w-4 h-4" />
                   <span>بازیابی پشتیبان</span>
                   <input type="file" accept=".json" onChange={handleImportBackup} className="hidden" />

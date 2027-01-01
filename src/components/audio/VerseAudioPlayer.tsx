@@ -445,7 +445,7 @@ export default function VerseAudioPlayer({
                 <select
                   value={rangeFrom}
                   onChange={(e) => setRangeFrom(Number(e.target.value))}
-                  className="w-full p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-bold"
+                  className="min-h-[44px] w-full p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-bold"
                 >
                   {verses.map((v) => (
                     <option key={v} value={v}>آیه {toFarsi(v)}</option>
@@ -457,7 +457,7 @@ export default function VerseAudioPlayer({
                 <select
                   value={rangeTo}
                   onChange={(e) => setRangeTo(Number(e.target.value))}
-                  className="w-full p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-bold"
+                  className="min-h-[44px] w-full p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-bold"
                 >
                   {verses.map((v) => (
                     <option key={v} value={v}>آیه {toFarsi(v)}</option>
@@ -515,7 +515,7 @@ export default function VerseAudioPlayer({
           </div>
 
           {verses.length > 1 && (
-            <label className="flex items-center justify-between pt-1 cursor-pointer">
+            <label className="min-h-[44px] flex items-center justify-between pt-1 cursor-pointer">
               <span className="font-semibold text-slate-700 dark:text-slate-200">
                 پخش پیوسته بازه در پایان (ربط آیات)
               </span>

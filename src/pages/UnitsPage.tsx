@@ -819,7 +819,7 @@ export default function UnitsPage({
                         >
                           {/* سرصفحهٔ فشردهٔ واحد */}
                           <div
-                            className={`flex items-center justify-between gap-3 ${isExpanded ? "" : "p-3.5 cursor-pointer"}`}
+                            className={`min-h-[44px] flex items-center justify-between gap-3 ${isExpanded ? "" : "p-3.5 cursor-pointer"}`}
                             onClick={() => {
                               if (!isExpanded) {
                                 setSelectedUnitId(u.unitId);

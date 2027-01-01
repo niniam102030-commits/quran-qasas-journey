@@ -500,7 +500,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
             <select
               value={selectedUnitId}
               onChange={(e) => setSelectedUnitId(e.target.value)}
-              className="w-full p-3 rounded-2xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-bold"
+              className="min-h-[44px] w-full p-3 rounded-2xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-bold"
             >
               {units.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -514,7 +514,7 @@ export default function ExamPage({ initialScope = null, onExit, onStartRemedial 
             <select
               value={selectedChapterId}
               onChange={(e) => setSelectedChapterId(e.target.value)}
-              className="w-full p-3 rounded-2xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-bold"
+              className="min-h-[44px] w-full p-3 rounded-2xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-bold"
             >
               {STORY_CHAPTERS.map((ch) => (
                 <option key={ch.id} value={ch.id}>

@@ -738,7 +738,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
               <button
                 disabled={s.status !== "running" || s.lastResult === null}
                 onClick={() => void s.next()}
-                className={`w-full sm:w-auto min-w-[8rem] py-3.5 px-6 text-sm shrink-0 ${
+                className={`min-h-[44px] w-full sm:w-auto min-w-[8rem] py-3.5 px-6 text-sm shrink-0 ${
                   s.lastResult.correct ? "btn-3d-success" : "btn-3d-ruby"
                 }`}
               >

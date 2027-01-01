@@ -296,7 +296,7 @@ export default function VocabBookPage({ onBack }: Props) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="جستجوی واژهٔ عربی، معنی فارسی یا ریشه..."
-            className="w-full pr-10 pl-3 py-2.5 rounded-2xl bg-termeh-card dark:bg-lapis-card border border-termeh-border dark:border-lapis-border text-xs font-semibold outline-none focus:border-brand-primary"
+            className="min-h-[44px] w-full pr-10 pl-3 py-2.5 rounded-2xl bg-termeh-card dark:bg-lapis-card border border-termeh-border dark:border-lapis-border text-xs font-semibold outline-none focus:border-brand-primary"
           />
         </div>
 

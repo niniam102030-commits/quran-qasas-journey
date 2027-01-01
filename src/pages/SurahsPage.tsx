@@ -267,7 +267,7 @@ export default function SurahsPage({ onBack }: Props) {
               <BookOpen className="w-4 h-4 text-[#028090]" />
               <span>سوره‌های نصب‌شده</span>
             </h2>
-            <label className="py-1.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <label className="min-h-[44px] py-1.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
               <span>بارگذاری فایل بسته (.json / .gz)</span>
               <input type="file" accept=".json,.gz,.pack.json,.pack.json.gz" onChange={handleImportLocalPack} className="hidden" />
@@ -527,7 +527,7 @@ export default function SurahsPage({ onBack }: Props) {
                 value={sourceInput}
                 onChange={(e) => setSourceInput(e.target.value)}
                 placeholder="https://example.com/packs-catalog.json"
-                className="w-full px-3 py-2 rounded-xl bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 border border-termeh-border dark:border-lapis-border text-xs font-mono"
+                className="min-h-[44px] w-full px-3 py-2 rounded-xl bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 border border-termeh-border dark:border-lapis-border text-xs font-mono"
               />
               <div className="flex flex-wrap gap-2">
                 <button

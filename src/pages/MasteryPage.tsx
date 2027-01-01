@@ -785,7 +785,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                       onClick={() => {
                         if (u.unlocked) onSelectUnit?.(u.unitId);
                       }}
-                      className={`flex items-center justify-between p-3 rounded-2xl border transition-all ${
+                      className={`min-h-[44px] flex items-center justify-between p-3 rounded-2xl border transition-all ${
                         u.unlocked
                           ? "bg-termeh-bg/70 dark:bg-lapis-bg/60 hover:border-brand-primary/60 cursor-pointer border-termeh-border/70 dark:border-lapis-border/60"
                           : "opacity-60 bg-slate-100/50 dark:bg-slate-900/50 border-dashed border-slate-200 dark:border-slate-800 cursor-not-allowed"
