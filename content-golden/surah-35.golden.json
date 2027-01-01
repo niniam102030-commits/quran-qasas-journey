@@ -1168,7 +1168,7 @@
       "ar": "مَّا",
       "arNorm": "ما",
       "gloss": "هر آنچه",
-      "meaningFa": "اسم موصول یا شرطیه (آنچه / به‌اندازه‌ای که)",
+      "meaningFa": "اسم موصول یا شرطیه (آنچه)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4873,7 +4873,7 @@
       "unitId": "s35_u_p437a",
       "ar": "كَذَّبَ",
       "arNorm": "کذب",
-      "gloss": "تکذیب کرد",
+      "gloss": "تکذیب کردند",
       "meaningFa": "دروغ پنداشتند",
       "hard": false,
       "rootAr": "ك ذ ب"
@@ -6110,7 +6110,7 @@
       "ar": "مِنْ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر بیان جنس (از طلا)",
+      "meaningFa": "حرف جر (از دستبندها)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7491,8 +7491,8 @@
       "unitId": "s35_u_p439a",
       "ar": "يَعِدُ",
       "arNorm": "یعد",
-      "gloss": "وعده می‌دهد",
-      "meaningFa": "وعده می‌دهند",
+      "gloss": "وعده می‌دهند",
+      "meaningFa": "وعدهٔ فریب می‌دهند",
       "hard": false,
       "rootAr": "و ع د"
     },
@@ -8355,7 +8355,7 @@
       "unitId": "s35_u_p439b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "نیست",
+      "gloss": "باشد",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"

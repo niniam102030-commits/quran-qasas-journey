@@ -3309,7 +3309,7 @@
       "unitId": "s33_u_p419b",
       "ar": "يَقُولُ",
       "arNorm": "یقول",
-      "gloss": "می‌گوید",
+      "gloss": "می‌گویند",
       "meaningFa": "سخن می‌گویند",
       "hard": false,
       "rootAr": "ق و ل"
@@ -5285,7 +5285,7 @@
       "unitId": "s33_u_p420b",
       "ar": "رَءَا",
       "arNorm": "رءا",
-      "gloss": "دید",
+      "gloss": "دیدند",
       "meaningFa": "مشاهده کردند",
       "hard": false,
       "rootAr": "ر أ ي"
@@ -7755,7 +7755,7 @@
       "unitId": "s33_u_p423a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "نیست",
+      "gloss": "روا باشد",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -8485,7 +8485,7 @@
       "unitId": "s33_u_p423b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "نیست",
+      "gloss": "باشد",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -8837,7 +8837,7 @@
       "unitId": "s33_u_p423b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "نمی‌باشد",
+      "gloss": "است",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -10274,7 +10274,7 @@
       "ar": "مِن",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر در ترکیب «مِن دُونِ» (جز خدا)",
+      "meaningFa": "حرف جر در ترکیب «مِن دُونِ» (جز مؤمنان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -10284,7 +10284,7 @@
       "ar": "دُونِ",
       "arNorm": "دون",
       "gloss": "جز",
-      "meaningFa": "سوای خدا",
+      "meaningFa": "سوای مؤمنان",
       "hard": false,
       "rootAr": "د و ن"
     },
@@ -11601,7 +11601,7 @@
       "unitId": "s33_u_p425b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "نیست",
+      "gloss": "باشد",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"

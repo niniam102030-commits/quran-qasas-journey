@@ -1375,7 +1375,7 @@
       "unitId": "s34_u_p428b",
       "ar": "وَقَالَ",
       "arNorm": "وقال",
-      "gloss": "و گفت",
+      "gloss": "و گفتند",
       "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
@@ -1911,7 +1911,7 @@
       "unitId": "s34_u_p428b",
       "ar": "وَيَرَى",
       "arNorm": "ویری",
-      "gloss": "و می‌بیند",
+      "gloss": "و می‌بینند",
       "meaningFa": "درک می‌کنند",
       "hard": false,
       "rootAr": "ر أ ي"
@@ -2071,7 +2071,7 @@
       "unitId": "s34_u_p428b",
       "ar": "وَقَالَ",
       "arNorm": "وقال",
-      "gloss": "و گفت",
+      "gloss": "و گفتند",
       "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
@@ -6063,7 +6063,7 @@
       "unitId": "s34_u_p431b",
       "ar": "وَقَالَ",
       "arNorm": "وقال",
-      "gloss": "و گفت",
+      "gloss": "و گفتند",
       "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
@@ -6293,8 +6293,8 @@
       "unitId": "s34_u_p431b",
       "ar": "يَقُولُ",
       "arNorm": "یقول",
-      "gloss": "می‌گوید",
-      "meaningFa": "می‌گویند",
+      "gloss": "می‌گویند",
+      "meaningFa": "سخن می‌گویند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -6533,7 +6533,7 @@
       "unitId": "s34_u_p432a",
       "ar": "وَقَالَ",
       "arNorm": "وقال",
-      "gloss": "و گفت",
+      "gloss": "و نیز گفتند",
       "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
@@ -7683,7 +7683,7 @@
       "unitId": "s34_u_p432b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "هر",
+      "gloss": "هیچ",
       "meaningFa": "حرف جر زائده/بیانی پس از ما",
       "hard": false,
       "rootAr": "-"
@@ -8393,7 +8393,7 @@
       "unitId": "s34_u_p433a",
       "ar": "وَقَالَ",
       "arNorm": "وقال",
-      "gloss": "و گفت",
+      "gloss": "و نیز گفتند",
       "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
@@ -8613,7 +8613,7 @@
       "unitId": "s34_u_p433b",
       "ar": "وَكَذَّبَ",
       "arNorm": "وکذب",
-      "gloss": "و تکذیب کرد",
+      "gloss": "و تکذیب کردند",
       "meaningFa": "انکار کردند",
       "hard": false,
       "rootAr": "ك ذ ب"
@@ -9025,7 +9025,7 @@
       "unitId": "s34_u_p433b",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "هر مزدی",
+      "gloss": "هیچ",
       "meaningFa": "حرف جر زائده/بیانی پس از ما",
       "hard": false,
       "rootAr": "-"

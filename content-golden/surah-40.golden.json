@@ -5425,7 +5425,7 @@
       "ar": "كَـٰذِبًۭا",
       "arNorm": "کذبا",
       "gloss": "دروغگو",
-      "meaningFa": "کذاب",
+      "meaningFa": "دروغ‌پرداز",
       "hard": false,
       "rootAr": "ك ذ ب"
     },
@@ -7061,7 +7061,7 @@
       "ar": "كَـٰذِبًۭا ۚ",
       "arNorm": "کذبا",
       "gloss": "دروغگو",
-      "meaningFa": "کذاب",
+      "meaningFa": "دروغ‌پرداز",
       "hard": false,
       "rootAr": "ك ذ ب"
     },
@@ -7487,7 +7487,7 @@
       "ar": "عَمِلَ",
       "arNorm": "عمل",
       "gloss": "انجام دهد",
-      "meaningFa": "مرتکب شود",
+      "meaningFa": "به‌جا آورد",
       "hard": false,
       "rootAr": "ع م ل"
     },
@@ -12654,7 +12654,7 @@
       "unitId": "s40_u_p476a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "نیست",
+      "gloss": "باشد",
       "meaningFa": "ما کان لِـ... أن: روا نیست و نرسد",
       "hard": false,
       "rootAr": "ك و ن"
