@@ -2894,7 +2894,7 @@
       "unitId": "s41_u_p478a",
       "ar": "ٱللَّهَ",
       "arNorm": "الله",
-      "gloss": "خدا را",
+      "gloss": "خدا",
       "meaningFa": "ذات یگانهٔ الهی",
       "hard": false,
       "rootAr": "أ ل ه"
@@ -3680,7 +3680,7 @@
       "unitId": "s41_u_p479a",
       "ar": "ٱللَّهُ",
       "arNorm": "الله",
-      "gloss": "خدا را",
+      "gloss": "خدا",
       "meaningFa": "ذات یگانهٔ الهی",
       "hard": false,
       "rootAr": "أ ل ه"
@@ -3720,7 +3720,7 @@
       "unitId": "s41_u_p479a",
       "ar": "شَىْءٍۢ",
       "arNorm": "شیء",
-      "gloss": "چیزی را",
+      "gloss": "چیزی",
       "meaningFa": "موجودات",
       "hard": false,
       "rootAr": "ش ي أ"
@@ -3930,7 +3930,7 @@
       "unitId": "s41_u_p479a",
       "ar": "ٱللَّهَ",
       "arNorm": "الله",
-      "gloss": "خدا را",
+      "gloss": "خدا",
       "meaningFa": "ذات یگانهٔ الهی",
       "hard": false,
       "rootAr": "أ ل ه"
@@ -4735,7 +4735,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در درون زمین",
+      "meaningFa": "در آتش دوزخ",
       "hard": false,
       "rootAr": "-"
     },
@@ -5020,7 +5020,7 @@
       "unitId": "s41_u_p480a",
       "ar": "ٱللَّهُ",
       "arNorm": "الله",
-      "gloss": "خدا را",
+      "gloss": "خدا",
       "meaningFa": "ذات یگانهٔ الهی",
       "hard": false,
       "rootAr": "أ ل ه"
@@ -5251,7 +5251,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در درون زمین",
+      "meaningFa": "در آخرت (بهشت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5301,7 +5301,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در درون زمین",
+      "meaningFa": "در آخرت (بهشت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6436,7 +6436,7 @@
       "unitId": "s41_u_p481a",
       "ar": "شَىْءٍۢ",
       "arNorm": "شیء",
-      "gloss": "چیزی را",
+      "gloss": "چیزی",
       "meaningFa": "موجودات",
       "hard": false,
       "rootAr": "ش ي أ"
@@ -6812,8 +6812,8 @@
       "unitId": "s41_u_p481a",
       "ar": "لَّا",
       "arNorm": "لا",
-      "gloss": "هرگز نه (نفی)",
-      "meaningFa": "حرف نفی مؤكّد",
+      "gloss": "نه (نفی)",
+      "meaningFa": "حرف نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -8144,8 +8144,8 @@
       "unitId": "s41_u_p482a",
       "ar": "لَّا",
       "arNorm": "لا",
-      "gloss": "هرگز نه (نفی)",
-      "meaningFa": "حرف نفی مؤكّد",
+      "gloss": "نه (نفی)",
+      "meaningFa": "حرف نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -9062,7 +9062,7 @@
       "unitId": "s41_u_p482b",
       "ar": "شَىْءٍۢ",
       "arNorm": "شیء",
-      "gloss": "چیزی را",
+      "gloss": "چیزی",
       "meaningFa": "موجودات",
       "hard": false,
       "rootAr": "ش ي أ"
@@ -9129,7 +9129,7 @@
       "ar": "مِّن",
       "arNorm": "من",
       "gloss": "هیچ",
-      "meaningFa": "حرف جر استغراق در سیاق نفی",
+      "meaningFa": "حرف جر (دربارهٔ دیدار پروردگار)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9188,7 +9188,7 @@
       "unitId": "s41_u_p482b",
       "ar": "شَىْءٍۢ",
       "arNorm": "شیء",
-      "gloss": "چیزی را",
+      "gloss": "چیزی",
       "meaningFa": "موجودات",
       "hard": false,
       "rootAr": "ش ي أ"

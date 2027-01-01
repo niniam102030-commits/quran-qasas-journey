@@ -81,8 +81,8 @@
     --lapis-card: 56 32 47; /* #38202F */
     --lapis-border: 90 53 76; /* #5A354C */
 
-    --brand-primary: 201 80 107; /* #C9506B گل‌سرخی عمیق */
-    --brand-primary-dark: 168 58 86; /* #A83A56 */
+    --brand-primary: 185 68 95; /* #B9445F گل‌سرخی خوانا (کنتراست AA) */
+    --brand-primary-dark: 153 52 78; /* #99344E */
     --brand-success: 62 155 127; /* #3E9B7F سبز مریم‌گلی ملایم */
     --brand-success-dark: 46 121 99; /* #2E7963 */
     --brand-amber: 201 154 60; /* #C99A3C طلایی اسلامی */
@@ -103,6 +103,8 @@
     --brand-amber-dark: 184 143 68; /* #B88F44 */
     --brand-ruby: 226 115 133; /* #E27385 */
     --brand-ruby-dark: 201 80 107; /* #C9506B */
+    --brand-recite: 63 182 199; /* #3FB6C7 فیروزه‌ای روشن تلاوت */
+    --brand-recite-dark: 30 124 139; /* #1E7C8B */
     color: #fbf4f1;
   }
 
@@ -306,6 +308,43 @@
   html[data-app-theme="rose"].dark .bg-brand-amber.text-white,
   html[data-app-theme="rose"].dark .bg-brand-ruby.text-white {
     color: #1f0f19;
+  }
+  html[data-app-theme="rose"].dark .btn-3d-primary svg.fill-white,
+  html[data-app-theme="rose"].dark .btn-3d-recite svg.fill-white,
+  html[data-app-theme="rose"].dark .btn-3d-success svg.fill-white,
+  html[data-app-theme="rose"].dark .btn-3d-amber svg.fill-white,
+  html[data-app-theme="rose"].dark .btn-3d-ruby svg.fill-white,
+  html[data-app-theme="rose"].dark .bg-brand-primary.text-white svg.fill-white,
+  html[data-app-theme="rose"].dark .bg-brand-recite.text-white svg.fill-white,
+  html[data-app-theme="rose"].dark .bg-brand-success.text-white svg.fill-white,
+  html[data-app-theme="rose"].dark .bg-brand-amber.text-white svg.fill-white,
+  html[data-app-theme="rose"].dark .bg-brand-ruby.text-white svg.fill-white {
+    fill: currentColor;
+  }
+  /* کنتراست خوانا روی دکمه‌های روشن در حالت روشن و رز روشن */
+  html:not(.dark):not([data-app-theme="rose"]) .btn-3d-amber,
+  html:not(.dark):not([data-app-theme="rose"]) .bg-brand-amber.text-white {
+    color: #1e160c;
+  }
+  html:not(.dark):not([data-app-theme="rose"]) .btn-3d-amber svg.fill-white,
+  html:not(.dark):not([data-app-theme="rose"]) .bg-brand-amber.text-white svg.fill-white {
+    fill: currentColor;
+  }
+  html[data-app-theme="rose"]:not(.dark) .btn-3d-success,
+  html[data-app-theme="rose"]:not(.dark) .btn-3d-amber,
+  html[data-app-theme="rose"]:not(.dark) .btn-3d-ruby,
+  html[data-app-theme="rose"]:not(.dark) .bg-brand-success.text-white,
+  html[data-app-theme="rose"]:not(.dark) .bg-brand-amber.text-white,
+  html[data-app-theme="rose"]:not(.dark) .bg-brand-ruby.text-white {
+    color: #1f0f19;
+  }
+  html[data-app-theme="rose"]:not(.dark) .btn-3d-success svg.fill-white,
+  html[data-app-theme="rose"]:not(.dark) .btn-3d-amber svg.fill-white,
+  html[data-app-theme="rose"]:not(.dark) .btn-3d-ruby svg.fill-white,
+  html[data-app-theme="rose"]:not(.dark) .bg-brand-success.text-white svg.fill-white,
+  html[data-app-theme="rose"]:not(.dark) .bg-brand-amber.text-white svg.fill-white,
+  html[data-app-theme="rose"]:not(.dark) .bg-brand-ruby.text-white svg.fill-white {
+    fill: currentColor;
   }
 
   /* انیمیشن‌های سریع و سبک بازخورد دیداری */

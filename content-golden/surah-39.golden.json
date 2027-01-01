@@ -1493,7 +1493,7 @@
       "unitId": "s39_u_p458b",
       "ar": "ٱلدِّينُ",
       "arNorm": "الدین",
-      "gloss": "دین را",
+      "gloss": "دین",
       "meaningFa": "دین و بندگی",
       "hard": false,
       "rootAr": "د ي ن"
@@ -2751,7 +2751,7 @@
       "unitId": "s39_u_p459a",
       "ar": "أُخْرَىٰ ۗ",
       "arNorm": "اخری",
-      "gloss": "دیگری را",
+      "gloss": "دیگری",
       "meaningFa": "نفس دیگر",
       "hard": false,
       "rootAr": "أ خ ر"
@@ -3210,7 +3210,7 @@
       "ar": "مِنْ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر در سیاق نفی یا پرسش",
+      "meaningFa": "حرف جر تبعیضی (از دوزخیان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5992,7 +5992,7 @@
       "ar": "مِنْ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر در سیاق نفی یا پرسش",
+      "meaningFa": "حرف جر آغازین (از جایی که)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6839,8 +6839,8 @@
       "unitId": "s39_u_p462a",
       "ar": "بِهِۦٓ ۙ",
       "arNorm": "به",
-      "gloss": "با آن",
-      "meaningFa": "به وسیلهٔ آن",
+      "gloss": "به آن",
+      "meaningFa": "تصدیق آن سخن راست",
       "hard": false,
       "rootAr": "-"
     },
@@ -7200,7 +7200,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "از آنِ او",
+      "meaningFa": "برای فرد گمراه‌شده",
       "hard": false,
       "rootAr": "-"
     },
@@ -7270,7 +7270,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "از آنِ او",
+      "meaningFa": "برای فرد هدایت‌شده",
       "hard": false,
       "rootAr": "-"
     },
@@ -8319,7 +8319,7 @@
       "unitId": "s39_u_p463a",
       "ar": "أَمِ",
       "arNorm": "ام",
-      "gloss": "یا مگر",
+      "gloss": "آیا",
       "meaningFa": "حرف عطف و استفهام انکاری",
       "hard": true,
       "rootAr": "-",
@@ -9694,7 +9694,7 @@
       "ar": "مِنْ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر در سیاق نفی یا پرسش",
+      "meaningFa": "حرف جر تبعیضی (از این گروه)",
       "hard": false,
       "rootAr": "-"
     },
@@ -11987,8 +11987,8 @@
       "unitId": "s39_u_p466a",
       "ar": "أُخْرَىٰ",
       "arNorm": "اخری",
-      "gloss": "دیگری را",
-      "meaningFa": "نفس دیگر",
+      "gloss": "بار دیگر",
+      "meaningFa": "دمیدن دوم در صور",
       "hard": false,
       "rootAr": "أ خ ر"
     },
@@ -12088,7 +12088,7 @@
       "ar": "ٱلْكِتَـٰبُ",
       "arNorm": "الکتب",
       "gloss": "کتاب",
-      "meaningFa": "قرآن کریم",
+      "meaningFa": "نامهٔ اعمال",
       "hard": false,
       "rootAr": "ك ت ب"
     },
@@ -12117,8 +12117,8 @@
       "unitId": "s39_u_p466a",
       "ar": "وَٱلشُّهَدَآءِ",
       "arNorm": "والشهداء",
-      "gloss": "و گواهان را",
-      "meaningFa": "شاهدان اعمال را",
+      "gloss": "و گواهان",
+      "meaningFa": "و شاهدان اعمال",
       "hard": false,
       "rootAr": "ش ه د"
     },
@@ -12686,7 +12686,7 @@
       "ar": "فِيهَا ۖ",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در دوزخ یا بهشت",
+      "meaningFa": "در دوزخ",
       "hard": false,
       "rootAr": "-"
     },
@@ -13152,7 +13152,7 @@
       "ar": "مِنْ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر در سیاق نفی یا پرسش",
+      "meaningFa": "حرف جر مکانی (گرداگرد عرش)",
       "hard": false,
       "rootAr": "-"
     },

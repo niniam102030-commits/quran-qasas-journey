@@ -1533,7 +1533,7 @@
       "unitId": "s43_u_p489b",
       "ar": "يَأْتِيهِم",
       "arNorm": "یاتیهم",
-      "gloss": "نزدشان می‌آید",
+      "gloss": "نزدشان می‌آمد",
       "meaningFa": "به سویشان می‌آمد",
       "hard": false,
       "rootAr": "أ ت ي"
@@ -1584,7 +1584,7 @@
       "ar": "بِهِۦ",
       "arNorm": "به",
       "gloss": "به او",
-      "meaningFa": "حرف جر + ضمیر",
+      "meaningFa": "به پیامبر (ریشخند می‌کردند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -1971,8 +1971,8 @@
       "unitId": "s43_u_p490a",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "به او",
-      "meaningFa": "حرف جر + ضمیر",
+      "gloss": "با آن",
+      "meaningFa": "به وسیلهٔ آن آب",
       "hard": false,
       "rootAr": "-"
     },
@@ -2312,7 +2312,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "نسبت به آن",
+      "meaningFa": "بر رام کردن آن",
       "hard": false,
       "rootAr": "-"
     },
@@ -2388,7 +2388,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "نسبت به آن",
+      "meaningFa": "برای خدا",
       "hard": false,
       "rootAr": "-"
     },
@@ -2467,7 +2467,7 @@
       "unitId": "s43_u_p490a",
       "ar": "أَمِ",
       "arNorm": "ام",
-      "gloss": "یا",
+      "gloss": "آیا",
       "meaningFa": "حرف عطف استفهامی",
       "hard": false,
       "rootAr": "-"
@@ -3078,7 +3078,7 @@
       "ar": "مِّن",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر استغراق در نفی",
+      "meaningFa": "حرف جر زمانی (پیش از این)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3107,8 +3107,8 @@
       "unitId": "s43_u_p490b",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "به او",
-      "meaningFa": "حرف جر + ضمیر",
+      "gloss": "به آن",
+      "meaningFa": "به آن کتاب",
       "hard": false,
       "rootAr": "-"
     },
@@ -3565,7 +3565,7 @@
       "unitId": "s43_u_p491a",
       "ar": "بِمَآ",
       "arNorm": "بما",
-      "gloss": "به سبب آنچه",
+      "gloss": "به آنچه",
       "meaningFa": "حرف جر + مای موصوله",
       "hard": false,
       "rootAr": "-"
@@ -3585,8 +3585,8 @@
       "unitId": "s43_u_p491a",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "به او",
-      "meaningFa": "حرف جر + ضمیر",
+      "gloss": "به آن",
+      "meaningFa": "به آن پیام",
       "hard": false,
       "rootAr": "-"
     },
@@ -4051,8 +4051,8 @@
       "unitId": "s43_u_p491b",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "به او",
-      "meaningFa": "حرف جر + ضمیر",
+      "gloss": "به آن",
+      "meaningFa": "به آن حق",
       "hard": false,
       "rootAr": "-"
     },
@@ -4341,7 +4341,7 @@
       "unitId": "s43_u_p491b",
       "ar": "بَعْضُهُم",
       "arNorm": "بعضهم",
-      "gloss": "برخی از آنان را",
+      "gloss": "برخی از آنان",
       "meaningFa": "بعضیشان را",
       "hard": false,
       "rootAr": "ب ع ض"
@@ -4554,7 +4554,7 @@
       "ar": "مِّن",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر استغراق در نفی",
+      "meaningFa": "حرف جر بیان جنس (از نقره)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4811,7 +4811,7 @@
       "unitId": "s43_u_p492a",
       "ar": "عَن",
       "arNorm": "عن",
-      "gloss": "دربارهٔ",
+      "gloss": "از",
       "meaningFa": "حرف جر به معنای اعراض از",
       "hard": false,
       "rootAr": "-"
@@ -4852,7 +4852,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "نسبت به آن",
+      "meaningFa": "برای شخص رویگردان",
       "hard": false,
       "rootAr": "-"
     },
@@ -4882,7 +4882,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "نسبت به آن",
+      "meaningFa": "برای او (همنشین)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4961,8 +4961,8 @@
       "unitId": "s43_u_p492a",
       "ar": "مُّهْتَدُونَ",
       "arNorm": "مهتدون",
-      "gloss": "راه‌یافتگانیم",
-      "meaningFa": "هدایت‌شدگانیم",
+      "gloss": "راه‌یافتگانند",
+      "meaningFa": "هدایت‌شدگانند",
       "hard": false,
       "rootAr": "ه د ي"
     },
@@ -5157,7 +5157,7 @@
       "unitId": "s43_u_p492a",
       "ar": "ٱلْعَذَابِ",
       "arNorm": "العذاب",
-      "gloss": "شکنجه",
+      "gloss": "عذاب",
       "meaningFa": "عذاب جهنم",
       "hard": false,
       "rootAr": "ع ذ ب"
@@ -6153,8 +6153,8 @@
       "unitId": "s43_u_p493a",
       "ar": "ٱلْعَذَابَ",
       "arNorm": "العذاب",
-      "gloss": "شکنجه",
-      "meaningFa": "عذاب جهنم",
+      "gloss": "عذاب",
+      "meaningFa": "بلا و عذاب قوم فرعون",
       "hard": false,
       "rootAr": "ع ذ ب"
     },
@@ -6499,8 +6499,8 @@
       "unitId": "s43_u_p493a",
       "ar": "عَلَيْهِ",
       "arNorm": "علیه",
-      "gloss": "بر آن",
-      "meaningFa": "حرف جر + ضمیر غایب",
+      "gloss": "بر او",
+      "meaningFa": "بر او (پیامبر)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6526,7 +6526,7 @@
       "ar": "مِّن",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر استغراق در نفی",
+      "meaningFa": "حرف جر بیان جنس (از طلا)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6575,7 +6575,7 @@
       "unitId": "s43_u_p493a",
       "ar": "ٱلْمَلَـٰٓئِكَةُ",
       "arNorm": "الملئکه",
-      "gloss": "فرشتگان را",
+      "gloss": "فرشتگان",
       "meaningFa": "ملائکه",
       "hard": false,
       "rootAr": "م ل ك"
@@ -7081,8 +7081,8 @@
       "unitId": "s43_u_p493b",
       "ar": "عَلَيْهِ",
       "arNorm": "علیه",
-      "gloss": "بر آن",
-      "meaningFa": "حرف جر + ضمیر غایب",
+      "gloss": "بر او",
+      "meaningFa": "بر آن بنده",
       "hard": false,
       "rootAr": "-"
     },
@@ -7212,7 +7212,7 @@
       "ar": "وَإِنَّهُۥ",
       "arNorm": "وانه",
       "gloss": "و همانا آن",
-      "meaningFa": "و بی‌گمان قرآن",
+      "meaningFa": "و بی‌گمان او (نشانهٔ قیامت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7561,7 +7561,7 @@
       "unitId": "s43_u_p494a",
       "ar": "ٱللَّهَ",
       "arNorm": "الله",
-      "gloss": "خدا را",
+      "gloss": "خدا",
       "meaningFa": "ذات الهی",
       "hard": false,
       "rootAr": "أ ل ه"
@@ -7877,7 +7877,7 @@
       "unitId": "s43_u_p494b",
       "ar": "بَعْضُهُمْ",
       "arNorm": "بعضهم",
-      "gloss": "برخی از آنان را",
+      "gloss": "برخی از آنان",
       "meaningFa": "بعضیشان را",
       "hard": false,
       "rootAr": "ب ع ض"
@@ -8150,7 +8150,7 @@
       "ar": "مِّن",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر استغراق در نفی",
+      "meaningFa": "حرف جر بیان جنس (از طلا)",
       "hard": false,
       "rootAr": "-"
     },
@@ -8250,7 +8250,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در زمین",
+      "meaningFa": "در بهشت",
       "hard": false,
       "rootAr": "-"
     },
@@ -8279,7 +8279,7 @@
       "unitId": "s43_u_p494b",
       "ar": "ٱلْجَنَّةُ",
       "arNorm": "الجنه",
-      "gloss": "بهشت را",
+      "gloss": "بهشت",
       "meaningFa": "باغ بهشت",
       "hard": false,
       "rootAr": "ج ن ن"
@@ -8350,7 +8350,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در زمین",
+      "meaningFa": "در بهشت",
       "hard": false,
       "rootAr": "-"
     },
@@ -8379,8 +8379,8 @@
       "unitId": "s43_u_p494b",
       "ar": "مِّنْهَا",
       "arNorm": "منها",
-      "gloss": "به آن",
-      "meaningFa": "از دیدن آن",
+      "gloss": "از آن",
+      "meaningFa": "از آن میوه‌ها",
       "hard": false,
       "rootAr": "-"
     },
@@ -9278,7 +9278,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "نسبت به آن",
+      "meaningFa": "از آنِ او (خدا)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9567,7 +9567,7 @@
       "unitId": "s43_u_p495b",
       "ar": "ٱللَّهُ ۖ",
       "arNorm": "الله",
-      "gloss": "خدا را",
+      "gloss": "خدا",
       "meaningFa": "ذات الهی",
       "hard": false,
       "rootAr": "أ ل ه"
@@ -9627,7 +9627,7 @@
       "unitId": "s43_u_p495b",
       "ar": "هَـٰٓؤُلَآءِ",
       "arNorm": "هؤلاء",
-      "gloss": "اینان را",
+      "gloss": "اینان",
       "meaningFa": "اسم اشاره به جمع",
       "hard": false,
       "rootAr": "-"
@@ -9684,7 +9684,7 @@
       "ar": "عَنْهُمْ",
       "arNorm": "عنهم",
       "gloss": "از آنان",
-      "meaningFa": "از سرشان",
+      "meaningFa": "از آن قوم",
       "hard": false,
       "rootAr": "-"
     },

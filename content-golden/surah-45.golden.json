@@ -2472,7 +2472,7 @@
       "ar": "ٱلْكِتَـٰبَ",
       "arNorm": "الکتب",
       "gloss": "کتاب",
-      "meaningFa": "قرآن کریم",
+      "meaningFa": "تورات (کتاب بنی‌اسرائیل)",
       "hard": false,
       "rootAr": "ك ت ب"
     },
@@ -4397,7 +4397,7 @@
       "unitId": "s45_u_p501b",
       "ar": "أُمَّةٍۢ",
       "arNorm": "امه",
-      "gloss": "امتی را",
+      "gloss": "امتی",
       "meaningFa": "گروهی را",
       "hard": false,
       "rootAr": "أ م م"
@@ -4433,7 +4433,7 @@
       "unitId": "s45_u_p501b",
       "ar": "أُمَّةٍۢ",
       "arNorm": "امه",
-      "gloss": "امتی را",
+      "gloss": "امتی",
       "meaningFa": "گروهی را",
       "hard": false,
       "rootAr": "أ م م"
@@ -4869,7 +4869,7 @@
       "unitId": "s45_u_p501b",
       "ar": "قَوْمًۭا",
       "arNorm": "قوما",
-      "gloss": "قومی را",
+      "gloss": "قومی",
       "meaningFa": "گروهی را",
       "hard": false,
       "rootAr": "ق و م"

@@ -316,10 +316,10 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             initial={{ scale: 0.6, opacity: 0, rotate: -10 }}
             animate={{ scale: 1, opacity: 1, rotate: 0 }}
             transition={{ type: "spring", stiffness: 360, damping: 20 }}
-            className={`w-20 h-20 mx-auto rounded-3xl flex items-center justify-center shadow-lg text-white ${
+            className={`w-20 h-20 mx-auto rounded-3xl flex items-center justify-center shadow-lg ${
               isPassed
-                ? "bg-gradient-to-br from-brand-success to-brand-primary shadow-emerald-900/20"
-                : "bg-gradient-to-br from-brand-amber to-brand-amberDark shadow-amber-900/20"
+                ? "bg-gradient-to-br from-brand-successDark to-brand-primaryDark dark:from-brand-success dark:to-brand-primary text-white dark:text-[#08120e] shadow-emerald-900/20"
+                : "bg-gradient-to-br from-brand-amber to-brand-amberDark text-[#1e160c] dark:text-[#08120e] shadow-amber-900/20"
             }`}
           >
             {isPassed ? <Award className="w-10 h-10" /> : <RotateCcw className="w-9 h-9" />}
@@ -426,7 +426,7 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             <button
               type="button"
               onClick={() => void s.startMistakeReview()}
-              className="w-full py-3.5 px-5 rounded-2xl bg-amber-500 hover:bg-amber-600 border-b-4 border-amber-700 active:border-b-0 active:translate-y-1 text-white font-black text-sm transition-all"
+              className="btn-3d-amber w-full min-h-[48px] py-3.5 px-5 text-sm font-black"
             >
               مرور اشتباه‌های همین جلسه ({toFarsiNum(s.wrongQids.length)} سؤال) — بدون جریمه
             </button>

@@ -336,7 +336,7 @@ export default function VerseAudioPlayer({
             onClick={handleTogglePlay}
             disabled={loading && !playing}
             aria-label={playing ? "توقف تلاوت" : "پخش تلاوت استاد منشاوی"}
-            className="w-9 h-9 rounded-xl bg-amber-600 hover:bg-amber-700 active:scale-95 text-white flex items-center justify-center shrink-0 shadow-sm transition-all disabled:opacity-60"
+            className="w-11 h-11 rounded-xl bg-amber-700 hover:bg-amber-800 active:scale-95 text-white flex items-center justify-center shrink-0 shadow-sm transition-all disabled:opacity-60"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />

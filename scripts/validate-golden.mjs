@@ -617,9 +617,31 @@ export async function validateGoldenData(golden, input, options = {}) {
           errors.push(`${w.id} (${w.ar}): noun after preposition '${wordsArr[idx - 1].ar}' cannot have object marker 'را' in '${gloss}'`);
         }
         const RE_BI_LI_PREP_WORD =
-          /^(?:وَ|فَ)?(?:بِ(?:هِ|هَا|هِم|هُم|هِمَا|كَ|كُم|نَا|ى|ٱل|هَ|ذَ|عِبَاد|ـَٔابَ)|لِ(?:ى|ىَ|هُ|هَا|هِم|هُم|كَ|كُم|نَا|رَبّ|ٱل|ـَٔ|لّ|أَ)|لَ(?:هُ|هَا|هُم|هِم|كَ|كُم|نَا))/;
-        if (w.pos !== "V" && /(\s|^)را(\s|$)/.test(gloss) && RE_BI_LI_PREP_WORD.test(arExact)) {
-          errors.push(`${w.id} (${w.ar}): word with بِـ/لِـ preposition cannot have object marker 'را' in '${gloss}'`);
+          /^(?:وَ|فَ|أَ)?(?:ب(?:\u0650\u0651|\u0651\u0650|\u0650)(?:مَا|هِ|هَا|هِم|هُم|هِمَا|كَ|كُم|نَا|ى|ٱل|هَ|ذَ|عِبَاد|ـَٔابَ|\p{L})|ل(?:\u0650\u0651|\u0651\u0650|\u0650)(?:مَا|ى|ىَ|هُ|هَا|هِم|هُم|كَ|كُم|نَا|رَبّ|ٱل|ـَٔ|لّ|أَ|\p{L})|ل(?:\u064e\u0651|\u0651\u064e|\u064e)(?:هُ|هَا|هُم|هِم|كَ|كُم|نَا))/u;
+        const RE_ROOT_BI_LI_NOUN =
+          /^(?:وَ|فَ)?(?:لِبَاس|لِسَان|لِقَا|لِوَا|بِلَا|بِرّ|بِشْر|بِئْر|بِنْت)/u;
+        if (
+          w.pos !== "V" &&
+          /(\s|^)را(\s|$)/.test(gloss) &&
+          RE_BI_LI_PREP_WORD.test(arExact) &&
+          !RE_ROOT_BI_LI_NOUN.test(arExact)
+        ) {
+          errors.push(`${w.id} (${w.ar}): word with بِـ/لِـ/بِمَا preposition cannot have object marker 'را' in '${gloss}'`);
+        }
+        const prevArNfc = (wordsArr[idx - 1]?.ar || "").normalize("NFC");
+        if (
+          w.pos === "N" &&
+          /(\s|^)را(\s|$)/.test(gloss) &&
+          ["ان", "وان", "فان", "لان"].includes(prevNorm) &&
+          /^(?:و[\u064e]|ف[\u064e]|ل[\u0650]|ب[\u0650])?[إأ][\u0650\u064e]ن(?:\u064e\u0651|\u0651\u064e)/.test(prevArNfc)
+        ) {
+          errors.push(`${w.id} (${w.ar}): ism إِنَّ/أَنَّ after '${wordsArr[idx - 1].ar}' cannot have object marker 'را' in '${gloss}'`);
+        }
+        if (
+          ["ما", "وما", "فما", "لم", "ولم", "فلم", "لا", "ولا", "فلا"].includes(arNorm) &&
+          gloss.includes("هرگز")
+        ) {
+          errors.push(`${w.id} (${w.ar}): ordinary negation cannot use perpetual 'هرگز' in '${gloss}' (reserve for لَنْ/أَبَدًا/كَلَّا)`);
         }
         if ((arNorm === "لو" || arNorm === "ولو" || arNorm === "فلو") && hasAny(gloss, ["ای کاش", "کاش"])) {
           errors.push(`${w.id} (${w.ar}): لَوْ/وَلَوْ/فَلَوْ cannot have wish gloss '${gloss}' (use 'اگر')`);
@@ -714,7 +736,7 @@ export async function validateGoldenData(golden, input, options = {}) {
     const words = [...arSet];
     if (glossKey === "از" && words.every((w) => w === "من" || w === "عن")) return true;
     if (
-      (glossKey === "نه" || glossKey === "نه نفی" || glossKey === "نیست" || glossKey === "نیست نفی") &&
+      (glossKey === "نه" || glossKey === "نه نفی" || glossKey === "نه حصر" || glossKey === "نیست" || glossKey === "نیست نفی") &&
       words.every((w) => w === "ما" || w === "لا" || w === "ان" || w === "لم")
     ) {
       return true;
@@ -726,6 +748,8 @@ export async function validateGoldenData(golden, input, options = {}) {
       return true;
     }
     if (glossKey === "اگر" && words.every((w) => w === "ان" || w === "لو")) return true;
+    if (glossKey === "یا" && words.every((w) => w === "ام" || w === "او")) return true;
+    if (glossKey === "مگر" && words.every((w) => w === "الا" || w === "لما")) return true;
     return false;
   };
 

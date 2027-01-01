@@ -2172,8 +2172,8 @@
       "unitId": "s40_u_p467b",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "با آن",
-      "meaningFa": "به وسیلهٔ آن",
+      "gloss": "به او",
+      "meaningFa": "ایمان به خدا",
       "hard": false,
       "rootAr": "-"
     },
@@ -2433,7 +2433,7 @@
       "ar": "مِنْ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر در سیاق نفی یا پرسش",
+      "meaningFa": "حرف جر تبعیضی (از پدرانشان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3014,8 +3014,8 @@
       "unitId": "s40_u_p468b",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "با آن",
-      "meaningFa": "به وسیلهٔ آن",
+      "gloss": "به او",
+      "meaningFa": "ایمان به خدا",
       "hard": false,
       "rootAr": "-"
     },
@@ -3324,7 +3324,7 @@
       "unitId": "s40_u_p468b",
       "ar": "ٱلْعَرْشِ",
       "arNorm": "العرش",
-      "gloss": "عرش را",
+      "gloss": "عرش",
       "meaningFa": "عرش الهی",
       "hard": false,
       "rootAr": "ع ر ش"
@@ -3355,7 +3355,7 @@
       "ar": "مِنْ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر در سیاق نفی یا پرسش",
+      "meaningFa": "حرف جر سببیت (به فرمان او)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3405,7 +3405,7 @@
       "ar": "مِنْ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر در سیاق نفی یا پرسش",
+      "meaningFa": "حرف جر تبعیضی (از بندگانش)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4381,7 +4381,7 @@
       "ar": "لَهُم",
       "arNorm": "لهم",
       "gloss": "برایشان",
-      "meaningFa": "از آنِ آنان",
+      "meaningFa": "برای آنان",
       "hard": false,
       "rootAr": "-"
     },
@@ -4727,7 +4727,7 @@
       "ar": "مِنْ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر در سیاق نفی یا پرسش",
+      "meaningFa": "حرف جر آغازین (از نزد ما)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5082,7 +5082,7 @@
       "unitId": "s40_u_p470a",
       "ar": "مُوسَىٰٓ",
       "arNorm": "موسی",
-      "gloss": "موسی را",
+      "gloss": "موسی",
       "meaningFa": "حضرت موسی",
       "hard": false,
       "rootAr": "-"
@@ -6206,7 +6206,7 @@
       "unitId": "s40_u_p470b",
       "ar": "مَا",
       "arNorm": "ما",
-      "gloss": "نیست (نفی دربرابر)",
+      "gloss": "نیست (نفی)",
       "meaningFa": "مای نافیه (هیچ نگهدارنده‌ای نیست)",
       "hard": false,
       "rootAr": "-"
@@ -6313,7 +6313,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "از آنِ او",
+      "meaningFa": "برای فرد گمراه",
       "hard": false,
       "rootAr": "-"
     },
@@ -7030,7 +7030,7 @@
       "unitId": "s40_u_p471b",
       "ar": "مُوسَىٰ",
       "arNorm": "موسی",
-      "gloss": "موسی را",
+      "gloss": "موسی",
       "meaningFa": "حضرت موسی",
       "hard": false,
       "rootAr": "-"
@@ -7607,7 +7607,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در دوزخ",
+      "meaningFa": "در بهشت",
       "hard": false,
       "rootAr": "-"
     },
@@ -7766,8 +7766,8 @@
       "unitId": "s40_u_p472a",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "با آن",
-      "meaningFa": "به وسیلهٔ آن",
+      "gloss": "به او",
+      "meaningFa": "شریک برای خدا",
       "hard": false,
       "rootAr": "-"
     },
@@ -7806,8 +7806,8 @@
       "unitId": "s40_u_p472a",
       "ar": "بِهِۦ",
       "arNorm": "به",
-      "gloss": "با آن",
-      "meaningFa": "به وسیلهٔ آن",
+      "gloss": "به آن",
+      "meaningFa": "دربارهٔ آن",
       "hard": false,
       "rootAr": "-"
     },
@@ -7937,7 +7937,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "از آنِ او",
+      "meaningFa": "برای آن",
       "hard": false,
       "rootAr": "-"
     },
@@ -9333,7 +9333,7 @@
       "ar": "ٱلْكِتَـٰبَ",
       "arNorm": "الکتب",
       "gloss": "کتاب",
-      "meaningFa": "قرآن مجید",
+      "meaningFa": "تورات (کتاب موسی)",
       "hard": false,
       "rootAr": "ك ت ب"
     },
@@ -9773,7 +9773,7 @@
       "ar": "مِنْ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر در سیاق نفی یا پرسش",
+      "meaningFa": "حرف جر برتری (از آفرینش مردم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -10033,7 +10033,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در دوزخ",
+      "meaningFa": "در قیامت",
       "hard": false,
       "rootAr": "-"
     },
@@ -10428,8 +10428,8 @@
       "unitId": "s40_u_p474a",
       "ar": "ذَٰلِكُمُ",
       "arNorm": "ذلکم",
-      "gloss": "این عذاب",
-      "meaningFa": "اشاره به وضعیت آنان",
+      "gloss": "این است",
+      "meaningFa": "اشاره برای تعظیم به خدا",
       "hard": false,
       "rootAr": "-"
     },
@@ -10764,8 +10764,8 @@
       "unitId": "s40_u_p474b",
       "ar": "ذَٰلِكُمُ",
       "arNorm": "ذلکم",
-      "gloss": "این عذاب",
-      "meaningFa": "اشاره به وضعیت آنان",
+      "gloss": "این است",
+      "meaningFa": "اشاره برای تعظیم به خدا",
       "hard": false,
       "rootAr": "-"
     },
@@ -11265,7 +11265,7 @@
       "ar": "مِنْ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر در سیاق نفی یا پرسش",
+      "meaningFa": "حرف جر بیانگر مرحله و جنس",
       "hard": false,
       "rootAr": "-"
     },
@@ -11571,7 +11571,7 @@
       "ar": "لَهُۥ",
       "arNorm": "له",
       "gloss": "برای او",
-      "meaningFa": "از آنِ او",
+      "meaningFa": "به آن (امر)",
       "hard": false,
       "rootAr": "-"
     },
@@ -11949,7 +11949,7 @@
       "ar": "لَهُمْ",
       "arNorm": "لهم",
       "gloss": "برایشان",
-      "meaningFa": "از آنِ آنان",
+      "meaningFa": "به آنان",
       "hard": false,
       "rootAr": "-"
     },
@@ -12585,7 +12585,7 @@
       "ar": "عَلَيْكَ",
       "arNorm": "علیک",
       "gloss": "بر تو",
-      "meaningFa": "برای تو",
+      "meaningFa": "بر تو (خطاب به پیامبر)",
       "hard": false,
       "rootAr": "-"
     },
@@ -12624,8 +12624,8 @@
       "unitId": "s40_u_p476a",
       "ar": "نَقْصُصْ",
       "arNorm": "نقصص",
-      "gloss": "داستانش را خواندیم",
-      "meaningFa": "مجزوم به لَمْ",
+      "gloss": "داستانش را بخوانیم",
+      "meaningFa": "مجزوم به لَمْ (حکایت نکردیم)",
       "hard": false,
       "rootAr": "ق ص ص"
     },
@@ -12635,7 +12635,7 @@
       "ar": "عَلَيْكَ ۗ",
       "arNorm": "علیک",
       "gloss": "بر تو",
-      "meaningFa": "برای تو",
+      "meaningFa": "بر تو (بازگویی سرگذشت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -12884,8 +12884,8 @@
       "unitId": "s40_u_p476a",
       "ar": "مِنْهَا",
       "arNorm": "منها",
-      "gloss": "بر برخی از آن‌ها",
-      "meaningFa": "از آن‌ها",
+      "gloss": "از آن‌ها",
+      "meaningFa": "بر برخی از چهارپایان",
       "hard": false,
       "rootAr": "-"
     },
@@ -12925,7 +12925,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در دوزخ",
+      "meaningFa": "در چهارپایان",
       "hard": false,
       "rootAr": "-"
     },
@@ -12955,7 +12955,7 @@
       "ar": "عَلَيْهَا",
       "arNorm": "علیها",
       "gloss": "بر آن",
-      "meaningFa": "بر آتش",
+      "meaningFa": "بر چهارپایان",
       "hard": false,
       "rootAr": "-"
     },

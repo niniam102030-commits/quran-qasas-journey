@@ -3110,7 +3110,7 @@
       "unitId": "s37_u_p446b",
       "ar": "إِنْ",
       "arNorm": "ان",
-      "gloss": "نیست جز",
+      "gloss": "نه (حصر)",
       "meaningFa": "ان نافیه همراه با «إِلَّا»",
       "hard": false,
       "rootAr": "-"
@@ -3868,7 +3868,7 @@
       "unitId": "s37_u_p447a",
       "ar": "لَّمْ",
       "arNorm": "لم",
-      "gloss": "هرگز نه",
+      "gloss": "نه",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -6584,8 +6584,8 @@
       "unitId": "s37_u_p449a",
       "ar": "رَبَّهُۥ",
       "arNorm": "ربه",
-      "gloss": "پروردگارش را",
-      "meaningFa": "به سوی رب خود",
+      "gloss": "نزد پروردگارش",
+      "meaningFa": "به سوی پروردگار خود",
       "hard": false,
       "rootAr": "ر ب ب"
     },
@@ -8942,7 +8942,7 @@
       "unitId": "s37_u_p451a",
       "ar": "لُوطًۭا",
       "arNorm": "لوطا",
-      "gloss": "لوط را",
+      "gloss": "لوط",
       "meaningFa": "نام پیامبر حضرت لوط",
       "hard": false,
       "rootAr": "-"

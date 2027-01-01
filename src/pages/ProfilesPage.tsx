@@ -61,7 +61,7 @@ export default function ProfilesPage({ onBack }: Props) {
           <button
             type="button"
             onClick={onBack}
-            className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center"
             title="بازگشت"
           >
             <ChevronRight className="w-6 h-6" />
@@ -132,7 +132,7 @@ export default function ProfilesPage({ onBack }: Props) {
                         <button
                           type="button"
                           onClick={() => handleSwitch(p.id)}
-                          className="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold"
+                          className="min-h-[44px] px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold"
                         >
                           ورود به پروفایل
                         </button>
@@ -142,7 +142,7 @@ export default function ProfilesPage({ onBack }: Props) {
                         <button
                           type="button"
                           onClick={() => setDeleteStep({ id: p.id, step: 1 })}
-                          className="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 border border-rose-200 dark:border-rose-800"
+                          className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 text-rose-600 flex items-center justify-center border border-rose-200 dark:border-rose-800"
                           title="حذف پروفایل"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -211,7 +211,7 @@ export default function ProfilesPage({ onBack }: Props) {
             <button
               type="submit"
               disabled={!newName.trim()}
-              className="px-4 py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 disabled:opacity-45 text-white font-black text-xs flex items-center gap-1.5 shrink-0"
+              className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-amber-700 hover:bg-amber-800 disabled:opacity-45 text-white font-black text-xs flex items-center gap-1.5 shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>ساخت و ورود</span>

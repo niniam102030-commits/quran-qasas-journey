@@ -224,7 +224,7 @@ export default function MutedAudioQuiz({ unitId, verses, timings, onClose }: Pro
               stopAudio();
               onClose();
             }}
-            className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 flex items-center justify-center"
             title="بستن"
           >
             <X className="w-5 h-5" />

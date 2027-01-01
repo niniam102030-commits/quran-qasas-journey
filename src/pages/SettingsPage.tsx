@@ -342,7 +342,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
             <button
               type="button"
               onClick={onBack}
-              className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform flex items-center justify-center"
               title="بازگشت"
             >
               <ChevronRight className="w-5 h-5" />
@@ -444,7 +444,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 onClick={handleToggleTheme}
                 aria-pressed={isDark}
                 aria-label="تغییر حالت تاریک"
-                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
+                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 after:content-[''] after:absolute after:-inset-y-2.5 after:inset-x-0 ${
                   isDark ? "bg-brand-primary" : "bg-slate-300 dark:bg-slate-600"
                 }`}
               >
@@ -584,7 +584,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                                 type="button"
                                 onClick={() => void handleDeleteMushafFont(f.id)}
                                 title="حذف فونت دانلودشده"
-                                className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-500/10"
+                                className="min-h-[44px] min-w-[44px] p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 flex items-center justify-center"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -739,7 +739,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                   }}
                   aria-pressed={reminderEnabled}
                   aria-label="فعال‌سازی یادآور روزانه"
-                  className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
+                  className={`w-11 h-6 rounded-full transition-colors relative shrink-0 after:content-[''] after:absolute after:-inset-y-2.5 after:inset-x-0 ${
                     reminderEnabled ? "bg-brand-primary" : "bg-slate-300 dark:bg-slate-600"
                   }`}
                 >
@@ -790,7 +790,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 onClick={toggleTajweedColorsEnabled}
                 aria-pressed={tajweedColorsEnabled}
                 aria-label="رنگ‌های تجوید در متن قرآن"
-                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
+                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 after:content-[''] after:absolute after:-inset-y-2.5 after:inset-x-0 ${
                   tajweedColorsEnabled ? "bg-brand-primary" : "bg-slate-300 dark:bg-slate-600"
                 }`}
               >
@@ -814,7 +814,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 onClick={toggleAutoFollowMushaf}
                 aria-pressed={autoFollowMushaf}
                 aria-label="دنبال‌کردن خودکار متن قرآن"
-                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
+                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 after:content-[''] after:absolute after:-inset-y-2.5 after:inset-x-0 ${
                   autoFollowMushaf ? "bg-brand-primary" : "bg-slate-300 dark:bg-slate-600"
                 }`}
               >
@@ -844,7 +844,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 onClick={handleToggleSound}
                 aria-pressed={soundEnabled}
                 aria-label="جلوه‌های صوتی"
-                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
+                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 after:content-[''] after:absolute after:-inset-y-2.5 after:inset-x-0 ${
                   soundEnabled ? "bg-brand-primary" : "bg-slate-300 dark:bg-slate-600"
                 }`}
               >
@@ -866,7 +866,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                 onClick={handleToggleHaptics}
                 aria-pressed={hapticsEnabled}
                 aria-label="لرزش لمسی"
-                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
+                className={`w-11 h-6 rounded-full transition-colors relative shrink-0 after:content-[''] after:absolute after:-inset-y-2.5 after:inset-x-0 ${
                   hapticsEnabled ? "bg-brand-primary" : "bg-slate-300 dark:bg-slate-600"
                 }`}
               >
@@ -1062,7 +1062,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                         type="button"
                         disabled={!sherpaInstalled}
                         onClick={toggleOfflineAsrEnabled}
-                        className={`w-11 h-6 rounded-full transition-colors relative shrink-0 disabled:opacity-45 ${
+                        className={`w-11 h-6 rounded-full transition-colors relative shrink-0 after:content-[''] after:absolute after:-inset-y-2.5 after:inset-x-0 disabled:opacity-45 ${
                           offlineAsrEnabled && sherpaInstalled ? "bg-brand-primary" : "bg-slate-300 dark:bg-slate-600"
                         }`}
                       >
@@ -1235,7 +1235,7 @@ export default function SettingsPage({ onBack, onOpenProfiles, onOpenSurahs, onO
                     onClick={toggleDevMode}
                     aria-pressed={devMode}
                     aria-label="تغییر حالت توسعه‌دهنده"
-                    className={`w-11 h-6 rounded-full transition-colors relative shrink-0 ${
+                    className={`w-11 h-6 rounded-full transition-colors relative shrink-0 after:content-[''] after:absolute after:-inset-y-2.5 after:inset-x-0 ${
                       devMode ? "bg-violet-600" : "bg-slate-300 dark:bg-slate-600"
                     }`}
                   >

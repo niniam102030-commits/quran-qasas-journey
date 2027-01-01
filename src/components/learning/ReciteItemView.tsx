@@ -718,7 +718,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
           <button
             type="button"
             onClick={handlePeek}
-            className="px-3 py-2 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-black flex items-center gap-1.5"
+            className="min-h-[44px] px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-black flex items-center gap-1.5"
           >
             <Eye className="w-4 h-4" /> نمایش متن ({toFa(peeks)})
           </button>
@@ -727,7 +727,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
           <button
             type="button"
             onClick={resetAttempt}
-            className="px-4 py-2 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-black flex items-center gap-2 active:translate-y-[1px]"
+            className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-black flex items-center gap-2 active:translate-y-[1px]"
           >
             <RotateCcw className="w-4 h-4" /> تلاش دوباره ({toFa(attemptsUsed)} از {toFa(MAX_RECITE_ATTEMPTS)})
           </button>
@@ -741,7 +741,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
               setSubmittingDone(true);
               onDone(buildResult(lastEval?.passed ? "passed" : "failed"));
             }}
-            className="px-4 py-2 rounded-2xl bg-emerald-600 disabled:opacity-60 text-white text-xs font-black flex items-center gap-2 active:translate-y-[1px]"
+            className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-xs font-black flex items-center gap-2 active:translate-y-[1px]"
           >
             <ArrowLeft className="w-4 h-4" /> ادامه
           </button>
@@ -755,7 +755,7 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
               setSubmittingDone(true);
               onDone(buildResult("skipped"));
             }}
-            className="px-3 py-2 rounded-2xl text-slate-500 dark:text-slate-400 disabled:opacity-50 text-xs font-bold flex items-center gap-1.5"
+            className="min-h-[44px] px-3.5 py-2 rounded-2xl text-slate-500 dark:text-slate-400 disabled:opacity-50 text-xs font-bold flex items-center gap-1.5"
           >
             <SkipForward className="w-4 h-4" /> رد کردن
           </button>

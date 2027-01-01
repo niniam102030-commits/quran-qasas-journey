@@ -167,7 +167,7 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 flex items-center justify-center"
             title="بستن"
           >
             <X className="w-5 h-5" />
@@ -195,7 +195,7 @@ export default function VocabPrescreenModal({ unitId, onClose, onStartStage1 }: 
                   onClose();
                   onStartStage1(unitId);
                 }}
-                className="flex-1 py-2.5 px-4 rounded-2xl bg-[#00A896] hover:bg-[#028090] border-b-4 border-[#016470] text-white font-black text-xs transition-all"
+                className="btn-3d-recite flex-1 min-h-[44px] py-2.5 px-4 text-xs font-black transition-all"
               >
                 شروع مرحلهٔ ۱ (واژگان)
               </button>

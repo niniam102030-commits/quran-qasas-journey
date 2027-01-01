@@ -279,7 +279,7 @@ export default function PracticeHubPage({
                 setDeferredList((prev) => prev.filter((e) => e.kind !== "audioQuiz"));
                 onStartAudioQuiz();
               }}
-              className="py-2 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-45 text-white font-bold text-xs shrink-0 transition-colors"
+              className="min-h-[44px] py-2 px-4 rounded-xl bg-amber-700 hover:bg-amber-800 disabled:opacity-45 text-white font-bold text-xs shrink-0 transition-colors"
             >
               انجام آزمون صوتی
             </button>
@@ -361,7 +361,7 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={onStartBlindSpots}
-                className="py-2 px-3.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shrink-0 transition-colors"
+                className="min-h-[44px] py-2 px-4 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold text-xs shrink-0 transition-colors"
               >
                 شروع
               </button>

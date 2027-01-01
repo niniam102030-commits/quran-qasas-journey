@@ -663,7 +663,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform"
+                className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform flex items-center justify-center"
                 title="بازگشت"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -1623,7 +1623,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
             <button
               type="button"
               onClick={() => void continuous.togglePause()}
-              className="w-8 h-8 rounded-xl bg-emerald-600 hover:bg-emerald-500 flex items-center justify-center shrink-0"
+              className="w-11 h-11 rounded-xl bg-emerald-700 hover:bg-emerald-600 flex items-center justify-center shrink-0"
               aria-label={continuous.status === "playing" ? "توقف پخش پیوسته" : "ادامه پخش پیوسته"}
             >
               {continuous.status === "loading" ? (
@@ -1652,7 +1652,7 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
               type="button"
               onClick={continuous.stop}
               aria-label="بستن پخش پیوسته"
-              className="p-1.5 rounded-lg hover:bg-white/10 text-slate-300"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-white/10 text-slate-300 flex items-center justify-center"
             >
               <X className="w-4 h-4" />
             </button>

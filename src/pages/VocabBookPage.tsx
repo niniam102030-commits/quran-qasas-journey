@@ -184,7 +184,7 @@ export default function VocabBookPage({ onBack }: Props) {
           <button
             type="button"
             onClick={() => setFlashMode(false)}
-            className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center"
             title="خروج از مرور فلش‌کارت"
           >
             <ArrowRight className="w-5 h-5" />
@@ -260,7 +260,7 @@ export default function VocabBookPage({ onBack }: Props) {
           <button
             type="button"
             onClick={onBack}
-            className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 flex items-center justify-center"
             title="بازگشت"
           >
             <ArrowRight className="w-5 h-5" />
@@ -280,7 +280,7 @@ export default function VocabBookPage({ onBack }: Props) {
               setFlashRevealed(false);
               setFlashMode(true);
             }}
-            className="py-1.5 px-3 rounded-xl bg-brand-primary text-white font-bold text-xs flex items-center gap-1 shadow-sm"
+            className="min-h-[44px] py-2 px-3.5 rounded-xl bg-brand-primary text-white font-bold text-xs flex items-center gap-1.5 shadow-sm"
           >
             <Layers className="w-3.5 h-3.5" />
             <span>مرور این فهرست</span>
@@ -313,7 +313,7 @@ export default function VocabBookPage({ onBack }: Props) {
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+              className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
                 filter === f.id
                   ? "bg-brand-primary border-brand-primaryDark text-white shadow-sm"
                   : "bg-termeh-card dark:bg-lapis-card border-termeh-border dark:border-lapis-border text-slate-600 dark:text-slate-300"

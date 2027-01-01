@@ -2273,7 +2273,7 @@
       "unitId": "s34_u_p429a",
       "ar": "أَم",
       "arNorm": "ام",
-      "gloss": "یا مگر",
+      "gloss": "یا",
       "meaningFa": "حرف عطف (یا)، با «أُمّ» (مادر) متفاوت است",
       "hard": true,
       "rootAr": "-",
@@ -4186,7 +4186,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در آسمان",
+      "meaningFa": "در آن شهرها",
       "hard": false,
       "rootAr": "-"
     },
@@ -4226,7 +4226,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در آسمان",
+      "meaningFa": "در آن مسیر و شهرها",
       "hard": false,
       "rootAr": "-"
     },
@@ -4256,7 +4256,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در آسمان",
+      "meaningFa": "در آن شهرها",
       "hard": false,
       "rootAr": "-"
     },
@@ -4716,7 +4716,7 @@
       "ar": "مِنْهَا",
       "arNorm": "منها",
       "gloss": "از آن",
-      "meaningFa": "از زمین",
+      "meaningFa": "دربارهٔ آن (آخرت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5771,7 +5771,7 @@
       "unitId": "s34_u_p431b",
       "ar": "وَمَآ",
       "arNorm": "وما",
-      "gloss": "و هرگز نه",
+      "gloss": "و نه",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -6875,7 +6875,7 @@
       "unitId": "s34_u_p432a",
       "ar": "وَمَآ",
       "arNorm": "وما",
-      "gloss": "و هرگز نه",
+      "gloss": "و نه",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -7227,7 +7227,7 @@
       "unitId": "s34_u_p432b",
       "ar": "وَمَآ",
       "arNorm": "وما",
-      "gloss": "و هرگز نه",
+      "gloss": "و نه",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -8343,7 +8343,7 @@
       "unitId": "s34_u_p433a",
       "ar": "مَا",
       "arNorm": "ما",
-      "gloss": "نیست جز این",
+      "gloss": "نه (حصر)",
       "meaningFa": "مای نافیه همراه با «إِلَّا» در «مَا هَٰذَا إِلَّا»",
       "hard": false,
       "rootAr": "-"
@@ -8453,7 +8453,7 @@
       "unitId": "s34_u_p433a",
       "ar": "إِنْ",
       "arNorm": "ان",
-      "gloss": "نیست جز (نفی)",
+      "gloss": "نه (حصر)",
       "meaningFa": "حرف نفی همراه با «إِلَّا»",
       "hard": false,
       "rootAr": "-"
@@ -8503,7 +8503,7 @@
       "unitId": "s34_u_p433b",
       "ar": "وَمَآ",
       "arNorm": "وما",
-      "gloss": "و هرگز نه",
+      "gloss": "و نه",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -8553,7 +8553,7 @@
       "unitId": "s34_u_p433b",
       "ar": "وَمَآ",
       "arNorm": "وما",
-      "gloss": "و هرگز نه",
+      "gloss": "و نه",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -8685,7 +8685,7 @@
       "unitId": "s34_u_p433b",
       "ar": "مَآ",
       "arNorm": "ما",
-      "gloss": "آنچه را",
+      "gloss": "آنچه",
       "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
@@ -8905,7 +8905,7 @@
       "unitId": "s34_u_p433b",
       "ar": "إِنْ",
       "arNorm": "ان",
-      "gloss": "نیست جز (نفی)",
+      "gloss": "نه (حصر)",
       "meaningFa": "حرف نفی همراه با «إِلَّا»",
       "hard": false,
       "rootAr": "-"
@@ -9065,7 +9065,7 @@
       "unitId": "s34_u_p433b",
       "ar": "إِنْ",
       "arNorm": "ان",
-      "gloss": "نیست جز (نفی)",
+      "gloss": "نه (حصر)",
       "meaningFa": "حرف نفی همراه با «إِلَّا»",
       "hard": false,
       "rootAr": "-"

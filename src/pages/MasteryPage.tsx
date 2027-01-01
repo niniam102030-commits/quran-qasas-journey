@@ -218,7 +218,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
             <button
               type="button"
               onClick={onBack}
-              className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-transform flex items-center justify-center"
               title="بازگشت"
             >
               <ChevronRight className="w-5 h-5" />
@@ -725,7 +725,7 @@ export default function MasteryPage({ onBack, onSelectUnit, onStartRemedial, onO
                     <button
                       type="button"
                       onClick={() => onStartRemedial(null)}
-                      className="py-1.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all"
+                      className="min-h-[44px] py-2 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all"
                     >
                       <Wrench className="w-3.5 h-3.5" />
                       <span>تمرین ترمیمی هوشمند</span>

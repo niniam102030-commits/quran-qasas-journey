@@ -230,7 +230,7 @@ export default function SurahsPage({ onBack }: Props) {
           <button
             type="button"
             onClick={onBack}
-            className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center"
             title="بازگشت"
           >
             <ChevronRight className="w-6 h-6" />
@@ -336,7 +336,7 @@ export default function SurahsPage({ onBack }: Props) {
                             type="button"
                             disabled={downloadState !== null}
                             onClick={() => void handleUpdateSurah(onlineEntry, s.contentHash)}
-                            className="py-1.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-xs font-black flex items-center gap-1 transition-colors"
+                            className="min-h-[44px] py-2 px-3.5 rounded-xl bg-amber-700 hover:bg-amber-800 disabled:opacity-50 text-white text-xs font-black flex items-center gap-1 transition-colors"
                           >
                             <Download className="w-3.5 h-3.5" />
                             <span>
@@ -352,7 +352,7 @@ export default function SurahsPage({ onBack }: Props) {
                           <button
                             type="button"
                             onClick={() => handleActivateSurah(s.surahNumber)}
-                            className="py-1.5 px-3.5 rounded-xl bg-[#00A896] hover:bg-[#028090] text-white text-xs font-black transition-colors"
+                            className="min-h-[44px] py-2 px-4 rounded-xl bg-brand-recite hover:brightness-105 text-white text-xs font-black transition-all"
                           >
                             فعال‌کردن این سوره
                           </button>
@@ -471,7 +471,7 @@ export default function SurahsPage({ onBack }: Props) {
                         type="button"
                         disabled={downloadState !== null}
                         onClick={() => void handleDownloadAndInstall(entry)}
-                        className="py-2 px-3.5 rounded-2xl bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-xs font-black flex items-center gap-1.5"
+                        className="min-h-[44px] py-2 px-4 rounded-2xl bg-amber-700 hover:bg-amber-800 disabled:opacity-50 text-white text-xs font-black flex items-center gap-1.5"
                       >
                         <Download className="w-4 h-4" />
                         <span>{isBusy ? (downloadState.stage === "verifying" ? "بررسی امضا..." : `${toFarsi(pct)}٪`) : "دانلود و نصب"}</span>

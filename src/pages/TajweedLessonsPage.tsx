@@ -143,7 +143,7 @@ export default function TajweedLessonsPage({ onBack }: Props) {
           <button
             type="button"
             onClick={onBack}
-            className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center"
             title="بازگشت"
           >
             <ChevronRight className="w-6 h-6" />
@@ -219,7 +219,7 @@ export default function TajweedLessonsPage({ onBack }: Props) {
                               <button
                                 type="button"
                                 onClick={() => void handlePlayExample(ex, exKey)}
-                                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                                className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                                   isPlaying
                                     ? "bg-rose-600 text-white"
                                     : "bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300"

@@ -780,7 +780,7 @@ export default function UnitsPage({
                             <button
                               type="button"
                               onClick={() => setStoryGameChapter(chapter)}
-                              className="py-1.5 px-3 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 font-bold text-xs flex items-center gap-1 transition-colors"
+                              className="min-h-[44px] py-2 px-3.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 font-bold text-xs flex items-center gap-1 transition-colors"
                             >
                               <BookOpen className="w-3.5 h-3.5" />
                               <span>ترتیب وقایع</span>

@@ -2097,7 +2097,7 @@
       "unitId": "s33_u_p418b",
       "ar": "لَّمْ",
       "arNorm": "لم",
-      "gloss": "هرگز نه",
+      "gloss": "نه",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -3003,7 +3003,7 @@
       "unitId": "s33_u_p419a",
       "ar": "لَّمْ",
       "arNorm": "لم",
-      "gloss": "هرگز نه",
+      "gloss": "نه",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -3645,7 +3645,7 @@
       "unitId": "s33_u_p419b",
       "ar": "إِن",
       "arNorm": "ان",
-      "gloss": "نیست جز",
+      "gloss": "نه (حصر)",
       "meaningFa": "ان نافیه همراه با «إِلَّا»",
       "hard": false,
       "rootAr": "-"
@@ -4763,7 +4763,7 @@
       "unitId": "s33_u_p420b",
       "ar": "لَمْ",
       "arNorm": "لم",
-      "gloss": "هرگز نه",
+      "gloss": "نه",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -4887,7 +4887,7 @@
       "unitId": "s33_u_p420b",
       "ar": "لَمْ",
       "arNorm": "لم",
-      "gloss": "هرگز نه",
+      "gloss": "نه",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -5851,7 +5851,7 @@
       "unitId": "s33_u_p421a",
       "ar": "لَمْ",
       "arNorm": "لم",
-      "gloss": "هرگز نه",
+      "gloss": "نه",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -6175,7 +6175,7 @@
       "unitId": "s33_u_p421b",
       "ar": "لَّمْ",
       "arNorm": "لم",
-      "gloss": "هرگز نه",
+      "gloss": "نه",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -12821,7 +12821,7 @@
       "unitId": "s33_u_p426b",
       "ar": "لَّمْ",
       "arNorm": "لم",
-      "gloss": "هرگز نه",
+      "gloss": "نه",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -13732,7 +13732,7 @@
       "ar": "وَٱلْعَنْهُمْ",
       "arNorm": "والعنهم",
       "gloss": "و لعنتشان کن",
-      "meaningFa": "از رحمت دورتان ساز",
+      "meaningFa": "از رحمت دورشان ساز",
       "hard": false,
       "rootAr": "ل ع ن"
     },

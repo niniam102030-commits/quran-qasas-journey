@@ -3895,7 +3895,7 @@
       "unitId": "s36_u_p442a",
       "ar": "لَّمَّا",
       "arNorm": "لما",
-      "gloss": "مگر اینکه (جز)",
+      "gloss": "مگر",
       "meaningFa": "به معنای مگر/جز پس از نفی",
       "hard": false,
       "rootAr": "-"
@@ -6312,7 +6312,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در زمین",
+      "meaningFa": "در بهشت",
       "hard": false,
       "rootAr": "-"
     },
@@ -6341,7 +6341,7 @@
       "unitId": "s36_u_p444a",
       "ar": "مَّا",
       "arNorm": "ما",
-      "gloss": "آنچه را",
+      "gloss": "آنچه",
       "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
@@ -7584,7 +7584,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در آن",
-      "meaningFa": "در زمین",
+      "meaningFa": "در چهارپایان",
       "hard": false,
       "rootAr": "-"
     },

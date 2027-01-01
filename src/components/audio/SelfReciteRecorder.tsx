@@ -870,7 +870,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
                 type="button"
                 onClick={() => void handleToggleAsr()}
                 disabled={!sherpaReady && !capability.hasWebSpeech && !listeningAsr}
-                className={`py-1.5 px-3 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all ${
+                className={`min-h-[44px] py-2 px-3.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all ${
                   listeningAsr
                     ? "bg-rose-600 text-white animate-pulse"
                     : "bg-teal-600 hover:bg-teal-700 disabled:opacity-40 text-white"
@@ -889,7 +889,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
               <button
                 type="button"
                 onClick={() => void handleRepeatCurrentSegment()}
-                className="py-1.5 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 font-bold text-[11px] flex items-center gap-1"
+                className="min-h-[44px] py-2 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 font-bold text-[11px] flex items-center gap-1"
                 title="پاک‌کردن نتیجه همین تکه و تلاش دوباره بدون هیچ جریمه‌ای"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -900,7 +900,7 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
                 <button
                   type="button"
                   onClick={() => void handleSkipOrNextSegment()}
-                  className="py-1.5 px-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-bold text-[11px] flex items-center gap-1"
+                  className="min-h-[44px] py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-bold text-[11px] flex items-center gap-1"
                   title="عبور از این تکه بدون جریمه"
                 >
                   <SkipForward className="w-3.5 h-3.5" />

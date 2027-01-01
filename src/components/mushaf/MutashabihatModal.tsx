@@ -83,7 +83,7 @@ export default function MutashabihatModal({ onClose, initialVerse = null }: Prop
         <button
           type="button"
           onClick={onClose}
-          className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300"
+          className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center"
           title="بستن"
         >
           <X className="w-5 h-5" />

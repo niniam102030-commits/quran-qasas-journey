@@ -1011,7 +1011,7 @@ function OrderView({
                     type="button"
                     onClick={() => movePicked(idx, -1)}
                     title="جابه‌جایی به قبل"
-                    className="p-0.5 rounded-lg text-slate-400 hover:text-amber-700 hover:bg-amber-50 dark:hover:bg-slate-700"
+                    className="min-h-[44px] min-w-[44px] p-2 rounded-xl text-slate-400 hover:text-amber-700 hover:bg-amber-50 dark:hover:bg-slate-700 inline-flex items-center justify-center"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
@@ -1030,7 +1030,7 @@ function OrderView({
                     type="button"
                     onClick={() => movePicked(idx, 1)}
                     title="جابه‌جایی به بعد"
-                    className="p-0.5 rounded-lg text-slate-400 hover:text-amber-700 hover:bg-amber-50 dark:hover:bg-slate-700"
+                    className="min-h-[44px] min-w-[44px] p-2 rounded-xl text-slate-400 hover:text-amber-700 hover:bg-amber-50 dark:hover:bg-slate-700 inline-flex items-center justify-center"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </button>

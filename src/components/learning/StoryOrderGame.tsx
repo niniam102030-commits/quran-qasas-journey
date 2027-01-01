@@ -117,7 +117,7 @@ export default function StoryOrderGame({ chapter, onClose }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl hover:bg-white/15"
+            className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl hover:bg-white/15 flex items-center justify-center"
             aria-label="بستن"
           >
             <X className="w-5 h-5" />
@@ -235,7 +235,7 @@ export default function StoryOrderGame({ chapter, onClose }: Props) {
                   <button
                     type="button"
                     onClick={handleRetry}
-                    className="px-4 py-2.5 rounded-2xl bg-amber-600 text-white font-bold text-sm hover:bg-amber-700 transition-colors flex items-center gap-1.5"
+                    className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-amber-700 text-white font-bold text-sm hover:bg-amber-800 transition-colors flex items-center gap-1.5"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>تلاش دوباره</span>
