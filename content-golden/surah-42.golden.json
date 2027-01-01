@@ -2117,7 +2117,7 @@
       "ar": "فِيهِ",
       "arNorm": "فیه",
       "gloss": "در آن",
-      "meaningFa": "در وقوع آن",
+      "meaningFa": "در آن موضوع اختلاف",
       "hard": false,
       "rootAr": "-"
     },
@@ -2561,7 +2561,7 @@
       "ar": "بِكُلِّ",
       "arNorm": "بکل",
       "gloss": "به هر",
-      "meaningFa": "بر همهٔ",
+      "meaningFa": "به هر چیزی",
       "hard": false,
       "rootAr": "ك ل ل"
     },
@@ -3032,8 +3032,8 @@
       "unitId": "s42_u_p484b",
       "ar": "مَا",
       "arNorm": "ما",
-      "gloss": "آنچه",
-      "meaningFa": "اسم موصول (هر چه)",
+      "gloss": "آنکه",
+      "meaningFa": "مای مصدریه ظرفیه: پس از آنکه",
       "hard": false,
       "rootAr": "-"
     },
@@ -3538,8 +3538,8 @@
       "unitId": "s42_u_p484b",
       "ar": "لَا",
       "arNorm": "لا",
-      "gloss": "نه (نفی)",
-      "meaningFa": "حرف نفی",
+      "gloss": "هیچ نیست (نفی جنس)",
+      "meaningFa": "لای نفی جنس",
       "hard": false,
       "rootAr": "-"
     },
@@ -3694,8 +3694,8 @@
       "unitId": "s42_u_p485a",
       "ar": "مَا",
       "arNorm": "ما",
-      "gloss": "آنچه",
-      "meaningFa": "اسم موصول (هر چه)",
+      "gloss": "آنکه",
+      "meaningFa": "مای مصدریه ظرفیه: پس از آنکه",
       "hard": false,
       "rootAr": "-"
     },
@@ -5942,8 +5942,8 @@
       "unitId": "s42_u_p486b",
       "ar": "مَا",
       "arNorm": "ما",
-      "gloss": "آنچه",
-      "meaningFa": "اسم موصول (هر چه)",
+      "gloss": "آنکه",
+      "meaningFa": "مای مصدریه ظرفیه: پس از آنکه",
       "hard": false,
       "rootAr": "-"
     },
@@ -6716,8 +6716,8 @@
       "unitId": "s42_u_p487a",
       "ar": "وَيَعْلَمَ",
       "arNorm": "ویعلم",
-      "gloss": "و می‌داند",
-      "meaningFa": "آگاه است",
+      "gloss": "و تا بدانند",
+      "meaningFa": "منصوب در غایت: تا بدانند",
       "hard": false,
       "rootAr": "ع ل م"
     },
@@ -6806,8 +6806,8 @@
       "unitId": "s42_u_p487a",
       "ar": "فَمَآ",
       "arNorm": "فما",
-      "gloss": "پس آنچه",
-      "meaningFa": "فاء + اسم موصول",
+      "gloss": "پس هر چه",
+      "meaningFa": "فا + مای شرطیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -7387,7 +7387,7 @@
       "ar": "وَلَمَنِ",
       "arNorm": "ولمن",
       "gloss": "و هر که",
-      "meaningFa": "و برای کسی که",
+      "meaningFa": "واو + لام ابتدا + من شرطیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -7406,7 +7406,7 @@
       "unitId": "s42_u_p487b",
       "ar": "بَعْدَ",
       "arNorm": "بعد",
-      "gloss": "پسِ (از)",
+      "gloss": "پس از",
       "meaningFa": "ظرف زمان",
       "hard": false,
       "rootAr": "ب ع د"
@@ -7627,7 +7627,7 @@
       "ar": "وَلَمَن",
       "arNorm": "ولمن",
       "gloss": "و هر که",
-      "meaningFa": "و برای کسی که",
+      "meaningFa": "واو + لام ابتدا + من شرطیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -9110,8 +9110,8 @@
       "unitId": "s42_u_p488b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
-      "meaningFa": "فعل ماضی ناقصه",
+      "gloss": "نرسد",
+      "meaningFa": "ما کان لِـ... أن: هیچ بشری را نرسد",
       "hard": false,
       "rootAr": "ك و ن"
     },

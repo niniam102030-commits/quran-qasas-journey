@@ -1544,7 +1544,7 @@
       "unitId": "s41_u_p477b",
       "ar": "إِلَيْهِ",
       "arNorm": "الیه",
-      "gloss": "به سوی آن",
+      "gloss": "به سوی او",
       "meaningFa": "به جانب او",
       "hard": false,
       "rootAr": "-"
@@ -1734,8 +1734,8 @@
       "unitId": "s41_u_p477b",
       "ar": "غَيْرُ",
       "arNorm": "غیر",
-      "gloss": "نا",
-      "meaningFa": "نفی وصف در ترکیب اضافی",
+      "gloss": "بی‌پایان",
+      "meaningFa": "پاداش پایان‌ناپذیر و بی‌منت",
       "hard": false,
       "rootAr": "غ ي ر"
     },
@@ -3580,7 +3580,7 @@
       "unitId": "s41_u_p478b",
       "ar": "بِمَا",
       "arNorm": "بما",
-      "gloss": "به سبب آنچه",
+      "gloss": "بر آنچه",
       "meaningFa": "حرف جر «بِـ» + مای موصوله",
       "hard": false,
       "rootAr": "-"
@@ -4870,8 +4870,8 @@
       "unitId": "s41_u_p479b",
       "ar": "ٱلَّذَيْنِ",
       "arNorm": "الذین",
-      "gloss": "کسانی که",
-      "meaningFa": "اسم موصول جمع",
+      "gloss": "آن دو کس که",
+      "meaningFa": "اسم موصول مثنى",
       "hard": false,
       "rootAr": "-"
     },
@@ -5100,8 +5100,8 @@
       "unitId": "s41_u_p480a",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نه",
-      "meaningFa": "واو عطف + لای نافیه",
+      "gloss": "و نه (نهی)",
+      "meaningFa": "واو عطف + لای نهی",
       "hard": false,
       "rootAr": "-"
     },
@@ -5919,7 +5919,7 @@
       "ar": "ءَايَـٰتِهِ",
       "arNorm": "ءایته",
       "gloss": "آیاتش",
-      "meaningFa": "نشانه‌ها و آیه‌های کتاب",
+      "meaningFa": "نشانه‌های خدا",
       "hard": false,
       "rootAr": "أ ي ي"
     },
@@ -5999,7 +5999,7 @@
       "ar": "وَلَا",
       "arNorm": "ولا",
       "gloss": "و نه",
-      "meaningFa": "واو عطف + لای نافیه",
+      "meaningFa": "واو عطف + لا در سیاق نهی",
       "hard": false,
       "rootAr": "-"
     },
@@ -6068,8 +6068,8 @@
       "unitId": "s41_u_p480b",
       "ar": "كُنتُمْ",
       "arNorm": "کنتم",
-      "gloss": "بودید",
-      "meaningFa": "می‌بودید",
+      "gloss": "هستید",
+      "meaningFa": "فعل ناقصه در شرط إن (حال)",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -6235,7 +6235,7 @@
       "ar": "ءَايَـٰتِهِۦٓ",
       "arNorm": "ءایته",
       "gloss": "آیاتش",
-      "meaningFa": "نشانه‌ها و آیه‌های کتاب",
+      "meaningFa": "نشانه‌های خدا",
       "hard": false,
       "rootAr": "أ ي ي"
     },
@@ -6245,7 +6245,7 @@
       "ar": "أَنَّكَ",
       "arNorm": "انک",
       "gloss": "که تو",
-      "meaningFa": "همانا تو",
+      "meaningFa": "که تو (مصدر مؤول)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7726,8 +7726,8 @@
       "unitId": "s41_u_p482a",
       "ar": "۞ إِلَيْهِ",
       "arNorm": "الیه",
-      "gloss": "به سوی آن",
-      "meaningFa": "به جانب او",
+      "gloss": "به او",
+      "meaningFa": "به سوی خدا",
       "hard": false,
       "rootAr": "-"
     },
@@ -8520,7 +8520,7 @@
       "unitId": "s41_u_p482b",
       "ar": "بِمَا",
       "arNorm": "بما",
-      "gloss": "از آنچه",
+      "gloss": "به آنچه",
       "meaningFa": "حرف جر «بِـ» + مای موصوله",
       "hard": false,
       "rootAr": "-"
@@ -8746,7 +8746,7 @@
       "unitId": "s41_u_p482b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "باشد",
       "meaningFa": "فعل ناقصه در شرط",
       "hard": false,
       "rootAr": "ك و ن"

@@ -2302,7 +2302,7 @@
       "ar": "لَكُم",
       "arNorm": "لکم",
       "gloss": "برای شما",
-      "meaningFa": "برای شما (چهارپایان)",
+      "meaningFa": "برای شما (پدید آورد)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2491,7 +2491,7 @@
       "unitId": "s39_u_p459a",
       "ar": "لَهُ",
       "arNorm": "له",
-      "gloss": "برای او",
+      "gloss": "از آنِ اوست",
       "meaningFa": "از آنِ خداست (فرمانروایی)",
       "hard": false,
       "rootAr": "-"
@@ -6378,7 +6378,7 @@
       "ar": "فِيهِ",
       "arNorm": "فیه",
       "gloss": "در آن",
-      "meaningFa": "در آن موضوع",
+      "meaningFa": "در آن مرد",
       "hard": false,
       "rootAr": "-"
     },
@@ -8405,8 +8405,8 @@
       "unitId": "s39_u_p463a",
       "ar": "كَانُوا۟",
       "arNorm": "کانوا",
-      "gloss": "بودند",
-      "meaningFa": "ماضی جمع",
+      "gloss": "باشند",
+      "meaningFa": "فعل ناقصه در شرط لو (نباشند)",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -8505,7 +8505,7 @@
       "unitId": "s39_u_p463b",
       "ar": "لَّهُۥ",
       "arNorm": "له",
-      "gloss": "برای او",
+      "gloss": "از آنِ اوست",
       "meaningFa": "از آنِ خداست (ملک آسمان و زمین)",
       "hard": false,
       "rootAr": "-"
@@ -9984,7 +9984,7 @@
       "ar": "أَنفُسِهِمْ",
       "arNorm": "انفسهم",
       "gloss": "خودشان",
-      "meaningFa": "جان‌های خویش را",
+      "meaningFa": "بر جان‌های خویش",
       "hard": false,
       "rootAr": "ن ف س"
     },
@@ -10299,8 +10299,8 @@
       "unitId": "s39_u_p464b",
       "ar": "أُنزِلَ",
       "arNorm": "انزل",
-      "gloss": "فرو فرستاد",
-      "meaningFa": "نازل کرد",
+      "gloss": "فرو فرستاده شد",
+      "meaningFa": "نازل شده است",
       "hard": false,
       "rootAr": "ن ز ل"
     },
@@ -11249,7 +11249,7 @@
       "unitId": "s39_u_p465b",
       "ar": "لَّهُۥ",
       "arNorm": "له",
-      "gloss": "برای او",
+      "gloss": "از آنِ اوست",
       "meaningFa": "از آنِ خداست (کلیدهای هستی)",
       "hard": false,
       "rootAr": "-"
@@ -11811,7 +11811,7 @@
       "unitId": "s39_u_p466a",
       "ar": "وَنُفِخَ",
       "arNorm": "ونفخ",
-      "gloss": "و دمیده شود",
+      "gloss": "و دمیده شد",
       "meaningFa": "ماضی مجهول",
       "hard": false,
       "rootAr": "ن ف خ"
@@ -11978,7 +11978,7 @@
       "ar": "فِيهِ",
       "arNorm": "فیه",
       "gloss": "در آن",
-      "meaningFa": "در آن موضوع",
+      "meaningFa": "در صور",
       "hard": false,
       "rootAr": "-"
     },
