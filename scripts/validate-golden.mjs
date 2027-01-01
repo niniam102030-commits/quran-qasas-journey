@@ -587,18 +587,25 @@ export async function validateGoldenData(golden, input, options = {}) {
       // گاردهای سخت‌گیرانهٔ کیفیت واژگان برای سوره‌های ۳۳ به بعد
       if (surah >= 33) {
         const RE_FORBIDDEN_PAREN_ROT =
-          /\((?:میان|میانِ|گروه|گروهِ|جملهٔ|جمله|جنسِ|نوعِ|پیش از|الِ تعریف|ال|این|آنان|عذاب|خبرهای|مؤمن|تشدید|تشدید نفی|ایمان می‌آوریم|ادغام|مد|خمر\/عسل|نزدِ|مرگ|نفی\/استفهام|دوری)\)/;
-        if (RE_FORBIDDEN_PAREN_ROT.test(gloss)) {
+          /\((?:میان|میانِ|بین|بینِ|سوی|سویِ|جانب|جانبِ|طرف|طرفِ|جهت|جهتِ|نزد|پیش|پیشِ|پس|پسِ|درون|درونِ|بیرون|داخل|خارج|ضمن|ضمنِ|گروه|گروهِ|جملهٔ|جمله|جنسِ|نوعِ|پیش از|الِ تعریف|ال|این|آنان|عذاب|خبرهای|مؤمن|تشدید|تشدید نفی|ایمان می‌آوریم|ادغام|مد|خمر\/عسل|نزدِ|مرگ|نفی\/استفهام|دوری)\)/;
+        // چرخش پرانتزیِ عمومی: حرف اضافهٔ تنها (از/به/برای/در/...) + هر قید پرانتزی،
+        // برای پنهان‌کردن هم‌معناییِ مِن/عَن/إِلَى/لِـ و مانند آن (مثل «از (بینِ)»)
+        const RE_BARE_PREP_PAREN_ROT =
+          /^(?:و\s+|پس\s+)?(?:از|به|برای|در|بر|با|تا|نزد|سوی|جانب|میان|بین|درباره|دربارهٔ)\s*\([^)]+\)\s*$/;
+        if (RE_FORBIDDEN_PAREN_ROT.test(gloss) || RE_BARE_PREP_PAREN_ROT.test(gloss.trim())) {
           errors.push(`${w.id} (${w.ar}): forbidden parenthetical rotation/label in gloss '${gloss}'`);
         }
         const PREPOSITION_PRON_ROT_WORDS = new Set([
-          "من", "ومن", "فمن", "منا", "منه", "منها", "منهم", "منک", "منکم",
-          "عن", "عنه", "عنها", "عنهم", "عنک", "عنکم",
+          "من", "ومن", "فمن", "منا", "منه", "منها", "منهم", "منک", "منکم", "منی",
+          "عن", "عنه", "عنها", "عنهم", "عنک", "عنکم", "عنی", "عنا",
           "له", "وله", "فله", "لها", "ولها", "لهم", "ولهم", "فلهم", "لک", "لکم", "لنا", "لی",
-          "الی", "والی",
+          "الی", "والی", "الیه", "الیها", "الیهم", "الیک", "الیکم", "الینا",
+          "علیه", "علیها", "علیهم", "علیک", "علیکم", "علینا",
+          "فیه", "فیها", "فیهم", "فیک", "فیکم", "فینا",
+          "به", "بها", "بهم", "بک", "بکم", "بنا", "بی",
         ]);
         const RE_FORBIDDEN_PLAIN_ROT =
-          /(?:از پسِ|پس ازِ|از جنسِ|از جانبِ|در موردِ|از مسیرِ|از درونِ|از میانِ|از میان|از جمله|در نهی از|به پیشگاه|از خودشان|برایشان است|و برایشان است|پیشاپیش|از سوی خود)/;
+          /(?:از پسِ|پس ازِ|از جنسِ|از جانبِ|در موردِ|از مسیرِ|از درونِ|از میانِ|از میان|از بینِ|از بین|از جمله|در نهی از|به پیشگاه|از خودشان|پیشاپیش|از سوی خود|(?:برایشان|برایش|برای او|برای آنان|برای آنها|برای ایشان|برای شما|برای ما|برای من|برای تو)[\s\u200C]+(?:است|هست|هستند|بود|باشد)(?=$|[\s\u200C.,،؛:؟!«»()]))/;
         if (PREPOSITION_PRON_ROT_WORDS.has(arNorm) && RE_FORBIDDEN_PLAIN_ROT.test(gloss)) {
           errors.push(`${w.id} (${w.ar}): forbidden non-parenthetical rotation in gloss '${gloss}'`);
         }
@@ -609,11 +616,23 @@ export async function validateGoldenData(golden, input, options = {}) {
           errors.push(`${w.id} (${w.ar}): 'نفی فعل' gloss before non-verb (${wordsArr[idx + 1].ar}) in '${gloss}'`);
         }
         const prevNorm = idx > 0 ? normAr(wordsArr[idx - 1].ar) : "";
-        if (
-          w.pos === "N" &&
-          /(\s|^)را(\s|$)/.test(gloss) &&
-          ["فی", "في", "من", "الی", "الي", "علی", "علي", "عن", "عند"].includes(prevNorm)
-        ) {
+        // «را»ی مفعولی با جداکنندهٔ فاصله یا نیم‌فاصله (ZWNJ/ZWJ): «خدا‌را» هم گرفته شود،
+        // ولی «به‌راستی» (را پیشوند واژهٔ دیگر) نه.
+        const hasObjectRa = /(?:^|[\s\u200C\u200D])را(?=$|[\s\u200C\u200D.,،؛:؟!«»()[\]])/.test(gloss);
+        // حروف جر و ظرف‌های مضاف که اسم پس از آن‌ها مجرور است (دُونَ، مَعَ، بَيْنَ، لَدَى...)
+        const MAJRUR_GOVERNORS = new Set([
+          "فی", "في", "من", "الی", "الي", "علی", "علي", "عن", "عند",
+          "دون", "مع", "بین", "لدی", "لدن", "فوق", "تحت",
+          "خلف", "امام", "وراء", "حول", "نحو", "منذ", "مذ", "خلا", "عدا", "حاشا",
+        ]);
+        const prevIsMajrurGovernor =
+          MAJRUR_GOVERNORS.has(prevNorm) ||
+          (/^[وف]/.test(prevNorm) && MAJRUR_GOVERNORS.has(prevNorm.slice(1))) ||
+          // قَبْل/بَعْد فقط وقتی مضاف‌اند (فتحه/کسره روی لام/دال) حاکم‌اند؛
+          // قَبْلُ/بَعْدُ منقطع از اضافه است و اسم پس از آن می‌تواند مفعول باشد (۴۰:۷۴).
+          ((prevNorm === "قبل" || prevNorm === "بعد") &&
+            /[لد][\u064E\u0650]$/.test((wordsArr[idx - 1]?.ar || "").normalize("NFC")));
+        if (w.pos === "N" && hasObjectRa && prevIsMajrurGovernor) {
           errors.push(`${w.id} (${w.ar}): noun after preposition '${wordsArr[idx - 1].ar}' cannot have object marker 'را' in '${gloss}'`);
         }
         const RE_BI_LI_PREP_WORD =
@@ -622,7 +641,7 @@ export async function validateGoldenData(golden, input, options = {}) {
           /^(?:وَ|فَ)?(?:لِبَاس|لِسَان|لِقَا|لِوَا|بِلَا|بِرّ|بِشْر|بِئْر|بِنْت)/u;
         if (
           w.pos !== "V" &&
-          /(\s|^)را(\s|$)/.test(gloss) &&
+          hasObjectRa &&
           RE_BI_LI_PREP_WORD.test(arExact) &&
           !RE_ROOT_BI_LI_NOUN.test(arExact)
         ) {
@@ -631,17 +650,21 @@ export async function validateGoldenData(golden, input, options = {}) {
         const prevArNfc = (wordsArr[idx - 1]?.ar || "").normalize("NFC");
         if (
           w.pos === "N" &&
-          /(\s|^)را(\s|$)/.test(gloss) &&
+          hasObjectRa &&
           ["ان", "وان", "فان", "لان"].includes(prevNorm) &&
           /^(?:و[\u064e]|ف[\u064e]|ل[\u0650]|ب[\u0650])?[إأ][\u0650\u064e]ن(?:\u064e\u0651|\u0651\u064e)/.test(prevArNfc)
         ) {
           errors.push(`${w.id} (${w.ar}): ism إِنَّ/أَنَّ after '${wordsArr[idx - 1].ar}' cannot have object marker 'را' in '${gloss}'`);
         }
+        // نفی همیشگی (هرگز/هیچ‌گاه/هیچ‌وقت/...) برای نفی عادی ممنوع است؛
+        // هیچ‌گاه با نیم‌فاصله یا فاصله یا چسبیده هم همان گریز است.
+        const RE_PERPETUAL_NEG =
+          /(?:هرگز|هیچ[\s\u200C\u200D]?(?:گاه|وقت|زمان|هنگام|روزی|دم))/;
         if (
-          ["ما", "وما", "فما", "لم", "ولم", "فلم", "لا", "ولا", "فلا"].includes(arNorm) &&
-          gloss.includes("هرگز")
+          ["ما", "وما", "فما", "لم", "ولم", "فلم", "لا", "ولا", "فلا", "ان", "وان", "فان", "لما", "ولما", "فلما"].includes(arNorm) &&
+          RE_PERPETUAL_NEG.test(gloss)
         ) {
-          errors.push(`${w.id} (${w.ar}): ordinary negation cannot use perpetual 'هرگز' in '${gloss}' (reserve for لَنْ/أَبَدًا/كَلَّا)`);
+          errors.push(`${w.id} (${w.ar}): ordinary negation cannot use perpetual 'هرگز/هیچ‌گاه' in '${gloss}' (reserve for لَنْ/أَبَدًا/كَلَّا)`);
         }
         if ((arNorm === "لو" || arNorm === "ولو" || arNorm === "فلو") && hasAny(gloss, ["ای کاش", "کاش"])) {
           errors.push(`${w.id} (${w.ar}): لَوْ/وَلَوْ/فَلَوْ cannot have wish gloss '${gloss}' (use 'اگر')`);
@@ -666,7 +689,7 @@ export async function validateGoldenData(golden, input, options = {}) {
 
       // لا نافیه vs لای نهی
       if (arNorm === "لا" && (meaningN.includes("نهی") || normFa(tipFa).includes("نهی"))) {
-        if (!hasAny(clauseFa, ["مکن", "نکن", "مترس", "مباش", "نباش", "نباشید", "نروید", "نشوید", "مخور", "نباید", "برمدار", "پیروی مکن", "مجادله نکنید", "میاور", "مرو", "برمتاب"])) {
+        if (!hasAny(clauseFa, ["مکن", "نکن", "مترس", "مباش", "نباش", "نباشید", "نروید", "نشوید", "مشوید", "مکنید", "نکنید", "مترسید", "مخور", "نباید", "برمدار", "پیروی مکن", "مجادله نکنید", "میاور", "مرو", "برمتاب"])) {
           errors.push(`${w.id} (${w.ar}): labeled as لای نهی but clause '${clauseFa}' is not prohibitive`);
         }
       }
@@ -701,7 +724,7 @@ export async function validateGoldenData(golden, input, options = {}) {
 
       // الناس در حالت فاعلی یا مجرور
       if (arNorm === "الناس" && (arExact.endsWith("سُ") || arExact.endsWith("سِ"))) {
-        if (glossN === "مردم را") {
+        if (gloss.replace(/[\u200C\u200D]/g, " ").replace(/\s+/g, " ").trim() === "مردم را") {
           errors.push(`${w.id} (${w.ar}): nominative/genitive الناس cannot have object marker 'را' in '${gloss}'`);
         }
       }
