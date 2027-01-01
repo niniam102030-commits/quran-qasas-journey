@@ -1376,7 +1376,7 @@
       "ar": "وَقَالَ",
       "arNorm": "وقال",
       "gloss": "و گفت",
-      "meaningFa": "سخن گفت",
+      "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -1912,7 +1912,7 @@
       "ar": "وَيَرَى",
       "arNorm": "ویری",
       "gloss": "و می‌بیند",
-      "meaningFa": "درک می‌کند",
+      "meaningFa": "درک می‌کنند",
       "hard": false,
       "rootAr": "ر أ ي"
     },
@@ -2072,7 +2072,7 @@
       "ar": "وَقَالَ",
       "arNorm": "وقال",
       "gloss": "و گفت",
-      "meaningFa": "سخن گفت",
+      "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -5943,7 +5943,7 @@
       "unitId": "s34_u_p431b",
       "ar": "كُنتُمْ",
       "arNorm": "کنتم",
-      "gloss": "بودید",
+      "gloss": "هستید",
       "meaningFa": "در شرط: اگر هستید",
       "hard": false,
       "rootAr": "ك و ن"
@@ -6064,7 +6064,7 @@
       "ar": "وَقَالَ",
       "arNorm": "وقال",
       "gloss": "و گفت",
-      "meaningFa": "سخن گفت",
+      "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -6164,7 +6164,7 @@
       "ar": "يَدَيْهِ ۗ",
       "arNorm": "یدیه",
       "gloss": "پیش رویش",
-      "meaningFa": "نزد او",
+      "meaningFa": "پیش از آن (کتاب‌های پیشین)",
       "hard": false,
       "rootAr": "ي د ي"
     },
@@ -6384,7 +6384,7 @@
       "ar": "قَالَ",
       "arNorm": "قال",
       "gloss": "گفتند",
-      "meaningFa": "گفت",
+      "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -6534,7 +6534,7 @@
       "ar": "وَقَالَ",
       "arNorm": "وقال",
       "gloss": "و گفت",
-      "meaningFa": "سخن گفت",
+      "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -6865,7 +6865,7 @@
       "unitId": "s34_u_p432a",
       "ar": "يَعْمَلُونَ",
       "arNorm": "یعملون",
-      "gloss": "می‌ساختند",
+      "gloss": "می‌کردند",
       "meaningFa": "انجام می‌دادند",
       "hard": false,
       "rootAr": "ع م ل"
@@ -6946,7 +6946,7 @@
       "ar": "قَالَ",
       "arNorm": "قال",
       "gloss": "گفتند",
-      "meaningFa": "گفت",
+      "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -7683,7 +7683,7 @@
       "unitId": "s34_u_p432b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "زائده (تأکید)",
+      "gloss": "هر",
       "meaningFa": "حرف جر زائده/بیانی پس از ما",
       "hard": false,
       "rootAr": "-"
@@ -7794,7 +7794,7 @@
       "ar": "يَقُولُ",
       "arNorm": "یقول",
       "gloss": "می‌گوید",
-      "meaningFa": "می‌گویند",
+      "meaningFa": "می‌پرسد (از فرشتگان)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -8394,7 +8394,7 @@
       "ar": "وَقَالَ",
       "arNorm": "وقال",
       "gloss": "و گفت",
-      "meaningFa": "سخن گفت",
+      "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -8614,7 +8614,7 @@
       "ar": "وَكَذَّبَ",
       "arNorm": "وکذب",
       "gloss": "و تکذیب کرد",
-      "meaningFa": "انکار کرد",
+      "meaningFa": "انکار کردند",
       "hard": false,
       "rootAr": "ك ذ ب"
     },
@@ -8815,8 +8815,8 @@
       "unitId": "s34_u_p433b",
       "ar": "لِلَّهِ",
       "arNorm": "لله",
-      "gloss": "از آنِ خداست",
-      "meaningFa": "ویژهٔ خدا",
+      "gloss": "برای خدا",
+      "meaningFa": "به خاطر خدا",
       "hard": false,
       "rootAr": "أ ل ه"
     },
@@ -9025,7 +9025,7 @@
       "unitId": "s34_u_p433b",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "زائده (تأکید)",
+      "gloss": "هر مزدی",
       "meaningFa": "حرف جر زائده/بیانی پس از ما",
       "hard": false,
       "rootAr": "-"

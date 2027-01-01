@@ -4295,7 +4295,7 @@
       "ar": "وَيَقُولُونَ",
       "arNorm": "ویقولون",
       "gloss": "و می‌گفتند",
-      "meaningFa": "واو + می‌گویند",
+      "meaningFa": "واو + می‌گفتند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -6574,8 +6574,8 @@
       "unitId": "s37_u_p449a",
       "ar": "جَآءَ",
       "arNorm": "جاء",
-      "gloss": "آورد",
-      "meaningFa": "آمد با / آورد",
+      "gloss": "آمد",
+      "meaningFa": "آمد (نزد پروردگارش)",
       "hard": false,
       "rootAr": "ج ي أ"
     },
@@ -8703,7 +8703,7 @@
       "ar": "ٱلْأَوَّلِينَ",
       "arNorm": "الاولین",
       "gloss": "پیشینیان",
-      "meaningFa": "گذشتگان از امت‌ها",
+      "meaningFa": "نیاکان پیشین",
       "hard": false,
       "rootAr": "أ و ل"
     },
@@ -10016,8 +10016,8 @@
       "unitId": "s37_u_p452a",
       "ar": "كُنتُمْ",
       "arNorm": "کنتم",
-      "gloss": "بودید",
-      "meaningFa": "فعل ماضی",
+      "gloss": "هستید",
+      "meaningFa": "در شرط: اگر هستید",
       "hard": false,
       "rootAr": "ك و ن"
     },

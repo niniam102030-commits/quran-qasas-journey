@@ -3160,7 +3160,7 @@
       "ar": "عَنِّى",
       "arNorm": "عنی",
       "gloss": "از من",
-      "meaningFa": "دفع کند",
+      "meaningFa": "از من (باز نمی‌دارد)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3360,7 +3360,7 @@
       "ar": "يَعْلَمُونَ",
       "arNorm": "یعلمون",
       "gloss": "می‌دانند",
-      "meaningFa": "آگاه بودند",
+      "meaningFa": "آگاه شوند",
       "hard": false,
       "rootAr": "ع ل م"
     },
@@ -3369,8 +3369,8 @@
       "unitId": "s36_u_p441b",
       "ar": "بِمَا",
       "arNorm": "بما",
-      "gloss": "به آنچه",
-      "meaningFa": "حرف جر + مای موصوله",
+      "gloss": "به اینکه",
+      "meaningFa": "بِـ + مای مصدریه (به آمرزش پروردگارم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4338,7 +4338,7 @@
       "ar": "يَعْلَمُونَ",
       "arNorm": "یعلمون",
       "gloss": "می‌دانند",
-      "meaningFa": "آگاه بودند",
+      "meaningFa": "نمی‌دانند",
       "hard": false,
       "rootAr": "ع ل م"
     },
@@ -5227,7 +5227,7 @@
       "unitId": "s36_u_p443a",
       "ar": "كَانُوا۟",
       "arNorm": "کانوا",
-      "gloss": "بودند",
+      "gloss": "هستند",
       "meaningFa": "پیوسته بودند",
       "hard": false,
       "rootAr": "ك و ن"
@@ -5328,7 +5328,7 @@
       "ar": "قَالَ",
       "arNorm": "قال",
       "gloss": "گفت",
-      "meaningFa": "سخن گفت",
+      "meaningFa": "سخن گفتند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -5547,8 +5547,8 @@
       "unitId": "s36_u_p443a",
       "ar": "كُنتُمْ",
       "arNorm": "کنتم",
-      "gloss": "بودید",
-      "meaningFa": "اگر راستگو هستید/بودید",
+      "gloss": "هستید",
+      "meaningFa": "در شرط: اگر هستید",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -5956,7 +5956,7 @@
       "ar": "كَانَتْ",
       "arNorm": "کانت",
       "gloss": "است",
-      "meaningFa": "فعل ماضی",
+      "meaningFa": "فعل ناقصه (در بافت آینده)",
       "hard": false,
       "rootAr": "ك و ن"
     },
