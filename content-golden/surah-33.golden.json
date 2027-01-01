@@ -1529,7 +1529,7 @@
       "unitId": "s33_u_p418a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "است",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -1639,7 +1639,7 @@
       "unitId": "s33_u_p418a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "است",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -1779,8 +1779,8 @@
       "unitId": "s33_u_p418a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -2180,7 +2180,7 @@
       "ar": "عَلَيْكُمْ",
       "arNorm": "علیکم",
       "gloss": "بر شما",
-      "meaningFa": "بر گردنتان",
+      "meaningFa": "بر عهدهٔ شما",
       "hard": false,
       "rootAr": "-"
     },
@@ -2924,7 +2924,7 @@
       "ar": "عَلَيْكُمْ",
       "arNorm": "علیکم",
       "gloss": "بر شما",
-      "meaningFa": "بر گردنتان",
+      "meaningFa": "بر شما (نعمت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3134,7 +3134,7 @@
       "ar": "مِنكُمْ",
       "arNorm": "منکم",
       "gloss": "از شما",
-      "meaningFa": "نسبت به شما",
+      "meaningFa": "از شما (فرودتان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3218,7 +3218,7 @@
       "ar": "بِٱللَّهِ",
       "arNorm": "بالله",
       "gloss": "خدای یکتا",
-      "meaningFa": "با تأکید فاعل «کفی»",
+      "meaningFa": "به خدا (گمان می‌بردید)",
       "hard": false,
       "rootAr": "أ ل ه"
     },
@@ -3685,7 +3685,7 @@
       "unitId": "s33_u_p419b",
       "ar": "وَلَوْ",
       "arNorm": "ولو",
-      "gloss": "و حتی اگر",
+      "gloss": "و اگر",
       "meaningFa": "واو + لو",
       "hard": false,
       "rootAr": "-"
@@ -3822,7 +3822,7 @@
       "ar": "يَسِيرًۭا",
       "arNorm": "یسیرا",
       "gloss": "آسان و اندک",
-      "meaningFa": "زمانی کوتاه یا کاری آسان",
+      "meaningFa": "زمانی اندک",
       "hard": false,
       "rootAr": "ي س ر"
     },
@@ -4268,7 +4268,7 @@
       "ar": "وَلَا",
       "arNorm": "ولا",
       "gloss": "و نه (نفی)",
-      "meaningFa": "واو عطف + لای نافیه یا ناهیه",
+      "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -4298,7 +4298,7 @@
       "ar": "مِّن",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "meaningFa": "حرف جر در ترکیب «مِن دُونِ» (جز خدا)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4338,7 +4338,7 @@
       "ar": "وَلَا",
       "arNorm": "ولا",
       "gloss": "و نه (نفی)",
-      "meaningFa": "واو عطف + لای نافیه یا ناهیه",
+      "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -4400,7 +4400,7 @@
       "ar": "مِنكُمْ",
       "arNorm": "منکم",
       "gloss": "از شما",
-      "meaningFa": "نسبت به شما",
+      "meaningFa": "از میان شما",
       "hard": false,
       "rootAr": "-"
     },
@@ -4452,7 +4452,7 @@
       "ar": "وَلَا",
       "arNorm": "ولا",
       "gloss": "و نه (نفی)",
-      "meaningFa": "واو عطف + لای نافیه یا ناهیه",
+      "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -4516,7 +4516,7 @@
       "ar": "عَلَيْكُمْ ۖ",
       "arNorm": "علیکم",
       "gloss": "بر شما",
-      "meaningFa": "بر گردنتان",
+      "meaningFa": "نسبت به شما",
       "hard": false,
       "rootAr": "-"
     },
@@ -4856,7 +4856,7 @@
       "ar": "يَسِيرًۭا",
       "arNorm": "یسیرا",
       "gloss": "آسان و اندک",
-      "meaningFa": "زمانی کوتاه یا کاری آسان",
+      "meaningFa": "آسان (بر خدا)",
       "hard": false,
       "rootAr": "ي س ر"
     },
@@ -4907,7 +4907,7 @@
       "unitId": "s33_u_p420b",
       "ar": "وَإِن",
       "arNorm": "وان",
-      "gloss": "و اگر",
+      "gloss": "و چنانچه",
       "meaningFa": "واو عطف + حرف شرط",
       "hard": false,
       "rootAr": "-"
@@ -5033,7 +5033,7 @@
       "unitId": "s33_u_p420b",
       "ar": "وَلَوْ",
       "arNorm": "ولو",
-      "gloss": "و حتی اگر",
+      "gloss": "و اگر",
       "meaningFa": "واو + لو",
       "hard": false,
       "rootAr": "-"
@@ -5113,7 +5113,7 @@
       "unitId": "s33_u_p420b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "است",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -5528,7 +5528,7 @@
       "ar": "عَلَيْهِ ۖ",
       "arNorm": "علیه",
       "gloss": "بر او",
-      "meaningFa": "بر وی",
+      "meaningFa": "بر آن (پیمان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5769,7 +5769,7 @@
       "unitId": "s33_u_p421a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "است",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -6704,7 +6704,7 @@
       "ar": "يَسِيرًۭا",
       "arNorm": "یسیرا",
       "gloss": "آسان و اندک",
-      "meaningFa": "زمانی کوتاه یا کاری آسان",
+      "meaningFa": "آسان (بر خدا)",
       "hard": false,
       "rootAr": "ي س ر"
     },
@@ -7079,8 +7079,8 @@
       "unitId": "s33_u_p422a",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نه (نفی)",
-      "meaningFa": "واو عطف + لای نافیه یا ناهیه",
+      "gloss": "و نه (نهی)",
+      "meaningFa": "واو عطف + لای نهی پیش از «تَبَرَّجْنَ»",
       "hard": false,
       "rootAr": "-"
     },
@@ -7413,7 +7413,7 @@
       "unitId": "s33_u_p422b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "است",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -7755,7 +7755,7 @@
       "unitId": "s33_u_p423a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "نیست",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -7805,8 +7805,8 @@
       "unitId": "s33_u_p423a",
       "ar": "قَضَى",
       "arNorm": "قضی",
-      "gloss": "به سر برد",
-      "meaningFa": "به انجام رساند (شهید شد)",
+      "gloss": "مقرر داشت",
+      "meaningFa": "حکم و مقرر کرد (قضى الله أمراً)",
       "hard": false,
       "rootAr": "ق ض ي"
     },
@@ -8078,7 +8078,7 @@
       "ar": "عَلَيْكَ",
       "arNorm": "علیک",
       "gloss": "بر عهدهٔ تو",
-      "meaningFa": "در نکاح یا تکلیف تو",
+      "meaningFa": "برای خود (همسرت را نگاه دار)",
       "hard": false,
       "rootAr": "-"
     },
@@ -8250,7 +8250,7 @@
       "ar": "قَضَىٰ",
       "arNorm": "قضی",
       "gloss": "به سر برد",
-      "meaningFa": "به انجام رساند (شهید شد)",
+      "meaningFa": "برآورده کرد (نیازش را از او)",
       "hard": false,
       "rootAr": "ق ض ي"
     },
@@ -8485,7 +8485,7 @@
       "unitId": "s33_u_p423b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "نیست",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -8515,8 +8515,8 @@
       "unitId": "s33_u_p423b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -8748,7 +8748,7 @@
       "ar": "وَلَا",
       "arNorm": "ولا",
       "gloss": "و نه (نفی)",
-      "meaningFa": "واو عطف + لای نافیه یا ناهیه",
+      "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -9134,7 +9134,7 @@
       "ar": "عَلَيْكُمْ",
       "arNorm": "علیکم",
       "gloss": "بر شما",
-      "meaningFa": "بر گردنتان",
+      "meaningFa": "بر شما (درود و رحمت)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9778,7 +9778,7 @@
       "ar": "لَكُمْ",
       "arNorm": "لکم",
       "gloss": "برای شما",
-      "meaningFa": "بر عهدهٔ شما (حق عدّه)",
+      "meaningFa": "حق شما بر آنان (عده‌ای ندارید)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9797,8 +9797,8 @@
       "unitId": "s33_u_p424a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -10022,7 +10022,7 @@
       "ar": "عَلَيْكَ",
       "arNorm": "علیک",
       "gloss": "بر عهدهٔ تو",
-      "meaningFa": "در نکاح یا تکلیف تو",
+      "meaningFa": "به تو (بخشیده)",
       "hard": false,
       "rootAr": "-"
     },
@@ -10274,7 +10274,7 @@
       "ar": "مِن",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "meaningFa": "حرف جر در ترکیب «مِن دُونِ» (جز خدا)",
       "hard": false,
       "rootAr": "-"
     },
@@ -10424,7 +10424,7 @@
       "ar": "عَلَيْكَ",
       "arNorm": "علیک",
       "gloss": "بر عهدهٔ تو",
-      "meaningFa": "در نکاح یا تکلیف تو",
+      "meaningFa": "بر تو (تنگنایی نباشد)",
       "hard": false,
       "rootAr": "-"
     },
@@ -10634,7 +10634,7 @@
       "ar": "عَلَيْكَ ۚ",
       "arNorm": "علیک",
       "gloss": "بر عهدهٔ تو",
-      "meaningFa": "در نکاح یا تکلیف تو",
+      "meaningFa": "بر تو (گناهی نیست)",
       "hard": false,
       "rootAr": "-"
     },
@@ -10686,7 +10686,7 @@
       "ar": "أَعْيُنُهُنَّ",
       "arNorm": "اعینهن",
       "gloss": "چشمانشان",
-      "meaningFa": "دیدگانشان",
+      "meaningFa": "چشمانشان (زنان)",
       "hard": false,
       "rootAr": "ع ي ن"
     },
@@ -10696,7 +10696,7 @@
       "ar": "وَلَا",
       "arNorm": "ولا",
       "gloss": "و نه (نفی)",
-      "meaningFa": "واو عطف + لای نافیه یا ناهیه",
+      "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -10945,8 +10945,8 @@
       "unitId": "s33_u_p425a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "gloss": "زائده (تأکید)",
+      "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -10965,7 +10965,7 @@
       "unitId": "s33_u_p425a",
       "ar": "وَلَوْ",
       "arNorm": "ولو",
-      "gloss": "و حتی اگر",
+      "gloss": "هرچند",
       "meaningFa": "واو + لو",
       "hard": false,
       "rootAr": "-"
@@ -11330,7 +11330,7 @@
       "ar": "وَلَا",
       "arNorm": "ولا",
       "gloss": "و نه (نفی)",
-      "meaningFa": "واو عطف + لای نافیه یا ناهیه",
+      "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -11422,7 +11422,7 @@
       "ar": "مِنكُمْ ۖ",
       "arNorm": "منکم",
       "gloss": "از شما",
-      "meaningFa": "نسبت به شما",
+      "meaningFa": "از شما (شرم می‌کند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -11751,7 +11751,7 @@
       "unitId": "s33_u_p425b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "است",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -11861,7 +11861,7 @@
       "unitId": "s33_u_p425b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "است",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -11924,7 +11924,7 @@
       "ar": "عَلَيْهِنَّ",
       "arNorm": "علیهن",
       "gloss": "بر آنان",
-      "meaningFa": "بر گردنشان",
+      "meaningFa": "بر آنان (گناهی نیست)",
       "hard": false,
       "rootAr": "-"
     },
@@ -12054,7 +12054,7 @@
       "ar": "وَلَا",
       "arNorm": "ولا",
       "gloss": "و نه (نفی)",
-      "meaningFa": "واو عطف + لای نافیه یا ناهیه",
+      "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -12074,7 +12074,7 @@
       "ar": "وَلَا",
       "arNorm": "ولا",
       "gloss": "و نه (نفی)",
-      "meaningFa": "واو عطف + لای نافیه یا ناهیه",
+      "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -12153,7 +12153,7 @@
       "unitId": "s33_u_p426a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "بود",
+      "gloss": "است",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -12680,7 +12680,7 @@
       "ar": "عَلَيْهِنَّ",
       "arNorm": "علیهن",
       "gloss": "بر آنان",
-      "meaningFa": "بر گردنشان",
+      "meaningFa": "بر خود (فرو افکنند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -12752,7 +12752,7 @@
       "ar": "فَلَا",
       "arNorm": "فلا",
       "gloss": "پس نه (نفی)",
-      "meaningFa": "فا + لای نافیه یا ناهیه",
+      "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -13470,7 +13470,7 @@
       "ar": "وَلَا",
       "arNorm": "ولا",
       "gloss": "و نه (نفی)",
-      "meaningFa": "واو عطف + لای نافیه یا ناهیه",
+      "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
     },

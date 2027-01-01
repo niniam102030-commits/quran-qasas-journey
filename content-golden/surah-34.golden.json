@@ -1366,7 +1366,7 @@
       "ar": "ٱلْغَفُورُ",
       "arNorm": "الغفور",
       "gloss": "آمرزنده",
-      "meaningFa": "بخشنده",
+      "meaningFa": "صفت خداوند: بسیار آمرزنده",
       "hard": false,
       "rootAr": "غ ف ر"
     },
@@ -2638,7 +2638,7 @@
       "ar": "ذَٰلِكَ",
       "arNorm": "ذلک",
       "gloss": "آن",
-      "meaningFa": "آن ذره",
+      "meaningFa": "در این (نشانه‌ای است)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3872,7 +3872,7 @@
       "ar": "غَفُورٌۭ",
       "arNorm": "غفور",
       "gloss": "آمرزنده",
-      "meaningFa": "بخشنده",
+      "meaningFa": "صفت پروردگار: بسیار آمرزنده",
       "hard": false,
       "rootAr": "غ ف ر"
     },
@@ -4046,7 +4046,7 @@
       "ar": "ذَٰلِكَ",
       "arNorm": "ذلک",
       "gloss": "آن",
-      "meaningFa": "آن ذره",
+      "meaningFa": "این‌گونه (کیفر دادیم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4325,8 +4325,8 @@
       "unitId": "s34_u_p430b",
       "ar": "بَيْنَ",
       "arNorm": "بین",
-      "gloss": "پیش رویِ",
-      "meaningFa": "مقابل",
+      "gloss": "میان",
+      "meaningFa": "میان (سفرهایمان)",
       "hard": false,
       "rootAr": "ب ي ن"
     },
@@ -4436,7 +4436,7 @@
       "ar": "ذَٰلِكَ",
       "arNorm": "ذلک",
       "gloss": "آن",
-      "meaningFa": "آن ذره",
+      "meaningFa": "در این (نشانه‌هایی است)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4625,8 +4625,8 @@
       "unitId": "s34_u_p430b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -4776,7 +4776,7 @@
       "ar": "شَىْءٍ",
       "arNorm": "شیء",
       "gloss": "چیزی",
-      "meaningFa": "مالی",
+      "meaningFa": "هر چیزی (على كل شيء)",
       "hard": false,
       "rootAr": "ش ي أ"
     },
@@ -4835,8 +4835,8 @@
       "unitId": "s34_u_p430b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر",
+      "gloss": "جز",
+      "meaningFa": "حرف جر در «من دون» به معنای جز/به‌جای",
       "hard": false,
       "rootAr": "-"
     },
@@ -4985,8 +4985,8 @@
       "unitId": "s34_u_p430b",
       "ar": "مِن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -5190,7 +5190,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "پرسیدند/پاسخ دادند",
+      "meaningFa": "پرسیدند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -5230,7 +5230,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "پرسیدند/پاسخ دادند",
+      "meaningFa": "پاسخ دادند",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -6154,7 +6154,7 @@
       "ar": "بَيْنَ",
       "arNorm": "بین",
       "gloss": "پیش رویِ",
-      "meaningFa": "مقابل",
+      "meaningFa": "پیش از آن (کتاب پیشین)",
       "hard": false,
       "rootAr": "ب ي ن"
     },
@@ -6173,7 +6173,7 @@
       "unitId": "s34_u_p431b",
       "ar": "وَلَوْ",
       "arNorm": "ولو",
-      "gloss": "و حتی اگر",
+      "gloss": "و اگر",
       "meaningFa": "واو + حرف شرط",
       "hard": false,
       "rootAr": "-"
@@ -6383,7 +6383,7 @@
       "unitId": "s34_u_p432a",
       "ar": "قَالَ",
       "arNorm": "قال",
-      "gloss": "فرمود",
+      "gloss": "گفتند",
       "meaningFa": "گفت",
       "hard": false,
       "rootAr": "ق و ل"
@@ -6915,8 +6915,8 @@
       "unitId": "s34_u_p432a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -6945,7 +6945,7 @@
       "unitId": "s34_u_p432a",
       "ar": "قَالَ",
       "arNorm": "قال",
-      "gloss": "فرمود",
+      "gloss": "گفتند",
       "meaningFa": "گفت",
       "hard": false,
       "rootAr": "ق و ل"
@@ -7683,8 +7683,8 @@
       "unitId": "s34_u_p432b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر",
+      "gloss": "زائده (تأکید)",
+      "meaningFa": "حرف جر زائده/بیانی پس از ما",
       "hard": false,
       "rootAr": "-"
     },
@@ -7854,7 +7854,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "پرسیدند/پاسخ دادند",
+      "meaningFa": "فعل ماضی جمع (فرشتگان گویند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -7893,8 +7893,8 @@
       "unitId": "s34_u_p433a",
       "ar": "مِن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "gloss": "جز",
+      "meaningFa": "حرف جر در «من دون» به معنای جز/به‌جای",
       "hard": false,
       "rootAr": "-"
     },
@@ -8214,7 +8214,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "پرسیدند/پاسخ دادند",
+      "meaningFa": "فعل ماضی جمع (کافران گویند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -8523,8 +8523,8 @@
       "unitId": "s34_u_p433b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -8593,8 +8593,8 @@
       "unitId": "s34_u_p433b",
       "ar": "مِن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -8956,7 +8956,7 @@
       "ar": "بَيْنَ",
       "arNorm": "بین",
       "gloss": "پیش رویِ",
-      "meaningFa": "مقابل",
+      "meaningFa": "پیش از (عذابی سخت)",
       "hard": false,
       "rootAr": "ب ي ن"
     },
@@ -9005,8 +9005,8 @@
       "unitId": "s34_u_p433b",
       "ar": "مَا",
       "arNorm": "ما",
-      "gloss": "نه (نفی)",
-      "meaningFa": "مای نافیه/شرطیه (در قرائت تفسیری: هر مزدی که خواستم)",
+      "gloss": "هرچه",
+      "meaningFa": "مای شرطیه/موصوله (هر مزدی که خواسته باشم)",
       "hard": false,
       "rootAr": "-"
     },
@@ -9025,8 +9025,8 @@
       "unitId": "s34_u_p433b",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر",
+      "gloss": "زائده (تأکید)",
+      "meaningFa": "حرف جر زائده/بیانی پس از ما",
       "hard": false,
       "rootAr": "-"
     },
@@ -9146,7 +9146,7 @@
       "ar": "شَىْءٍۢ",
       "arNorm": "شیء",
       "gloss": "چیزی",
-      "meaningFa": "مالی",
+      "meaningFa": "هر چیزی (على كل شيء)",
       "hard": false,
       "rootAr": "ش ي أ"
     },
@@ -9387,7 +9387,7 @@
       "unitId": "s34_u_p434a",
       "ar": "وَإِنِ",
       "arNorm": "وان",
-      "gloss": "و اگر",
+      "gloss": "و چنانچه",
       "meaningFa": "واو + حرف شرط",
       "hard": false,
       "rootAr": "-"
@@ -9477,7 +9477,7 @@
       "unitId": "s34_u_p434a",
       "ar": "وَلَوْ",
       "arNorm": "ولو",
-      "gloss": "و حتی اگر",
+      "gloss": "و اگر",
       "meaningFa": "واو + حرف شرط",
       "hard": false,
       "rootAr": "-"

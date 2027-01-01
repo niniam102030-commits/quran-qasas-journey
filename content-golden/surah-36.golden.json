@@ -2080,7 +2080,7 @@
       "ar": "وَكُلَّ",
       "arNorm": "وکل",
       "gloss": "و هر",
-      "meaningFa": "تمامی",
+      "meaningFa": "هر چیزی",
       "hard": false,
       "rootAr": "ك ل ل"
     },
@@ -2334,7 +2334,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "پاسخ دادند",
+      "meaningFa": "فعل ماضی جمع (مردم شهر گفتند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -2423,8 +2423,8 @@
       "unitId": "s36_u_p441a",
       "ar": "مِن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -2484,7 +2484,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "پاسخ دادند",
+      "meaningFa": "فعل ماضی جمع (فرستادگان گفتند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -2594,7 +2594,7 @@
       "ar": "قَالُوٓا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "پاسخ دادند",
+      "meaningFa": "فعل ماضی جمع (مردم شهر گفتند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -2718,7 +2718,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "پاسخ دادند",
+      "meaningFa": "فعل ماضی جمع (فرستادگان گفتند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -3069,8 +3069,8 @@
       "unitId": "s36_u_p441b",
       "ar": "مِن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "gloss": "جز",
+      "meaningFa": "حرف جر در «من دون» به معنای جز/به‌جای",
       "hard": false,
       "rootAr": "-"
     },
@@ -3703,8 +3703,8 @@
       "unitId": "s36_u_p442a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر",
+      "gloss": "هیچ",
+      "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -4188,7 +4188,7 @@
       "ar": "أَيْدِيهِمْ ۖ",
       "arNorm": "ایدیهم",
       "gloss": "دست‌هایشان",
-      "meaningFa": "پیش رویشان",
+      "meaningFa": "دست‌های خود آنان",
       "hard": false,
       "rootAr": "ي د ي"
     },
@@ -4702,7 +4702,7 @@
       "ar": "وَكُلٌّۭ",
       "arNorm": "وکل",
       "gloss": "و هر",
-      "meaningFa": "تمامی",
+      "meaningFa": "هر یک (در مداری)",
       "hard": false,
       "rootAr": "ك ل ل"
     },
@@ -4915,7 +4915,7 @@
       "unitId": "s36_u_p443a",
       "ar": "فَلَا",
       "arNorm": "فلا",
-      "gloss": "پس نه (نفی)",
+      "gloss": "پس نیست (نفی جنس)",
       "meaningFa": "فا + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -5826,7 +5826,7 @@
       "ar": "قَالُوا۟",
       "arNorm": "قالوا",
       "gloss": "گفتند",
-      "meaningFa": "پاسخ دادند",
+      "meaningFa": "فعل ماضی جمع (برانگیختگان گویند)",
       "hard": false,
       "rootAr": "ق و ل"
     },
@@ -5955,7 +5955,7 @@
       "unitId": "s36_u_p443b",
       "ar": "كَانَتْ",
       "arNorm": "کانت",
-      "gloss": "بود",
+      "gloss": "است",
       "meaningFa": "فعل ماضی",
       "hard": false,
       "rootAr": "ك و ن"
@@ -5997,8 +5997,8 @@
       "unitId": "s36_u_p443b",
       "ar": "فَإِذَا",
       "arNorm": "فاذا",
-      "gloss": "پس آنگاه که",
-      "meaningFa": "فا + اذا ظرفیه",
+      "gloss": "پس ناگهان",
+      "meaningFa": "فای فجائیه (ناگهان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6168,7 +6168,7 @@
       "ar": "أَصْحَـٰبَ",
       "arNorm": "اصحب",
       "gloss": "یارانِ",
-      "meaningFa": "ساکنان",
+      "meaningFa": "بهشتیان",
       "hard": false,
       "rootAr": "ص ح ب"
     },
@@ -6866,7 +6866,7 @@
       "ar": "أَيْدِيهِمْ",
       "arNorm": "ایدیهم",
       "gloss": "دست‌هایشان",
-      "meaningFa": "پیش رویشان",
+      "meaningFa": "دست‌های خود آنان",
       "hard": false,
       "rootAr": "ي د ي"
     },
@@ -7643,8 +7643,8 @@
       "unitId": "s36_u_p445a",
       "ar": "مِن",
       "arNorm": "من",
-      "gloss": "از",
-      "meaningFa": "حرف جر (از)",
+      "gloss": "جز",
+      "meaningFa": "حرف جر در «من دون» به معنای جز/به‌جای",
       "hard": false,
       "rootAr": "-"
     },
@@ -8475,8 +8475,8 @@
       "unitId": "s36_u_p445b",
       "ar": "شَيْـًٔا",
       "arNorm": "شیا",
-      "gloss": "هیچ چیز",
-      "meaningFa": "اندکی",
+      "gloss": "یک چیز",
+      "meaningFa": "چیزی (إذا أراد شيئاً)",
       "hard": false,
       "rootAr": "ش ي أ"
     },
@@ -8577,8 +8577,8 @@
       "unitId": "s36_u_p445b",
       "ar": "كُلِّ",
       "arNorm": "کل",
-      "gloss": "همگی",
-      "meaningFa": "تمامی",
+      "gloss": "هر",
+      "meaningFa": "هر چیزی (ملكوت كل شيء)",
       "hard": false,
       "rootAr": "ك ل ل"
     },
