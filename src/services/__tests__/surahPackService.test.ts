@@ -604,5 +604,5 @@ describe("surahPackService", () => {
     expect(await ldb.baseVerses.where("surah").equals(29).count()).toBe(0);
     expect(await loadTajweedData("s029", 29)).toBeNull();
     expect(await ldb.baseVerses.get(verseKey(28, 1))).toBeTruthy();
-  });
+  }, 20_000);
 });

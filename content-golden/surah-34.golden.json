@@ -1082,7 +1082,7 @@
       "ar": "ٱلسَّمَـٰوَٰتِ",
       "arNorm": "السموت",
       "gloss": "آسمان‌ها",
-      "meaningFa": "آسمان‌ها",
+      "meaningFa": "سپهرهای بالا",
       "hard": false,
       "rootAr": "س م و"
     },
@@ -1112,7 +1112,7 @@
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
       "gloss": "زمین",
-      "meaningFa": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -1234,7 +1234,7 @@
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
       "gloss": "زمین",
-      "meaningFa": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -1304,7 +1304,7 @@
       "ar": "ٱلسَّمَآءِ",
       "arNorm": "السماء",
       "gloss": "آسمان",
-      "meaningFa": "آسمان",
+      "meaningFa": "جهان بالا",
       "hard": false,
       "rootAr": "س م و"
     },
@@ -1558,7 +1558,7 @@
       "ar": "ٱلسَّمَـٰوَٰتِ",
       "arNorm": "السموت",
       "gloss": "آسمان‌ها",
-      "meaningFa": "آسمان‌ها",
+      "meaningFa": "سپهرهای بالا",
       "hard": false,
       "rootAr": "س م و"
     },
@@ -1588,7 +1588,7 @@
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
       "gloss": "زمین",
-      "meaningFa": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -2486,7 +2486,7 @@
       "ar": "ٱلسَّمَآءِ",
       "arNorm": "السماء",
       "gloss": "آسمان",
-      "meaningFa": "آسمان",
+      "meaningFa": "جهان بالا",
       "hard": false,
       "rootAr": "س م و"
     },
@@ -2538,7 +2538,7 @@
       "ar": "بِهِمُ",
       "arNorm": "بهم",
       "gloss": "آنان را",
-      "meaningFa": "آنان را",
+      "meaningFa": "بر سر آنان",
       "hard": false,
       "rootAr": "-"
     },
@@ -2548,7 +2548,7 @@
       "ar": "ٱلْأَرْضَ",
       "arNorm": "الارض",
       "gloss": "زمین",
-      "meaningFa": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -2608,7 +2608,7 @@
       "ar": "ٱلسَّمَآءِ ۚ",
       "arNorm": "السماء",
       "gloss": "آسمان",
-      "meaningFa": "آسمان",
+      "meaningFa": "جهان بالا",
       "hard": false,
       "rootAr": "س م و"
     },
@@ -3508,7 +3508,7 @@
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
       "gloss": "زمین",
-      "meaningFa": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -4315,8 +4315,8 @@
       "unitId": "s34_u_p430b",
       "ar": "بَـٰعِدْ",
       "arNorm": "بعد",
-      "gloss": "پس از",
-      "meaningFa": "بعد از",
+      "gloss": "فاصله بینداز",
+      "meaningFa": "دوری بینداز",
       "hard": false,
       "rootAr": "ب ع د"
     },
@@ -4916,7 +4916,7 @@
       "ar": "ٱلسَّمَـٰوَٰتِ",
       "arNorm": "السموت",
       "gloss": "آسمان‌ها",
-      "meaningFa": "آسمان‌ها",
+      "meaningFa": "سپهرهای بالا",
       "hard": false,
       "rootAr": "س م و"
     },
@@ -4946,7 +4946,7 @@
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
       "gloss": "زمین",
-      "meaningFa": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -5320,7 +5320,7 @@
       "ar": "ٱلسَّمَـٰوَٰتِ",
       "arNorm": "السموت",
       "gloss": "آسمان‌ها",
-      "meaningFa": "آسمان‌ها",
+      "meaningFa": "سپهرهای بالا",
       "hard": false,
       "rootAr": "س م و"
     },
@@ -5380,7 +5380,7 @@
       "ar": "إِيَّاكُمْ",
       "arNorm": "ایاکم",
       "gloss": "شما را",
-      "meaningFa": "شما را",
+      "meaningFa": "خطاب به شما",
       "hard": false,
       "rootAr": "-"
     },
@@ -6114,7 +6114,7 @@
       "ar": "بِهَـٰذَا",
       "arNorm": "بهذا",
       "gloss": "به این",
-      "meaningFa": "به این",
+      "meaningFa": "به این کتاب",
       "hard": false,
       "rootAr": "-"
     },
@@ -6124,7 +6124,7 @@
       "ar": "ٱلْقُرْءَانِ",
       "arNorm": "القرءان",
       "gloss": "قرآن",
-      "meaningFa": "قرآن",
+      "meaningFa": "کتاب آسمانی قرآن",
       "hard": false,
       "rootAr": "ق ر أ"
     },
@@ -6604,7 +6604,7 @@
       "ar": "ٱلَّيْلِ",
       "arNorm": "الیل",
       "gloss": "شب",
-      "meaningFa": "شب",
+      "meaningFa": "تاریکی شب",
       "hard": false,
       "rootAr": "ل ي ل"
     },
@@ -7824,7 +7824,7 @@
       "ar": "إِيَّاكُمْ",
       "arNorm": "ایاکم",
       "gloss": "شما را",
-      "meaningFa": "شما را",
+      "meaningFa": "خطاب به شما",
       "hard": false,
       "rootAr": "-"
     },
@@ -7874,7 +7874,7 @@
       "ar": "أَنتَ",
       "arNorm": "انت",
       "gloss": "تو",
-      "meaningFa": "تو",
+      "meaningFa": "ضمیر مفرد مخاطب",
       "hard": false,
       "rootAr": "-"
     },
@@ -7964,7 +7964,7 @@
       "ar": "بِهِم",
       "arNorm": "بهم",
       "gloss": "آنان را",
-      "meaningFa": "آنان را",
+      "meaningFa": "بر سر آنان",
       "hard": false,
       "rootAr": "-"
     },
@@ -8533,8 +8533,8 @@
       "unitId": "s34_u_p433b",
       "ar": "كُتُبٍۢ",
       "arNorm": "کتب",
-      "gloss": "کتابی",
-      "meaningFa": "لوح محفوظ",
+      "gloss": "کتاب‌ها",
+      "meaningFa": "نوشته‌های آسمانی",
       "hard": false,
       "rootAr": "ك ت ب"
     },
@@ -9468,7 +9468,7 @@
       "ar": "قَرِيبٌۭ",
       "arNorm": "قریب",
       "gloss": "نزدیک",
-      "meaningFa": "نزدیک",
+      "meaningFa": "دمِ دست و نزدیک",
       "hard": false,
       "rootAr": "ق ر ب"
     },
@@ -9570,7 +9570,7 @@
       "ar": "قَرِيبٍۢ",
       "arNorm": "قریب",
       "gloss": "نزدیک",
-      "meaningFa": "نزدیک",
+      "meaningFa": "دمِ دست و نزدیک",
       "hard": false,
       "rootAr": "ق ر ب"
     },

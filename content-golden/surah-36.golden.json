@@ -2840,7 +2840,7 @@
       "ar": "ٱلْمَدِينَةِ",
       "arNorm": "المدینه",
       "gloss": "شهر",
-      "meaningFa": "شهر",
+      "meaningFa": "آبادی و شهر",
       "hard": false,
       "rootAr": "م د ن"
     },
@@ -3199,8 +3199,8 @@
       "unitId": "s36_u_p441b",
       "ar": "يُنقِذُونِ",
       "arNorm": "ینقذون",
-      "gloss": "نجات داده می‌شوند",
-      "meaningFa": "رهانیده شوند",
+      "gloss": "مرا نجات دهند",
+      "meaningFa": "رهایی بخشند",
       "hard": false,
       "rootAr": "ن ق ذ"
     },
@@ -3220,7 +3220,7 @@
       "ar": "إِذًۭا",
       "arNorm": "اذا",
       "gloss": "در آن صورت",
-      "meaningFa": "آنگاه",
+      "meaningFa": "حرف جواب و جزا",
       "hard": false,
       "rootAr": "-"
     },
@@ -3621,8 +3621,8 @@
       "unitId": "s36_u_p442a",
       "ar": "فَإِذَا",
       "arNorm": "فاذا",
-      "gloss": "پس بناگاه",
-      "meaningFa": "ناگهان",
+      "gloss": "پس ناگاه",
+      "meaningFa": "فای فجائیه (ناگهان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3956,7 +3956,7 @@
       "ar": "ٱلْأَرْضُ",
       "arNorm": "الارض",
       "gloss": "زمین",
-      "meaningFa": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -4288,7 +4288,7 @@
       "ar": "ٱلْأَرْضُ",
       "arNorm": "الارض",
       "gloss": "زمین",
-      "meaningFa": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -4368,7 +4368,7 @@
       "ar": "ٱلَّيْلُ",
       "arNorm": "الیل",
       "gloss": "شب",
-      "meaningFa": "شب",
+      "meaningFa": "تاریکی شب",
       "hard": false,
       "rootAr": "ل ي ل"
     },
@@ -4409,8 +4409,8 @@
       "unitId": "s36_u_p442b",
       "ar": "فَإِذَا",
       "arNorm": "فاذا",
-      "gloss": "پس بناگاه",
-      "meaningFa": "ناگهان",
+      "gloss": "پس ناگاه",
+      "meaningFa": "فای فجائیه (ناگهان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4672,7 +4672,7 @@
       "ar": "ٱلَّيْلُ",
       "arNorm": "الیل",
       "gloss": "شب",
-      "meaningFa": "شب",
+      "meaningFa": "تاریکی شب",
       "hard": false,
       "rootAr": "ل ي ل"
     },
@@ -4804,7 +4804,7 @@
       "ar": "ٱلْفُلْكِ",
       "arNorm": "الفلک",
       "gloss": "کشتی",
-      "meaningFa": "کشتی",
+      "meaningFa": "کشتی در دریا",
       "hard": false,
       "rootAr": "ف ل ك"
     },
@@ -5751,8 +5751,8 @@
       "unitId": "s36_u_p443b",
       "ar": "فَإِذَا",
       "arNorm": "فاذا",
-      "gloss": "پس بناگاه",
-      "meaningFa": "ناگهان",
+      "gloss": "پس ناگاه",
+      "meaningFa": "فای فجائیه (ناگهان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5997,8 +5997,8 @@
       "unitId": "s36_u_p443b",
       "ar": "فَإِذَا",
       "arNorm": "فاذا",
-      "gloss": "پس بناگاه",
-      "meaningFa": "ناگهان",
+      "gloss": "پس آنگاه که",
+      "meaningFa": "فا + اذا ظرفیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -6188,7 +6188,7 @@
       "ar": "ٱلْيَوْمَ",
       "arNorm": "الیوم",
       "gloss": "امروز",
-      "meaningFa": "امروز",
+      "meaningFa": "در این روز",
       "hard": false,
       "rootAr": "ي و م"
     },
@@ -6424,7 +6424,7 @@
       "ar": "ٱلْيَوْمَ",
       "arNorm": "الیوم",
       "gloss": "امروز",
-      "meaningFa": "امروز",
+      "meaningFa": "در این روز",
       "hard": false,
       "rootAr": "ي و م"
     },
@@ -6776,7 +6776,7 @@
       "ar": "ٱلْيَوْمَ",
       "arNorm": "الیوم",
       "gloss": "امروز",
-      "meaningFa": "امروز",
+      "meaningFa": "در این روز",
       "hard": false,
       "rootAr": "ي و م"
     },
@@ -6816,7 +6816,7 @@
       "ar": "ٱلْيَوْمَ",
       "arNorm": "الیوم",
       "gloss": "امروز",
-      "meaningFa": "امروز",
+      "meaningFa": "در این روز",
       "hard": false,
       "rootAr": "ي و م"
     },
@@ -7161,8 +7161,8 @@
       "unitId": "s36_u_p444b",
       "ar": "ٱلْخَلْقِ ۖ",
       "arNorm": "الخلق",
-      "gloss": "آفریدگار بزرگ",
-      "meaningFa": "خلاق",
+      "gloss": "آفرینش",
+      "meaningFa": "ساختار و نوع آفرینش",
       "hard": false,
       "rootAr": "خ ل ق"
     },
@@ -7933,8 +7933,8 @@
       "unitId": "s36_u_p445a",
       "ar": "فَإِذَا",
       "arNorm": "فاذا",
-      "gloss": "پس بناگاه",
-      "meaningFa": "ناگهان",
+      "gloss": "پس ناگاه",
+      "meaningFa": "فای فجائیه (ناگهان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -7984,7 +7984,7 @@
       "ar": "لَنَا",
       "arNorm": "لنا",
       "gloss": "برای ما",
-      "meaningFa": "برای ما",
+      "meaningFa": "نزد ما",
       "hard": false,
       "rootAr": "-"
     },
@@ -8226,7 +8226,7 @@
       "ar": "ٱلشَّجَرِ",
       "arNorm": "الشجر",
       "gloss": "درخت",
-      "meaningFa": "درخت",
+      "meaningFa": "گیاه و درخت",
       "hard": false,
       "rootAr": "ش ج ر"
     },
@@ -8255,8 +8255,8 @@
       "unitId": "s36_u_p445b",
       "ar": "فَإِذَآ",
       "arNorm": "فاذا",
-      "gloss": "پس بناگاه",
-      "meaningFa": "ناگهان",
+      "gloss": "پس ناگاه (همانا)",
+      "meaningFa": "فای فجائیه (ناگهان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -8416,7 +8416,7 @@
       "ar": "ٱلْخَلَّـٰقُ",
       "arNorm": "الخلق",
       "gloss": "آفریدگار بزرگ",
-      "meaningFa": "خلاق",
+      "meaningFa": "خالق بس آفریننده",
       "hard": false,
       "rootAr": "خ ل ق"
     },
@@ -8455,8 +8455,8 @@
       "unitId": "s36_u_p445b",
       "ar": "إِذَآ",
       "arNorm": "اذا",
-      "gloss": "در آن صورت",
-      "meaningFa": "آنگاه",
+      "gloss": "هنگامی که",
+      "meaningFa": "ظرف زمان",
       "hard": false,
       "rootAr": "-"
     },

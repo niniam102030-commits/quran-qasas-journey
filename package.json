@@ -18,7 +18,8 @@
     "validate:all": "node scripts/validate-content.mjs --merged --strict && node scripts/validate-deep.mjs --strict",
     "build:manifest": "node scripts/build-manifest.mjs",
     "content:all": "node scripts/merge-parts.mjs && node scripts/validate-content.mjs --merged --strict && node scripts/validate-deep.mjs --strict && node scripts/build-manifest.mjs",
-    "test": "vitest run",
+    "test": "vitest run --reporter=dot",
+    "test:deep": "node -e \"process.env.SWEEP_SEEDS='50'; import('node:child_process').then(m=>process.exit(m.spawnSync('npx',['vitest','run','--reporter=dot'],{stdio:'inherit',shell:true}).status??1))\"",
     "cap:sync": "cap sync",
     "cap:open": "cap open android",
     "cap:build": "npm run build && cap sync"

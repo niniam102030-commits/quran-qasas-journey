@@ -210,6 +210,7 @@ export async function validateGoldenData(golden, input, options = {}) {
   const lexByWordId = new Map((golden?.lexicon ?? []).map((l) => [l.wordId, l]));
   const unitGlossMap = new Map(); // `${unitId}||${normFa(gloss)}` -> Set<arNorm>
   const unitBaseGlossMap = new Map(); // `${unitId}||${normFaBase(gloss)}` -> Set<arNorm>
+  const posByArNorm = new Map(); // arNorm -> Array<{ id, pos, glossN }>
   const inputVerses = input?.verses ?? [];
   const inputVerseByN = new Map(inputVerses.map((v) => [v.n, v]));
 
@@ -281,7 +282,12 @@ export async function validateGoldenData(golden, input, options = {}) {
       if (!meaningFa) errors.push(`${w.id}: empty meaningFa`);
       if (typeof l.hard !== "boolean") errors.push(`${w.id}: hard must be boolean`);
 
-      if (glossN && glossN === meaningN) sameGlossMeaningCount++;
+      if (glossN && glossN === meaningN) {
+        sameGlossMeaningCount++;
+        if (surah >= 33 && gloss.trim() === meaningFa.trim()) {
+          errors.push(`${w.id}: gloss and meaningFa cannot be identical ('${gloss}')`);
+        }
+      }
 
       // ۱. بررسی ریشهٔ QUL برای حروف و ضمایر
       if (String(w.rootAr || "-") === "-" && String(l.rootAr || "-") !== "-") {
@@ -537,6 +543,47 @@ export async function validateGoldenData(golden, input, options = {}) {
         errors.push(`${w.id} (${w.ar}): لَا before verb cannot have existential negation gloss 'هیچ نیست'`);
       }
 
+      // گاردهای اعرابی برای سوره‌های ۳۰ به بعد (سورهٔ ۲۹ فریز است)
+      if (surah >= 30) {
+        if (arNorm === "الا") {
+          if (arExact === "أَلَا" || arExact === "أَلَآ") {
+            if (glossN === "مگر" || glossN === "جز" || glossN === "مگر جز") {
+              errors.push(`${w.id} (${w.ar}): أَلَا (fatha) cannot have exception gloss '${gloss}'`);
+            }
+          } else if (arExact.startsWith("إِلَّا")) {
+            if (hasAny(gloss, ["آگاه باشید", "آیا نه"])) {
+              errors.push(`${w.id} (${w.ar}): إِلَّا (kasra) cannot have أَلَا gloss '${gloss}'`);
+            }
+          }
+        }
+        if (arNorm === "انی" && (arExact === "أَنِّى" || arExact === "أَنِّىٓ")) {
+          if (hasAny(gloss, ["همانا من"])) {
+            errors.push(`${w.id} (${w.ar}): أَنِّي (fatha) means 'که من', not '${gloss}'`);
+          }
+        }
+        if (arNorm === "انه" && (arExact === "أَنَّهُ" || arExact === "أَنَّهُۥ")) {
+          if (hasAny(gloss, ["همانا او"])) {
+            errors.push(`${w.id} (${w.ar}): أَنَّهُ (fatha) means 'که او', not '${gloss}'`);
+          }
+        }
+        if (arNorm === "الاخرین") {
+          if (arExact.includes("خِر") && (hasAny(gloss, ["دیگران"]) || gloss.includes("/"))) {
+            errors.push(`${w.id} (${w.ar}): ٱلْـَٔاخِرِينَ (kasra) means 'آیندگان', got '${gloss}'`);
+          }
+          if (arExact.includes("خَر") && (hasAny(gloss, ["آیندگان"]) || gloss.includes("/"))) {
+            errors.push(`${w.id} (${w.ar}): ٱلْـَٔاخَرِينَ (fatha) means 'دیگران', got '${gloss}'`);
+          }
+        }
+        if (w.pos && glossN) {
+          let arr = posByArNorm.get(arNorm);
+          if (!arr) {
+            arr = [];
+            posByArNorm.set(arNorm, arr);
+          }
+          arr.push({ id: w.id, pos: w.pos, glossN });
+        }
+      }
+
       // لَمَّا با فعل ماضی (ظرف زمان)
       if (RE_LAMMA.test(arExact) && ["جاء", "جاءت", "جاءهم", "نجیهم"].includes(nextWordNorm)) {
         if (hasAny(gloss, ["به آنچه", "آنچه", "از آنچه"])) {
@@ -616,6 +663,28 @@ export async function validateGoldenData(golden, input, options = {}) {
     if (glossKey === "از" && [...arSet].every((w) => w === "من" || w === "عن")) return true;
     return false;
   };
+
+  if (surah >= 30) {
+    for (const [arNorm, items] of posByArNorm.entries()) {
+      const byGloss = new Map();
+      for (const it of items) {
+        let pSet = byGloss.get(it.glossN);
+        if (!pSet) {
+          pSet = new Set();
+          byGloss.set(it.glossN, pSet);
+        }
+        pSet.add(it.pos);
+      }
+      for (const [gN, pSet] of byGloss.entries()) {
+        if (pSet.size > 1) {
+          const sampleIds = items.filter((x) => x.glossN === gN).slice(0, 4).map((x) => `${x.id}(${x.pos})`).join(", ");
+          errors.push(
+            `POS-divergence homograph '${arNorm}' shares gloss '${gN}' across distinct QUL POS [${[...pSet].join(", ")}]: ${sampleIds}`,
+          );
+        }
+      }
+    }
+  }
 
   for (const [uk, arSet] of unitGlossMap.entries()) {
     if (arSet.size > 1) {

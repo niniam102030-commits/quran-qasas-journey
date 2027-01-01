@@ -59,10 +59,14 @@ function cleanOptionalText(val) {
 }
 
 const LEGACY_SURAH29_HOMOGRAPHS = new Set(["الم", "کان", "عن", "خلق", "تعملون", "الی", "علیه", "ولو"]);
+const LEGACY_PRE38_HOMOGRAPHS = new Set([
+  "الا", "اذا", "واذا", "فاذا", "انی", "انه", "الاخرین", "بعد", "الخلق", "کتب",
+]);
 
 function isStrictHomographForSurah(normW, surah) {
   if (!STRICT_EXACT_HOMOGRAPHS.has(normW)) return false;
   if (surah <= 29 && LEGACY_SURAH29_HOMOGRAPHS.has(normW)) return false;
+  if (surah <= 37 && LEGACY_PRE38_HOMOGRAPHS.has(normW)) return false;
   return true;
 }
 

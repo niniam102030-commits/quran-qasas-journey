@@ -1,3 +1,4 @@
+import fsSync from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
@@ -22,7 +23,42 @@ import {
 // @ts-expect-error ESM validation script has no TypeScript declaration file
 import { validateGoldenData } from "../../../scripts/validate-golden.mjs";
 
-const NEW_SURAHS = [33, 34, 35, 36, 37] as const;
+const SWEEP_SEEDS = Math.max(1, Number(process.env.SWEEP_SEEDS) || 5);
+
+function parseSurahFilter(raw: string | undefined): Set<number> | null {
+  if (!raw || !raw.trim()) return null;
+  const set = new Set<number>();
+  for (const part of raw.split(",")) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const range = trimmed.match(/^(\d+)\s*-\s*(\d+)$/);
+    if (range) {
+      const a = Number(range[1]);
+      const b = Number(range[2]);
+      for (let s = Math.min(a, b); s <= Math.max(a, b); s++) set.add(s);
+    } else {
+      const n = Number(trimmed);
+      if (Number.isFinite(n) && n > 0) set.add(n);
+    }
+  }
+  return set.size > 0 ? set : null;
+}
+
+function discoverModularSurahs(): number[] {
+  const catalogPath = path.resolve(process.cwd(), "release", "packs", "packs-catalog.json");
+  const catalog = JSON.parse(fsSync.readFileSync(catalogPath, "utf8")) as Array<{
+    surah: number;
+    hasMergedContent?: boolean;
+  }>;
+  const filter = parseSurahFilter(process.env.SURAH_FILTER);
+  return catalog
+    .filter((entry) => entry.surah >= 30 && entry.hasMergedContent === true)
+    .map((entry) => entry.surah)
+    .filter((s) => !filter || filter.has(s))
+    .sort((a, b) => a - b);
+}
+
+const MODULAR_SURAHS = discoverModularSurahs();
 
 async function loadSurahPack(surah: number): Promise<SurahPackFile> {
   const gz = await fs.readFile(path.resolve(process.cwd(), "release", "packs", `surah-${surah}.pack.json.gz`));
@@ -56,8 +92,8 @@ function extractPackData(pack: SurahPackFile) {
   return { allVerses, units, similarity, morphology, allLexicon, allChunks };
 }
 
-describe("Surahs 33, 34, 35, 36, 37 golden packs & question generation", () => {
-  for (const surah of NEW_SURAHS) {
+describe(`Modular surah golden packs & question generation (SWEEP_SEEDS=${SWEEP_SEEDS})`, () => {
+  for (const surah of MODULAR_SURAHS) {
     it(`Surah ${surah} passes validateGoldenData with strictBaseGloss: true (0 errors)`, async () => {
       const pack = await loadSurahPack(surah);
       const golden = JSON.parse(
@@ -160,7 +196,7 @@ describe("Surahs 33, 34, 35, 36, 37 golden packs & question generation", () => {
       }
     }, 30_000);
 
-    it(`Surah ${surah} 50-seed sweep has 0 base-gloss competitors and 0 same-opening rival endings`, async () => {
+    it(`Surah ${surah} ${SWEEP_SEEDS}-seed sweep has 0 base-gloss competitors and 0 same-opening rival endings`, async () => {
       const pack = await loadSurahPack(surah);
       const { allVerses, units, similarity, morphology, allLexicon, allChunks } = extractPackData(pack);
 
@@ -169,7 +205,7 @@ describe("Surahs 33, 34, 35, 36, 37 golden packs & question generation", () => {
         norm: normalizeArabic(v.arText),
       }));
 
-      for (let seed = 1; seed <= 50; seed++) {
+      for (let seed = 1; seed <= SWEEP_SEEDS; seed++) {
         for (const unit of units) {
           const unitVerses = allVerses.filter((v) => v.n >= unit.verseFrom && v.n <= unit.verseTo);
           const unitLexicon = allLexicon.filter((l) => l.unitId === unit.id);

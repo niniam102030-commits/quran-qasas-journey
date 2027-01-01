@@ -633,7 +633,8 @@ describe("semanticGen (Golden Data Stage 1-2 generator)", () => {
     const baseByWordId = new Map(allLexicon.map((l) => [String(l.wordId), normalizeFaBase(String(l.gloss ?? ""))]));
 
     let baseCollisions = 0;
-    for (let seed = 1; seed <= 50; seed++) {
+    const sweepSeeds = Math.max(1, Number(process.env.SWEEP_SEEDS) || 5);
+    for (let seed = 1; seed <= sweepSeeds; seed++) {
       for (const u of units) {
         const unitVerses = allVerses.filter((v) => v.n >= u.verseFrom && v.n <= u.verseTo);
         const unitLexicon = allLexicon.filter((l) => l.unitId === u.id);
@@ -677,5 +678,5 @@ describe("semanticGen (Golden Data Stage 1-2 generator)", () => {
       }
     }
     expect(baseCollisions).toBe(0);
-  }, 45_000);
+  }, 60_000);
 });

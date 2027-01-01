@@ -8,7 +8,7 @@ This file is automatically discovered by Google Antigravity across Desktop, Web,
 1. **Pre-Edit Safety Checkpoint**: Before modifying, creating, or deleting files, create a Git checkpoint (`git add -A; git commit -m "checkpoint: before <brief_description>" --allow-empty`).
 2. **Surgical Edits Only**: Prefer targeted edits (`edit_file`) over full rewrites. Never touch Surah 28 (`public/content/**`), Surah 29 (`content-golden/surah-29.golden.json`, `release/packs/surah-29.pack.json.gz`), or UI rendering unless explicitly asked.
 3. **Mandatory Pre-Completion Checks** (all must pass before reporting done):
-   - `npm test`
+   - `npm test` (runs fast `vitest run --reporter=dot` with 5-seed sweeps; use `$env:SURAH_FILTER='<N>'; $env:SWEEP_SEEDS='50'; npx vitest run --reporter=dot src/learning/__tests__/modularSurahs.test.ts` as the 50-seed Go gate for newly added/edited surahs — never create new `surahsXtoY.test.ts` files)
    - `npm run lint`
    - `npm run build` (`tsc -b && vite build`)
    - `npm run validate:all` (Surah 28 strict structural + deep check)

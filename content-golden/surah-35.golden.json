@@ -1488,7 +1488,7 @@
       "ar": "ٱلسَّمَآءِ",
       "arNorm": "السماء",
       "gloss": "آسمان",
-      "meaningFa": "آسمان",
+      "meaningFa": "سپهر و آسمان",
       "hard": false,
       "rootAr": "س م و"
     },
@@ -3418,7 +3418,7 @@
       "ar": "ٱلنَّهَارِ",
       "arNorm": "النهار",
       "gloss": "روز",
-      "meaningFa": "روز",
+      "meaningFa": "هنگام روز و روشنایی",
       "hard": false,
       "rootAr": "ن ه ر"
     },
@@ -3438,7 +3438,7 @@
       "ar": "ٱلنَّهَارَ",
       "arNorm": "النهار",
       "gloss": "روز",
-      "meaningFa": "روز",
+      "meaningFa": "هنگام روز و روشنایی",
       "hard": false,
       "rootAr": "ن ه ر"
     },
@@ -3720,7 +3720,7 @@
       "ar": "وَلَوْ",
       "arNorm": "ولو",
       "gloss": "حتی اگر",
-      "meaningFa": "حتی اگر",
+      "meaningFa": "حرف شرط امتناعی (حتی اگر)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4202,7 +4202,7 @@
       "ar": "وَلَوْ",
       "arNorm": "ولو",
       "gloss": "حتی اگر",
-      "meaningFa": "حتی اگر",
+      "meaningFa": "حرف شرط امتناعی (حتی اگر)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4824,7 +4824,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در میان آن",
-      "meaningFa": "در میان آن",
+      "meaningFa": "در درون آن",
       "hard": false,
       "rootAr": "-"
     },
@@ -5108,7 +5108,7 @@
       "ar": "ٱلسَّمَآءِ",
       "arNorm": "السماء",
       "gloss": "آسمان",
-      "meaningFa": "آسمان",
+      "meaningFa": "سپهر و آسمان",
       "hard": false,
       "rootAr": "س م و"
     },
@@ -5322,7 +5322,7 @@
       "ar": "أَلْوَٰنُهُۥ",
       "arNorm": "الونه",
       "gloss": "رنگ‌های آن",
-      "meaningFa": "رنگ‌های آن",
+      "meaningFa": "گونه‌های رنگارنگ آن",
       "hard": false,
       "rootAr": "ل و ن"
     },
@@ -6100,7 +6100,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در میان آن",
-      "meaningFa": "در میان آن",
+      "meaningFa": "در درون آن",
       "hard": false,
       "rootAr": "-"
     },
@@ -6170,7 +6170,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در میان آن",
-      "meaningFa": "در میان آن",
+      "meaningFa": "در درون آن",
       "hard": false,
       "rootAr": "-"
     },
@@ -6380,7 +6380,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در میان آن",
-      "meaningFa": "در میان آن",
+      "meaningFa": "در درون آن",
       "hard": false,
       "rootAr": "-"
     },
@@ -6422,7 +6422,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در میان آن",
-      "meaningFa": "در میان آن",
+      "meaningFa": "در درون آن",
       "hard": false,
       "rootAr": "-"
     },
@@ -6646,7 +6646,7 @@
       "ar": "فِيهَا",
       "arNorm": "فیها",
       "gloss": "در میان آن",
-      "meaningFa": "در میان آن",
+      "meaningFa": "در درون آن",
       "hard": false,
       "rootAr": "-"
     },
@@ -8496,7 +8496,7 @@
       "ar": "وَلَوْ",
       "arNorm": "ولو",
       "gloss": "حتی اگر",
-      "meaningFa": "حتی اگر",
+      "meaningFa": "حرف شرط امتناعی (حتی اگر)",
       "hard": false,
       "rootAr": "-"
     },

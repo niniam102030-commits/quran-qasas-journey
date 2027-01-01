@@ -1123,6 +1123,50 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                 </div>
               )}
 
+              {/* جایگاه نیمهٔ بالایی صفحهٔ ۴۵۸ (سطرهای ۱ تا ۳ پایان سوره ص) در نمای صفحهٔ کامل سوره زمر */}
+              {isFullPageEffective && activeSurah === 39 && renderedLayout.pageNumber === 458 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 2.4)}px` }}
+                >
+                  <span className="font-bold">پایان سورهٔ ص</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۱ تا ۳ صفحهٔ ۴۵۸</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ بالایی صفحهٔ ۴۶۷ (سطرهای ۱ تا ۲ پایان سوره زمر) در نمای صفحهٔ کامل سوره غافر */}
+              {isFullPageEffective && activeSurah === 40 && renderedLayout.pageNumber === 467 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 2.0)}px` }}
+                >
+                  <span className="font-bold">پایان سورهٔ زمر</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۱ تا ۲ صفحهٔ ۴۶۷</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ بالایی صفحهٔ ۴۸۹ (سطرهای ۱ تا ۴ پایان سوره شوریٰ) در نمای صفحهٔ کامل سوره زخرف */}
+              {isFullPageEffective && activeSurah === 43 && renderedLayout.pageNumber === 489 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 2.6)}px` }}
+                >
+                  <span className="font-bold">پایان سورهٔ شوریٰ</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۱ تا ۴ صفحهٔ ۴۸۹</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ بالایی صفحهٔ ۵۰۲ (سطرهای ۱ تا ۶ پایان سوره جاثیه) در نمای صفحهٔ کامل سوره احقاف */}
+              {isFullPageEffective && activeSurah === 46 && renderedLayout.pageNumber === 502 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 3.0)}px` }}
+                >
+                  <span className="font-bold">پایان سورهٔ جاثیه</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۱ تا ۶ صفحهٔ ۵۰۲</span>
+                </div>
+              )}
+
               {/* کادر سرسوره (سطر ۸) و بسم‌الله (سطر ۹) در ابتدای سوره */}
               {renderedLayout.showSurahHeaderAboveLine !== null && (
                 <div className="space-y-1 pb-1">
@@ -1343,6 +1387,50 @@ export default function MushafHalfPage({ unitId, onClose, onStartPractice, onOpe
                 >
                   <span className="font-bold">آغاز سورهٔ یس</span>
                   <span className="text-[10px] opacity-80">سطرهای ۴ تا ۱۵ صفحهٔ ۴۴۰</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ پایینی صفحهٔ ۴۵۸ (سطرهای ۴ تا ۱۵ آغاز سوره زمر) در نمای صفحهٔ کامل سوره ص */}
+              {isFullPageEffective && activeSurah === 38 && renderedLayout.pageNumber === 458 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 4.0)}px` }}
+                >
+                  <span className="font-bold">آغاز سورهٔ زمر</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۴ تا ۱۵ صفحهٔ ۴۵۸</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ پایینی صفحهٔ ۴۶۷ (سطرهای ۳ تا ۱۵ آغاز سوره غافر) در نمای صفحهٔ کامل سوره زمر */}
+              {isFullPageEffective && activeSurah === 39 && renderedLayout.pageNumber === 467 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 4.2)}px` }}
+                >
+                  <span className="font-bold">آغاز سورهٔ غافر</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۳ تا ۱۵ صفحهٔ ۴۶۷</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ پایینی صفحهٔ ۴۸۹ (سطرهای ۵ تا ۱۵ آغاز سوره زخرف) در نمای صفحهٔ کامل سوره شوریٰ */}
+              {isFullPageEffective && activeSurah === 42 && renderedLayout.pageNumber === 489 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 3.8)}px` }}
+                >
+                  <span className="font-bold">آغاز سورهٔ زخرف</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۵ تا ۱۵ صفحهٔ ۴۸۹</span>
+                </div>
+              )}
+
+              {/* جایگاه نیمهٔ پایینی صفحهٔ ۵۰۲ (سطرهای ۷ تا ۱۵ آغاز سوره احقاف) در نمای صفحهٔ کامل سوره جاثیه */}
+              {isFullPageEffective && activeSurah === 45 && renderedLayout.pageNumber === 502 && (
+                <div
+                  className="rounded-lg border border-dashed border-current/20 bg-current/[0.02] flex flex-col items-center justify-center px-3 text-center text-[11px] opacity-55"
+                  style={{ minHeight: `${Math.round(fittedFontSize * activeFontDef.lineHeight * 3.4)}px` }}
+                >
+                  <span className="font-bold">آغاز سورهٔ احقاف</span>
+                  <span className="text-[10px] opacity-80">سطرهای ۷ تا ۱۵ صفحهٔ ۵۰۲</span>
                 </div>
               )}
 
