@@ -16,6 +16,7 @@ import {
   Check,
 } from "lucide-react";
 import { formatQuranDisplay } from "../../utils/quranDisplay";
+import { setRecitationMicActive } from "../../hooks/useHapticsAndSfx";
 import {
   alignTranscriptToVerse,
   buildVerifierTranscriptFromAlignment,
@@ -169,6 +170,13 @@ export default function SelfReciteRecorder({ verses, onWordsRecitedCorrectly, on
     }
     setPlaying(false);
   };
+
+  useEffect(() => {
+    setRecitationMicActive(recording || listeningAsr);
+    return () => {
+      setRecitationMicActive(false);
+    };
+  }, [recording, listeningAsr]);
 
   useEffect(() => {
     let active = true;

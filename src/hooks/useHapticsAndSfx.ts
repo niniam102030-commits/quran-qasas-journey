@@ -1,6 +1,7 @@
 // src/hooks/useHapticsAndSfx.ts
 import { useCallback } from "react";
 import { usePreferencesStore } from "../store/usePreferencesStore";
+import { isNoAudioToday } from "../services/noAudioService";
 
 export type SfxType =
     | "snap-click"
@@ -10,6 +11,16 @@ export type SfxType =
     | "stage-fanfare";
 
 let sharedAudioCtx: AudioContext | null = null;
+let recitationMicActive = false;
+
+/** وقتی میکروفون تلاوت فعال است، افکت‌های صوتی کوتاه به‌طور خودکار ساکت می‌شوند. */
+export function setRecitationMicActive(active: boolean): void {
+    recitationMicActive = active;
+}
+
+export function isRecitationMicActive(): boolean {
+    return recitationMicActive;
+}
 
 function getAudioContext(): AudioContext | null {
     if (typeof window === "undefined") return null;
@@ -35,6 +46,7 @@ function playTone(
         duration: number;
         volume: number;
         type?: OscillatorType;
+        attack?: number;
     }
 ) {
     const start = ctx.currentTime + (opts.startOffset ?? 0);
@@ -46,13 +58,14 @@ function playTone(
     if (opts.endFreq) {
         osc.frequency.exponentialRampToValueAtTime(opts.endFreq, end);
     }
+    const attack = opts.attack ?? Math.min(0.014, opts.duration * 0.22);
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(opts.volume, start + Math.min(0.015, opts.duration * 0.25));
+    gain.gain.exponentialRampToValueAtTime(opts.volume, start + attack);
     gain.gain.exponentialRampToValueAtTime(0.0001, end);
     osc.connect(gain);
     gain.connect(ctx.destination);
     osc.start(start);
-    osc.stop(end + 0.01);
+    osc.stop(end + 0.015);
 }
 
 function playSynthesizedSfx(type: SfxType, soft = false) {
@@ -62,22 +75,28 @@ function playSynthesizedSfx(type: SfxType, soft = false) {
     if (soft) {
         switch (type) {
             case "snap-click":
-                playTone(ctx, { freq: 380, endFreq: 260, duration: 0.045, volume: 0.05, type: "sine" });
+                playTone(ctx, { freq: 420, endFreq: 280, duration: 0.04, volume: 0.045, type: "sine" });
                 break;
             case "correct-chime":
-                playTone(ctx, { freq: 392.0, duration: 0.16, volume: 0.12, type: "sine" }); // G4
-                playTone(ctx, { freq: 493.88, startOffset: 0.09, duration: 0.22, volume: 0.13, type: "sine" }); // B4
+                // نوای گرم و کوتاه کالیمبا (E5 -> A5)
+                playTone(ctx, { freq: 659.25, duration: 0.16, volume: 0.1, type: "sine" });
+                playTone(ctx, { freq: 880.0, startOffset: 0.08, duration: 0.24, volume: 0.11, type: "sine" });
+                playTone(ctx, { freq: 1318.5, startOffset: 0.08, duration: 0.16, volume: 0.03, type: "sine" });
                 break;
             case "error-thud":
-                playTone(ctx, { freq: 185, endFreq: 155, duration: 0.16, volume: 0.11, type: "sine" });
+                // هشدار بسیار ملایم چوبی (D4 -> Bb3)
+                playTone(ctx, { freq: 293.66, endFreq: 255, duration: 0.11, volume: 0.09, type: "sine" });
+                playTone(ctx, { freq: 233.08, endFreq: 210, startOffset: 0.085, duration: 0.15, volume: 0.085, type: "sine" });
                 break;
             case "trap-shield":
-                playTone(ctx, { freq: 587.33, duration: 0.14, volume: 0.11, type: "sine" });
+                playTone(ctx, { freq: 587.33, duration: 0.14, volume: 0.09, type: "sine" });
                 break;
             case "stage-fanfare":
-                playTone(ctx, { freq: 392.0, duration: 0.15, volume: 0.13, type: "sine" });
-                playTone(ctx, { freq: 493.88, startOffset: 0.12, duration: 0.16, volume: 0.13, type: "sine" });
-                playTone(ctx, { freq: 587.33, startOffset: 0.24, duration: 0.28, volume: 0.14, type: "sine" });
+                // آرپژ جشن کوتاه و آرام (C5-E5-G5-B5-C6)
+                playTone(ctx, { freq: 523.25, duration: 0.18, volume: 0.09, type: "sine" });
+                playTone(ctx, { freq: 659.25, startOffset: 0.09, duration: 0.18, volume: 0.09, type: "sine" });
+                playTone(ctx, { freq: 783.99, startOffset: 0.18, duration: 0.2, volume: 0.1, type: "sine" });
+                playTone(ctx, { freq: 1046.5, startOffset: 0.27, duration: 0.34, volume: 0.11, type: "sine" });
                 break;
         }
         return;
@@ -85,26 +104,32 @@ function playSynthesizedSfx(type: SfxType, soft = false) {
 
     switch (type) {
         case "snap-click":
-            playTone(ctx, { freq: 540, endFreq: 280, duration: 0.04, volume: 0.09, type: "triangle" });
+            playTone(ctx, { freq: 560, endFreq: 310, duration: 0.038, volume: 0.075, type: "triangle" });
             break;
         case "correct-chime":
-            playTone(ctx, { freq: 523.25, duration: 0.14, volume: 0.22, type: "sine" }); // C5
-            playTone(ctx, { freq: 659.25, startOffset: 0.075, duration: 0.16, volume: 0.22, type: "sine" }); // E5
-            playTone(ctx, { freq: 783.99, startOffset: 0.15, duration: 0.24, volume: 0.24, type: "sine" }); // G5
+            // ناقوس لطیف موفقیت با هارمونیک ظریف (E5 -> G#5/B5 -> E6 shimmer)
+            playTone(ctx, { freq: 523.25, duration: 0.16, volume: 0.15, type: "sine" });
+            playTone(ctx, { freq: 659.25, startOffset: 0.065, duration: 0.2, volume: 0.16, type: "sine" });
+            playTone(ctx, { freq: 783.99, startOffset: 0.13, duration: 0.28, volume: 0.17, type: "sine" });
+            playTone(ctx, { freq: 1567.98, startOffset: 0.13, duration: 0.18, volume: 0.04, type: "sine" });
             break;
         case "error-thud":
-            playTone(ctx, { freq: 220, endFreq: 175, duration: 0.13, volume: 0.2, type: "triangle" });
-            playTone(ctx, { freq: 165, endFreq: 130, startOffset: 0.11, duration: 0.18, volume: 0.22, type: "triangle" });
+            // هشدار کوتاه و مهربان، بدون تندی
+            playTone(ctx, { freq: 293.66, endFreq: 245, duration: 0.11, volume: 0.14, type: "triangle" });
+            playTone(ctx, { freq: 233.08, endFreq: 196, startOffset: 0.085, duration: 0.17, volume: 0.14, type: "sine" });
             break;
         case "trap-shield":
-            playTone(ctx, { freq: 880, duration: 0.12, volume: 0.16, type: "sine" });
-            playTone(ctx, { freq: 1174.66, startOffset: 0.08, duration: 0.18, volume: 0.18, type: "sine" });
+            playTone(ctx, { freq: 783.99, duration: 0.12, volume: 0.13, type: "sine" });
+            playTone(ctx, { freq: 1046.5, startOffset: 0.07, duration: 0.18, volume: 0.14, type: "sine" });
             break;
         case "stage-fanfare":
-            playTone(ctx, { freq: 523.25, duration: 0.13, volume: 0.2, type: "sine" }); // C5
-            playTone(ctx, { freq: 659.25, startOffset: 0.1, duration: 0.13, volume: 0.2, type: "sine" }); // E5
-            playTone(ctx, { freq: 783.99, startOffset: 0.2, duration: 0.15, volume: 0.22, type: "sine" }); // G5
-            playTone(ctx, { freq: 1046.5, startOffset: 0.31, duration: 0.32, volume: 0.24, type: "sine" }); // C6
+            // جشن پایان جلسه و دستاورد (آرپژ شاد و متین)
+            playTone(ctx, { freq: 523.25, duration: 0.17, volume: 0.15, type: "sine" }); // C5
+            playTone(ctx, { freq: 659.25, startOffset: 0.085, duration: 0.18, volume: 0.15, type: "sine" }); // E5
+            playTone(ctx, { freq: 783.99, startOffset: 0.17, duration: 0.21, volume: 0.16, type: "sine" }); // G5
+            playTone(ctx, { freq: 987.77, startOffset: 0.255, duration: 0.24, volume: 0.14, type: "sine" }); // B5
+            playTone(ctx, { freq: 1046.5, startOffset: 0.34, duration: 0.42, volume: 0.18, type: "sine" }); // C6
+            playTone(ctx, { freq: 2093.0, startOffset: 0.34, duration: 0.26, volume: 0.04, type: "sine" }); // shimmer
             break;
     }
 }
@@ -120,16 +145,16 @@ export function useHapticsAndSfx() {
             try {
                 switch (pattern) {
                     case "light":
-                        navigator.vibrate(18);
+                        navigator.vibrate(14);
                         break;
                     case "success":
-                        navigator.vibrate([22, 35, 32]);
+                        navigator.vibrate([18, 30, 28]);
                         break;
                     case "warning":
-                        navigator.vibrate([35, 45, 35]);
+                        navigator.vibrate([28, 40, 28]);
                         break;
                     case "error":
-                        navigator.vibrate([70, 45, 90]);
+                        navigator.vibrate([50, 35, 65]);
                         break;
                 }
             } catch {
@@ -148,6 +173,7 @@ export function useHapticsAndSfx() {
             else if (type === "error-thud") triggerHaptic("error");
 
             if (!soundEnabled || typeof window === "undefined") return;
+            if (recitationMicActive || isNoAudioToday()) return;
 
             try {
                 playSynthesizedSfx(type, soundPack === "soft");

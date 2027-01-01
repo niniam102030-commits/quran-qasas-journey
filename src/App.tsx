@@ -1,5 +1,7 @@
 // src/App.tsx
 import { useState, useEffect, useRef, useCallback } from "react";
+import { AnimatePresence } from "framer-motion";
+import { PageTransition } from "./components/common/MotionPrimitives";
 import { Capacitor } from "@capacitor/core";
 import { App as CapApp } from "@capacitor/app";
 import { usePreferencesStore } from "./store/usePreferencesStore";
@@ -348,18 +350,19 @@ export default function App() {
         </div>
       )}
       {syncing && !syncError && (
-        <div role="status" aria-live="polite" dir="rtl" className="min-h-[55vh] flex flex-col items-center justify-center gap-3 p-6 text-center">
-          <span className="h-8 w-8 animate-spin rounded-full border-4 border-amber-600 border-t-transparent" />
-          <p className="font-bold">در حال همگام‌سازی محتوای آموزشی… (پیشرفت و فایل‌های شما محفوظ است)</p>
+        <div role="status" aria-live="polite" dir="rtl" className="min-h-[60vh] flex flex-col items-center justify-center gap-4 p-6 text-center">
+          <span className="h-9 w-9 animate-spin rounded-full border-[3.5px] border-brand-primary border-t-transparent" />
+          <p className="font-bold text-slate-800 dark:text-slate-100">در حال همگام‌سازی محتوای آموزشی…</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2">پیشرفت و فایل‌های شما محفوظ است</p>
           {syncProgress && syncProgress.total > 0 && (
             <div className="w-full max-w-xs space-y-1.5">
-              <div className="h-2 w-full rounded-full bg-amber-100 dark:bg-slate-800 overflow-hidden">
+              <div className="h-2 w-full rounded-full bg-brand-primary/15 overflow-hidden">
                 <div
-                  className="h-full bg-amber-600 transition-all duration-150"
+                  className="h-full bg-brand-primary transition-all duration-200 rounded-full"
                   style={{ width: `${Math.round((syncProgress.done / syncProgress.total) * 100)}%` }}
                 />
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {syncProgress.done} از {syncProgress.total} فایل ({Math.round((syncProgress.done / syncProgress.total) * 100)}٪)
               </p>
             </div>
@@ -377,84 +380,99 @@ export default function App() {
         />
       )}
 
-      {!syncing && !syncError && !needsOnboarding && currentView === "units" && (
-        <UnitsPage
-          key={syncVersion}
-          syncVersion={syncVersion}
-          onNavigateTab={(tab) => setCurrentView(tab)}
-          onStartAudioQuiz={() => navigateToSubView("audioQuiz", "units")}
-          onOpenMutashabihat={() => setMutashabihatVerse(null)}
-          onOpenPracticeHub={() => setCurrentView("practice")}
-          onStartStage={handleStartStage}
-          onStartTestOut={handleStartTestOut}
-          onStartBlindSpots={handleStartBlindSpots}
-          onStartCycleReview={handleStartCycleReview}
-          onStartDrill={handleStartDrill}
-          onStartExam={handleStartExam}
-          onOpenTajweedLessons={() => navigateToSubView("tajweed", "units")}
-          onOpenProfiles={() => navigateToSubView("profiles", "units")}
-          onOpenSurahs={() => navigateToSubView("surahs", "units")}
-          onOpenDevTools={() => setShowDevModal(true)}
-          requestedMushafUnitId={requestedMushafUnitId}
-          onConsumeRequestedMushaf={() => setRequestedMushafUnitId(null)}
-          onRegisterBackHandler={registerUnitsBackHandler}
-        />
-      )}
+      <AnimatePresence mode="wait">
+        {!syncing && !syncError && !needsOnboarding && currentView === "units" && (
+          <PageTransition key={`units-${syncVersion}`}>
+            <UnitsPage
+              syncVersion={syncVersion}
+              onNavigateTab={(tab) => setCurrentView(tab)}
+              onStartAudioQuiz={() => navigateToSubView("audioQuiz", "units")}
+              onOpenMutashabihat={() => setMutashabihatVerse(null)}
+              onOpenPracticeHub={() => setCurrentView("practice")}
+              onStartStage={handleStartStage}
+              onStartTestOut={handleStartTestOut}
+              onStartBlindSpots={handleStartBlindSpots}
+              onStartCycleReview={handleStartCycleReview}
+              onStartDrill={handleStartDrill}
+              onStartExam={handleStartExam}
+              onOpenTajweedLessons={() => navigateToSubView("tajweed", "units")}
+              onOpenProfiles={() => navigateToSubView("profiles", "units")}
+              onOpenSurahs={() => navigateToSubView("surahs", "units")}
+              onOpenDevTools={() => setShowDevModal(true)}
+              requestedMushafUnitId={requestedMushafUnitId}
+              onConsumeRequestedMushaf={() => setRequestedMushafUnitId(null)}
+              onRegisterBackHandler={registerUnitsBackHandler}
+            />
+          </PageTransition>
+        )}
 
-      {!syncing && !syncError && currentView === "mastery" && (
-        <MasteryPage
-          onBack={() => setCurrentView("units")}
-          onSelectUnit={(uid) => handleStartStage(uid, 1)}
-          onStartRemedial={handleStartRemedial}
-          onOpenMutashabihat={(v) => setMutashabihatVerse(v ?? null)}
-        />
-      )}
+        {!syncing && !syncError && currentView === "mastery" && (
+          <PageTransition key="mastery">
+            <MasteryPage
+              onBack={() => setCurrentView("units")}
+              onSelectUnit={(uid) => handleStartStage(uid, 1)}
+              onStartRemedial={handleStartRemedial}
+              onOpenMutashabihat={(v) => setMutashabihatVerse(v ?? null)}
+            />
+          </PageTransition>
+        )}
 
-      {!syncing && !syncError && currentView === "practice" && (
-        <PracticeHubPage
-          onBack={() => setCurrentView("units")}
-          onStartBlindSpots={handleStartBlindSpots}
-          onStartCycleReview={handleStartCycleReview}
-          onStartDrill={handleStartDrill}
-          onStartReciteDrill={handleStartReciteDrill}
-          onStartExam={handleStartExam}
-          onStartAudioQuiz={() => navigateToSubView("audioQuiz", "practice")}
-          onOpenTajweedLessons={() => navigateToSubView("tajweed", "practice")}
-          onOpenMutashabihat={() => setMutashabihatVerse(null)}
-          onOpenVocabBook={() => setCurrentView("vocabBook")}
-          onOpenAudioLesson={() => setCurrentView("audioLesson")}
-          onOpenRecitation={() => {
-            setRequestedMushafUnitId("__FIRST__");
-            setCurrentView("units");
-          }}
-        />
-      )}
+        {!syncing && !syncError && currentView === "practice" && (
+          <PageTransition key="practice">
+            <PracticeHubPage
+              onBack={() => setCurrentView("units")}
+              onStartBlindSpots={handleStartBlindSpots}
+              onStartCycleReview={handleStartCycleReview}
+              onStartDrill={handleStartDrill}
+              onStartReciteDrill={handleStartReciteDrill}
+              onStartExam={handleStartExam}
+              onStartAudioQuiz={() => navigateToSubView("audioQuiz", "practice")}
+              onOpenTajweedLessons={() => navigateToSubView("tajweed", "practice")}
+              onOpenMutashabihat={() => setMutashabihatVerse(null)}
+              onOpenVocabBook={() => setCurrentView("vocabBook")}
+              onOpenAudioLesson={() => setCurrentView("audioLesson")}
+              onOpenRecitation={() => {
+                setRequestedMushafUnitId("__FIRST__");
+                setCurrentView("units");
+              }}
+            />
+          </PageTransition>
+        )}
 
-      {!syncing && !syncError && currentView === "vocabBook" && (
-        <VocabBookPage onBack={() => setCurrentView("practice")} />
-      )}
+        {!syncing && !syncError && currentView === "vocabBook" && (
+          <PageTransition key="vocabBook">
+            <VocabBookPage onBack={() => setCurrentView("practice")} />
+          </PageTransition>
+        )}
 
-      {!syncing && !syncError && currentView === "audioLesson" && (
-        <AudioLessonPage onExit={() => setCurrentView("practice")} />
-      )}
+        {!syncing && !syncError && currentView === "audioLesson" && (
+          <PageTransition key="audioLesson">
+            <AudioLessonPage onExit={() => setCurrentView("practice")} />
+          </PageTransition>
+        )}
+
+        {!syncing && !syncError && currentView === "profile" && (
+          <PageTransition key="profile">
+            <ChillehProfilePage />
+          </PageTransition>
+        )}
+
+        {!syncing && !syncError && currentView === "settings" && (
+          <PageTransition key="settings">
+            <SettingsPage
+              onBack={() => setCurrentView("units")}
+              onOpenProfiles={() => navigateToSubView("profiles", "settings")}
+              onOpenSurahs={() => navigateToSubView("surahs", "settings")}
+              onOpenDevTools={() => setShowDevModal(true)}
+            />
+          </PageTransition>
+        )}
+      </AnimatePresence>
 
       {mutashabihatVerse !== false && (
         <MutashabihatModal
           initialVerse={mutashabihatVerse}
           onClose={() => setMutashabihatVerse(false)}
-        />
-      )}
-
-      {!syncing && !syncError && currentView === "profile" && (
-        <ChillehProfilePage />
-      )}
-
-      {!syncing && !syncError && currentView === "settings" && (
-        <SettingsPage
-          onBack={() => setCurrentView("units")}
-          onOpenProfiles={() => navigateToSubView("profiles", "settings")}
-          onOpenSurahs={() => navigateToSubView("surahs", "settings")}
-          onOpenDevTools={() => setShowDevModal(true)}
         />
       )}
 

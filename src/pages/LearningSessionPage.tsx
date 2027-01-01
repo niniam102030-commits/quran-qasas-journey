@@ -1,6 +1,8 @@
 // src/pages/LearningSessionPage.tsx
 import { useEffect, useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
+import { AnimatedProgressBar } from "../components/common/MotionPrimitives";
 import { CheckCircle2, XCircle, ArrowRight, RotateCcw, Award, Sparkles, BookOpen, Volume2, VolumeX } from "lucide-react";
 import { isNoAudioToday, setNoAudioToday } from "../services/noAudioService";
 import QuestionRenderer, { type RenderableQuestion } from "../components/learning/QuestionRenderer";
@@ -308,11 +310,20 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
     const isEmpty = m?.total === 0;
     const isPassed = !!m?.passed;
     return (
-      <div dir="rtl" className="min-h-screen flex flex-col items-center justify-center p-6 bg-[#fcf9f2] dark:bg-[#121824] text-slate-800 dark:text-slate-100 select-none">
-        <div className="w-full max-w-md bg-termeh-card dark:bg-lapis-card p-6 sm:p-8 rounded-3xl border border-termeh-border dark:border-lapis-border shadow-xl text-center space-y-5">
-          <div className="w-16 h-16 mx-auto rounded-3xl flex items-center justify-center shadow-lg bg-gradient-to-br from-amber-400 to-amber-600 text-white">
-            {isPassed ? <Award className="w-8 h-8" /> : <RotateCcw className="w-8 h-8" />}
-          </div>
+      <div dir="rtl" className="min-h-screen islamic-bg flex flex-col items-center justify-center p-6 bg-termeh-bg dark:bg-lapis-bg text-slate-900 dark:text-slate-100 select-none">
+        <div className="celebrate-enter w-full max-w-md app-card p-6 sm:p-8 shadow-xl text-center space-y-5">
+          <motion.div
+            initial={{ scale: 0.6, opacity: 0, rotate: -10 }}
+            animate={{ scale: 1, opacity: 1, rotate: 0 }}
+            transition={{ type: "spring", stiffness: 360, damping: 20 }}
+            className={`w-20 h-20 mx-auto rounded-3xl flex items-center justify-center shadow-lg text-white ${
+              isPassed
+                ? "bg-gradient-to-br from-brand-success to-brand-primary shadow-emerald-900/20"
+                : "bg-gradient-to-br from-brand-amber to-brand-amberDark shadow-amber-900/20"
+            }`}
+          >
+            {isPassed ? <Award className="w-10 h-10" /> : <RotateCcw className="w-9 h-9" />}
+          </motion.div>
 
           <div className="space-y-1.5">
             <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
@@ -571,20 +582,24 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
           <ArrowRight className="w-5 h-5" />
         </button>
 
-        {/* Linear Progress Bar (Duolingo glossy chunky style) */}
-        <div className="flex-1 h-4 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden p-0.5">
-          <div
-            className="h-full bg-gradient-to-l from-[#10B981] to-[#00A896] rounded-full transition-all duration-300 ease-out relative"
-            style={{ width: `${progressPercent}%` }}
-          >
-            <div className="absolute inset-x-2 top-0.5 h-1 rounded-full bg-white/35" />
-          </div>
+        {/* Smooth Animated Progress Bar */}
+        <div className="flex-1">
+          <AnimatedProgressBar
+            percent={progressPercent}
+            heightClass="h-3.5"
+            barClassName="bg-brand-primary"
+          />
         </div>
 
         {s.combo >= 3 && (
-          <div className="px-2.5 py-1 rounded-xl bg-amber-100 dark:bg-amber-950/70 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 text-xs font-black shrink-0">
-            🔥 ×{toFarsiNum(s.combo)}
-          </div>
+          <motion.div
+            initial={{ scale: 0.75, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            key={s.combo}
+            className="px-2.5 py-1 rounded-full bg-brand-amber/15 border border-brand-amber/40 text-amber-800 dark:text-brand-amber text-xs font-black shrink-0 inline-flex items-center gap-1"
+          >
+            <span>×{toFarsiNum(s.combo)}</span>
+          </motion.div>
         )}
 
         <button
@@ -595,10 +610,10 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             setNoAudio(nextVal);
           }}
           title={noAudio ? "حالت بدون صوت روشن است" : "الان نمی‌توانم گوش بدهم"}
-          className={`py-1.5 px-2.5 rounded-xl border-2 font-extrabold text-[11px] flex items-center gap-1 transition-all shrink-0 ${
+          className={`py-1.5 px-2.5 rounded-xl border font-extrabold text-[11px] flex items-center gap-1 transition-all active:scale-95 shrink-0 cursor-pointer ${
             noAudio
-              ? "bg-amber-500 border-amber-700 text-white"
-              : "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300"
+              ? "bg-brand-amber border-brand-amberDark text-white"
+              : "bg-termeh-card dark:bg-lapis-card border-termeh-border dark:border-lapis-border text-slate-600 dark:text-slate-300"
           }`}
         >
           {noAudio ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
@@ -617,48 +632,54 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
             <VerseAudioPlayer verses={[q.stem.verse]} compact />
           </div>
         )}
-        <QuestionRenderer
+        <motion.div
           key={q.id + ":" + s.index}
-          q={q}
-          locked={locked}
-          revealFeedback={locked}
-          feedback={
-            s.lastResult && !s.lastResult.correct
-              ? {
-                  wrongIds: s.lastResult.wrongOptionIds,
-                  correctId: typeof q.answer === "string" ? q.answer : undefined,
-                }
-              : null
-          }
-          disableHint={s.sessionType === "TESTOUT"}
-          onSubmit={(r, m) => {
-            setLastResponse(r);
-            void s.submit(r, m).then((res) => {
-              if (!res) return;
-              playSfx(res.correct ? "correct-chime" : "error-thud");
-            });
-          }}
-        />
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <QuestionRenderer
+            q={q}
+            locked={locked}
+            revealFeedback={locked}
+            feedback={
+              s.lastResult && !s.lastResult.correct
+                ? {
+                    wrongIds: s.lastResult.wrongOptionIds,
+                    correctId: typeof q.answer === "string" ? q.answer : undefined,
+                  }
+                : null
+            }
+            disableHint={s.sessionType === "TESTOUT"}
+            onSubmit={(r, m) => {
+              setLastResponse(r);
+              void s.submit(r, m).then((res) => {
+                if (!res) return;
+                playSfx(res.correct ? "correct-chime" : "error-thud");
+              });
+            }}
+          />
+        </motion.div>
       </main>
 
       {/* Exit Confirmation Modal */}
       {showExitConfirm && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-termeh-card dark:bg-lapis-card p-5 sm:p-6 rounded-3xl max-w-xs w-full shadow-2xl text-center space-y-4">
+          <div className="bg-termeh-card dark:bg-lapis-card border border-termeh-border dark:border-lapis-border p-5 sm:p-6 rounded-3xl max-w-xs w-full shadow-2xl text-center space-y-4">
             <h3 className="font-bold text-sm sm:text-base">خروج از جلسه یادگیری؟</h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               پیشرفت این جلسه تا این نقطه ذخیره شده و بعداً می‌توانید ادامه دهید.
             </p>
             <div className="flex gap-2">
               <button
                 onClick={onExit}
-                className="flex-1 py-2.5 px-3 rounded-xl bg-rose-600 text-white font-bold text-xs"
+                className="flex-1 btn-3d-ruby py-2.5 px-3 text-xs"
               >
                 خروج
               </button>
               <button
                 onClick={() => setShowExitConfirm(false)}
-                className="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-xs"
+                className="flex-1 btn-3d-neutral py-2.5 px-3 text-xs"
               >
                 ادامه جلسه
               </button>
@@ -667,61 +688,66 @@ export default function LearningSessionPage({ unitId, stage, remedialTag = null,
         </div>
       )}
 
-      {/* Bottom Feedback Drawer (Duolingo Style) */}
-      {s.lastResult && (
-        <div
-          className={`fixed bottom-0 inset-x-0 z-30 p-4 sm:p-5 border-t-2 shadow-2xl max-h-[65vh] overflow-y-auto transition-all animate-in slide-in-from-bottom duration-200 ${
-            s.lastResult.correct
-              ? "bg-[#edf8f1] dark:bg-[#10271d] border-emerald-400 text-emerald-950 dark:text-emerald-100"
-              : "bg-[#fdf2f2] dark:bg-[#2b1418] border-rose-400 text-rose-950 dark:text-rose-100"
-          }`}
-        >
-          <div className="max-w-xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="space-y-1.5 flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                {s.lastResult.correct ? (
-                  <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0" />
+      {/* Animated Bottom Feedback Drawer */}
+      <AnimatePresence>
+        {s.lastResult && (
+          <motion.div
+            key={`fb-${s.index}-${s.lastResult.correct ? "ok" : "err"}`}
+            initial={{ y: 48, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 48, opacity: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className={`fixed bottom-0 inset-x-0 z-30 p-4 sm:p-5 border-t-2 shadow-[0_-10px_32px_rgba(0,0,0,0.12)] max-h-[65vh] overflow-y-auto ${
+              s.lastResult.correct
+                ? "bg-[#edf8f2] dark:bg-[#0f291e] border-brand-success text-emerald-950 dark:text-emerald-100"
+                : "bg-[#fdf2f3] dark:bg-[#2a1419] border-brand-ruby text-rose-950 dark:text-rose-100"
+            }`}
+          >
+            <div className="max-w-xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="space-y-1.5 flex-1 min-w-0">
+                <div className={`flex items-center gap-2 ${s.lastResult.correct ? "answer-pop" : "answer-shake"}`}>
+                  {s.lastResult.correct ? (
+                    <CheckCircle2 className="w-6 h-6 text-brand-success shrink-0" />
+                  ) : (
+                    <XCircle className="w-6 h-6 text-brand-ruby shrink-0" />
+                  )}
+                  <span className="font-extrabold text-base sm:text-lg">
+                    {s.lastResult.correct ? "آفرین! کاملاً درست است" : "پاسخ صحیح نبود"}
+                  </span>
+                </div>
+
+                {!s.lastResult.correct && sequenceAlignment ? (
+                  <SequenceFeedbackPanel alignment={sequenceAlignment} arStyle={feedbackArStyle} />
                 ) : (
-                  <XCircle className="w-6 h-6 text-rose-600 dark:text-rose-400 shrink-0" />
+                  !s.lastResult.correct &&
+                  getFormattedCorrectAnswer() && (
+                    <div className="text-xs sm:text-sm font-bold text-rose-900 dark:text-rose-200 bg-rose-100/70 dark:bg-rose-900/40 p-2.5 rounded-xl">
+                      <span>پاسخ درست: </span>
+                      <span className="font-normal">{getFormattedCorrectAnswer()}</span>
+                    </div>
+                  )
                 )}
-                <span className="font-extrabold text-base sm:text-lg">
-                  {s.lastResult.correct ? "آفرین! کاملاً درست است" : "پاسخ صحیح نبود"}
-                </span>
+
+                {q.explanationFa && (
+                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed pt-0.5">
+                    {renderRichFa(humanizeExplanationFa(q.explanationFa))}
+                  </p>
+                )}
               </div>
 
-              {!s.lastResult.correct && sequenceAlignment ? (
-                <SequenceFeedbackPanel alignment={sequenceAlignment} arStyle={feedbackArStyle} />
-              ) : (
-                !s.lastResult.correct &&
-                getFormattedCorrectAnswer() && (
-                  <div className="text-xs sm:text-sm font-bold text-rose-900 dark:text-rose-200 bg-rose-100/70 dark:bg-rose-900/40 p-2.5 rounded-xl">
-                    <span>پاسخ درست: </span>
-                    <span className="font-normal">{getFormattedCorrectAnswer()}</span>
-                  </div>
-                )
-              )}
-
-              {q.explanationFa && (
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed pt-0.5">
-                  {renderRichFa(humanizeExplanationFa(q.explanationFa))}
-                </p>
-              )}
+              <button
+                disabled={s.status !== "running" || s.lastResult === null}
+                onClick={() => void s.next()}
+                className={`w-full sm:w-auto min-w-[8rem] py-3.5 px-6 text-sm shrink-0 ${
+                  s.lastResult.correct ? "btn-3d-success" : "btn-3d-ruby"
+                }`}
+              >
+                ادامه
+              </button>
             </div>
-
-            <button
-              disabled={s.status !== "running" || s.lastResult === null}
-              onClick={() => void s.next()}
-              className={`w-full sm:w-auto min-w-[8rem] py-3.5 px-6 rounded-2xl font-black text-white border-b-4 active:border-b-0 active:translate-y-1 transition-all text-sm shrink-0 ${
-                s.lastResult.correct
-                  ? "bg-[#10B981] hover:brightness-105 border-[#047857]"
-                  : "bg-[#EF4444] hover:brightness-105 border-[#B91C1C]"
-              }`}
-            >
-              ادامه
-            </button>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

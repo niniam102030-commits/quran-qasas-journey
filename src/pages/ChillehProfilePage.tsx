@@ -1,5 +1,6 @@
 // src/pages/ChillehProfilePage.tsx
 import React, { useEffect, useState, useCallback, useRef } from "react";
+import { AnimatedProgressRing } from "../components/common/MotionPrimitives";
 import { Download, Trash2, Volume2, XCircle, CheckCircle2, ShoppingBag, CalendarClock, Snowflake, Flame } from "lucide-react";
 import { ldb, type UserProfileRow } from "../db/learningDb";
 import {
@@ -252,21 +253,33 @@ export const ChillehProfilePage: React.FC = () => {
         )}
 
         {/* کارت اصلی چله انس */}
-        <section className="app-card tazhib-frame p-4 sm:p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-white flex flex-col items-center justify-center shadow-sm shrink-0">
-                <span className="text-xl leading-none">🔥</span>
-                <span className="text-[10px] font-black mt-0.5">{toFarsi(currentStreak)} روز</span>
-              </div>
+        <section className="app-card p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <AnimatedProgressRing
+                percent={Math.min(100, Math.round((currentStreak / Math.max(1, currentStage)) * 100))}
+                size={68}
+                strokeWidth={6}
+                color="rgb(var(--brand-amber))"
+                trackColor="rgb(var(--brand-amber) / 0.18)"
+              >
+                <div className="text-center leading-none">
+                  <span className="block text-lg font-black text-amber-700 dark:text-brand-amber">
+                    {toFarsi(currentStreak)}
+                  </span>
+                  <span className="block text-[9px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">
+                    روز
+                  </span>
+                </div>
+              </AnimatedProgressRing>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-base font-black text-slate-800 dark:text-white">
+                  <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
                     {toFarsi(currentStreak)} روز پیوستگی
                   </h2>
                   {profile.chillehShieldActive && (
-                    <span className="px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-[10px] font-bold">
-                      🛡️ سپر عقیق فعال
+                    <span className="px-2 py-0.5 rounded-full bg-brand-recite/12 text-brand-recite text-[10px] font-bold">
+                      سپر عقیق فعال
                     </span>
                   )}
                 </div>
@@ -280,13 +293,13 @@ export const ChillehProfilePage: React.FC = () => {
               type="button"
               disabled={alreadyCheckedInToday}
               onClick={() => void handleManualDailyCheckIn()}
-              className={`py-2.5 px-4 rounded-2xl font-black text-xs shadow-sm transition-all ${
+              className={`py-2.5 px-4 text-xs font-black transition-all ${
                 alreadyCheckedInToday
-                  ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 cursor-default"
-                  : "text-white bg-brand-primary hover:brightness-105 active:scale-[0.98]"
+                  ? "rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-brand-success border border-brand-success/40 cursor-default"
+                  : "btn-3d-primary"
               }`}
             >
-              {alreadyCheckedInToday ? "انس امروز ثبت شد ✓" : "ثبت انس امروز ✨"}
+              {alreadyCheckedInToday ? "انس امروز ثبت شد" : "ثبت انس امروز"}
             </button>
           </div>
 

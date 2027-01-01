@@ -28,6 +28,8 @@ export default {
           amberDark: "rgb(var(--brand-amber-dark) / <alpha-value>)",
           ruby: "rgb(var(--brand-ruby) / <alpha-value>)",
           rubyDark: "rgb(var(--brand-ruby-dark) / <alpha-value>)",
+          recite: "rgb(var(--brand-recite) / <alpha-value>)",
+          reciteDark: "rgb(var(--brand-recite-dark) / <alpha-value>)",
         },
         morph: {
           prefix: "#0284C7",

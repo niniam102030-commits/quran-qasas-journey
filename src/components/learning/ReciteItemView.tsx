@@ -491,10 +491,10 @@ export default function ReciteItemView({ item, locked = false, onDone }: Props) 
   };
 
   return (
-    <div className="rounded-3xl border-2 border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-900/60 p-4 shadow-sm">
-      <div className="flex flex-wrap items-center gap-2 mb-1.5">
-        <span className="px-2.5 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-black">تلاوت</span>
-        <div className="text-sm font-black text-slate-900 dark:text-slate-100">{MODE_TITLES[spec.mode]}</div>
+    <div className="recite-surface p-4 sm:p-5 shadow-sm">
+      <div className="flex flex-wrap items-center gap-2 mb-2">
+        <span className="px-2.5 py-0.5 rounded-full bg-brand-recite text-white text-[10px] font-black shadow-sm">تلاوت</span>
+        <div className="text-sm font-black text-brand-recite dark:text-brand-recite">{MODE_TITLES[spec.mode]}</div>
         {verseNumberEnabled && (
           <div className="text-[11px] text-slate-500 dark:text-slate-400">آیهٔ {toFa(spec.verse)}</div>
         )}

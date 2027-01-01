@@ -379,26 +379,26 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={() => onStartReciteDrill("hunt")}
-                className="app-card p-3 hover:border-rose-400/70 active:scale-[0.98] text-right transition-all"
+                className="recite-surface p-3 hover:brightness-[1.03] active:scale-[0.98] text-right transition-all cursor-pointer"
               >
-                <div className="text-[11px] font-black text-rose-700 dark:text-rose-300">رفع اشتباهات تلاوت</div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">آیاتی که لغزیدی، دوباره بخوان</div>
+                <div className="text-[11px] font-black text-brand-recite">رفع اشتباهات تلاوت</div>
+                <div className="text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-1">آیاتی که لغزیدی، دوباره بخوان</div>
               </button>
               <button
                 type="button"
                 onClick={() => onStartReciteDrill("exam")}
-                className="app-card p-3 hover:border-rose-400/70 active:scale-[0.98] text-right transition-all"
+                className="recite-surface p-3 hover:brightness-[1.03] active:scale-[0.98] text-right transition-all cursor-pointer"
               >
-                <div className="text-[11px] font-black text-rose-700 dark:text-rose-300">آزمون تلاوت</div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">با متن، پیوستگی و از حفظ</div>
+                <div className="text-[11px] font-black text-brand-recite">آزمون تلاوت</div>
+                <div className="text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-1">با متن، پیوستگی و از حفظ</div>
               </button>
               <button
                 type="button"
                 onClick={() => onStartReciteDrill("witness")}
-                className="app-card p-3 hover:border-rose-400/70 active:scale-[0.98] text-right transition-all"
+                className="recite-surface p-3 hover:brightness-[1.03] active:scale-[0.98] text-right transition-all cursor-pointer"
               >
-                <div className="text-[11px] font-black text-rose-700 dark:text-rose-300">تمرین آزاد تلاوت</div>
-                <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">فقط بخوان؛ بدون ثبت خطا</div>
+                <div className="text-[11px] font-black text-brand-recite">تمرین آزاد تلاوت</div>
+                <div className="text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-1">فقط بخوان؛ بدون ثبت خطا</div>
               </button>
             </div>
           )}
@@ -407,17 +407,17 @@ export default function PracticeHubPage({
               <button
                 type="button"
                 onClick={onOpenRecitation}
-                className="app-card p-3.5 hover:border-brand-primary/60 active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all relative"
+                className="recite-surface p-3.5 hover:brightness-[1.03] active:scale-[0.98] text-right flex flex-col gap-2.5 transition-all relative cursor-pointer"
               >
-                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-[10px] font-black">
-                  جدید
+                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-brand-recite/15 text-brand-recite text-[10px] font-black">
+                  تلاوت
                 </span>
-                <div className="w-10 h-10 rounded-xl bg-rose-500/12 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-brand-recite text-white flex items-center justify-center shrink-0 shadow-sm">
                   <Mic className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-black text-slate-800 dark:text-slate-100">تلاوت و تصحیح</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
+                  <div className="text-xs font-black text-slate-900 dark:text-slate-100">تلاوت و تصحیح</div>
+                  <div className="text-[11px] text-slate-600 dark:text-slate-300 line-clamp-1 mt-0.5">
                     داوری زنده و رنگی‌شدن خودکار
                   </div>
                 </div>

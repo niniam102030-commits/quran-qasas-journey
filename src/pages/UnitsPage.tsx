@@ -1,6 +1,7 @@
 // src/pages/UnitsPage.tsx
 // فهرست ۲۲ واحد (نیم‌صفحه) در قالب ۱۰ فصل داستانی سوره قصص با داشبورد برنامه امروز و بازشدن تدریجی.
 import { useEffect, useState } from "react";
+import { AnimatedProgressBar, AnimatedProgressRing, StaggerItem, StaggerList } from "../components/common/MotionPrimitives";
 import confetti from "canvas-confetti";
 import {
   Lock,
@@ -562,60 +563,59 @@ export default function UnitsPage({
           </div>
         )}
 
-        {/* کارت اصلی «ادامهٔ یادگیری» — یک نقطهٔ شروع واضح */}
-        <section className="app-card tazhib-frame p-4 sm:p-5 space-y-4">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="font-extrabold text-slate-600 dark:text-slate-300">
-                پیشرفت {activeSurahName} ({toFarsiNum(completedUnitsCount)} از {toFarsiNum(units.length)} نیم‌صفحه)
-              </span>
-              <span className="font-black text-brand-primaryDark dark:text-brand-primary">
-                {toFarsiNum(surahProgressPct)}٪
-              </span>
-            </div>
-            <div className="h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
-              <div
-                className="h-full rounded-full bg-brand-primary transition-all duration-500"
-                style={{ width: `${surahProgressPct}%` }}
-              />
-            </div>
-          </div>
+        {/* کارت اصلی «ادامهٔ یادگیری» — آرام، شفاف، یک نقطهٔ شروع واضح */}
+        <section className="app-card p-5 sm:p-6 space-y-4">
+          <div className="flex items-center gap-4">
+            <AnimatedProgressRing
+              percent={surahProgressPct}
+              size={78}
+              strokeWidth={7}
+              color="rgb(var(--brand-primary))"
+              trackColor="rgb(var(--brand-primary) / 0.14)"
+            >
+              <div className="text-center leading-none">
+                <span className="block text-lg font-black text-brand-primary dark:text-brand-primary">
+                  {toFarsiNum(surahProgressPct)}٪
+                </span>
+              </div>
+            </AnimatedProgressRing>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-            <div className="space-y-1 min-w-0">
+            <div className="space-y-1 min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-primary/12 text-brand-primaryDark dark:text-brand-primary">
-                  پیشنهاد الان
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-primary/12 text-brand-primary dark:text-brand-primary">
+                  {activeSurahName}
                 </span>
                 {debt > 0 && (
                   <button
                     type="button"
                     onClick={() => onStartStage("", 0)}
-                    className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 hover:brightness-95 transition-all"
+                    className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-amber/15 text-amber-800 dark:text-brand-amber hover:brightness-95 active:scale-95 transition-all cursor-pointer"
                   >
-                    {toFarsiNum(debt)} کارت آماده مرور
+                    {toFarsiNum(debt)} مرور آماده
                   </button>
                 )}
               </div>
-              <h2 className="text-base font-black text-slate-800 dark:text-slate-100 truncate">
+              <h1 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100 leading-snug">
                 {nextTask ? nextTask.titleFa : "برنامهٔ امروز کامل شد!"}
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {nextTask ? nextTask.detailFa : "آفرین به استمرار شما؛ می‌توانید آزادانه هر نیم‌صفحه‌ای را تمرین کنید."}
+              </h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                {nextTask
+                  ? `${nextTask.detailFa} • ${toFarsiNum(completedUnitsCount)} از ${toFarsiNum(units.length)} نیم‌صفحه`
+                  : "آفرین به استمرار شما؛ می‌توانید آزادانه هر نیم‌صفحه‌ای را تمرین کنید."}
               </p>
             </div>
-
-            {nextTask && (
-              <button
-                type="button"
-                onClick={() => launchTodayTask(nextTask)}
-                className="py-3 px-5 rounded-2xl bg-brand-primary hover:brightness-105 active:scale-[0.98] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm shrink-0 transition-all"
-              >
-                <Play className="w-4 h-4 fill-white" />
-                <span>{isTaskDone(nextTask) ? "تمرین مجدد" : "شروع"}</span>
-              </button>
-            )}
           </div>
+
+          {nextTask && (
+            <button
+              type="button"
+              onClick={() => launchTodayTask(nextTask)}
+              className="w-full btn-3d-primary py-3.5 text-sm flex items-center justify-center gap-2"
+            >
+              <Play className="w-4 h-4 fill-white" />
+              <span>{isTaskDone(nextTask) ? "تمرین مجدد" : "ادامهٔ یادگیری"}</span>
+            </button>
+          )}
 
           {todayTasks.length > 0 && (
             <div className="pt-2 border-t border-termeh-border/60 dark:border-lapis-border/50">
@@ -793,7 +793,7 @@ export default function UnitsPage({
                 )}
 
                 {isChapterOpen && (
-                  <div className="space-y-2.5 pr-0 sm:pr-2">
+                  <StaggerList className="space-y-2.5 pr-0 sm:pr-2">
                     {group.items.map(({ unit: u, globalIdx }) => {
                       const hasUnitQuestions = (unitQuestionCounts[u.unitId] ?? 0) > 0;
                       const hasSemanticContent = hasUnitQuestions || !!unitSemanticReady[u.unitId];
@@ -803,17 +803,18 @@ export default function UnitsPage({
                         ? visibleStages.filter((s) => s >= 3)
                         : [];
                       const passedCount = playableStages.filter((s) => !!u.stagePassed[s]).length;
+                      const unitPct = playableStages.length > 0 ? Math.round((passedCount / playableStages.length) * 100) : 0;
                       const isComplete = playableStages.length > 0 && passedCount === playableStages.length;
                       const isExpanded = selectedUnitId === u.unitId;
                       const activeStage = playableStages.find((s) => !u.stagePassed[s]) ?? playableStages[0] ?? 3;
 
                       return (
+                        <StaggerItem key={u.unitId}>
                         <div
-                          key={u.unitId}
-                          className={`rounded-2xl border transition-all ${
+                          className={`rounded-2xl border transition-all duration-150 ${
                             isExpanded
-                              ? "bg-termeh-card dark:bg-lapis-card border-brand-primary/70 shadow-sm p-4 space-y-4"
-                              : "bg-termeh-card/90 dark:bg-lapis-card/85 border-termeh-border/80 dark:border-lapis-border/70 hover:border-brand-primary/50"
+                              ? "bg-termeh-card dark:bg-lapis-card border-brand-primary/60 shadow-sm p-4 space-y-4"
+                              : "bg-termeh-card/95 dark:bg-lapis-card/90 border-termeh-border/80 dark:border-lapis-border/70 hover:border-brand-primary/45 active:scale-[0.99]"
                           }`}
                         >
                           {/* سرصفحهٔ فشردهٔ واحد */}
@@ -836,17 +837,17 @@ export default function UnitsPage({
                               className="flex items-center gap-3 text-right min-w-0 flex-1"
                             >
                               <div
-                                className={`w-9 h-9 rounded-xl flex items-center justify-center font-black text-xs shrink-0 ${
+                                className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-xs shrink-0 transition-colors ${
                                   isComplete
-                                    ? "bg-emerald-500 text-white"
+                                    ? "bg-brand-success text-white shadow-sm"
                                     : isExpanded
-                                    ? "bg-brand-primary text-white"
+                                    ? "bg-brand-primary text-white shadow-sm"
                                     : "bg-termeh-bg dark:bg-lapis-bg text-slate-700 dark:text-slate-200 border border-termeh-border dark:border-lapis-border"
                                 }`}
                               >
                                 {isComplete ? <Crown className="w-4 h-4" /> : toFarsiNum(globalIdx + 1)}
                               </div>
-                              <div className="min-w-0">
+                              <div className="min-w-0 flex-1 space-y-1">
                                 <h3 className="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100 truncate">
                                   صفحه {toFarsiNum(u.page || "")} • {u.half === "a" ? "نیمه اول" : "نیمه دوم"}
                                 </h3>
@@ -856,6 +857,13 @@ export default function UnitsPage({
                                     ? ` • ${toFarsiNum(passedCount)} از ${toFarsiNum(playableStages.length)} مرحله`
                                     : " • متن قرآن و آزمون"}
                                 </p>
+                                {playableStages.length > 0 && passedCount > 0 && (
+                                  <AnimatedProgressBar
+                                    percent={unitPct}
+                                    heightClass="h-1.5"
+                                    barClassName={isComplete ? "bg-brand-success" : "bg-brand-primary"}
+                                  />
+                                )}
                               </div>
                             </button>
 
@@ -866,8 +874,8 @@ export default function UnitsPage({
                                   e.stopPropagation();
                                   setMushafUnitId(u.unitId);
                                 }}
-                                title="نمایش متن قرآن این نیم‌صفحه"
-                                className="p-2 rounded-xl text-amber-700 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/50 transition-colors"
+                                title="نمایش متن قرآن و تلاوت این نیم‌صفحه"
+                                className="p-2 rounded-xl bg-brand-recite/10 text-brand-recite hover:bg-brand-recite/20 active:scale-95 transition-all cursor-pointer"
                               >
                                 <Eye className="w-4 h-4" />
                               </button>
@@ -879,9 +887,9 @@ export default function UnitsPage({
                                   setShowUnitTools(false);
                                 }}
                                 aria-label={isExpanded ? "بستن واحد" : "باز کردن واحد"}
-                                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
                               >
-                                <ChevronDown className={`w-4 h-4 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
+                                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
                               </button>
                             </div>
                           </div>
@@ -890,18 +898,18 @@ export default function UnitsPage({
                           {isExpanded && (
                             <div className="space-y-3.5 pt-1">
                               {!hasSemanticContent && (
-                                <div className="p-3 rounded-2xl bg-amber-50/80 dark:bg-slate-800/70 border border-amber-200 dark:border-slate-700 text-[11px] font-bold text-amber-900 dark:text-amber-300 text-center">
+                                <div className="p-3 rounded-2xl bg-brand-amber/10 dark:bg-slate-800/70 border border-brand-amber/30 dark:border-slate-700 text-[11px] font-bold text-amber-900 dark:text-brand-amber text-center">
                                   مراحل حفظ و ساختار (۳ تا ۸) به‌صورت هوشمند از متن قرآن فعال هستند؛ مراحل واژگان و ترجمه پس از انتشار بستهٔ کامل این سوره اضافه می‌شوند.
                                 </div>
                               )}
                               {playableStages.length > 0 && (
                                 <>
-                                  {/* دکمهٔ اصلی شروع مرحله جاری + مصحف */}
+                                  {/* دکمهٔ اصلی شروع مرحله جاری + مصحف و تلاوت */}
                                   <div className="flex items-center gap-2">
                                     <button
                                       type="button"
                                       onClick={() => onStartStage(u.unitId, activeStage)}
-                                      className="flex-1 py-2.5 px-4 rounded-2xl bg-brand-primary hover:brightness-105 active:scale-[0.98] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+                                      className="flex-1 btn-3d-primary py-2.5 px-4 text-xs sm:text-sm flex items-center justify-center gap-2"
                                     >
                                       <Play className="w-4 h-4 fill-white" />
                                       <span>
@@ -913,7 +921,7 @@ export default function UnitsPage({
                                     <button
                                       type="button"
                                       onClick={() => setMushafUnitId(u.unitId)}
-                                      className="py-2.5 px-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/40 border border-amber-200/80 dark:border-amber-800/70 text-amber-900 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                                      className="btn-3d-recite py-2.5 px-3.5 text-xs flex items-center gap-1.5"
                                     >
                                       <Eye className="w-4 h-4" />
                                       <span>متن قرآن</span>
@@ -1033,9 +1041,10 @@ export default function UnitsPage({
                             </div>
                           )}
                         </div>
+                        </StaggerItem>
                       );
                     })}
-                  </div>
+                  </StaggerList>
                 )}
               </div>
             );

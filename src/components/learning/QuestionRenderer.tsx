@@ -1,7 +1,7 @@
 // src/components/learning/QuestionRenderer.tsx
 // نمایش و جمع‌آوری پاسخ برای چهار شکل سوال. پاسخ بر پایه‌ی شناسه‌هاست، نه متن عربی.
 import { useMemo, useRef, useState, useEffect } from "react";
-import { HelpCircle, Check, RotateCcw, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { HelpCircle, Check, X, RotateCcw, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { ldb, verseKey, type QuestionRow } from "../../db/learningDb";
 import { buildFaClozeModel } from "../../learning/faCloze";
 import { getActiveSurahNumber } from "../../config/surahConfig";
@@ -519,38 +519,49 @@ export default function QuestionRenderer({ q, locked, disableHint = false, noHin
           {shuffledOptions.map((o) => {
             const isSelected = selectedChoice === o.id;
             const isEliminated = eliminatedChoiceId === o.id;
+            const isWrong = locked && !!feedback?.wrongIds.includes(o.id);
+            const isCorrectReveal =
+              locked && !!feedback && feedback.wrongIds.length > 0 && feedback.correctId === o.id;
+            const isCorrectPick = locked && !feedback && isSelected;
+            const isCorrect = isCorrectReveal || isCorrectPick;
+
             return (
               <button
                 key={o.id}
                 disabled={locked || isEliminated}
-                style={
-                  locked && feedback?.wrongIds.includes(o.id)
-                    ? { borderColor: "#f43f5e", boxShadow: "0 0 0 2px rgba(244,63,94,0.35)" }
-                    : locked && feedback && feedback.wrongIds.length > 0 && feedback.correctId === o.id
-                    ? { borderColor: "#10b981", boxShadow: "0 0 0 2px rgba(16,185,129,0.30)" }
-                    : undefined
-                }
                 onClick={() => {
                   playSfx("snap-click");
                   handleChoiceSelect(o.id);
                 }}
-                className={`w-full rounded-2xl p-4 text-right transition-all border-2 border-b-4 active:border-b-2 active:translate-y-[2px] flex items-center justify-between min-h-[3.75rem] ${
+                className={`w-full rounded-2xl p-4 text-right transition-all duration-150 border-2 border-b-[3px] active:border-b-2 active:translate-y-[1px] active:scale-[0.985] flex items-center justify-between gap-3 min-h-[3.75rem] ${
                   isEliminated
                     ? "opacity-35 line-through border-dashed border-b-2 border-slate-300 dark:border-slate-700 bg-slate-100/50 dark:bg-slate-900/40 cursor-not-allowed"
+                    : isWrong
+                    ? "answer-shake bg-rose-50 dark:bg-rose-950/50 border-brand-ruby text-rose-950 dark:text-rose-100 shadow-sm"
+                    : isCorrect
+                    ? "answer-pop bg-emerald-50 dark:bg-emerald-950/50 border-brand-success text-emerald-950 dark:text-emerald-100 shadow-sm"
                     : isSelected
-                    ? "bg-teal-50/90 border-[#00A896] border-b-[#028090] dark:bg-teal-950/40 dark:border-teal-500 shadow-sm"
-                    : "bg-termeh-card dark:bg-lapis-card border-termeh-border dark:border-lapis-border hover:border-brand-primary hover:bg-brand-primary/5"
+                    ? "bg-brand-primary/10 border-brand-primary border-b-brand-primaryDark dark:bg-brand-primary/15 shadow-sm"
+                    : "bg-termeh-card dark:bg-lapis-card border-termeh-border dark:border-lapis-border hover:border-brand-primary/60 hover:bg-brand-primary/[0.04]"
                 } ${locked ? "cursor-default" : isEliminated ? "" : "cursor-pointer"}`}
               >
                 <div className="flex-1 min-w-0 pr-1">{label(o, resolvedLabels, arStyle)}</div>
                 <div
-                  className={`w-5 h-5 rounded-full border-2 ml-2 flex items-center justify-center shrink-0 ${
-                    isSelected
-                      ? "border-amber-600 bg-amber-600 text-white"
+                  className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                    isWrong
+                      ? "border-brand-ruby bg-brand-ruby text-white"
+                      : isCorrect
+                      ? "border-brand-success bg-brand-success text-white"
+                      : isSelected
+                      ? "border-brand-primary bg-brand-primary text-white"
                       : "border-slate-300 dark:border-slate-600"
                   }`}
                 >
-                  {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                  {isWrong ? (
+                    <X className="w-3.5 h-3.5 stroke-[3]" />
+                  ) : isCorrect || isSelected ? (
+                    <Check className="w-3.5 h-3.5 stroke-[3]" />
+                  ) : null}
                 </div>
               </button>
             );
