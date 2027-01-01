@@ -1546,8 +1546,8 @@
       "unitId": "s38_u_p453a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر (از، با تشدید ادغام)",
+      "gloss": "از",
+      "meaningFa": "حرف جر (از،)",
       "hard": false,
       "rootAr": "-"
     },
@@ -1828,7 +1828,7 @@
       "unitId": "s38_u_p453a",
       "ar": "أَنِ",
       "arNorm": "ان",
-      "gloss": "که (مصدریه)",
+      "gloss": "که",
       "meaningFa": "حرف مصدریه با کسرهٔ التقاء ساکنین",
       "hard": false,
       "rootAr": "-"
@@ -2054,7 +2054,7 @@
       "unitId": "s38_u_p453a",
       "ar": "مِنۢ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر «مِن» با میم اقلاب پیش از «بَيْنِنَا»",
       "hard": false,
       "rootAr": "-"
@@ -2114,8 +2114,8 @@
       "unitId": "s38_u_p453a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر (از، با تشدید ادغام)",
+      "gloss": "از",
+      "meaningFa": "حرف جر (از،)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2414,7 +2414,7 @@
       "unitId": "s38_u_p453b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام تعریف",
       "hard": false,
       "rootAr": "-"
@@ -3736,7 +3736,7 @@
       "unitId": "s38_u_p454b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام تعریف",
       "hard": false,
       "rootAr": "-"
@@ -4214,7 +4214,7 @@
       "unitId": "s38_u_p454b",
       "ar": "عَن",
       "arNorm": "عن",
-      "gloss": "از (دوری)",
+      "gloss": "از",
       "meaningFa": "حرف جر دال بر تجاوز و دوری",
       "hard": false,
       "rootAr": "-"
@@ -4274,7 +4274,7 @@
       "unitId": "s38_u_p454b",
       "ar": "عَن",
       "arNorm": "عن",
-      "gloss": "از (دوری)",
+      "gloss": "از",
       "meaningFa": "حرف جر دال بر تجاوز و دوری",
       "hard": false,
       "rootAr": "-"
@@ -4514,7 +4514,7 @@
       "unitId": "s38_u_p455a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -4964,7 +4964,7 @@
       "unitId": "s38_u_p455a",
       "ar": "عَن",
       "arNorm": "عن",
-      "gloss": "از (دوری)",
+      "gloss": "از",
       "meaningFa": "حرف جر دال بر تجاوز و دوری",
       "hard": false,
       "rootAr": "-"
@@ -6354,7 +6354,7 @@
       "unitId": "s38_u_p456a",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام تعریف",
       "hard": false,
       "rootAr": "-"
@@ -7320,7 +7320,7 @@
       "unitId": "s38_u_p457a",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام تعریف",
       "hard": false,
       "rootAr": "-"
@@ -7962,8 +7962,8 @@
       "unitId": "s38_u_p457a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر (از، با تشدید ادغام)",
+      "gloss": "از",
+      "meaningFa": "حرف جر (از،)",
       "hard": false,
       "rootAr": "-"
     },
@@ -8158,7 +8158,7 @@
       "unitId": "s38_u_p457b",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -8304,7 +8304,7 @@
       "unitId": "s38_u_p457b",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -8504,8 +8504,8 @@
       "unitId": "s38_u_p457b",
       "ar": "إِلَىٰ",
       "arNorm": "الی",
-      "gloss": "به‌سوی",
-      "meaningFa": "حرف جر به معنای سوی و تا",
+      "gloss": "تا",
+      "meaningFa": "حرف جر زمانی به معنای «تا»",
       "hard": false,
       "rootAr": "-"
     },
@@ -8564,8 +8564,8 @@
       "unitId": "s38_u_p457b",
       "ar": "إِلَىٰ",
       "arNorm": "الی",
-      "gloss": "به‌سوی",
-      "meaningFa": "حرف جر به معنای سوی و تا",
+      "gloss": "تا",
+      "meaningFa": "حرف جر زمانی به معنای «تا»",
       "hard": false,
       "rootAr": "-"
     },
@@ -8614,7 +8614,7 @@
       "unitId": "s38_u_p457b",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -8634,8 +8634,8 @@
       "unitId": "s38_u_p457b",
       "ar": "إِلَىٰ",
       "arNorm": "الی",
-      "gloss": "به‌سوی",
-      "meaningFa": "حرف جر به معنای سوی و تا",
+      "gloss": "تا",
+      "meaningFa": "حرف جر زمانی به معنای «تا»",
       "hard": false,
       "rootAr": "-"
     },
@@ -8944,7 +8944,7 @@
       "unitId": "s38_u_p458a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"

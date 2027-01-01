@@ -1397,7 +1397,7 @@
       "unitId": "s45_u_p499a",
       "ar": "لَّمْ",
       "arNorm": "لم",
-      "gloss": "نـ (نفی ماضی)",
+      "gloss": "نه (نفی)",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -1467,7 +1467,7 @@
       "unitId": "s45_u_p499b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبعیضیه",
       "hard": false,
       "rootAr": "-"
@@ -2091,7 +2091,7 @@
       "unitId": "s45_u_p499b",
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
-      "gloss": "زمین را",
+      "gloss": "زمین",
       "meaningFa": "زمین خشک را",
       "hard": false,
       "rootAr": "أ ر ض"
@@ -2511,7 +2511,7 @@
       "unitId": "s45_u_p500a",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الِ تعریف",
       "hard": false,
       "rootAr": "-"
@@ -2581,7 +2581,7 @@
       "unitId": "s45_u_p500a",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الِ تعریف",
       "hard": false,
       "rootAr": "-"
@@ -2853,7 +2853,7 @@
       "unitId": "s45_u_p500b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الِ تعریف",
       "hard": false,
       "rootAr": "-"
@@ -3801,7 +3801,7 @@
       "unitId": "s45_u_p501a",
       "ar": "وَمَا",
       "arNorm": "وما",
-      "gloss": "و نمی‌کند (نفی)",
+      "gloss": "و نه (نفی)",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -3877,7 +3877,7 @@
       "unitId": "s45_u_p501a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "هیچ‌گونه (در نفی)",
+      "gloss": "هیچ‌گونه",
       "meaningFa": "حرف جر زائده برای تأکید نفی",
       "hard": false,
       "rootAr": "-"
@@ -4167,8 +4167,8 @@
       "unitId": "s45_u_p501a",
       "ar": "إِلَىٰ",
       "arNorm": "الی",
-      "gloss": "به‌سوی",
-      "meaningFa": "حرف جر (به سوی)",
+      "gloss": "تا",
+      "meaningFa": "حرف جر زمانی به معنای «تا»",
       "hard": false,
       "rootAr": "-"
     },
@@ -5587,7 +5587,7 @@
       "unitId": "s45_u_p502a",
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
-      "gloss": "زمین را",
+      "gloss": "زمین",
       "meaningFa": "زمین خشک را",
       "hard": false,
       "rootAr": "أ ر ض"

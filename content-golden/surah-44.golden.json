@@ -1720,7 +1720,7 @@
       "unitId": "s44_u_p496b",
       "ar": "ٱلْعَذَابِ",
       "arNorm": "العذاب",
-      "gloss": "عذاب را",
+      "gloss": "عذاب",
       "meaningFa": "رنج و کیفر",
       "hard": false,
       "rootAr": "ع ذ ب"
@@ -2180,7 +2180,7 @@
       "unitId": "s44_u_p497a",
       "ar": "لَّمْ",
       "arNorm": "لم",
-      "gloss": "نـ (نفی ماضی)",
+      "gloss": "نـ (نفی)",
       "meaningFa": "حرف نفی و جزم بر سر مضارع",
       "hard": false,
       "rootAr": "-"
@@ -2624,7 +2624,7 @@
       "unitId": "s44_u_p497a",
       "ar": "وَمَا",
       "arNorm": "وما",
-      "gloss": "و نبودند (نفی)",
+      "gloss": "و نه (نفی)",
       "meaningFa": "واو عطف + مای نافیه پیش از فعل ناقصه",
       "hard": false,
       "rootAr": "-"
@@ -2700,7 +2700,7 @@
       "unitId": "s44_u_p497a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الِ تعریف",
       "hard": false,
       "rootAr": "-"
@@ -2710,7 +2710,7 @@
       "unitId": "s44_u_p497a",
       "ar": "ٱلْعَذَابِ",
       "arNorm": "العذاب",
-      "gloss": "عذاب را",
+      "gloss": "عذاب",
       "meaningFa": "رنج و کیفر",
       "hard": false,
       "rootAr": "ع ذ ب"
@@ -2780,7 +2780,7 @@
       "unitId": "s44_u_p497b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر با حرکت التقاء ساکنین",
       "hard": false,
       "rootAr": "-"
@@ -2870,7 +2870,7 @@
       "unitId": "s44_u_p497b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر با حرکت التقاء ساکنین",
       "hard": false,
       "rootAr": "-"
@@ -3216,7 +3216,7 @@
       "unitId": "s44_u_p497b",
       "ar": "وَمَا",
       "arNorm": "وما",
-      "gloss": "و نیافریدیم (نفی)",
+      "gloss": "و نه (نفی)",
       "meaningFa": "واو عطف + مای نافیه پیش از فعل ماضی",
       "hard": false,
       "rootAr": "-"
@@ -3814,7 +3814,7 @@
       "unitId": "s44_u_p498a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (عذاب)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبعیضیه",
       "hard": false,
       "rootAr": "-"

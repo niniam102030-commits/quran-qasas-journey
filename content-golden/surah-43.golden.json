@@ -1543,7 +1543,7 @@
       "unitId": "s43_u_p489b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر استغراق در نفی",
       "hard": false,
       "rootAr": "-"
@@ -1915,7 +1915,7 @@
       "unitId": "s43_u_p490a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر با فتحهٔ التقاء ساکنین",
       "hard": false,
       "rootAr": "-"
@@ -2081,7 +2081,7 @@
       "unitId": "s43_u_p490a",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "ازِ (میان)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الِ تعریف",
       "hard": false,
       "rootAr": "-"
@@ -2397,7 +2397,7 @@
       "unitId": "s43_u_p490a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2981,7 +2981,7 @@
       "unitId": "s43_u_p490b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -3047,8 +3047,8 @@
       "unitId": "s43_u_p490b",
       "ar": "أَمْ",
       "arNorm": "ام",
-      "gloss": "آیا",
-      "meaningFa": "حرف استفهام انکاری",
+      "gloss": "یا",
+      "meaningFa": "أم منقطعه در استفهام",
       "hard": false,
       "rootAr": "-"
     },
@@ -3077,7 +3077,7 @@
       "unitId": "s43_u_p490b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر استغراق در نفی",
       "hard": false,
       "rootAr": "-"
@@ -3313,7 +3313,7 @@
       "unitId": "s43_u_p491a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر استغراق در نفی",
       "hard": false,
       "rootAr": "-"
@@ -4141,7 +4141,7 @@
       "unitId": "s43_u_p491b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "ازِ (میان)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الِ تعریف",
       "hard": false,
       "rootAr": "-"
@@ -4553,7 +4553,7 @@
       "unitId": "s43_u_p491b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر استغراق در نفی",
       "hard": false,
       "rootAr": "-"
@@ -4675,7 +4675,7 @@
       "unitId": "s43_u_p492a",
       "ar": "وَإِن",
       "arNorm": "وان",
-      "gloss": "و نیست (شرط/نفی)",
+      "gloss": "و نیست (نفی)",
       "meaningFa": "واو عطف + «إِنْ» نافیه",
       "hard": false,
       "rootAr": "-"
@@ -5617,7 +5617,7 @@
       "unitId": "s43_u_p492b",
       "ar": "رُّسُلِنَآ",
       "arNorm": "رسلنا",
-      "gloss": "فرستادگان ما را",
+      "gloss": "فرستادگان ما",
       "meaningFa": "پیامبرانمان",
       "hard": false,
       "rootAr": "ر س ل"
@@ -5897,7 +5897,7 @@
       "unitId": "s43_u_p493a",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "از (پیش از)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -5947,7 +5947,7 @@
       "unitId": "s43_u_p493a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -6163,8 +6163,8 @@
       "unitId": "s43_u_p493a",
       "ar": "إِذَا",
       "arNorm": "اذا",
-      "gloss": "آنگاه که",
-      "meaningFa": "ظرف زمان",
+      "gloss": "آنگاه",
+      "meaningFa": "«إِذَا» فجائیه پس از «فَلَمَّا» (آنگاه ناگهان)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6369,8 +6369,8 @@
       "unitId": "s43_u_p493a",
       "ar": "أَمْ",
       "arNorm": "ام",
-      "gloss": "آیا",
-      "meaningFa": "حرف استفهام انکاری",
+      "gloss": "بلکه",
+      "meaningFa": "أم منقطعه به معنای «بلکه»",
       "hard": false,
       "rootAr": "-"
     },
@@ -6399,7 +6399,7 @@
       "unitId": "s43_u_p493a",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "از (پیش از)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -6525,7 +6525,7 @@
       "unitId": "s43_u_p493a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر استغراق در نفی",
       "hard": false,
       "rootAr": "-"
@@ -6915,8 +6915,8 @@
       "unitId": "s43_u_p493b",
       "ar": "أَمْ",
       "arNorm": "ام",
-      "gloss": "آیا",
-      "meaningFa": "حرف استفهام انکاری",
+      "gloss": "یا",
+      "meaningFa": "أم متصله در استفهام",
       "hard": false,
       "rootAr": "-"
     },
@@ -7191,7 +7191,7 @@
       "unitId": "s43_u_p493b",
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
-      "gloss": "زمین را",
+      "gloss": "زمین",
       "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
@@ -7711,7 +7711,7 @@
       "unitId": "s43_u_p494a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -7937,8 +7937,8 @@
       "unitId": "s43_u_p494b",
       "ar": "لَا",
       "arNorm": "لا",
-      "gloss": "نه (نفی)",
-      "meaningFa": "حرف نفی",
+      "gloss": "نیست (نفی جنس)",
+      "meaningFa": "لای نفی جنس پیش از «خَوْفٌ»",
       "hard": false,
       "rootAr": "-"
     },
@@ -8149,7 +8149,7 @@
       "unitId": "s43_u_p494b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر استغراق در نفی",
       "hard": false,
       "rootAr": "-"
@@ -9207,7 +9207,7 @@
       "unitId": "s43_u_p495b",
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
-      "gloss": "زمین را",
+      "gloss": "زمین",
       "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
@@ -9647,7 +9647,7 @@
       "unitId": "s43_u_p495b",
       "ar": "لَّا",
       "arNorm": "لا",
-      "gloss": "نیست (نفی فعل)",
+      "gloss": "نیست",
       "meaningFa": "لای نافیه",
       "hard": false,
       "rootAr": "-"

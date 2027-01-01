@@ -52,7 +52,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-31.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "b7dd6973b0b67b4e3fd9d13aab80ea6baebbeeed7d760f859fc19920b343e124",
+    "contentHash": "e270901b6e50741f950daeffe4e66a6bf45f7284447fa5ccbebd34028cc7effc",
     "hasMergedContent": true
   },
   {
@@ -67,7 +67,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-32.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "9226bff12ebc96ef40e732f125c220bc6c097a3b9f62f6a14b0165d8f7c527a3",
+    "contentHash": "64ed983e1490c46a6b528673d45d4e5bf52076e79dd39213208fc2981a68e97c",
     "hasMergedContent": true
   },
   {
@@ -76,13 +76,13 @@
     "nameAr": "الأحزاب",
     "nameFa": "سوره احزاب",
     "verses": 73,
-    "sizeKb": 89,
+    "sizeKb": 93,
     "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-33.pack.json.gz",
     "mirrors": [
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-33.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "caf13afa9954b085c0c34a39a55afce2bb21bdbbf67ec13c4931e3added5bdab",
+    "contentHash": "c426248e6eb03b148c9f3f2d8b998f7218d7506dd168afdd7dc4758a087776f3",
     "hasMergedContent": true
   },
   {
@@ -97,7 +97,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-34.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "405ebf826e7491be2897ebc9122e319b289c31528dc36a84663537c6d374dd02",
+    "contentHash": "f26031c84d8d281ef92b59c392436c43d089765a5b39c7a8c44a3a816681ca79",
     "hasMergedContent": true
   },
   {
@@ -112,7 +112,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-35.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "d992e32b93a2a7437aac5917c0bfadfcc9ef8524a902f3e09f21bd8e3d7e2de5",
+    "contentHash": "301ed551ee60036d297651b1aeb9377c07fb78bbb318b955ae9a37c9ed642434",
     "hasMergedContent": true
   },
   {
@@ -127,7 +127,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-36.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "24f8566a1270cdc3682fb8c677cbb697132b0171b6e65ca948fb0aeef8b96226",
+    "contentHash": "2fd479fc5da3c4552affcb810911511eada45210a09c31d9c2b6500d0aae3472",
     "hasMergedContent": true
   },
   {
@@ -136,13 +136,13 @@
     "nameAr": "الصافات",
     "nameFa": "سوره صافات",
     "verses": 182,
-    "sizeKb": 66,
+    "sizeKb": 68,
     "url": "https://github.com/niniam102030-commits/quran-qasas-journey/releases/latest/download/surah-37.pack.json.gz",
     "mirrors": [
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-37.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "b71a87bc21a80915ea44d8079ce38e6f1e6d5df74e1611731bb253ca09594939",
+    "contentHash": "106345b9809ff00807b4a6fcc7142345e9de09d6fdf55ee189be3b51e24295aa",
     "hasMergedContent": true
   },
   {
@@ -157,7 +157,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-38.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "ac7368655a210436797f2c93843600308f4e0f63718d509586e40575a8d93343",
+    "contentHash": "8f183a6f72d4b9f96e0006a0cb535663fb166403b86ae91808b5f1d552dc6274",
     "hasMergedContent": true
   },
   {
@@ -172,7 +172,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-39.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "0a3a78fdc4b9cc06aa0c71e997b85f01f2ccd139de3484138ad66ece194130de",
+    "contentHash": "97942d66e58178106ba523aa75b8206a3841d382645fe4e97c484a90a4627553",
     "hasMergedContent": true
   },
   {
@@ -187,7 +187,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-40.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "8234f142ab51f96426586ad58e3ebbc9fecb4a1dfba95185476fd495eaf98da9",
+    "contentHash": "932ac00356880a6e7c5f2caeecfaf89cd6e81ced10693bc3470cc9fcdc1263f0",
     "hasMergedContent": true
   },
   {
@@ -202,7 +202,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-41.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "9946a37db8f8b910708a660c008e50ebe2dbffe413675b8dc6268d0b02bc9873",
+    "contentHash": "d47aa075221f0775183343e5889014d0e793082f60eda6fcded2103c0e54380f",
     "hasMergedContent": true
   },
   {
@@ -217,7 +217,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-42.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "578731ed70369d4b39f0779fb4f17e39854ec72cc4a940eaef16c5c1eb58d5f9",
+    "contentHash": "a46f24048ba5ded56c10192cdefd9a4e9295e69f362fa4154b3105c755e3c2d4",
     "hasMergedContent": true
   },
   {
@@ -232,7 +232,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-43.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "745771658073a5b4c66691cd6dfa106c523599db8c1033cf6adcd66527b60f99",
+    "contentHash": "99d4699ecbab968583eeeb0d804e893aa386e8ce94457ee379864ecd86928806",
     "hasMergedContent": true
   },
   {
@@ -247,7 +247,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-44.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "fa59c8dedea876acef55d8cd1af653ca5c2864081e29e65104d700d46fdd2cdf",
+    "contentHash": "a9980ecc2c97ede05f0868650b4b93dc0ab5e32d9b8e19628164bd0f7bfd6334",
     "hasMergedContent": true
   },
   {
@@ -262,7 +262,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-45.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "370586073202948a88b68bf76eb177d0c19cb73fdf6a5cbc36230395ddbe56f0",
+    "contentHash": "66e6ff626b7d725c0c4313b439e9f39d316d41f10f5e441d78e95a8f99de2983",
     "hasMergedContent": true
   },
   {
@@ -277,7 +277,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-46.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "e52bec7399fe78e6bb8a35b10f97c35ca10336a7c12fdbda1a400fedcc01f8f4",
+    "contentHash": "35812aebf59b5fff5580419709c5c9a1a356bc8f03f2b15c942b905860e7e13c",
     "hasMergedContent": true
   },
   {
@@ -292,7 +292,7 @@
       "https://cdn.jsdelivr.net/gh/niniam102030-commits/quran-qasas-journey@master/release/packs/surah-47.pack.json.gz"
     ],
     "encoding": "gzip",
-    "contentHash": "833dea8965b9157aa7197b0637d993fbff98cb5060a6bde9f7b55c759b7090ef",
+    "contentHash": "0c45ab6f79330c6ed8e6e8d60048331e65edfb3aeeb867b10b7b6f0ae6a99a76",
     "hasMergedContent": true
   }
 ]

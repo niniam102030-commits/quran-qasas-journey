@@ -1297,7 +1297,7 @@
       "unitId": "s35_u_p434b",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "برای او/آن",
+      "gloss": "برای او",
       "meaningFa": "حرف جر + ضمیر",
       "hard": false,
       "rootAr": "-"
@@ -1427,7 +1427,7 @@
       "unitId": "s35_u_p434b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبیین یا زائده در نفی و استفهام",
       "hard": false,
       "rootAr": "-"
@@ -1477,7 +1477,7 @@
       "unitId": "s35_u_p434b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر با فتحهٔ التقاء ساکنین",
       "hard": false,
       "rootAr": "-"
@@ -1527,7 +1527,7 @@
       "unitId": "s35_u_p434b",
       "ar": "إِلَّا",
       "arNorm": "الا",
-      "gloss": "مگر / جز",
+      "gloss": "مگر",
       "meaningFa": "ادات استثنا",
       "hard": false,
       "rootAr": "-"
@@ -1619,7 +1619,7 @@
       "unitId": "s35_u_p435a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (پیش از)",
+      "gloss": "از",
       "meaningFa": "حرف جر (از)",
       "hard": false,
       "rootAr": "-"
@@ -1923,7 +1923,7 @@
       "unitId": "s35_u_p435a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبیین یا زائده در نفی و استفهام",
       "hard": false,
       "rootAr": "-"
@@ -2107,7 +2107,7 @@
       "unitId": "s35_u_p435a",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "برای او/آن",
+      "gloss": "برای او",
       "meaningFa": "حرف جر + ضمیر",
       "hard": false,
       "rootAr": "-"
@@ -2247,7 +2247,7 @@
       "unitId": "s35_u_p435a",
       "ar": "تَذْهَبْ",
       "arNorm": "تذهب",
-      "gloss": "تلف شود / برود",
+      "gloss": "تلف شود",
       "meaningFa": "نابود شود",
       "hard": false,
       "rootAr": "ذ ه ب"
@@ -2329,7 +2329,7 @@
       "unitId": "s35_u_p435a",
       "ar": "يَصْنَعُونَ",
       "arNorm": "یصنعون",
-      "gloss": "می‌سازند / می‌کنند",
+      "gloss": "می‌کنند",
       "meaningFa": "انجام می‌دهند",
       "hard": false,
       "rootAr": "ص ن ع"
@@ -2895,7 +2895,7 @@
       "unitId": "s35_u_p435b",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نیز نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -2915,7 +2915,7 @@
       "unitId": "s35_u_p435b",
       "ar": "إِلَّا",
       "arNorm": "الا",
-      "gloss": "مگر / جز",
+      "gloss": "مگر",
       "meaningFa": "ادات استثنا",
       "hard": false,
       "rootAr": "-"
@@ -2975,7 +2975,7 @@
       "unitId": "s35_u_p435b",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نیز نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -2995,7 +2995,7 @@
       "unitId": "s35_u_p435b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبیین یا زائده در نفی و استفهام",
       "hard": false,
       "rootAr": "-"
@@ -3015,7 +3015,7 @@
       "unitId": "s35_u_p435b",
       "ar": "إِلَّا",
       "arNorm": "الا",
-      "gloss": "مگر / جز",
+      "gloss": "مگر",
       "meaningFa": "ادات استثنا",
       "hard": false,
       "rootAr": "-"
@@ -3457,8 +3457,8 @@
       "unitId": "s35_u_p436a",
       "ar": "ٱلَّيْلِ",
       "arNorm": "الیل",
-      "gloss": "شب را",
-      "meaningFa": "شب",
+      "gloss": "شب",
+      "meaningFa": "تاریکی شب",
       "hard": false,
       "rootAr": "ل ي ل"
     },
@@ -3567,7 +3567,7 @@
       "unitId": "s35_u_p436a",
       "ar": "لَهُ",
       "arNorm": "له",
-      "gloss": "برای او/آن",
+      "gloss": "برای او",
       "meaningFa": "حرف جر + ضمیر",
       "hard": false,
       "rootAr": "-"
@@ -3719,7 +3719,7 @@
       "unitId": "s35_u_p436b",
       "ar": "وَلَوْ",
       "arNorm": "ولو",
-      "gloss": "حتی اگر",
+      "gloss": "و حتی اگر",
       "meaningFa": "حرف شرط امتناعی (حتی اگر)",
       "hard": false,
       "rootAr": "-"
@@ -3739,8 +3739,8 @@
       "unitId": "s35_u_p436b",
       "ar": "مَا",
       "arNorm": "ما",
-      "gloss": "اجابت نمی‌کنند (نفی)",
-      "meaningFa": "مای نافیه در جواب «لَوْ» (پاسخ نمی‌دهند)",
+      "gloss": "هرگز نه (نفی)",
+      "meaningFa": "مای نافیه در جواب «لَوْ»",
       "hard": false,
       "rootAr": "-"
     },
@@ -3809,7 +3809,7 @@
       "unitId": "s35_u_p436b",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نیز نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -3889,7 +3889,7 @@
       "unitId": "s35_u_p436b",
       "ar": "إِلَى",
       "arNorm": "الی",
-      "gloss": "به‌سویِ",
+      "gloss": "به‌سوی",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -4059,7 +4059,7 @@
       "unitId": "s35_u_p436b",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نیز نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -4201,7 +4201,7 @@
       "unitId": "s35_u_p436b",
       "ar": "وَلَوْ",
       "arNorm": "ولو",
-      "gloss": "حتی اگر",
+      "gloss": "و هرچند",
       "meaningFa": "حرف شرط امتناعی (حتی اگر)",
       "hard": false,
       "rootAr": "-"
@@ -4441,7 +4441,7 @@
       "unitId": "s35_u_p437a",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نیز نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -4461,7 +4461,7 @@
       "unitId": "s35_u_p437a",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نیز نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -4481,7 +4481,7 @@
       "unitId": "s35_u_p437a",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نیز نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -4501,7 +4501,7 @@
       "unitId": "s35_u_p437a",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نیز نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -4553,7 +4553,7 @@
       "unitId": "s35_u_p437a",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نیز نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -4703,7 +4703,7 @@
       "unitId": "s35_u_p437a",
       "ar": "إِلَّا",
       "arNorm": "الا",
-      "gloss": "مگر / جز",
+      "gloss": "مگر",
       "meaningFa": "ادات استثنا",
       "hard": false,
       "rootAr": "-"
@@ -4783,7 +4783,7 @@
       "unitId": "s35_u_p437a",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "هیچ (از)",
+      "gloss": "هیچ",
       "meaningFa": "حرف جر استغراق در نفی",
       "hard": false,
       "rootAr": "-"
@@ -4803,7 +4803,7 @@
       "unitId": "s35_u_p437a",
       "ar": "إِلَّا",
       "arNorm": "الا",
-      "gloss": "مگر / جز",
+      "gloss": "مگر",
       "meaningFa": "ادات استثنا",
       "hard": false,
       "rootAr": "-"
@@ -5025,8 +5025,8 @@
       "unitId": "s35_u_p437a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "باشد",
-      "meaningFa": "فعل ناقصه",
+      "gloss": "بود",
+      "meaningFa": "فعل ماضی ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -5097,7 +5097,7 @@
       "unitId": "s35_u_p437b",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الِ تعریف",
       "hard": false,
       "rootAr": "-"
@@ -5177,7 +5177,7 @@
       "unitId": "s35_u_p437b",
       "ar": "وَمِنَ",
       "arNorm": "ومن",
-      "gloss": "و از میانِ",
+      "gloss": "و از",
       "meaningFa": "واو عطف + حرف جر پیش از الِ تعریف",
       "hard": false,
       "rootAr": "-"
@@ -5271,7 +5271,7 @@
       "unitId": "s35_u_p437b",
       "ar": "وَمِنَ",
       "arNorm": "ومن",
-      "gloss": "و از میانِ",
+      "gloss": "و از",
       "meaningFa": "واو عطف + حرف جر پیش از الِ تعریف",
       "hard": false,
       "rootAr": "-"
@@ -5371,7 +5371,7 @@
       "unitId": "s35_u_p437b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبیین یا زائده در نفی و استفهام",
       "hard": false,
       "rootAr": "-"
@@ -5633,7 +5633,7 @@
       "unitId": "s35_u_p437b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (پیش از)",
+      "gloss": "از",
       "meaningFa": "حرف جر (از)",
       "hard": false,
       "rootAr": "-"
@@ -5713,7 +5713,7 @@
       "unitId": "s35_u_p438a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الِ تعریف",
       "hard": false,
       "rootAr": "-"
@@ -5895,7 +5895,7 @@
       "unitId": "s35_u_p438a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبیین یا زائده در نفی و استفهام",
       "hard": false,
       "rootAr": "-"
@@ -6109,7 +6109,7 @@
       "unitId": "s35_u_p438a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبیین یا زائده در نفی و استفهام",
       "hard": false,
       "rootAr": "-"
@@ -6401,7 +6401,7 @@
       "unitId": "s35_u_p438b",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -6533,7 +6533,7 @@
       "unitId": "s35_u_p438b",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -6563,7 +6563,7 @@
       "unitId": "s35_u_p438b",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "هیچ (از)",
+      "gloss": "هیچ",
       "meaningFa": "حرف جر استغراق در نفی",
       "hard": false,
       "rootAr": "-"
@@ -7025,8 +7025,8 @@
       "unitId": "s35_u_p439a",
       "ar": "ٱلْأَرْضِ ۚ",
       "arNorm": "الارض",
-      "gloss": "زمین را",
-      "meaningFa": "زمین",
+      "gloss": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -7075,7 +7075,7 @@
       "unitId": "s35_u_p439a",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -7125,7 +7125,7 @@
       "unitId": "s35_u_p439a",
       "ar": "رَبِّهِمْ",
       "arNorm": "ربهم",
-      "gloss": "پروردگارشان را",
+      "gloss": "پروردگارشان",
       "meaningFa": "پروردگار خویش",
       "hard": false,
       "rootAr": "ر ب ب"
@@ -7135,7 +7135,7 @@
       "unitId": "s35_u_p439a",
       "ar": "إِلَّا",
       "arNorm": "الا",
-      "gloss": "مگر / جز",
+      "gloss": "مگر",
       "meaningFa": "ادات استثنا",
       "hard": false,
       "rootAr": "-"
@@ -7157,7 +7157,7 @@
       "unitId": "s35_u_p439a",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -7197,7 +7197,7 @@
       "unitId": "s35_u_p439a",
       "ar": "إِلَّا",
       "arNorm": "الا",
-      "gloss": "مگر / جز",
+      "gloss": "مگر",
       "meaningFa": "ادات استثنا",
       "hard": false,
       "rootAr": "-"
@@ -7327,7 +7327,7 @@
       "unitId": "s35_u_p439a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الِ تعریف",
       "hard": false,
       "rootAr": "-"
@@ -7337,8 +7337,8 @@
       "unitId": "s35_u_p439a",
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
-      "gloss": "زمین را",
-      "meaningFa": "زمین",
+      "gloss": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -7531,7 +7531,7 @@
       "unitId": "s35_u_p439a",
       "ar": "إِلَّا",
       "arNorm": "الا",
-      "gloss": "مگر / جز",
+      "gloss": "مگر",
       "meaningFa": "ادات استثنا",
       "hard": false,
       "rootAr": "-"
@@ -7611,7 +7611,7 @@
       "unitId": "s35_u_p439a",
       "ar": "تَزُولَا ۚ",
       "arNorm": "تزولا",
-      "gloss": "بلغزند / زایل شوند",
+      "gloss": "زایل شوند",
       "meaningFa": "از مدار خود خارج شوند",
       "hard": false,
       "rootAr": "ز و ل"
@@ -7661,7 +7661,7 @@
       "unitId": "s35_u_p439a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبیین یا زائده در نفی و استفهام",
       "hard": false,
       "rootAr": "-"
@@ -7711,8 +7711,8 @@
       "unitId": "s35_u_p439a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "باشد",
-      "meaningFa": "فعل ناقصه",
+      "gloss": "است",
+      "meaningFa": "استمرار در اوصاف الهی",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -7831,7 +7831,7 @@
       "unitId": "s35_u_p439b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبیین یا زائده در نفی و استفهام",
       "hard": false,
       "rootAr": "-"
@@ -7911,7 +7911,7 @@
       "unitId": "s35_u_p439b",
       "ar": "إِلَّا",
       "arNorm": "الا",
-      "gloss": "مگر / جز",
+      "gloss": "مگر",
       "meaningFa": "ادات استثنا",
       "hard": false,
       "rootAr": "-"
@@ -7953,8 +7953,8 @@
       "unitId": "s35_u_p439b",
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
-      "gloss": "زمین را",
-      "meaningFa": "زمین",
+      "gloss": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -7983,7 +7983,7 @@
       "unitId": "s35_u_p439b",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نیز نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -7993,7 +7993,7 @@
       "unitId": "s35_u_p439b",
       "ar": "يَحِيقُ",
       "arNorm": "یحیق",
-      "gloss": "فرا می‌گیرد / فرود می‌آید",
+      "gloss": "فرا می‌گیرد",
       "meaningFa": "احاطه می‌کند و بر سرش می‌ریزد",
       "hard": true,
       "rootAr": "ح ي ق",
@@ -8025,7 +8025,7 @@
       "unitId": "s35_u_p439b",
       "ar": "إِلَّا",
       "arNorm": "الا",
-      "gloss": "مگر / جز",
+      "gloss": "مگر",
       "meaningFa": "ادات استثنا",
       "hard": false,
       "rootAr": "-"
@@ -8065,7 +8065,7 @@
       "unitId": "s35_u_p439b",
       "ar": "إِلَّا",
       "arNorm": "الا",
-      "gloss": "مگر / جز",
+      "gloss": "مگر",
       "meaningFa": "ادات استثنا",
       "hard": false,
       "rootAr": "-"
@@ -8225,8 +8225,8 @@
       "unitId": "s35_u_p439b",
       "ar": "ٱلْأَرْضِ",
       "arNorm": "الارض",
-      "gloss": "زمین را",
-      "meaningFa": "زمین",
+      "gloss": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -8255,8 +8255,8 @@
       "unitId": "s35_u_p439b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "باشد",
-      "meaningFa": "فعل ناقصه",
+      "gloss": "بود",
+      "meaningFa": "فعل ماضی ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -8355,7 +8355,7 @@
       "unitId": "s35_u_p439b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "باشد",
+      "gloss": "بود",
       "meaningFa": "فعل ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
@@ -8425,7 +8425,7 @@
       "unitId": "s35_u_p439b",
       "ar": "وَلَا",
       "arNorm": "ولا",
-      "gloss": "و نیز نه (نفی)",
+      "gloss": "و نیز نه",
       "meaningFa": "واو عطف + لای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -8445,8 +8445,8 @@
       "unitId": "s35_u_p439b",
       "ar": "ٱلْأَرْضِ ۚ",
       "arNorm": "الارض",
-      "gloss": "زمین را",
-      "meaningFa": "زمین",
+      "gloss": "زمین",
+      "meaningFa": "کرهٔ زمین",
       "hard": false,
       "rootAr": "أ ر ض"
     },
@@ -8465,8 +8465,8 @@
       "unitId": "s35_u_p439b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "باشد",
-      "meaningFa": "فعل ناقصه",
+      "gloss": "است",
+      "meaningFa": "استمرار در اوصاف الهی",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -8495,7 +8495,7 @@
       "unitId": "s35_u_p440a",
       "ar": "وَلَوْ",
       "arNorm": "ولو",
-      "gloss": "حتی اگر",
+      "gloss": "و اگر",
       "meaningFa": "حرف شرط امتناعی (حتی اگر)",
       "hard": false,
       "rootAr": "-"
@@ -8635,8 +8635,8 @@
       "unitId": "s35_u_p440a",
       "ar": "إِلَىٰٓ",
       "arNorm": "الی",
-      "gloss": "به پیشگاه",
-      "meaningFa": "حرف جر",
+      "gloss": "تا",
+      "meaningFa": "حرف جر زمانی به معنای «تا»",
       "hard": false,
       "rootAr": "-"
     },
@@ -8715,8 +8715,8 @@
       "unitId": "s35_u_p440a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "باشد",
-      "meaningFa": "فعل ناقصه",
+      "gloss": "است",
+      "meaningFa": "استمرار در اوصاف الهی",
       "hard": false,
       "rootAr": "ك و ن"
     },

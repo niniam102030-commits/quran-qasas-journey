@@ -584,6 +584,41 @@ export async function validateGoldenData(golden, input, options = {}) {
         }
       }
 
+      // گاردهای سخت‌گیرانهٔ کیفیت واژگان برای سوره‌های ۳۳ به بعد
+      if (surah >= 33) {
+        const RE_FORBIDDEN_PAREN_ROT =
+          /\((?:میان|میانِ|گروه|گروهِ|جملهٔ|جمله|جنسِ|نوعِ|پیش از|الِ تعریف|ال|این|آنان|عذاب|خبرهای|مؤمن|تشدید|تشدید نفی|ایمان می‌آوریم|ادغام|مد|خمر\/عسل|نزدِ|مرگ|نفی\/استفهام|دوری)\)/;
+        if (RE_FORBIDDEN_PAREN_ROT.test(gloss)) {
+          errors.push(`${w.id} (${w.ar}): forbidden parenthetical rotation/label in gloss '${gloss}'`);
+        }
+        if (gloss.includes("تشدید")) {
+          errors.push(`${w.id} (${w.ar}): forbidden 'تشدید' label in gloss '${gloss}'`);
+        }
+        if (gloss.includes("نفی فعل") && wordsArr[idx + 1]?.pos && wordsArr[idx + 1].pos !== "V") {
+          errors.push(`${w.id} (${w.ar}): 'نفی فعل' gloss before non-verb (${wordsArr[idx + 1].ar}) in '${gloss}'`);
+        }
+        const prevNorm = idx > 0 ? normAr(wordsArr[idx - 1].ar) : "";
+        if (
+          w.pos === "N" &&
+          /(\s|^)را(\s|$)/.test(gloss) &&
+          ["فی", "في", "من", "الی", "الي", "علی", "علي", "عن", "عند"].includes(prevNorm)
+        ) {
+          errors.push(`${w.id} (${w.ar}): noun after preposition '${wordsArr[idx - 1].ar}' cannot have object marker 'را' in '${gloss}'`);
+        }
+        if ((arNorm === "لو" || arNorm === "ولو" || arNorm === "فلو") && hasAny(gloss, ["ای کاش", "کاش"])) {
+          errors.push(`${w.id} (${w.ar}): لَوْ/وَلَوْ/فَلَوْ cannot have wish gloss '${gloss}' (use 'اگر')`);
+        }
+        if (arExact.includes("إِذَا") && hasAny(gloss + " " + meaningFa, ["در آن صورت", "إذن"])) {
+          errors.push(`${w.id} (${w.ar}): إِذَا cannot have إِذًا gloss/meaning '${gloss}'`);
+        }
+        if ((arExact.includes("إِذًا") || arExact.includes("إِذًۭا")) && hasAny(gloss, ["هنگامی که", "وقتی که"])) {
+          errors.push(`${w.id} (${w.ar}): إِذًا cannot have temporal إِذَا gloss '${gloss}'`);
+        }
+        if (l.hard && !tipFa) {
+          errors.push(`${w.id} (${w.ar}): hard word must include contextual tipFa`);
+        }
+      }
+
       // لَمَّا با فعل ماضی (ظرف زمان)
       if (RE_LAMMA.test(arExact) && ["جاء", "جاءت", "جاءهم", "نجیهم"].includes(nextWordNorm)) {
         if (hasAny(gloss, ["به آنچه", "آنچه", "از آنچه"])) {
@@ -593,7 +628,7 @@ export async function validateGoldenData(golden, input, options = {}) {
 
       // لا نافیه vs لای نهی
       if (arNorm === "لا" && (meaningN.includes("نهی") || normFa(tipFa).includes("نهی"))) {
-        if (!hasAny(clauseFa, ["مکن", "نکن", "مترس", "مباش", "مخور", "نباید", "برمدار", "پیروی مکن", "مجادله نکنید", "میاور", "مرو", "برمتاب"])) {
+        if (!hasAny(clauseFa, ["مکن", "نکن", "مترس", "مباش", "نباش", "نباشید", "نروید", "نشوید", "مخور", "نباید", "برمدار", "پیروی مکن", "مجادله نکنید", "میاور", "مرو", "برمتاب"])) {
           errors.push(`${w.id} (${w.ar}): labeled as لای نهی but clause '${clauseFa}' is not prohibitive`);
         }
       }

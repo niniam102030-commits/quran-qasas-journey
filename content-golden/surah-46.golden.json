@@ -1173,7 +1173,7 @@
       "unitId": "s46_u_p502b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم",
       "hard": false,
       "rootAr": "-"
@@ -1997,7 +1997,7 @@
       "unitId": "s46_u_p503a",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2227,8 +2227,8 @@
       "unitId": "s46_u_p503b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "باشد",
-      "meaningFa": "فعل ناقصه",
+      "gloss": "بود",
+      "meaningFa": "فعل ماضی ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -2237,7 +2237,7 @@
       "unitId": "s46_u_p503b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (نزدِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2307,7 +2307,7 @@
       "unitId": "s46_u_p503b",
       "ar": "مِّنۢ",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم",
       "hard": false,
       "rootAr": "-"
@@ -2397,7 +2397,7 @@
       "unitId": "s46_u_p503b",
       "ar": "لَا",
       "arNorm": "لا",
-      "gloss": "نه (نفی فعل)",
+      "gloss": "نه",
       "meaningFa": "لای نافیه بر سر فعل",
       "hard": false,
       "rootAr": "-"
@@ -2487,8 +2487,8 @@
       "unitId": "s46_u_p503b",
       "ar": "لَوْ",
       "arNorm": "لو",
-      "gloss": "چنانچه",
-      "meaningFa": "حرف شرط امتناعی (اگر به فرض)",
+      "gloss": "اگر می‌بود",
+      "meaningFa": "حرف شرط امتناعی (اگر چنین بود)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2497,8 +2497,8 @@
       "unitId": "s46_u_p503b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "باشد",
-      "meaningFa": "فعل ناقصه",
+      "gloss": "بود",
+      "meaningFa": "فعل ماضی ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -2557,7 +2557,7 @@
       "unitId": "s46_u_p503b",
       "ar": "لَمْ",
       "arNorm": "لم",
-      "gloss": "نـ (نفی ماضی)",
+      "gloss": "نـ (نفی)",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -4081,7 +4081,7 @@
       "unitId": "s46_u_p504b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -4211,7 +4211,7 @@
       "unitId": "s46_u_p504b",
       "ar": "لَا",
       "arNorm": "لا",
-      "gloss": "نه (نفی فعل)",
+      "gloss": "نه",
       "meaningFa": "لای نافیه بر سر فعل",
       "hard": false,
       "rootAr": "-"
@@ -4663,7 +4663,7 @@
       "unitId": "s46_u_p505a",
       "ar": "أَلَّا",
       "arNorm": "الا",
-      "gloss": "که مپرستید (نهی)",
+      "gloss": "که نه (نهی)",
       "meaningFa": "أَنْ تفسیریه + لای نهی",
       "hard": false,
       "rootAr": "-"
@@ -4799,7 +4799,7 @@
       "unitId": "s46_u_p505a",
       "ar": "عَنْ",
       "arNorm": "عن",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر (از پرستش)",
       "hard": false,
       "rootAr": "-"
@@ -5271,7 +5271,7 @@
       "unitId": "s46_u_p505b",
       "ar": "لَا",
       "arNorm": "لا",
-      "gloss": "نه (نفی فعل)",
+      "gloss": "نه",
       "meaningFa": "لای نافیه بر سر فعل",
       "hard": false,
       "rootAr": "-"
@@ -5541,7 +5541,7 @@
       "unitId": "s46_u_p505b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم",
       "hard": false,
       "rootAr": "-"
@@ -5711,7 +5711,7 @@
       "unitId": "s46_u_p505b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -5987,7 +5987,7 @@
       "unitId": "s46_u_p506a",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -6403,7 +6403,7 @@
       "unitId": "s46_u_p506a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم",
       "hard": false,
       "rootAr": "-"
@@ -6729,7 +6729,7 @@
       "unitId": "s46_u_p506b",
       "ar": "وَلَمْ",
       "arNorm": "ولم",
-      "gloss": "و نـ (نفی ماضی)",
+      "gloss": "و نه (نفی)",
       "meaningFa": "واو عطف + لم",
       "hard": false,
       "rootAr": "-"
@@ -7211,7 +7211,7 @@
       "unitId": "s46_u_p506b",
       "ar": "لَمْ",
       "arNorm": "لم",
-      "gloss": "نـ (نفی ماضی)",
+      "gloss": "نه (نفی)",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -7251,7 +7251,7 @@
       "unitId": "s46_u_p506b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم",
       "hard": false,
       "rootAr": "-"

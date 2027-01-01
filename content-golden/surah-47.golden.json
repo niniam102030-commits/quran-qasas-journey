@@ -1849,7 +1849,7 @@
       "ar": "فِى",
       "arNorm": "فی",
       "gloss": "در",
-      "meaningFa": "در راه",
+      "meaningFa": "حرف جر (در)",
       "hard": false,
       "rootAr": "-"
     },
@@ -1919,7 +1919,7 @@
       "ar": "مِن",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر (از سوی)",
+      "meaningFa": "حرف جر (از)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2189,7 +2189,7 @@
       "ar": "مِن",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر (از سوی)",
+      "meaningFa": "حرف جر (از)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2328,7 +2328,7 @@
       "unitId": "s47_u_p508a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2378,7 +2378,7 @@
       "unitId": "s47_u_p508a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2498,7 +2498,7 @@
       "unitId": "s47_u_p508a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2658,7 +2658,7 @@
       "unitId": "s47_u_p508b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2714,7 +2714,7 @@
       "unitId": "s47_u_p508b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2734,7 +2734,7 @@
       "unitId": "s47_u_p508b",
       "ar": "لَّمْ",
       "arNorm": "لم",
-      "gloss": "نـ (نفی ماضی)",
+      "gloss": "نه (نفی)",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -2774,7 +2774,7 @@
       "unitId": "s47_u_p508b",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "از (خمر/عسل)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبیینی",
       "hard": false,
       "rootAr": "-"
@@ -2824,7 +2824,7 @@
       "unitId": "s47_u_p508b",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "از (خمر/عسل)",
+      "gloss": "از",
       "meaningFa": "حرف جر تبیینی",
       "hard": false,
       "rootAr": "-"
@@ -2881,7 +2881,7 @@
       "ar": "مِن",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر (از سوی)",
+      "meaningFa": "حرف جر (از)",
       "hard": false,
       "rootAr": "-"
     },
@@ -2920,7 +2920,7 @@
       "unitId": "s47_u_p508b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2971,7 +2971,7 @@
       "ar": "فِى",
       "arNorm": "فی",
       "gloss": "در",
-      "meaningFa": "در راه",
+      "meaningFa": "حرف جر (در)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3116,7 +3116,7 @@
       "unitId": "s47_u_p508b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (نزدِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -3811,7 +3811,7 @@
       "ar": "فِى",
       "arNorm": "فی",
       "gloss": "در",
-      "meaningFa": "در راه",
+      "meaningFa": "حرف جر (در)",
       "hard": false,
       "rootAr": "-"
     },
@@ -3896,7 +3896,7 @@
       "unitId": "s47_u_p509a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "از (مرگ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -4117,7 +4117,7 @@
       "ar": "فِى",
       "arNorm": "فی",
       "gloss": "در",
-      "meaningFa": "در راه",
+      "meaningFa": "حرف جر (در)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4352,7 +4352,7 @@
       "unitId": "s47_u_p509b",
       "ar": "مِّنۢ",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -4565,7 +4565,7 @@
       "ar": "فِى",
       "arNorm": "فی",
       "gloss": "در",
-      "meaningFa": "در راه",
+      "meaningFa": "حرف جر (در)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4831,7 +4831,7 @@
       "ar": "فِى",
       "arNorm": "فی",
       "gloss": "در",
-      "meaningFa": "در راه",
+      "meaningFa": "حرف جر (در)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4983,7 +4983,7 @@
       "ar": "فِى",
       "arNorm": "فی",
       "gloss": "در",
-      "meaningFa": "در راه",
+      "meaningFa": "حرف جر (در)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5225,7 +5225,7 @@
       "ar": "مِنۢ",
       "arNorm": "من",
       "gloss": "از",
-      "meaningFa": "حرف جر (از سوی)",
+      "meaningFa": "حرف جر (از)",
       "hard": false,
       "rootAr": "-"
     },
@@ -5594,7 +5594,7 @@
       "unitId": "s47_u_p510b",
       "ar": "فَلَا",
       "arNorm": "فلا",
-      "gloss": "پس مشوید (نهی)",
+      "gloss": "پس نه (نهی)",
       "meaningFa": "فاء + لای نهی",
       "hard": false,
       "rootAr": "-"

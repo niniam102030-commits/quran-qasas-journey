@@ -489,7 +489,7 @@
     {
       "n": 26,
       "unitId": "s39_u_p461b",
-      "fa": "پس خدا خواری را در زندگی دنیا به آنان چشانید، و بی‌گمان عذاب آخرت بزرگ‌تر است؛ ای کاش می‌دانستند!",
+      "fa": "پس خدا خواری را در زندگی دنیا به آنان چشانید، و بی‌گمان عذاب آخرت بزرگ‌تر است؛ اگر می‌دانستند!",
       "chunks": [
         {
           "from": 1,
@@ -499,7 +499,7 @@
         {
           "from": 7,
           "to": 12,
-          "fa": "و عذاب آخرت بزرگ‌تر است کاش می‌دانستند"
+          "fa": "و عذاب آخرت بزرگ‌تر است اگر می‌دانستند"
         }
       ]
     },
@@ -1333,7 +1333,7 @@
       "unitId": "s39_u_p458a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -1603,7 +1603,7 @@
       "unitId": "s39_u_p458b",
       "ar": "إِلَى",
       "arNorm": "الی",
-      "gloss": "به‌سویِ",
+      "gloss": "به‌سوی",
       "meaningFa": "حرف جر بدون الف مقصوره",
       "hard": false,
       "rootAr": "-"
@@ -1809,7 +1809,7 @@
       "unitId": "s39_u_p458b",
       "ar": "لَّوْ",
       "arNorm": "لو",
-      "gloss": "اگر (امتناعی)",
+      "gloss": "اگر",
       "meaningFa": "حرف شرط امتناعی",
       "hard": false,
       "rootAr": "-"
@@ -2091,8 +2091,8 @@
       "unitId": "s39_u_p458b",
       "ar": "ٱلَّيْلِ ۖ",
       "arNorm": "الیل",
-      "gloss": "شب را",
-      "meaningFa": "شب",
+      "gloss": "شب",
+      "meaningFa": "تاریکی شب",
       "hard": false,
       "rootAr": "ل ي ل"
     },
@@ -2221,8 +2221,8 @@
       "unitId": "s39_u_p459a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -2311,7 +2311,7 @@
       "unitId": "s39_u_p459a",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام تعریف",
       "hard": false,
       "rootAr": "-"
@@ -3139,7 +3139,7 @@
       "unitId": "s39_u_p459b",
       "ar": "عَن",
       "arNorm": "عن",
-      "gloss": "از (دوری)",
+      "gloss": "از",
       "meaningFa": "حرف جر دال بر دوری",
       "hard": false,
       "rootAr": "-"
@@ -3209,7 +3209,7 @@
       "unitId": "s39_u_p459b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -3291,8 +3291,8 @@
       "unitId": "s39_u_p459b",
       "ar": "ٱلَّيْلِ",
       "arNorm": "الیل",
-      "gloss": "شب را",
-      "meaningFa": "شب",
+      "gloss": "شب",
+      "meaningFa": "تاریکی شب",
       "hard": false,
       "rootAr": "ل ي ل"
     },
@@ -3361,8 +3361,8 @@
       "unitId": "s39_u_p459b",
       "ar": "رَبِّهِۦ ۗ",
       "arNorm": "ربه",
-      "gloss": "پروردگارش را",
-      "meaningFa": "رب خویش را",
+      "gloss": "پروردگارش",
+      "meaningFa": "رب خویش",
       "hard": false,
       "rootAr": "ر ب ب"
     },
@@ -3731,7 +3731,7 @@
       "unitId": "s39_u_p460a",
       "ar": "أَنْ",
       "arNorm": "ان",
-      "gloss": "که (مصدریه)",
+      "gloss": "که",
       "meaningFa": "حرف مصدریه ساکن",
       "hard": false,
       "rootAr": "-"
@@ -4021,8 +4021,8 @@
       "unitId": "s39_u_p460a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -4191,8 +4191,8 @@
       "unitId": "s39_u_p460a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -4227,7 +4227,7 @@
       "unitId": "s39_u_p460a",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام تعریف",
       "hard": false,
       "rootAr": "-"
@@ -4413,7 +4413,7 @@
       "unitId": "s39_u_p460a",
       "ar": "إِلَى",
       "arNorm": "الی",
-      "gloss": "به‌سویِ",
+      "gloss": "به‌سوی",
       "meaningFa": "حرف جر بدون الف مقصوره",
       "hard": false,
       "rootAr": "-"
@@ -4769,8 +4769,8 @@
       "unitId": "s39_u_p460b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -4959,7 +4959,7 @@
       "unitId": "s39_u_p460b",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -5323,8 +5323,8 @@
       "unitId": "s39_u_p461a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -5333,8 +5333,8 @@
       "unitId": "s39_u_p461a",
       "ar": "رَّبِّهِۦ ۚ",
       "arNorm": "ربه",
-      "gloss": "پروردگارش را",
-      "meaningFa": "رب خویش را",
+      "gloss": "پروردگارش",
+      "meaningFa": "رب خویش",
       "hard": false,
       "rootAr": "ر ب ب"
     },
@@ -5379,8 +5379,8 @@
       "unitId": "s39_u_p461a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -5781,7 +5781,7 @@
       "unitId": "s39_u_p461a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -5991,7 +5991,7 @@
       "unitId": "s39_u_p461b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -6121,8 +6121,8 @@
       "unitId": "s39_u_p461b",
       "ar": "لَوْ",
       "arNorm": "لو",
-      "gloss": "ای کاش",
-      "meaningFa": "«لَوْ» برای تمنا و حسرت (ای کاش می‌دانستند)",
+      "gloss": "اگر",
+      "meaningFa": "حرف شرط امتناعی (اگر می‌دانستند)",
       "hard": false,
       "rootAr": "-"
     },
@@ -6890,7 +6890,7 @@
       "ar": "مَّا",
       "arNorm": "ما",
       "gloss": "آنچه که",
-      "meaningFa": "اسم موصول با تشدید ادغام",
+      "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
     },
@@ -7209,7 +7209,7 @@
       "unitId": "s39_u_p462a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -7450,7 +7450,7 @@
       "ar": "مَّا",
       "arNorm": "ما",
       "gloss": "آنچه که",
-      "meaningFa": "اسم موصول با تشدید ادغام",
+      "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
     },
@@ -9127,7 +9127,7 @@
       "unitId": "s39_u_p463b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام تعریف",
       "hard": false,
       "rootAr": "-"
@@ -9264,7 +9264,7 @@
       "ar": "مَّا",
       "arNorm": "ما",
       "gloss": "آنچه که",
-      "meaningFa": "اسم موصول با تشدید ادغام",
+      "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
     },
@@ -9573,8 +9573,8 @@
       "unitId": "s39_u_p464a",
       "ar": "فَمَآ",
       "arNorm": "فما",
-      "gloss": "پس سودی نداد (نفی)",
-      "meaningFa": "فای تفریع + مای نافیه بر سر «أَغْنَىٰ»",
+      "gloss": "پس نه (نفی)",
+      "meaningFa": "فای تفریع + مای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -9604,7 +9604,7 @@
       "ar": "مَّا",
       "arNorm": "ما",
       "gloss": "آنچه که",
-      "meaningFa": "اسم موصول با تشدید ادغام",
+      "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
     },
@@ -9693,7 +9693,7 @@
       "unitId": "s39_u_p464a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -9753,7 +9753,7 @@
       "unitId": "s39_u_p464a",
       "ar": "وَمَا",
       "arNorm": "وما",
-      "gloss": "و نشناختند (نفی)",
+      "gloss": "و نه (نفی)",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -9983,7 +9983,7 @@
       "unitId": "s39_u_p464b",
       "ar": "أَنفُسِهِمْ",
       "arNorm": "انفسهم",
-      "gloss": "خودشان را",
+      "gloss": "خودشان",
       "meaningFa": "جان‌های خویش را",
       "hard": false,
       "rootAr": "ن ف س"
@@ -10289,7 +10289,7 @@
       "unitId": "s39_u_p464b",
       "ar": "مَآ",
       "arNorm": "ما",
-      "gloss": "آنچه (مد)",
+      "gloss": "آنچه",
       "meaningFa": "اسم موصول با مد",
       "hard": false,
       "rootAr": "-"
@@ -10319,8 +10319,8 @@
       "unitId": "s39_u_p464b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -10339,8 +10339,8 @@
       "unitId": "s39_u_p464b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -10645,7 +10645,7 @@
       "unitId": "s39_u_p465a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -10715,8 +10715,8 @@
       "unitId": "s39_u_p465a",
       "ar": "لَوْ",
       "arNorm": "لو",
-      "gloss": "کاش (تمنا)",
-      "meaningFa": "«لَوْ» برای آرزو و حسرت (ای کاش بازگشتی برایم بود)",
+      "gloss": "اگر",
+      "meaningFa": "«لَوْ» شرط/آرزو در سخن گوینده (کاش بازگشتی بود)",
       "hard": false,
       "rootAr": "-"
     },
@@ -10771,7 +10771,7 @@
       "unitId": "s39_u_p465a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -10871,7 +10871,7 @@
       "unitId": "s39_u_p465a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -11555,7 +11555,7 @@
       "unitId": "s39_u_p465b",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -11615,7 +11615,7 @@
       "unitId": "s39_u_p465b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام تعریف",
       "hard": false,
       "rootAr": "-"
@@ -11635,7 +11635,7 @@
       "unitId": "s39_u_p465b",
       "ar": "وَمَا",
       "arNorm": "وما",
-      "gloss": "و نشناختند (نفی)",
+      "gloss": "و نه (نفی)",
       "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -12218,7 +12218,7 @@
       "ar": "مَّا",
       "arNorm": "ما",
       "gloss": "آنچه که",
-      "meaningFa": "اسم موصول با تشدید ادغام",
+      "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
     },
@@ -12777,7 +12777,7 @@
       "unitId": "s39_u_p466b",
       "ar": "إِلَى",
       "arNorm": "الی",
-      "gloss": "به‌سویِ",
+      "gloss": "به‌سوی",
       "meaningFa": "حرف جر بدون الف مقصوره",
       "hard": false,
       "rootAr": "-"
@@ -13045,7 +13045,7 @@
       "unitId": "s39_u_p466b",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از اسم دارای الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -13151,7 +13151,7 @@
       "unitId": "s39_u_p467a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"

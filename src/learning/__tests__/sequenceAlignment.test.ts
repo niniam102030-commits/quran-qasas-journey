@@ -324,9 +324,16 @@ describe("Part B: LCS sequence alignment & dynamic explanation", () => {
     expect(alignment.actualStatusByIndex).toEqual([
       "matched",
       "misplaced",
+      "matched",
       "misplaced",
       "matched",
-      "matched",
+    ]);
+    expect(alignment.alignedUserSlots.map((s) => `${s.kind}:${s.item.id}`)).toEqual([
+      "matched:b1",
+      "misplaced:b4",
+      "matched:b3",
+      "misplaced:b2",
+      "matched:b5",
     ]);
     expect(alignment.summaryFa).toBe("فقط جای «إِنَّهُ ٱلْحَقُّ» و «إِنَّا كُنَّا» عوض شده بود.");
   });

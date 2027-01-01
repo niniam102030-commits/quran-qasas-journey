@@ -1650,8 +1650,8 @@
       "unitId": "s42_u_p483b",
       "ar": "لَا",
       "arNorm": "لا",
-      "gloss": "نه (نفی)",
-      "meaningFa": "حرف نفی",
+      "gloss": "نیست (نفی جنس)",
+      "meaningFa": "لای نفی جنس پیش از «رَيْبَ»",
       "hard": false,
       "rootAr": "-"
     },
@@ -1896,7 +1896,7 @@
       "unitId": "s42_u_p483b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2308,7 +2308,7 @@
       "unitId": "s42_u_p484a",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2338,7 +2338,7 @@
       "unitId": "s42_u_p484a",
       "ar": "وَمِنَ",
       "arNorm": "ومن",
-      "gloss": "و از میانِ",
+      "gloss": "و از",
       "meaningFa": "واو عطف + حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -2616,7 +2616,7 @@
       "unitId": "s42_u_p484a",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر با فتحهٔ التقاء ساکنین",
       "hard": false,
       "rootAr": "-"
@@ -3138,8 +3138,8 @@
       "unitId": "s42_u_p484b",
       "ar": "إِلَىٰٓ",
       "arNorm": "الی",
-      "gloss": "به پیشگاهِ",
-      "meaningFa": "حرف جر",
+      "gloss": "تا",
+      "meaningFa": "حرف جر زمانی به معنای «تا»",
       "hard": false,
       "rootAr": "-"
     },
@@ -3714,8 +3714,8 @@
       "unitId": "s42_u_p485a",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "متعلق به او",
+      "gloss": "برای او",
+      "meaningFa": "برای دعوت او (پذیرفته‌شده)",
       "hard": false,
       "rootAr": "-"
     },
@@ -4318,8 +4318,8 @@
       "unitId": "s42_u_p485b",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "متعلق به او",
+      "gloss": "برای او",
+      "meaningFa": "برای خواهان آخرت",
       "hard": false,
       "rootAr": "-"
     },
@@ -4434,8 +4434,8 @@
       "unitId": "s42_u_p485b",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "متعلق به او",
+      "gloss": "برای او",
+      "meaningFa": "برای خواهان دنیا",
       "hard": false,
       "rootAr": "-"
     },
@@ -4534,7 +4534,7 @@
       "unitId": "s42_u_p485b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "ازِ",
+      "gloss": "از",
       "meaningFa": "حرف جر با فتحهٔ التقاء ساکنین",
       "hard": false,
       "rootAr": "-"
@@ -5176,8 +5176,8 @@
       "unitId": "s42_u_p486a",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "متعلق به او",
+      "gloss": "برای او",
+      "meaningFa": "برای انجام‌دهندهٔ نیکی",
       "hard": false,
       "rootAr": "-"
     },
@@ -5516,8 +5516,8 @@
       "unitId": "s42_u_p486a",
       "ar": "عِبَادِهِۦ",
       "arNorm": "عباده",
-      "gloss": "بندگانش را",
-      "meaningFa": "عباد خود را",
+      "gloss": "بندگانش",
+      "meaningFa": "عباد خود",
       "hard": false,
       "rootAr": "ع ب د"
     },
@@ -5646,7 +5646,7 @@
       "unitId": "s42_u_p486a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -6012,7 +6012,7 @@
       "unitId": "s42_u_p486b",
       "ar": "وَمِنْ",
       "arNorm": "ومن",
-      "gloss": "و از (نشانه‌هایش)",
+      "gloss": "و از",
       "meaningFa": "واو عطف + حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -6192,7 +6192,7 @@
       "unitId": "s42_u_p486b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -6342,7 +6342,7 @@
       "unitId": "s42_u_p486b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -6412,7 +6412,7 @@
       "unitId": "s42_u_p487a",
       "ar": "وَمِنْ",
       "arNorm": "ومن",
-      "gloss": "و از (نشانه‌هایش)",
+      "gloss": "و از",
       "meaningFa": "واو عطف + حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -6786,7 +6786,7 @@
       "unitId": "s42_u_p487a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -6826,7 +6826,7 @@
       "unitId": "s42_u_p487a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -7456,7 +7456,7 @@
       "unitId": "s42_u_p487b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -7752,8 +7752,8 @@
       "unitId": "s42_u_p487b",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "متعلق به او",
+      "gloss": "برای او",
+      "meaningFa": "برای گمراه‌شده",
       "hard": false,
       "rootAr": "-"
     },
@@ -7782,7 +7782,7 @@
       "unitId": "s42_u_p487b",
       "ar": "مِّنۢ",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -7892,7 +7892,7 @@
       "unitId": "s42_u_p487b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -7952,7 +7952,7 @@
       "unitId": "s42_u_p488a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (سوی)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -8198,8 +8198,8 @@
       "unitId": "s42_u_p488a",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "باشد",
-      "meaningFa": "فعل ناقصه",
+      "gloss": "بود",
+      "meaningFa": "فعل ماضی ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -8218,7 +8218,7 @@
       "unitId": "s42_u_p488a",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -8248,7 +8248,7 @@
       "unitId": "s42_u_p488a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -8318,8 +8318,8 @@
       "unitId": "s42_u_p488a",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "متعلق به او",
+      "gloss": "برای او",
+      "meaningFa": "برای گمراه‌شده",
       "hard": false,
       "rootAr": "-"
     },
@@ -8368,7 +8368,7 @@
       "unitId": "s42_u_p488a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -8388,7 +8388,7 @@
       "unitId": "s42_u_p488a",
       "ar": "أَن",
       "arNorm": "ان",
-      "gloss": "که (پیش از)",
+      "gloss": "که",
       "meaningFa": "حرف مصدری",
       "hard": false,
       "rootAr": "-"
@@ -8438,8 +8438,8 @@
       "unitId": "s42_u_p488a",
       "ar": "لَهُۥ",
       "arNorm": "له",
-      "gloss": "از آنِ اوست",
-      "meaningFa": "متعلق به او",
+      "gloss": "برای آن",
+      "meaningFa": "برای آن روز",
       "hard": false,
       "rootAr": "-"
     },
@@ -8448,7 +8448,7 @@
       "unitId": "s42_u_p488a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (سوی)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -8488,7 +8488,7 @@
       "unitId": "s42_u_p488a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -8538,7 +8538,7 @@
       "unitId": "s42_u_p488a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ (هیچ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -8584,7 +8584,7 @@
       "unitId": "s42_u_p488b",
       "ar": "فَمَآ",
       "arNorm": "فما",
-      "gloss": "پس نفرستادیم (نفی)",
+      "gloss": "پس نه (نفی)",
       "meaningFa": "فای جزا + مای نافیه",
       "hard": false,
       "rootAr": "-"
@@ -9110,8 +9110,8 @@
       "unitId": "s42_u_p488b",
       "ar": "كَانَ",
       "arNorm": "کان",
-      "gloss": "باشد",
-      "meaningFa": "فعل ناقصه",
+      "gloss": "بود",
+      "meaningFa": "فعل ماضی ناقصه",
       "hard": false,
       "rootAr": "ك و ن"
     },
@@ -9130,7 +9130,7 @@
       "unitId": "s42_u_p488b",
       "ar": "أَن",
       "arNorm": "ان",
-      "gloss": "که (پیش از)",
+      "gloss": "که",
       "meaningFa": "حرف مصدری",
       "hard": false,
       "rootAr": "-"
@@ -9360,7 +9360,7 @@
       "unitId": "s42_u_p489a",
       "ar": "مِّنْ",
       "arNorm": "من",
-      "gloss": "از (میانِ)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
@@ -9520,7 +9520,7 @@
       "unitId": "s42_u_p489a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "از (میان)",
+      "gloss": "از",
       "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"

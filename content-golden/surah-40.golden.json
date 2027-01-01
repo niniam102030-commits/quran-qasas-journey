@@ -1438,7 +1438,7 @@
       "unitId": "s40_u_p467a",
       "ar": "مِنَ",
       "arNorm": "من",
-      "gloss": "ازِ (ال)",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام تعریف",
       "hard": false,
       "rootAr": "-"
@@ -1624,8 +1624,8 @@
       "unitId": "s40_u_p467a",
       "ar": "مَا",
       "arNorm": "ما",
-      "gloss": "مجادله نمی‌کنند (نفی)",
-      "meaningFa": "مای نافیه همراه با أداة حصر",
+      "gloss": "نه (نفی)",
+      "meaningFa": "مای نافیه همراه با ادات حصر",
       "hard": false,
       "rootAr": "-"
     },
@@ -1704,8 +1704,8 @@
       "unitId": "s40_u_p467a",
       "ar": "فَلَا",
       "arNorm": "فلا",
-      "gloss": "پس نفریبد (نهی)",
-      "meaningFa": "فای تفریع + لای نهی بر سر «يَغْرُرْكَ»",
+      "gloss": "پس نه (نهی)",
+      "meaningFa": "فای تفریع + لای نهی",
       "hard": false,
       "rootAr": "-"
     },
@@ -2432,7 +2432,7 @@
       "unitId": "s40_u_p468a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -2764,7 +2764,7 @@
       "unitId": "s40_u_p468a",
       "ar": "إِلَى",
       "arNorm": "الی",
-      "gloss": "به‌سویِ",
+      "gloss": "به‌سوی",
       "meaningFa": "حرف جر بدون الف مقصوره",
       "hard": false,
       "rootAr": "-"
@@ -2904,8 +2904,8 @@
       "unitId": "s40_u_p468a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -3134,7 +3134,7 @@
       "unitId": "s40_u_p468b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -3354,7 +3354,7 @@
       "unitId": "s40_u_p468b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -3404,7 +3404,7 @@
       "unitId": "s40_u_p468b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -3864,7 +3864,7 @@
       "unitId": "s40_u_p469a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -4390,7 +4390,7 @@
       "unitId": "s40_u_p469b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -4726,7 +4726,7 @@
       "unitId": "s40_u_p469b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -5138,8 +5138,8 @@
       "unitId": "s40_u_p470a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -5169,7 +5169,7 @@
       "ar": "لَّا",
       "arNorm": "لا",
       "gloss": "که نیست (نفی)",
-      "meaningFa": "حرف نفی با تشدید ادغام",
+      "meaningFa": "حرف نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -5239,7 +5239,7 @@
       "ar": "مِّنْ",
       "arNorm": "من",
       "gloss": "ازِ (خاندان)",
-      "meaningFa": "حرف جر ساکن با تشدید ادغام",
+      "meaningFa": "حرف جر ساکن",
       "hard": false,
       "rootAr": "-"
     },
@@ -5694,7 +5694,7 @@
       "unitId": "s40_u_p470b",
       "ar": "مِنۢ",
       "arNorm": "من",
-      "gloss": "از (عذاب)",
+      "gloss": "از",
       "meaningFa": "حرف جر با میم اقلاب پیش از «بَأْسِ»",
       "hard": false,
       "rootAr": "-"
@@ -5794,7 +5794,7 @@
       "unitId": "s40_u_p470b",
       "ar": "مَآ",
       "arNorm": "ما",
-      "gloss": "آنچه (مد)",
+      "gloss": "آنچه",
       "meaningFa": "اسم موصول با مد",
       "hard": false,
       "rootAr": "-"
@@ -6226,7 +6226,7 @@
       "unitId": "s40_u_p470b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -6246,7 +6246,7 @@
       "unitId": "s40_u_p470b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -6322,7 +6322,7 @@
       "unitId": "s40_u_p470b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -7506,8 +7506,8 @@
       "unitId": "s40_u_p471b",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -7676,7 +7676,7 @@
       "unitId": "s40_u_p472a",
       "ar": "إِلَى",
       "arNorm": "الی",
-      "gloss": "به‌سویِ",
+      "gloss": "به‌سوی",
       "meaningFa": "حرف جر بدون الف مقصوره",
       "hard": false,
       "rootAr": "-"
@@ -7706,7 +7706,7 @@
       "unitId": "s40_u_p472a",
       "ar": "إِلَى",
       "arNorm": "الی",
-      "gloss": "به‌سویِ",
+      "gloss": "به‌سوی",
       "meaningFa": "حرف جر بدون الف مقصوره",
       "hard": false,
       "rootAr": "-"
@@ -7846,7 +7846,7 @@
       "unitId": "s40_u_p472a",
       "ar": "إِلَى",
       "arNorm": "الی",
-      "gloss": "به‌سویِ",
+      "gloss": "به‌سوی",
       "meaningFa": "حرف جر بدون الف مقصوره",
       "hard": false,
       "rootAr": "-"
@@ -8026,7 +8026,7 @@
       "unitId": "s40_u_p472a",
       "ar": "إِلَى",
       "arNorm": "الی",
-      "gloss": "به‌سویِ",
+      "gloss": "به‌سوی",
       "meaningFa": "حرف جر بدون الف مقصوره",
       "hard": false,
       "rootAr": "-"
@@ -8106,7 +8106,7 @@
       "unitId": "s40_u_p472a",
       "ar": "مَآ",
       "arNorm": "ما",
-      "gloss": "آنچه (مد)",
+      "gloss": "آنچه",
       "meaningFa": "اسم موصول با مد",
       "hard": false,
       "rootAr": "-"
@@ -8162,7 +8162,7 @@
       "unitId": "s40_u_p472a",
       "ar": "إِلَى",
       "arNorm": "الی",
-      "gloss": "به‌سویِ",
+      "gloss": "به‌سوی",
       "meaningFa": "حرف جر بدون الف مقصوره",
       "hard": false,
       "rootAr": "-"
@@ -8622,7 +8622,7 @@
       "unitId": "s40_u_p472b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -8872,7 +8872,7 @@
       "unitId": "s40_u_p472b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -9772,7 +9772,7 @@
       "unitId": "s40_u_p473b",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -9852,8 +9852,8 @@
       "unitId": "s40_u_p473b",
       "ar": "وَمَا",
       "arNorm": "وما",
-      "gloss": "و برابر نیست (نفی)",
-      "meaningFa": "واو عطف + مای نافیه بر سر «يَسْتَوِى»",
+      "gloss": "و نیست (نفی)",
+      "meaningFa": "واو عطف + مای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -10013,7 +10013,7 @@
       "ar": "لَّا",
       "arNorm": "لا",
       "gloss": "که نیست (نفی)",
-      "meaningFa": "حرف نفی با تشدید ادغام",
+      "meaningFa": "حرف نفی",
       "hard": false,
       "rootAr": "-"
     },
@@ -10488,8 +10488,8 @@
       "unitId": "s40_u_p474a",
       "ar": "لَّآ",
       "arNorm": "لا",
-      "gloss": "نیست (نفی جنس ادغام)",
-      "meaningFa": "لای نفی جنس با تشدید ادغام و مد",
+      "gloss": "نیست (نفی جنس)",
+      "meaningFa": "لای نفی جنس",
       "hard": false,
       "rootAr": "-"
     },
@@ -10744,7 +10744,7 @@
       "unitId": "s40_u_p474b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -11004,7 +11004,7 @@
       "unitId": "s40_u_p474b",
       "ar": "أَنْ",
       "arNorm": "ان",
-      "gloss": "که (مصدریه)",
+      "gloss": "که",
       "meaningFa": "حرف مصدریه ساکن",
       "hard": false,
       "rootAr": "-"
@@ -11134,7 +11134,7 @@
       "unitId": "s40_u_p474b",
       "ar": "أَنْ",
       "arNorm": "ان",
-      "gloss": "که (مصدریه)",
+      "gloss": "که",
       "meaningFa": "حرف مصدریه ساکن",
       "hard": false,
       "rootAr": "-"
@@ -11204,8 +11204,8 @@
       "unitId": "s40_u_p475a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -11264,7 +11264,7 @@
       "unitId": "s40_u_p475a",
       "ar": "مِنْ",
       "arNorm": "من",
-      "gloss": "ازِ (نفی/استفهام)",
+      "gloss": "از",
       "meaningFa": "حرف جر در سیاق نفی یا پرسش",
       "hard": false,
       "rootAr": "-"
@@ -11390,8 +11390,8 @@
       "unitId": "s40_u_p475a",
       "ar": "مَّن",
       "arNorm": "من",
-      "gloss": "کسی که (ادغام)",
-      "meaningFa": "اسم موصول با تشدید ادغام",
+      "gloss": "کسی که",
+      "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
     },
@@ -11620,7 +11620,7 @@
       "unitId": "s40_u_p475a",
       "ar": "إِلَى",
       "arNorm": "الی",
-      "gloss": "به‌سویِ",
+      "gloss": "به‌سوی",
       "meaningFa": "حرف جر بدون الف مقصوره",
       "hard": false,
       "rootAr": "-"
@@ -11720,8 +11720,8 @@
       "unitId": "s40_u_p475a",
       "ar": "بِٱلْكِتَـٰبِ",
       "arNorm": "بالکتب",
-      "gloss": "کتاب را",
-      "meaningFa": "قرآن را",
+      "gloss": "با کتاب",
+      "meaningFa": "قرآن",
       "hard": false,
       "rootAr": "ك ت ب"
     },
@@ -12068,7 +12068,7 @@
       "unitId": "s40_u_p475b",
       "ar": "لَّمْ",
       "arNorm": "لم",
-      "gloss": "نبودیم (نفی ماضی)",
+      "gloss": "نه (نفی)",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -12238,7 +12238,7 @@
       "unitId": "s40_u_p475b",
       "ar": "ٱلْحَقِّ",
       "arNorm": "الحق",
-      "gloss": "حق را",
+      "gloss": "حق",
       "meaningFa": "راستی و حقیقت",
       "hard": false,
       "rootAr": "ح ق ق"
@@ -12534,8 +12534,8 @@
       "unitId": "s40_u_p476a",
       "ar": "مِّن",
       "arNorm": "من",
-      "gloss": "ازِ",
-      "meaningFa": "حرف جر با تشدید ادغام",
+      "gloss": "از",
+      "meaningFa": "حرف جر",
       "hard": false,
       "rootAr": "-"
     },
@@ -12564,8 +12564,8 @@
       "unitId": "s40_u_p476a",
       "ar": "مَّن",
       "arNorm": "من",
-      "gloss": "کسی که (ادغام)",
-      "meaningFa": "اسم موصول با تشدید ادغام",
+      "gloss": "کسی که",
+      "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
     },
@@ -12604,8 +12604,8 @@
       "unitId": "s40_u_p476a",
       "ar": "مَّن",
       "arNorm": "من",
-      "gloss": "کسی که (ادغام)",
-      "meaningFa": "اسم موصول با تشدید ادغام",
+      "gloss": "کسی که",
+      "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
     },
@@ -12614,7 +12614,7 @@
       "unitId": "s40_u_p476a",
       "ar": "لَّمْ",
       "arNorm": "لم",
-      "gloss": "نبودیم (نفی ماضی)",
+      "gloss": "نه (نفی)",
       "meaningFa": "حرف نفی و جزم",
       "hard": false,
       "rootAr": "-"
@@ -13284,8 +13284,8 @@
       "unitId": "s40_u_p476b",
       "ar": "فَمَآ",
       "arNorm": "فما",
-      "gloss": "پس سودی نداد (نفی)",
-      "meaningFa": "فای تفریع + مای نافیه با مد",
+      "gloss": "پس نه (نفی)",
+      "meaningFa": "فای تفریع + مای نافیه",
       "hard": false,
       "rootAr": "-"
     },
@@ -13315,7 +13315,7 @@
       "ar": "مَّا",
       "arNorm": "ما",
       "gloss": "آنچه که",
-      "meaningFa": "اسم موصول با تشدید ادغام",
+      "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
     },
@@ -13414,7 +13414,7 @@
       "unitId": "s40_u_p476b",
       "ar": "مِّنَ",
       "arNorm": "من",
-      "gloss": "از میانِ",
+      "gloss": "از",
       "meaningFa": "حرف جر پیش از الف و لام",
       "hard": false,
       "rootAr": "-"
@@ -13455,7 +13455,7 @@
       "ar": "مَّا",
       "arNorm": "ما",
       "gloss": "آنچه که",
-      "meaningFa": "اسم موصول با تشدید ادغام",
+      "meaningFa": "اسم موصول",
       "hard": false,
       "rootAr": "-"
     },
@@ -13614,7 +13614,7 @@
       "unitId": "s40_u_p476b",
       "ar": "فَلَمْ",
       "arNorm": "فلم",
-      "gloss": "پس نه (سودی نداد)",
+      "gloss": "پس نـ (نفی)",
       "meaningFa": "فا + لَمْ",
       "hard": false,
       "rootAr": "-"

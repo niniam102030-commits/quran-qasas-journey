@@ -245,12 +245,22 @@ export function alignSequence(
   const isExact = n === m && expected.every((e, idx) => actual[idx].key === e.key);
 
   const dp: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
+  const dpExact: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
       if (actual[i].key === expected[j].key) {
         dp[i][j] = 1 + dp[i + 1][j + 1];
+        dpExact[i][j] = (i === j ? 1 : 0) + dpExact[i + 1][j + 1];
       } else {
-        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+        const downLen = dp[i + 1][j];
+        const rightLen = dp[i][j + 1];
+        if (downLen > rightLen || (downLen === rightLen && dpExact[i + 1][j] >= dpExact[i][j + 1])) {
+          dp[i][j] = downLen;
+          dpExact[i][j] = dpExact[i + 1][j];
+        } else {
+          dp[i][j] = rightLen;
+          dpExact[i][j] = dpExact[i][j + 1];
+        }
       }
     }
   }
@@ -263,7 +273,10 @@ export function alignSequence(
       matchedPairs.push({ actualIndex: i, expectedIndex: j });
       i++;
       j++;
-    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+    } else if (
+      dp[i + 1][j] > dp[i][j + 1] ||
+      (dp[i + 1][j] === dp[i][j + 1] && dpExact[i + 1][j] >= dpExact[i][j + 1])
+    ) {
       i++;
     } else {
       j++;
